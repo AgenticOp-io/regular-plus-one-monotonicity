@@ -8943,8 +8943,8 @@ of the c0, c1 numerics. The core reduction (window-to-pure-case with error track
 is now complete.
 \end{remark}
 
-\begin{remark}[Rounds r61--r62: the pure-case Gamma step and gap~2 in per-factor form]
-\label{rem:rounds-r61-r62}
+\begin{remark}[Rounds r61 and r63: the pure-case Gamma step and gap~2 in per-factor form]
+\label{rem:rounds-r61-r63}
 Notation as in Remark~\ref{rem:rounds-r52-r60}: \(t=1/\chi^2_{n+1}\),
 \(Z=\EE_t[\Xi(tw)]\), \(\Phi=\ln\Xi(tw)\), \(a=\Phi'(q_1)\), and \(F_2=\Phi_1q_1+\Phi_2q_2+\kappa_2\Phi_1^2/2\)
 the r36 second-order formula (\(\Phi_1=\Phi'(0)\), \(\Phi_2=\Phi''(0)/2\), \(\kappa_2=q_2-q_1^2\)).
@@ -8956,7 +8956,7 @@ With the Herbst concentration bound (quoted) this gives \(|\kappa_3|\le170\,n^{-
 so the Gamma-step error per factor is \(O(L^3n^{-3/2})\). Summed over the factors this is \(O(L^4n^{-3/2})\),
 which is \(o(1)\) only for \(L=o(n^{3/8})\). \emph{It does not suffice for gap~2.}
 
-(r62) The missing rate \(\kappa_3=O(n^{-5})\) is proved by an elementary lemma.
+(r63) The missing rate \(\kappa_3=O(n^{-5})\) is proved by an elementary lemma.
 If \(p\propto e^{-V}\) on \([\alpha,\beta]\) with \(V''\ge k\) and \(|V'''|\le B\), integrate by parts against \(g=1,Y,Y^2,Y^3\) (\(Y=X-\mathrm{mode}\)).
 This gives \(|\kappa_3|\le4B/k^3\) plus explicit boundary and higher-order terms.
 On \(J=[3/(4n),5/(4n)]\) with tilt \(|s|\le n^2/100\) and \(n\ge10^4\), it yields \(|\kappa_3|\le4205\,n^{-5}\).
@@ -8965,7 +8965,7 @@ Herbst, Bakry--\'Emery and the r59b zero-free disc are no longer used.
 The cluster bound of r55 makes the r60 constants explicit: \(|\Phi'|\le0.535\,\omega n\Lambda\) and \(|\Phi''|\le7.77\,\omega^2n\Lambda^2\) on \(t\le2/n\).
 The r60 smallness assumption on \(c_0\) is therefore not needed.
 The \(t>2/n\) tail also gets a two-line proof.
-Assembling r52, r55, r57, r60 and r62 (\texttt{v2/notes/r62.md}; script \texttt{v2/scripts/r62\_kappa3\_sharp.py}) gives:
+Assembling r52, r55, r57, r60 and r63 (\texttt{v2/notes/r63.md}; script \texttt{v2/scripts/r63\_kappa3\_sharp.py}) gives:
 for \(1\le\Lambda\le\sqrt n\) and \(n\ge6\cdot10^4\omega^2\),
 \[
 |\ln Z-F_2|\le\bigl(125\,\omega^3+50\,\omega^2e^{2\omega^2}\bigr)\Lambda^3/n^2,
@@ -8978,7 +8978,7 @@ The constants in the assembly were derived by hand and rounded up; only the lemm
 The argument has not been refereed.
 It settles gap~2 only in the per-factor form of r52. It does not check that the r36 recursion consumes exactly
 this statement uniformly over its factors. Gaps 1, 3 and 4 of r36 remain open, so (R\(2^*\)) past \(n^{1/3}\) and the
-conditioning on disjointness remain open. L1\('\) and lemma (M) are untouched.
+conditioning on disjointness remain open. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
 \section{Program}
