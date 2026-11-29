@@ -1,0 +1,16 @@
+selfcheck OK (Euler identity on 4 sequences, regular p exact)
+D=5 n=16 2low(u,v low)        (p/p_hat-1)n^2/D=-0.469  (step-Phi)n^2/D=-0.698  (step-dG01)n^2/D=-0.293
+D=5 n=16 2low(u low,v gen)    (p/p_hat-1)n^2/D=+0.022  (step-Phi)n^2/D=-0.133  (step-dG01)n^2/D=+0.577
+D=5 n=16 4low(u,v low)        (p/p_hat-1)n^2/D=-0.378  (step-Phi)n^2/D=-0.596  (step-dG01)n^2/D=-0.169
+D=5 n=16 cyc3(D-2 x3; u,v)    (p/p_hat-1)n^2/D=-1.702  (step-Phi)n^2/D=-1.902  (step-dG01)n^2/D=-1.483
+D=5 n=16 cyc3(u spec, v gen)  (p/p_hat-1)n^2/D=+0.108  (step-Phi)n^2/D=-0.028  (step-dG01)n^2/D=+0.137
+D=5 n=22 2low(u,v low)        (p/p_hat-1)n^2/D=-0.420  (step-Phi)n^2/D=-0.566  (step-dG01)n^2/D=-0.180
+D=5 n=22 2low(u low,v gen)    (p/p_hat-1)n^2/D=+0.013  (step-Phi)n^2/D=-0.083  (step-dG01)n^2/D=+0.569
+D=5 n=22 4low(u,v low)        (p/p_hat-1)n^2/D=-0.362  (step-Phi)n^2/D=-0.504  (step-dG01)n^2/D=-0.105
+D=5 n=22 cyc3(D-2 x3; u,v)    (p/p_hat-1)n^2/D=-1.572  (step-Phi)n^2/D=-1.700  (step-dG01)n^2/D=-1.270
+D=5 n=22 cyc3(u spec, v gen)  (p/p_hat-1)n^2/D=+0.067  (step-Phi)n^2/D=-0.018  (step-dG01)n^2/D=+0.116
+D=5 n=28 2low(u,v low)        (p/p_hat-1)n^2/D=-0.397  (step-Phi)n^2/D=-0.505  (step-dG01)n^2/D=-0.129
+D=5 n=28 2low(u low,v gen)    (p/p_hat-1)n^2/D=+0.010  (step-Phi)n^2/D=-0.060  (step-dG01)n^2/D=+0.562
+D=5 n=28 4low(u,v low)        (p/p_hat-1)n^2/D=-0.355  (step-Phi)n^2/D=-0.460  (step-dG01)n^2/D=-0.075
+D=5 n=28 cyc3(D-2 x3; u,v)    (p/p_hat-1)n^2/D=-1.511  (step-Phi)n^2/D=-1.605  (step-dG01)n^2/D=-1.170
+D=5 n=28 cyc3(u spec, v gen)  (p/p_hat-1)n^2/D=+0.048  (step-Phi)n^2/D=-0.014  (step-dG01)n^2/D=+0.106
