@@ -8981,19 +8981,67 @@ this statement uniformly over its factors. Gaps 1, 3 and 4 of r36 remain open, s
 conditioning on disjointness remain open. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
-\begin{remark}[Round r65: one \(M\)-changing step on a regular base (PARTIAL)]
-\label{rem:round-r65}
-\emph{PARTIAL result; lemma (M) is not proved.}
-Let \(d\) be \(D\)-regular, \(d''=d-e_u-e_v\), \(p'':=P_{d''}(uv\in G)\).
-Adding or removing \(uv\) gives \(N(d)P_d(uv)=N(d'')(1-p'')\), and \(P_d(uv)=D/(n-1)\), so the step ratio
-\(P(d'')/P(d)=(nD-1)/(D(n-1)(1-p''))\) is exact and everything reduces to the single number \(p''\).
-An exchangeability argument on the \(n-2\) vertices of degree \(D\) plus one two-switch identity gives
-\(p''=\frac{(D-1)^2}{D(n-2)}(1+O(1/n))\), i.e.\ error \(D^2/n^2\), not \(D/n^2\).
-Consequently, with \(G_0\) alone, the error of this step is \((D-1)^4/(2D^2n^2)+O(D/n^2)\), so the \(O(D/n^2)\) form of (M)
-is false for \(M\)-changing steps and the correct uniform order is \(D^2/n^2\).
-\emph{Status.} The two-switch identity was checked by hand and not brute-forced; the moment constants in the transfer from r62 are not written out.
-Still open: non-regular bases (the cycle class needs \(k\) iterated steps), the fourth-cumulant route, the constants, and whether \(D^2/n^2\) per step suffices downstream.
-Lemma (M) and L1\('\) are not proved (\texttt{v2/notes/r65.md}; script \texttt{v2/scripts/r65\_mchange.py}).
+\begin{remark}[Rounds r62--r68: lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
+\label{rem:rounds-r62-r68}
+\emph{Summary.} Lemma (M) in its original form (a 4th-cumulant bound for the degree-sequence ratio) is \textbf{not proved}.
+It is \textbf{bypassed}: the \(k\)-cycle first-order statement below no longer uses it.
+Notes: \texttt{v2/notes/r62.md}, \texttt{r66a.md}, \texttt{r66b.md}, \texttt{r67a.md}, \texttt{r67b.md}, \texttt{r67c.md}, \texttt{r68\_verified.md}.
+
+\emph{r62 (regular base, \(B=2\)).}
+For any degree sequence \(d\), \(u\ne v\), \(d'=d+e_u-e_v\) and \(K=\mathrm{codeg}(u,v)+\mathbf 1_{uv}\),
+\(N(d')/N(d)=\mathbb E_d\bigl[(d_v-K)/(d_u+1-K)\bigr]\) (bijection \(G\mapsto G-vx+ux\); brute-force checked).
+With factorial-moment bounds on \(K\), lemma (M) holds at \(B=2\) on a \(D\)-regular base for all \(D\le n/(16e)\), error \(\le C D/n^2\), \(C\) absolute.
+Non-regular bases are not covered by r62.
+
+\emph{r65, corrected by r66b.}
+An earlier version of this section (round r65) claimed an exact two-switch identity \(P(B)=P(A)\rho\).
+That identity is \emph{wrong}: it omits \(z_w=P(B,K=d_v)\), the graphs in \(B\) with no preimage.
+The correct identity is \(P(B)=P(A)\rho+z_w\); equivalently
+\(p_{uv}\bigl(1+\sum_w\rho_w\bigr)=d_u-\sum_w r_w(1-\rho_w)-\sum_w z_w\), \(r_w=P(uv,uw)\).
+It was brute-force checked on all graphs for 11 degree sequences, \(n=6,\dots,8\) (997 triples), and \(z_w>0\) occurs in 14 of 33 small cases.
+It holds for every degree sequence, but \(z\) is \(O(1/n)\) relative only by a sketched bound.
+The r65 conclusion for one step on a regular base survives:
+\(p''=\tfrac{(D-1)^2}{D(n-2)}(1+\theta)\), \(|\theta|\le C_1/n\) with \(C_1\approx1000\) crude, resting on r62 Lemma~A and the sketch for \(z\).
+The step error is of order \(D^2/n^2\), not \(D/n^2\), when only \(G_0\) is used.
+On a non-regular base the switching identity gives the base marginal only to relative \(1/n\); numerically a true \(-0.7/n\) gap remains, so r66b could not close a non-regular \(M\)-changing step.
+
+\emph{r66a (bookkeeping).}
+Assuming hypotheses (H) (error \(\le CkD^2/n^2\) over the \(k\) steps) and (H0) (\(B\) unit degree change costs \(O(BD/n)\)),
+a per-step error \(D^2/n^2\) suffices for the \(k\)-cycle statement when \(D=o(\sqrt n)\). This was conditional on (H),(H0) and checked by an exact DP.
+
+\emph{r67a, r67b.}
+r67a proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crude constants): choose the generic endpoint as the switching vertex so that exchangeability gives an exact degree-sum identity, and treat the closing step by the corrected two-switch identity. It was checked by enumeration (\(n=7,8\)) and exact DP (\(n\le32\)).
+r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\le n/600\)) from the Euler identity \(d_uN(d)=\sum_v\sum_{j\ge1}(-1)^{j+1}N(d-je_u-je_v)\) plus the corrected two-switch identity, using only first-order inputs. Its constants are hand-computed, and the DP check stops at \(n\le32\), \(D\le6\).
+
+\emph{r67c, r68 (the \(k\)-cycle theorem).}
+\begin{theorem}[\(k\)-cycle expectation; r67c, referee-checked in r68]
+\label{thm:kcycle-r68}
+Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform \(D\)-regular simple graph on \(n\) vertices,
+\[
+\mathbb E\,C_k=\frac{(D-1)^k}{2k}\Bigl(1+\frac{f_1}{n}+\varepsilon\Bigr),\qquad f_1=\frac{k\bigl(D(5-k)+2k-8\bigr)}{2D},
+\]
+\[
+|\varepsilon|\le\frac{0.36k^4+9.6k^3+365k^2+1.4\cdot10^4\,kD}{n^2}.
+\]
+\end{theorem}
+The proof writes \(P(C_k\subset G)=\prod_{j=1}^kP(c_j\in G\mid c_1,\dots,c_{j-1}\in G)\).
+Each factor is an edge marginal on a near-regular base with \(k\) special vertices and forbidden pairs.
+It is computed to relative \(O((k^2+D)/n^2)\) from one exact switching identity (the two-switch identity extended by the term \(f=|N(w)\cap F_v|\) for forbidden pairs, brute-force checked on 1266 triples, with \(f\) needed in 444) and exchangeability of the generic vertices.
+No degree-sequence ratio, no lemma (M), and no (H),(H0) is used.
+The step formula is
+\(p_{uv}=\tfrac{d_ud_v}{nD}\bigl(1+\tfrac{D+A-a_u-a_v-a_ua_v+\Phi_u+\Phi_v}{nD}\bigr)(1+\theta)\) with \(|\theta|\le[7.1k^2+327k+c_DD]/n^2\).
+The cycle brackets \(b_j\) sum to \(k(2D+k-4)\), which gives \(f_1\).
+The case \(D=3,4\) needs no separate proposition, since the chain can be oriented so that \(d_v\ge2\).
+
+\emph{Status; what is not rigorous.}
+\begin{itemize}
+\item The tail constants \(T=129.6\) and \(Z_s=66.4\), hence \(c_D=1.27\cdot10^4\), come from a \emph{finite numerical scan} (\(n\in\{3000,\dots,10^6\}\), all \(D\le n/30\); \texttt{v2/scripts/r68\_constants.py}), not a closed-form proof. Their monotonicity in \(n\) was observed, not proved.
+\item All other constants in the proof of the one-step lemma are \emph{hand arithmetic}, not independently re-derived; they are crude upper bounds.
+\item Lemma~A' (edge bound with forbidden pairs) has a one-paragraph hand proof, with no brute-force test of A' itself.
+\item Exact numerics (counts for \(n\le48\)) give \(n^2\varepsilon\) of about \(3\)--\(8\), far below the bound, and are consistent with the \(1/n\) terms being right.
+\item The regime is \(D\le n/(10k)\); nothing is claimed beyond it.
+\item Lemma (M) as originally phrased (4th cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
+\end{itemize}
 \end{remark}
 
 \section{Program}
