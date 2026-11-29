@@ -135,3 +135,4 @@ See `PROGRAM.md` for the full closed/blocked ledger.
 - r56: lemma (M) NOT proved; exact DP to n=40 shows err ~ n^-2, ~linear in D (consistent with O(D/n^2)). Finite check only; L1' OPEN.
 - r57: gap 2 tail t>2/n PROVED with explicit constants (T<=e^{omega L-0.027n}+n e^{-0.2n}, checked); Gamma-cumulant step reduced to kappa_j(1/chi2) bounds + one mgf estimate (kappa2,3,4 exact, verified), only L=o(n^{5/12}) plausible via 4th order; gap 2 still OPEN. notes/r57.md
 - r58: no progress. Read STATUS.md only; no new route tried, nothing proved or computed. R2* and L1' (M) remain OPEN exactly as in r55/r56.
+- r61b: no progress on (M): no derivation of the r59 closed form, no uniform remainder bound; honest account in notes/r61b.md. (M), L1', R2* OPEN.
