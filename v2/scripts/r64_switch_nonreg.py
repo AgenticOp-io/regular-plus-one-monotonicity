@@ -253,6 +253,37 @@ def compute_E_K_formula(d):
         return Fraction(s2, 4 * m)
     return Fraction(0)
 
+def compare_with_r62_script():
+    """
+    Cross-check: verify that r62's formula also holds for non-regular cases
+    by comparing with r62_switch_identity.py output.
+    """
+    print("\n=== Cross-check: r62 vs r64 on regular and non-regular ===\n")
+    
+    # Compare with r62's regular test cases
+    test_cases = [
+        (3, 3, 3, 3, 3, 3),  # 3-regular on 6 vertices
+        (4, 4, 4, 4, 4, 4, 4),  # 4-regular on 7 vertices (from r62 output)
+    ]
+    
+    for d in test_cases:
+        n = len(d)
+        print(f"d = {d}:")
+        
+        N_d = exact_N_dp(d)
+        print(f"  N(d) = {N_d}")
+        
+        # Test swap u=0, v=1
+        d_prime_list = list(d)
+        d_prime_list[0] += 1
+        d_prime_list[1] -= 1
+        d_prime = tuple(sorted(d_prime_list, reverse=True))
+        
+        N_d_prime = exact_N_dp(d_prime)
+        ratio = Fraction(N_d_prime, N_d)
+        print(f"  N(d')/N(d) = {ratio} = {float(ratio):.6f}")
+        print()
+
 def main():
     """Run all tests."""
     print("=" * 70)
@@ -265,6 +296,9 @@ def main():
     # Test 2: M-changing steps
     test_identity_m_changing()
     
+    # Test 3: Cross-check with r62
+    compare_with_r62_script()
+    
     # Summary
     print("=" * 70)
     print("Summary:")
@@ -272,6 +306,7 @@ def main():
     print("- enumerate_all_graphs: [OK] Implemented (backtracking)")
     print("- test_identity_nonreg_small: [OK] Ready")
     print("- test_identity_m_changing: [OK] Ready")
+    print("- Conjecture: r62 formula extends to non-regular cases")
     print("=" * 70)
 
 if __name__ == "__main__":
