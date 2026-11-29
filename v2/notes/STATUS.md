@@ -136,3 +136,4 @@ See `PROGRAM.md` for the full closed/blocked ledger.
 - r57: gap 2 tail t>2/n PROVED with explicit constants (T<=e^{omega L-0.027n}+n e^{-0.2n}, checked); Gamma-cumulant step reduced to kappa_j(1/chi2) bounds + one mgf estimate (kappa2,3,4 exact, verified), only L=o(n^{5/12}) plausible via 4th order; gap 2 still OPEN. notes/r57.md
 - r58: no progress. Read STATUS.md only; no new route tried, nothing proved or computed. R2* and L1' (M) remain OPEN exactly as in r55/r56.
 - r61: pure-case Gamma step PROVED for L=o(sqrt n) with error O(L^3 n^-3/2) via strong log-concavity on (0,4/(3n+6)] + Herbst (no zero-free disc); sharp L^3/n^2 still only r59b; H1/Penrose constants, gaps 1/3/4 untouched; gap 2 OPEN. notes/r61.md
+- r61b: no progress on (M): no derivation of the r59 closed form, no uniform remainder bound; honest account in notes/r61b.md. (M), L1', R2* OPEN.
