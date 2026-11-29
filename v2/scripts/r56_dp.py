@@ -32,6 +32,9 @@ def lnP(d):
     return math.log(Fraction(count(d)*math.prod(math.factorial(x) for x in d),df))
 def G0(d):
     s1=sum(d);s2=sum(x*(x-1) for x in d);return -s2/(2*s1)-s2**2/(4*s1**2)
+def G1(d):  # second-order McKay-Wormald (1991) exponent; r66: its step-change absorbs the D^2/n^2 excess of r65
+    M=sum(d); M2=sum(x*(x-1) for x in d); M3=sum(x*(x-1)*(x-2) for x in d)
+    return -M2**2*M3/(2*M**4)+M2**4/(4*M**5)+M3**2/(6*M**3)
 if __name__=="__main__":
     assert count([2]*4)==3 and count([3]*4)==1 and count([2]*6)==70
     D=int(sys.argv[1])
