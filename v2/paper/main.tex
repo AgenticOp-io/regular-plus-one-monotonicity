@@ -8981,6 +8981,21 @@ this statement uniformly over its factors. Gaps 1, 3 and 4 of r36 remain open, s
 conditioning on disjointness remain open. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
+\begin{remark}[Round r65: one \(M\)-changing step on a regular base (PARTIAL)]
+\label{rem:round-r65}
+\emph{PARTIAL result; lemma (M) is not proved.}
+Let \(d\) be \(D\)-regular, \(d''=d-e_u-e_v\), \(p'':=P_{d''}(uv\in G)\).
+Adding or removing \(uv\) gives \(N(d)P_d(uv)=N(d'')(1-p'')\), and \(P_d(uv)=D/(n-1)\), so the step ratio
+\(P(d'')/P(d)=(nD-1)/(D(n-1)(1-p''))\) is exact and everything reduces to the single number \(p''\).
+An exchangeability argument on the \(n-2\) vertices of degree \(D\) plus one two-switch identity gives
+\(p''=\frac{(D-1)^2}{D(n-2)}(1+O(1/n))\), i.e.\ error \(D^2/n^2\), not \(D/n^2\).
+Consequently, with \(G_0\) alone, the error of this step is \((D-1)^4/(2D^2n^2)+O(D/n^2)\), so the \(O(D/n^2)\) form of (M)
+is false for \(M\)-changing steps and the correct uniform order is \(D^2/n^2\).
+\emph{Status.} The two-switch identity was checked by hand and not brute-forced; the moment constants in the transfer from r62 are not written out.
+Still open: non-regular bases (the cycle class needs \(k\) iterated steps), the fourth-cumulant route, the constants, and whether \(D^2/n^2\) per step suffices downstream.
+Lemma (M) and L1\('\) are not proved (\texttt{v2/notes/r65.md}; script \texttt{v2/scripts/r65\_mchange.py}).
+\end{remark}
+
 \section{Program}
 \label{sec:program}
 
