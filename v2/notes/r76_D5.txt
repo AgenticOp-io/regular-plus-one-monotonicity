@@ -1,0 +1,8 @@
+r62 boundary term check OK: N(0,2,2)=0 but N(1,1,2)=1
+DP==brute on [1, 1, 2, 2, 3, 3]
+D=5 n=16 1/4 deg1           sbar=1.00 | hi-lo r76  +0.036 r67b-orient  -11.136 | hi-hi  -0.051 | lo-lo p_hat  -15.420 p76  -1.621 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.036/ -0.515  -1.647/ -3.371  -0.250/ +2.350   (x n^2/D)
+D=5 n=16 1/2 deg1           sbar=2.00 | hi-lo r76  +0.373 r67b-orient  -11.084 | hi-hi  -0.329 | lo-lo p_hat  -18.883 p76  -4.972 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.372/ -0.367  -5.230/ -6.444  -0.342/ +5.781   (x n^2/D)
+D=5 n=16 1/4 deg2           sbar=0.75 | hi-lo r76  +0.176 r67b-orient   +0.157 | hi-hi  -0.070 | lo-lo p_hat   -3.564 p76  -3.564 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.076/ -0.199  -3.711/ -2.615  -0.168/ +2.165   (x n^2/D)
+D=5 n=16 1/4 deg1+1/4 deg2  sbar=1.75 | hi-lo r76  +0.699 r67b-orient   -9.571 | hi-hi  -0.453 | lo-lo p_hat  -16.314 p76  -3.874 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.694/ +0.025  -4.029/ -4.932  -0.320/ +4.822   (x n^2/D)
+D=5 n=20 1/4 deg1           sbar=1.00 | hi-lo r76  +0.043 r67b-orient  -14.540 | hi-hi  -0.050 | lo-lo p_hat  -19.072 p76  -1.620 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.043/ -0.501  -1.637/ -3.238  -0.176/ +2.216   (x n^2/D)
+D=5 n=20 1/2 deg1           sbar=2.00 | hi-lo r76  +0.390 r67b-orient  -14.671 | hi-hi  -0.323 | lo-lo p_hat  -22.758 p76  -4.608 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.390/ -0.335  -4.746/ -5.814  -0.347/ +5.048   (x n^2/D)
