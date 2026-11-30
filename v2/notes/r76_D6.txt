@@ -1,0 +1,6 @@
+r62 boundary term check OK: N(0,2,2)=0 but N(1,1,2)=1
+DP==brute on [1, 1, 2, 2, 3, 3]
+D=6 n=16 1/4 deg1           sbar=1.25 | hi-lo r76  +0.026 r67b-orient  -11.198 | hi-hi  -0.051 | lo-lo p_hat  -16.341 p76  -1.689 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.026/ -0.567  -1.723/ -4.202  -0.312/ +3.109   (x n^2/D)
+D=6 n=16 1/2 deg1           sbar=2.50 | hi-lo r76  +0.343 r67b-orient  -11.503 | hi-hi  -0.334 | lo-lo p_hat  -21.198 p76  -6.614 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.342/ -0.504  -7.186/ -9.471  -0.023/ +8.897   (x n^2/D)
+D=6 n=16 1/4 deg2           sbar=1.00 | hi-lo r76  +0.183 r67b-orient   +0.217 | hi-hi  -0.077 | lo-lo p_hat   -5.193 p76  -5.193 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.056/ -0.315  -5.552/ -3.596  -0.187/ +2.923   (x n^2/D)
+D=6 n=16 1/4 deg1+1/4 deg2  sbar=2.25 | hi-lo r76  +0.789 r67b-orient   -9.905 | hi-hi  -0.498 | lo-lo p_hat  -18.857 p76  -5.831 | step-Phi76/step-dG01 hi-lo,lo-lo,hi-hi  +0.781/ +0.009  -6.270/ -7.782  +0.062/ +7.605   (x n^2/D)
