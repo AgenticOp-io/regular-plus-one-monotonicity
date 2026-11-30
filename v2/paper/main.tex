@@ -9021,9 +9021,10 @@ Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform
 \mathbb E\,C_k=\frac{(D-1)^k}{2k}\Bigl(1+\frac{f_1}{n}+\varepsilon\Bigr),\qquad f_1=\frac{k\bigl(D(5-k)+2k-8\bigr)}{2D},
 \]
 \[
-|\varepsilon|\le\frac{0.36k^4+9.6k^3+365k^2+1.4\cdot10^4\,kD}{n^2}.
+|\varepsilon|\le\frac{0.53k^4+10.5k^3+365k^2+1.4\cdot10^4\,kD}{n^2}.
 \]
 \end{theorem}
+The \(k^4,k^3\) coefficients include the cross term \(-\Sigma\,k(k-1)/(2n)\) omitted in r68 (found by the machine check r73; r68 printed \(0.36k^4+9.6k^3\)).
 The proof writes \(P(C_k\subset G)=\prod_{j=1}^kP(c_j\in G\mid c_1,\dots,c_{j-1}\in G)\).
 Each factor is an edge marginal on a near-regular base with \(k\) special vertices and forbidden pairs.
 It is computed to relative \(O((k^2+D)/n^2)\) from one exact switching identity (the two-switch identity extended by the term \(f=|N(w)\cap F_v|\) for forbidden pairs, brute-force checked on 1266 triples, with \(f\) needed in 444) and exchangeability of the generic vertices.
