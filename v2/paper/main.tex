@@ -9021,7 +9021,7 @@ Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform
 \mathbb E\,C_k=\frac{(D-1)^k}{2k}\Bigl(1+\frac{f_1}{n}+\varepsilon\Bigr),\qquad f_1=\frac{k\bigl(D(5-k)+2k-8\bigr)}{2D},
 \]
 \[
-|\varepsilon|\le\frac{0.53k^4+10.5k^3+365k^2+1.4\cdot10^4\,kD}{n^2}.
+|\varepsilon|\le\frac{0.53k^4+10.5k^3+365k^2+1.41\cdot10^4\,kD}{n^2}.
 \]
 \end{theorem}
 The \(k^4,k^3\) coefficients include the cross term \(-\Sigma\,k(k-1)/(2n)\) omitted in r68 (found by the machine check r73; r68 printed \(0.36k^4+9.6k^3\)).
@@ -9036,9 +9036,9 @@ The case \(D=3,4\) needs no separate proposition, since the chain can be oriente
 
 \emph{Status; what is not rigorous.}
 \begin{itemize}
-\item The tail constants \(T=129.6\) and \(Z_s=66.4\), hence \(c_D=1.27\cdot10^4\), are now \emph{proved} in closed form (round r69): with \(x=D/n\le1/30\), the terms with \(m=2\) (resp.\ \(d_v=2\)) equal \(1.0368\,D^3\) with \(D\le5\) (resp.\ \(D\le4\)); every term with \(m\ge3\) is increasing in \(x\) and at most \(h(m)=900(2m+1)(0.048(2m+1))^m/m!\), and \(h\) is decreasing with \(h(3)<40\). The sups are attained, so these values are exact. See \texttt{v2/notes/r69.md}; \texttt{r68\_constants.py} checks this.
-\item All other constants in the proof of the one-step lemma are \emph{hand arithmetic}, not independently re-derived; they are crude upper bounds.
-\item Lemma~A' (edge bound with forbidden pairs) has a one-paragraph hand proof. Round r69 brute-forces its switching on 148 instances (\(n=8,9\), random \(F\), \(H_0\), \(x,y\); \texttt{v2/scripts/r69\_lemmaA\_brute.py}). It checks that every image is valid and the map is injective, that each graph has at least \(M-\mathrm{excl}\) forward switchings, and that each image has at most \(d_xd_y\) preimages.
+\item The tail constants \(T=129.6\) and \(Z_s=66.3552\) are \emph{proved analytically} for all \(n\) in the regime (round r74, exact-rational check in 	exttt{v2/scripts/r74\_tail\_constants.py}; first sketched in r69). The \(kD\) coefficient is stated as \(1.41\cdot10^4\): with exact \(Z_s\) one gets \(1.1c_D=13999.76\), but with \(Z_s\) rounded to \(66.4\) it is \(14000.18\), so \(1.4\cdot10^4\) has a margin of only \(0.24\) and is not used. The argument: with \(x=D/n\le1/30\), the terms with \(m=2\) (resp.\ \(d_v=2\)) equal \(1.0368\,D^3\) with \(D\le5\) (resp.\ \(D\le4\)); every term with \(m\ge3\) is increasing in \(x\) and at most \(h(m)=900(2m+1)(0.048(2m+1))^m/m!\), and \(h\) is decreasing with \(h(3)<40\). The sups are attained, so these values are exact. See \texttt{v2/notes/r74\_tail\_constants.md}.
+\item Round r75 re-derived most remaining constants in exact rationals (\texttt{v2/scripts/r75\_constants\_exact.py}) and found no error beyond the omitted cross term. The constants of r68 \S4(e) and (g) (\(13.8k+18D\), \(85D\), \(4.2T\), \(7k^2+153k\), \(8.5Z_s\), \(153k\), \(1260D\), \(82.4T\), \(4.5(k+1)\), and the totals \(7.1k^2+327k\), \(1270\), \(8.6\), \(84\)) remain \emph{unverified}: the derivation is not written out and only consistency of the reproducible pieces was checked.
+\item Lemma~A' (edge bound with forbidden pairs) has a one-paragraph hand proof. Rounds r69 and r75 brute-force its switching (r75: 20 runs, 376 nonempty instances, \(n\le9\), \(D\le4\), random \(F\), \(H_0\), \(x,y\); \texttt{v2/scripts/r75\_lemmaA\_driver.py}). Only the counting steps are checked (the final inequality is vacuous at \(n\le9\)); this is a brute-force check, not a proof at large \(n\). It checks that every image is valid and the map is injective, that each graph has at least \(M-\mathrm{excl}\) forward switchings, and that each image has at most \(d_xd_y\) preimages.
 \item Exact numerics (counts for \(n\le48\)) give \(n^2\varepsilon\) of about \(3\)--\(8\), far below the bound, and are consistent with the \(1/n\) terms being right.
 \item The regime is \(D\le n/(10k)\); nothing is claimed beyond it.
 \item Lemma (M) as originally phrased (4th cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
