@@ -80,7 +80,7 @@ Chain edges c_j=v_{j-1}v_j, orient (u,v)=(v_{j-1},v_j) for j<=k: v has d_v=D (fr
 Exact data (r67c_exact, sec 5 of r67c; re-run for k=3, D=3..5, n=16,24,32 here): n^2 eps stays 3.9..7.6, far below the bound above.
 
 ## 7. Still not rigorous / honest list
- - [N] T and Zs: finite scan (n in {3000..10^6}, all D<=n/30), not a closed form. They are monotone decreasing in n for D>=5 and constant for D=3,4 by inspection, but I did not write that proof.
+ - [N] T and Zs: SUPERSEDED, proved analytically in r74_tail_constants.md (same values). Original note: finite scan (n in {3000..10^6}, all D<=n/30), not a closed form. They are monotone decreasing in n for D>=5 and constant for D=3,4 by inspection, but I did not write that proof.
  - Constants in sec 4 are hand arithmetic; a sign or factor slip changes C only, not the O(kD/n^2) form, because every term is bounded by an explicit absolute value, but I did not have an independent check beyond the numerics (n^2 eps ~ 4..8 vs bound ~10^5).
  - Regime: D <= n/(10k) (not D = cn for fixed c independent of k). The final conclusion eps = O_k(D/n^2) holds for all D=o(n); for D>n/(10k) nothing is claimed.
  - Lemma A' proof is one paragraph; the combinatorial exclusion count is standard and I checked it by hand, no brute-force test of A' itself.
