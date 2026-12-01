@@ -8,7 +8,7 @@ Labels: [P] proved here; [C] exact brute-force check at n=8 (identities/counting
 - **Gap found and closed:** the first run r68 (f) also applies the one-step lemma to the auxiliary marginals p_us. For an interior path vertex s, its Q has |F_s|=3 and d_s=D-3, so r68 Lemma L's hypothesis "|F_s|<=2 after adding uv" is **false** there. Lemma A'_gen (sec 2) needs only max degree<=D, deficit<=4k and |F_x|,|F_y|<=3, and gives the same b. So every Q-side input of (f) holds as used.
 - [P] The law Q: G -> G-uv maps law(G|A) exactly onto Q(. | uw not in G'), and K(G)=K(G') on A. Hence for every g>=0, **E[g(K)|A] <= (25/24) E_Q g(K)**.
 - [P] Conditioned moment bound: **E[(K)_m|A] <= (25/24)(1+m/(1.2D)) lam^m** and **P(K>=m|A) <= (275/144) lam^m/m! <= 1.91 lam^m/m!** for every m>=0. The z-term satisfies **z <= (11/6) b lam^{d_v}/d_v!**.
-- **Slip in r78 found:** E_Q[(K)_2] <= lam^2 drops the 1{vw} term. The correct bound is lam^2(1+5/(3D)). The constants 466 and 932 still hold: corrected 362.88 and 725.76 with the text's crude ratio, and true sups 97.92 and 195.84 at D=4, d_v=2. The text's literal 2.08 lam^2 is r80's 2 lam^2 times 1.04.
+- **Slip in r78 found (repeated in r81, which landed concurrently; its "smallest valid 69.12/138.24" should read 97.92/195.84):** E_Q[(K)_2] <= lam^2 drops the 1{vw} term. The correct bound is lam^2(1+5/(3D)). The constants 466 and 932 still hold: corrected 362.88 and 725.76 with the text's crude ratio, and true sups 97.92 and 195.84 at D=4, d_v=2. The text's literal 2.08 lam^2 is r80's 2 lam^2 times 1.04.
 - Largest conditioning set actually used: **2D** (z-term), within r76's 2D+2.
 
 ## 1. Base hypotheses [P], [C]
