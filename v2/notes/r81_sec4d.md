@@ -1,9 +1,8 @@
-# r81: sec 4(d) constants 466 / 932 settled
+# r81 (redone after r82): sec 4(d) constants 466 / 932
 Script: `v2/scripts/r81_sec4d.py` (exact Fractions, asserts pass, `python -I`).
-**Result: 466 and 932 are valid, and the "2.08 lam^2" factor 2 is not needed.**
-Derived (Lemma A' as input, not re-proved): E[(K)_2|A] <= (25/24) lam^2 (not 2*25/24), lam^2 = 2.0736 D^4/n^2.
-Small part R2 <= (2/d)E[(K)_2|A]/(d(d-1)) = 2c*lam2*[D^3/(d^2(d-1))] D/n^2.
-- text-input sup 54: R2 <= 233.28 D/n^2 (<=466), a_v R2 <= 466.56 (<=932).
-- true sup 16 (D=4,d=2): 69.12 and 138.24 = smallest valid constants from this chain.
-- The old literal line with 2.08 = 2*1.04 would give 466.56/933.12 with exact 25/24: that is the chain that fails; it is simply the wrong chain (it double-counts a 2). The "466" was R2 alone, so the old text had the 2 of 2.08 absorbing nothing real.
-Caveat: still rests on Lemma A' (P(H|H0)<=b^|H|), as in r78. Nothing new proved there.
+**Result: 466 and 932 still hold.** The first r81 version (E(K)_2 <= (25/24)lam^2, "smallest 69.12/138.24") repeated r78's slip: it dropped the 1{vw} term. r82 proves E[(K)_2|A] <= (25/24)(1+5/(3D)) lam^2.
+R2 <= 2c*lam2*(1+5/(3D))*D^3/(d^2(d-1)) * D/n^2, c=25/24, lam2=2.0736.
+- Text's crude ratio 54, factor <=14/9 (D=3): 362.88 (<=466), a_v R2 725.76 (<=932).
+- True sup (D<20001, d in [max(2,D-2),D]): 97.92 at D=4,d=2; a_v R2 195.84 = smallest valid constants of this chain.
+- 69.12 is NOT valid (below the true sup).
+Caveat: rests on Lemma A' (proved in r82 for the needed hypotheses) and r82's moment bound.
