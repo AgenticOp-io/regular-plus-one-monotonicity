@@ -83,6 +83,12 @@ With δ = δ_unif (r46's mean-profile slope), C_unif(2) = 1.35.
   Lipschitz), ε_j = (true ln Z_j remainder) + (model slope error ≤ δ_gen·m_j, PROVED here). The first term is
   **Hypothesis R / gap 2**: ASSUMED, open, r88's task. The second term has exactly Hypothesis R's form A L m/n², since
   δ_gen·m ≤ q2 L B m ≤ (Q0 B)·L m/n², i.e. A = Q0·B (= 3.12 at x=2), so it fits r87's integration as is.
+- **Interface with r88** (landed in parallel; I have not re-audited it). r88 proves |ln Z(F,U) − ln Z(F0,U) + m(y−1)/(n−1)| ≤ 270 L m/n²
+  for y∈[1/2,3] and n ≥ 1e6. Its slope is exactly γ⁰, the reference slope here, so §1 with γ = γ⁰ applies directly. ε_j then
+  splits into two parts. One is r88's remainder, which is PROVED. The other is ln Z(F0_j,U_j) − g_j(y_j), the dependence of the
+  m=0 reference on the random (F0,U_j): r88's caveat, which is the gap-2 / r36 §2 input and **still open**. To use r88's
+  y-range, take x∈[e^η/2, 3e^{−η}] so that I ⊂ [1/2,3]. Under γ = γ⁰ the second-order slope error δ_gen is not needed
+  at all; Theorem G3 is then only the statement that r36/r46's choice γ^(2) gives the same output to O(L⁴/n²).
 - Third-order slopes (r48 NUMERICS: γ3 ~ L²/n³) enter only through δ. By Lemma P they shift the output by O(L⁵/n³). That is
   harmless, but it is not proved, because no third-order bound is proved.
 - g_j(y_j) itself (the per-factor value, as opposed to its propagation) is gap 2/4 (κ-matching). Not touched.
