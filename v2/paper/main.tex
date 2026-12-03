@@ -6388,6 +6388,268 @@ sequence the four McKay exponents acquire host terms in
 \(\sum_vg_v(g_v-1)\) whose cancellation in the ratio has not been checked.
 \end{remark}
 
+\subsubsection*{Growing degree past \(n^{1/3}\): the transfer through~\cite[Theorem~6]{Gao20}}
+
+The only place where Theorem~\ref{thm:growing-degree-factor} needs
+\(D^3=o(n)\) for every \(L\) is the McKay error \(O(D^3/n)\) of the steps \(R\)
+and \(R'\) (and of \(\PP(\mathcal S)\)). Those steps are subgraph probabilities in
+\(G(n,D)\), and~\cite[Theorem~6]{Gao20}, which
+Conjecture~\ref{conj:residual-factor-sharp} assumes, gives them to relative
+error \(O(D^2/n^2)\) per edge.
+
+\begin{hypothesis}[Uniform form of {\cite[Theorem~6]{Gao20}}]
+\label{hyp:gao6}
+For every \(c\in(0,\tfrac12]\) there are \(C_G=C_G(c)\) and \(\varepsilon_0=\varepsilon_0(c)>0\)
+such that the following holds whenever \(D\le\varepsilon_0 n\). Let \(H_1\subseteq K_n\) have all
+degrees at most \(D\) and \(|H_1|\le(1-c)Dn/2\), and let \(uv\notin H_1\). Put
+\(\tilde d=D\mathbf 1-d^{H_1}\), \(\widetilde M=\sum_i\tilde d_i\),
+\(\widetilde M_2=\sum_i\tilde d_i(\tilde d_i-1)\), let \(\mathcal W\) be the set of ordered
+pairs \((x,y)\) with \(xy\in H_1\), \(xu,yv\notin H_1\), \(\{x,y\}\cap\{u,v\}=\emptyset\), and
+\[
+\bar\phi=-2(\tilde d_u+\tilde d_v)+2-\sum_{x\in N_{H_1}(u)}\tilde d_x-\sum_{y\in N_{H_1}(v)}\tilde d_y
+-(\tilde d_u+\tilde d_v-2)\frac{\widetilde M_2}{\widetilde M}+\tilde d_u\tilde d_v .
+\]
+Then
+\[
+\PP\bigl(uv\in G(n,D)\mid H_1\subseteq G(n,D)\bigr)
+=\frac{\tilde d_u\tilde d_v}{\widetilde M}\,(1-A)(1-B)\,(1+\eta),
+\qquad |\eta|\le C_G\frac{D^2}{n^2},
+\]
+with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
++\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
+\end{hypothesis}
+This is~\cite[Theorem~6]{Gao20} with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\),
+\(\Delta^5n/M^3=D^2/n^2\), and \(\widetilde M=Dn-2|H_1|\ge cM\); the constant in
+\(O(\cdot)\) depends on \(c\) alone, which is how the theorem is stated.
+
+\begin{lemma}[Covariances of edge-indicator functions]
+\label{lem:seq-smooth}
+Let \(E'\) be a finite set with \(|E'|\le e\), let \(S\subseteq E'\) contain each element
+independently with probability \(t\), and let \(Y=Y(S)\) satisfy \(|Y|\le a\). Put
+\(b_\epsilon=\sup_S|Y(S\cup\{\epsilon\})-Y(S\setminus\{\epsilon\})|\). Then
+\(|\mathrm{Cov}(\mathbf 1_{\epsilon\in S},Y)|\le b_\epsilon/4\), so
+\(|\mathrm{Cov}(Y,\sum_{\epsilon\in F}\mathbf 1_{\epsilon\in S})|\le\frac14\sum_{\epsilon\in F}b_\epsilon\)
+for every \(F\subseteq E'\), and \(\Var Y\le\frac14\sum_\epsilon b_\epsilon^2\). If moreover
+\(X=Dn-2|S|\) and \(nT\) are in \([cDn,Dn]\) with \(|\EE X-nT|\le2\), then for \(p\in\{1,2,3\}\)
+\[
+\Bigl|\EE\bigl[YX^{-p}\bigr]-\frac{\EE Y}{(nT)^p}\Bigr|
+\le\frac{p\,|\mathrm{Cov}(Y,X)|}{(cDn)^{p+1}}+\frac{p(p+1)\,a\,e}{2(cDn)^{p+2}}+\frac{2p\,a}{(cDn)^{p+1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Conditioning on the other coordinates,
+\(\mathrm{Cov}(\mathbf 1_{\epsilon\in S},Y)=t(1-t)\,\EE[Y(S\cup\{\epsilon\})-Y(S\setminus\{\epsilon\})]\),
+of modulus at most \(b_\epsilon/4\); summing over \(\epsilon\in F\) gives the second claim, and the
+variance bound is the Efron--Stein inequality with \(\Var_\epsilon Y\le t(1-t)b_\epsilon^2\). For the
+last display write \(m=\EE X\); since \(X,m\in[cDn,Dn]\),
+\(X^{-p}=m^{-p}-p(X-m)m^{-p-1}+r\) with \(|r|\le\frac{p(p+1)}2(X-m)^2(cDn)^{-p-2}\). Take
+expectations against \(Y\), use \(\Var X=4|E'|t(1-t)\le e\), and replace \(m^{-p}\) by
+\((nT)^{-p}\) at cost \(|\EE Y|\,p|m-nT|(cDn)^{-p-1}\).
+\end{proof}
+
+\begin{proposition}[Subgraph probabilities to relative error \(D^2|H|/n^2\)]
+\label{prop:seq-gao}
+Assume Hypothesis~\ref{hyp:gao6}. Let \(c\in(0,\tfrac12]\), \(D\ge2\), \(Dn\) even, and let \(H\)
+be a graph on \([n]\) with \(e\ge1\) edges, degrees \(h_v\le(1-c)D\) and maximum degree \(\Delta\).
+Put \(g=D\mathbf 1-h\), \(\bar h=2e/n\), and let \(\lambda=\lambda(g)\), \(\mu=\mu(g,H)\) be as
+in the McKay estimate. If \(D\le\varepsilon_0n\), \(C_GD^2\le n^2/2\) and \(18D\le c^3n\), then
+\[
+\log\PP\bigl(H\subseteq G(n,D)\bigr)
+=\sum_v\log(D)_{h_v}-\sum_{k=0}^{e-1}\log(Dn-1-2k)-\lambda-\lambda^2-\mu+\frac{D^2-1}{4}+\rho,
+\]
+\[
+|\rho|\le\Bigl(2C_G+\frac{90}{c^6}\Bigr)\frac{eD^2}{n^2}
++\Bigl(\frac{90}{c^5}+\frac{24}{c^3}+\frac{6\Delta^2}{c^2}\Bigr)\frac{e}{n^2}+\frac{1}{c^2Dn}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (exact chain).} For any ordering \(f_1,\dots,f_e\) of \(E(H)\),
+\(\PP(H\subseteq G)=\prod_k\PP(f_k\in G\mid f_1,\dots,f_{k-1}\in G)\). Each factor is
+Hypothesis~\ref{hyp:gao6} with \(H_1=\{f_1,\dots,f_{k-1}\}\): its degrees are at most \(h_v\le D\),
+and \(|H_1|<e\le(1-c)Dn/2\). Since \(|\eta_k|\le\frac12\), \(|\log(1+\eta_k)|\le2C_GD^2/n^2\).
+
+\emph{Step 2 (random order).} Give each edge an independent uniform arrival time in \([0,1]\) and
+order by arrival. This order is uniform. Given that \(f\) arrives at time \(t\), the set
+\(S\) of earlier edges contains each edge of \(H\setminus\{f\}\) independently with probability
+\(t\). Averaging the identity of Step~1,
+\[
+\log\PP(H\subseteq G)=\sum_k\log\frac{\tilde d_u\tilde d_v}{\widetilde M}
++\sum_{f\in H}\int_0^1\EE\bigl[\log(1-A)+\log(1-B)\bigr]\,dt+\varepsilon_1,
+\qquad|\varepsilon_1|\le\frac{2C_GeD^2}{n^2},
+\]
+where \(A,B\) are evaluated at the state \((S,f)\). The first sum does not depend on the order: the
+\(j\)-th edge at \(v\) meets \(\tilde d_v=D-j+1\), so \(\prod_k\tilde d_u\tilde d_v=\prod_v(D)_{h_v}\),
+and \(\widetilde M_k=Dn-2(k-1)\).
+
+\emph{Step 3 (linearisation).} Write \(s_w=\deg_S(w)\) and \(X=\widetilde M=Dn-2|S|\in[cDn,Dn]\).
+From \(\widetilde M_2\le D^2n\), \(|\mathcal W|\le2e\le Dn\) and \(\Delta\le D\):
+\(0\le A\le3D/(c^3n)\) and \(|\bar\phi|\le7D^2+2D^2/c\le9D^2/c\), so \(|B|\le9D/(c^2n)\). Both are
+at most \(\tfrac12\), and \(|\log(1-x)+x|\le x^2\) there, so replacing \(\log(1-A)+\log(1-B)\) by
+\(-(A+B)\) costs \(\varepsilon_2\), \(|\varepsilon_2|\le90eD^2/(c^6n^2)\).
+
+\emph{Step 4 (main term).} Put \(nT=Dn-2et=n(D-\bar ht)\). Define the main term
+\(\mathcal A(f,t)+\mathcal B(f,t)\) by substituting into \(A+B\):
+\(X\mapsto nT\);
+\(\widetilde M_2\mapsto m_2:=\sum_w\EE_{\mathrm{Bin}(h_w,t)}[(D-s)(D-s-1)]\);
+\(\widetilde M_2^2\mapsto m_2^2\);
+\(\sum_{\mathcal W}\tilde d_x\tilde d_y\mapsto2t\sum_{xy\in H}(D-1-(h_x-1)t)(D-1-(h_y-1)t)\);
+\(\tilde d_u\mapsto D-(h_u-1)t\) (likewise \(v\));
+\(\sum_{x\in N_S(u)}\tilde d_x\mapsto t\sum_{x\in N_H(u)\setminus v}(D-1-(h_x-1)t)\);
+\((\tilde d_u+\tilde d_v-2)\widetilde M_2\mapsto(\EE\tilde d_u+\EE\tilde d_v-2)\,m_2\);
+\(\tilde d_u\tilde d_v\mapsto\EE\tilde d_u\,\EE\tilde d_v\).
+Under the law of Step~2 the last four replacements are exact in expectation: given \(ux\in S\),
+\(s_x-1\sim\mathrm{Bin}(h_x-1,t)\); and \(s_u,s_v\) depend on disjoint edge sets. The others cost
+the following, per state and before summing over \(f\):
+(i) \(\Var\widetilde M_2\le4eD^2\), by Lemma~\ref{lem:seq-smooth} with \(b\le4D\);
+(ii) \(|\mathrm{Cov}(s_u+s_v,\widetilde M_2)|\le2\Delta D\);
+(iii) \(|\EE\widetilde M_2-m_2|\le4D\): only \(s_u,s_v\) are \(\mathrm{Bin}(h-1,t)\), and
+\((D-s)(D-s-1)\) has increments at most \(2D\);
+(iv) the \(\mathcal W\) sum differs from its replacement by at most \((4\Delta+2\Delta^2)D^2\)
+pointwise in expectation: the pairs touching \(u\) or \(v\) number at most \(4\Delta\), the pairs
+excluded by \(xu\in S\) or \(yv\in S\) number at most \(2\Delta^2\), and for the remaining pairs
+\(\EE[\mathbf 1_{xy\in S}\tilde d_x\tilde d_y]\) is exactly the replaced product.
+Dividing by the powers of \(cDn\) and summing over the \(e\) edges, (i)--(iv) contribute at most
+\((24c^{-3}+6\Delta^2c^{-2})e/n^2\). Finally apply Lemma~\ref{lem:seq-smooth} to the five terms
+\(\widetilde M_2^2X^{-3}\), \(\widetilde M_2X^{-2}\), \(\sum_{\mathcal W}X^{-2}\),
+\(\phi_1X^{-1}\) and \((\tilde d_u+\tilde d_v-2)\widetilde M_2X^{-2}\), where
+\(\phi_1=\bar\phi+(\tilde d_u+\tilde d_v-2)\widetilde M_2/\widetilde M\). Their
+\((a,\sum_\epsilon b_\epsilon)\) are at most \((D^4n^2,\,8eD^3n)\), \((D^2n,\,4eD)\),
+\((D^3n,\,6eD^2+2\Delta^2D^2)\), \((7D^2,\,16\Delta D)\) and
+\((2D^3n,\,8eD^2+4\Delta D^2n)\); for \(\phi_1\), only the at most \(2\Delta+2\Delta^2\) edges
+meeting \(\{u,v\}\cup N_H(u)\cup N_H(v)\) move it. With \(e\le Dn/2\) the five contributions sum
+to at most \(90c^{-5}e/n^2\). Altogether
+\(\sum_{f}\int_0^1\EE[A+B]\,dt=\int_0^1\sum_f(\mathcal A+\mathcal B)(f,t)\,dt+\varepsilon_3\) with
+\(|\varepsilon_3|\le(90c^{-5}+24c^{-3}+6\Delta^2c^{-2})e/n^2\).
+
+\emph{Step 5 (evaluation).} \(\sum_f(\mathcal A+\mathcal B)(f,t)\) depends on \(H\) only through
+\(\bar h\), \(v_2=n^{-1}\sum_vh_v^2\) and \(s_{11}=n^{-1}\sum_{xy\in H}h_xh_y\): each sum over
+\(f\) and over neighbours is a sum over vertices, edges or 2-paths of \(H\). Substituting
+\(t=(D-\sigma)/\bar h\) turns the integrand into a Laurent polynomial in \(\sigma\), and
+integrating gives exactly
+\[
+-\int_0^1\sum_f(\mathcal A+\mathcal B)\,dt=-\lambda-\lambda^2-\mu+\frac{D^2-1}4+\frac12\log\frac{D}{D-\bar h}
+\]
+(symbolic identity in \((D,\bar h,v_2,s_{11})\),
+\texttt{v2/scripts/residual/r2\_worker3\_sharp.py}, section~1).
+
+\emph{Step 6 (pairing normalisation).} With \(a_k=Dn-2k\ge cDn+2\),
+\(\log\frac{a_k}{a_k-1}=\frac12\log\frac{a_k}{a_k-2}+\frac12\log\bigl(1-(a_k-1)^{-2}\bigr)\). The first
+terms telescope to \(\frac12\log\frac D{D-\bar h}\), and the second sum has modulus at most
+\(1/(c^2Dn)\). Hence
+\(-\sum_k\log(Dn-2k)=-\sum_k\log(Dn-1-2k)-\frac12\log\frac D{D-\bar h}+\varepsilon_4\), and the two
+logarithms cancel. Collect \(\rho=\varepsilon_1+\varepsilon_2-\varepsilon_3+\varepsilon_4\).
+Step~4 was also compared with Gao's \(A,B\) enumerated literally over all states for eleven
+graphs; the discrepancy is \(0.6\)--\(3.9\,e/n^2\), inside the bound (same script, section~2).
+\end{proof}
+
+\begin{theorem}[Growing degree past \(n^{1/3}\)]
+\label{thm:growing-degree-gao}
+Assume Hypothesis~\ref{hyp:gao6}. Let \(D\to\infty\) and \(1\le L\le D-1\), and put
+\(L^*=\min(L,D-L)\). Suppose \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\), and
+\[
+L^*D^2=o(n),\qquad (L^*)^7=o(D^2n).
+\]
+Along \(Dn,Ln\) even, the number \(Z\) of \(L\)-factors of a uniform \(D\)-regular graph satisfies
+\[
+\frac{\EE[Z^2]}{(\EE Z)^2}=\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))=1+o(1),
+\qquad x=\frac1{D-1}.
+\]
+For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\).
+The range contains that of Theorem~\ref{thm:growing-degree-factor}, since \(L^*D^2\le D^3\).
+\end{theorem}
+
+\begin{proof}
+Take \(L=L^*\) as before. The proof of Theorem~\ref{thm:growing-degree-factor} is followed with
+three changes; all other steps are used as written. Note that \(L\le D\) and \(LD^2=o(n)\) give
+\(L^2D,L^3,L^4=o(n)\), \(L^6=o(D^3n)\) and \(D\log n=o(n)\).
+
+\emph{(a) The steps \(R\), \(R'\) and \(\PP(\mathcal S)\).} For a simple graph \(X\) on \([n]\)
+with degrees \(h\le D\) and \(g=D\mathbf 1-h\),
+\[
+\PP(R\text{ simple, avoids }X\mid X)
+=\PP(\mathcal S)\,\Pi_X,
+\qquad
+\Pi_X=\PP\bigl(X\subseteq G(n,D)\bigr)\,\frac{\prod_{k<|X|}(Dn-1-2k)}{\prod_v(D)_{h_v}},
+\]
+because both sides equal \(N(g,X)\prod_vg_v!/(Dn-2|X|-1)!!\), where \(N(g,X)\) counts simple
+graphs with degrees \(g\) avoiding \(X\), and the \(D\)-regular simple graphs containing \(X\) are
+exactly the unions of \(X\) with those graphs. The identity was checked by exhaustive enumeration
+of pairings and graphs for seven pairs \((n,D,X)\) with \(n\le8\)
+(\texttt{v2/scripts/r114\_residual\_sharp.py}, section~1). The same holds for \(R'\) and \(F\).
+In \((\ast)\) the factor \(\PP(\mathcal S)\) then occurs once in \(\EE[Z^2\mathbf 1_{\mathcal S}]\),
+once explicitly, and twice in \(\EE[Z\mathbf 1_{\mathcal S}]^2\), so it cancels exactly and is never
+estimated. Proposition~\ref{prop:seq-gao}, with \(c\) replaced by \(\min(2c,\tfrac12)\) (since
+\(h_v\le2L\le(1-2c)D\)), \(|X|\le Ln\) and \(\Delta\le2L\le D\), gives uniformly in \(X\)
+\[
+\log\Pi_X=-\lambda(g)-\lambda(g)^2-\mu(g,X)+\frac{D^2-1}4+\rho_X,
+\qquad|\rho_X|=O\Bigl(\frac{LD^2}{n}+\frac1{Dn}\Bigr)=o(1),
+\]
+and the same for \(X=F\); its numerical hypotheses hold because \(D=o(n^{1/2})\). Thus every
+McKay error \(O(D^3/n)\) of the original proof becomes \(O(LD^2/n)\). The steps
+\(B,F_1^\circ,F_2^\circ,F\) keep the McKay estimate, with errors \(O(L^2D/n)\) and \(O(L^3/n)\).
+
+\emph{(b) The window.} Replace \(W\) by
+\(W'=\{\lvert K-nq/2\rvert\le C_0(L+\sqrt{\log n})\sigma_K\}\), \(\sigma_K^2=n\sigma^2/4\). Since
+\(\sigma^2\le L^2/(D-1)\), the relative width is
+\(C_0(L+\sqrt{\log n})\sigma_K/(nq/2)=O((L+\sqrt{\log n})\sqrt{D/n}/L)\to0\). The class-sum and
+pairing-sum steps use only \(K=(nq/2)(1+o(1))\), and the McKay estimates for \(B,F_1^\circ,F_2^\circ\)
+only \(K\ge nq/4\), so they hold on \(W'\). For the dependence on \(K\), the exact slope satisfies
+\(\lvert n\,\partial_K\Phi_0\rvert\le4D/L^2\) (checked for \(3\le D\le300\); asymptotically it is
+\(D(1-2p)^2/(L^2(1-p)^2)\)), so
+\(\sup_{W'}\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert
+=O\bigl((L+\sqrt{\log n})\sqrt{D/n}/L+(L^2+\log n)L^2/(Dn)\bigr)\to0\).
+
+\emph{(c) Outside \(W'\).} Here the original bound \(e^{\Phi}\le1\) against
+\(e^{\Phi_0}\ge e^{-D^2/4-1}\) is replaced by a bound uniform in the configuration. Always
+\(\PP(B\text{ ok})\PP(F_1^\circ\text{ ok})\PP(F_2^\circ\text{ ok})\le1\), while at \(K=nq/2\) the
+corresponding exponents are \(\ge-CL^2\). For \(R\), write \(\gamma=D-2L+\bar a\) and
+\[
+\mathsf F(\bar a)=-\frac{\gamma-1}2-\Bigl(\frac{\gamma-1}2\Bigr)^2-\frac{(2L-\bar a)\gamma}2+\frac{D^2-1}4,
+\qquad \mathsf F'(\bar a)=-\frac{2L-\bar a}2 .
+\]
+By Proposition~\ref{prop:overlap-not-weight}, \(\lambda(g)=\frac{\gamma-1}2+\frac{Q}{2n\gamma}\) with
+\(0\le Q\le nL^2/4\); and \(\lvert X\rvert=(2L-\bar a)n/2\) with \(g_v\in[D-2L,D-L]\) gives
+\(\lvert\mu(g,X)-(2L-\bar a)\gamma/2\rvert\le(2+\frac1{4c})L^2\). Hence
+\(\lvert\log\Pi_X-\mathsf F(\bar a)\rvert\le C(c)L^2+o(1)\) with \(C(c)=3+c^{-1}+c^{-2}\) (checked
+in exact arithmetic on random configurations, section~2), and
+\(\lvert\mathsf F(\bar a)-\mathsf F(q)\rvert\le L\lvert\bar a-q\rvert\le L^2\). So for every
+configuration \(\Phi\le\Phi_0(nq/2)+C'L^2+o(1)\). On the pairing side, with \(\alpha=2K/n\) and
+\(x=(\alpha-\alpha_0)/L\), the weight of the overlap is at most \(Ce^{-n(I-\psi)(\alpha)}\) and
+\(n(I-\psi)\ge\frac{nL}2G(x)\). For \(\lvert x\rvert\le p/4\) one has
+\(G(x)\ge G''(0)x^2/4\) (checked on \(p\le0.48\), section~4) and \(G''(0)\ge2c/p\), so
+\(n(I-\psi)\ge ncDx^2/4\ge\frac c{16}(\xi/\sigma_K)^2\) with \(\xi=K-nq/2\), using
+\(\sigma^2\ge L^2/(4D)\). For \(\lvert x\rvert\ge p/4\), monotonicity of \(G\) gives
+\(n(I-\psi)\ge cnL^2/(64D)\). Choose \(C_0\) with \(cC_0^2/16\ge C'+3\). The \(O(nL)\) overlaps
+outside \(W'\) then contribute
+\[
+O\Bigl(nL\,e^{C'L^2}\bigl(e^{-(C'+3)(L^2+\log n)}+e^{-cnL^2/(64D)}\bigr)\Bigr)e^{\Phi_0(nq/2)}
+=o\bigl(e^{\Phi_0(nq/2)}\bigr),
+\]
+since \(n/D\to\infty\) and \(nL^2/D\gg\log n\). The same bound without the factor \(e^{C'L^2}\)
+gives \(Q(W')\to1\).
+
+The assembly is unchanged, with \(\PP(\mathcal S)\) cancelled as in~(a).
+\end{proof}
+
+\begin{remark}[What the transfer through~\cite{Gao20} leaves open]
+\label{rem:growing-degree-gao-scope}
+In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
+Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
+own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
+and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter is automatic for \(m\le\delta^{2/3}\). In
+particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\). Not covered:
+the rate \(m^2/\delta^3\) (the errors are only shown to be \(o(1)\)); the part of the conjecture
+with \(\delta^2m\gtrsim n\), which exists only for \(\delta\gtrsim n^{1/3}\); the band
+\(m\approx\delta/2\); and nearly regular hosts. The remaining barrier \(\delta^2m=o(n)\) is the
+black-box error of Hypothesis~\ref{hyp:gao6}, \(O(D^2/n^2)\) per edge, summed over
+\(\lvert X\rvert\le Ln\) edges; the per-edge error is attained at the empty host, so it is
+intrinsic to that hypothesis but not, as far as is known, to the second moment, since \(X\) and
+\(2F\) have nearly equal edge counts and a structured second-order error would cancel between
+them.
+\end{remark}
+
 \begin{theorem}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\)]
 \label{thm:sharp-rate-short}
 Assume~\cite[Theorem~14]{Gao21}. Let \(\delta\to\infty\), \(\delta n\) even,
@@ -8771,7 +9033,11 @@ The McKay weight is not a function of the overlap total alone for \(m\ge 2\)
 Theorem~\ref{thm:growing-degree-factor}, for \(\delta^3=o(n)\),
 \(\min(m,\delta-m)^7=o(\delta^2n)\) and \(\min(m,\delta-m)\le(\tfrac12-c)\delta\),
 with the \(m\)-free limit shape \(\exp(\sum_{k\ge3}x^k/2k)\) in place of the
-rate \(m^2/\delta^3\). The \emph{rate} \(1/(6\delta^3)\) itself is
+rate \(m^2/\delta^3\). Under~\cite[Theorem~6]{Gao20}, which the conjecture
+assumes, Theorem~\ref{thm:growing-degree-gao} extends the conclusion to
+\(\min(m,\delta-m)\,\delta^2=o(n)\), with the same side conditions; this
+includes \(m=O(\sqrt\delta)\) for all \(\delta=o(n^{2/5})\)
+(Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
 Theorem~\ref{thm:sharp-rate-short} for \(\delta=o(n^{1/6})\) (where the McKay
 error \(O(\delta^3/n)\) is sub-\(\delta^{-3}\)); the range
 \(n^{1/6}\lesssim\delta=o(n^{2/5})\) remains conjectural and needs a sharper
