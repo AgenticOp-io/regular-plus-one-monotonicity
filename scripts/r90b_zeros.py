@@ -57,9 +57,11 @@ for trial in range(60):
     worst = min(worst, float(r*dd/m))
 print(f' q_k identity exact (m<30); e_m zero-free |z|<=m/4; R_H zeros: min |w|*d/m = {worst:.3f} (claim >= 1/16)')
 # (iv) closing inequality of Theorem A: e^{-m/4}(2-sqrt2-2eps) > 2^{1-m} sqrt((m+1)/pi) e^{e m/64}, eps <= 2^{1-m}sqrt((m+1)/pi)
-def closes(m):
-    err = 2.0**(1-m)*math.sqrt((m+1)/math.pi)
-    return math.exp(-m/4)*(2-math.sqrt(2)-2*err) > err*math.exp(math.e*m/64)
+def closes(m):   # log form: float 2**(1-m), exp(m/4) over/underflow for m > ~1000
+    lerr = (1-m)*math.log(2) + 0.5*math.log((m+1)/math.pi)
+    if lerr > -1e-9: return False
+    lhs = -m/4 + math.log(2-math.sqrt(2)-2*math.exp(lerr))
+    return lhs > lerr + math.e*m/64
 assert not closes(4) and all(closes(m) for m in range(5, 20001))
 # n<=8: trivial, |f(1+u)-1| <= (1+n/128)^{n/2}-1 < 1
 assert all((1+n/128)**(n//2) - 1 < 1 for n in range(2, 9, 2))
