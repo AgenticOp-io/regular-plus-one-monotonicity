@@ -21,20 +21,22 @@ def ivfun(r):
     f = sp.lambdify((u, a), num, 'mpmath'); g = sp.lambdify((u, a), den, 'mpmath')
     return lambda U, A: f(U, A)/g(U, A)
 # Compact box: n>=1e6 => u in [0,1e-6]; L<=sqrt(n)/2 => a=L/n<=1/(2 sqrt n)<=5e-4. Subdivide a for tightness.
+U1 = iv.mpf('1e-6'); A1 = iv.mpf('5e-4')  # string inputs round outward
+UB = iv.mpf([0, U1.b]); AB = iv.mpf([0, A1.b])
 def sup_abs(r, parts=50):
-    F = ivfun(r); U = iv.mpf([0, 1e-6]); m = -iv.inf
+    F = ivfun(r); U = UB; m = -iv.inf
     for i in range(parts):
-        A = iv.mpf([5e-4*i/parts, 5e-4*(i+1)/parts])
+        lo = A1*i/parts; hi = A1*(i+1)/parts; A = iv.mpf([lo.a, hi.b])
         v = F(U, A); m = max(m, abs(v).b)
     return m
 mU, mL = sup_abs(rU), sup_abs(rL)
-np_ = ivfun(rP)(iv.mpf([0,1e-6]), iv.mpf([0,5e-4])).b      # sup of n*p_U
+np_ = iv.mpf(ivfun(rP)(UB, AB).b)      # sup of n*p_U
 # denominators must be positive on box (no pole): checked via den interval below
 for r in (rU, rL, rP):
     den = sp.fraction(r)[1]
-    d = sp.lambdify((u,a), den, "mpmath")(iv.mpf([0,1e-6]), iv.mpf([0,5e-4])); assert d.a > 0 or d.b < 0
-# t-term: |t|<=2 p_U, n^2/L * t^2/(1-|t|) <= (2 n pU)^2/(1-2 pU) since L>=1 ; pU<=np_*1e-6
-tterm = (2*np_)**2/(1-2*np_*1e-6)
+    d = sp.lambdify((u,a), den, "mpmath")(UB, AB); assert d.a > 0 or d.b < 0
+# t-term: |t|<=2 p_U, n^2/L * t^2/(1-|t|) <= (2 n pU)^2/(1-2 pU) since L>=1 ; pU<=np_*U1.b
+tterm = (2*np_)**2/(1-2*np_*U1.b)
 A0 = 2*max(mU, mL) + tterm
 print('sup|rU|', mU, 'sup|rL|', mL, 'n pU', np_, 't-term', tterm, 'A0 bound', A0)
 assert A0.b < 270
