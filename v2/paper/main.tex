@@ -2789,6 +2789,65 @@ r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \
 see Remark~\ref{rem:rounds-r40-r41}. The bounds on \(\kappa_k\), \(k\ge3\) (gap~4), are not an input and remain open.
 \end{remark}
 
+\begin{theorem}[Peel second moment through \(L\le c'\sqrt n\)]
+\label{thm:peel-second-moment-sqrt}
+Fix \(c\in(0,1/2]\), put \(Y=2/c\) and \(w=\max(Y-1,1)\). There are \(n_*(c)\) and \(C_*(c)\) such that
+for every even \(n\ge n_*\), every \(e\) with \(\min(e,n-1-e)\ge cn\), and every
+\(1\le L\le\sqrt n/(3w)\), the number \(P_L\) of ordered \(L\)-tuples of pairwise disjoint perfect matchings of a
+uniform \(e\)-regular graph on \(n\) vertices satisfies
+\[
+1\le\frac{\EE[P_L^2]}{(\EE P_L)^2}\le\exp\Bigl(C_*\,\frac{L^2}{n}\Bigr).
+\]
+Hence \(\Var P_L/(\EE P_L)^2=O_c(L^2/n)\), which tends to \(0\) exactly when \(L=o(\sqrt n)\).
+Here \(n_*(c)=\max\bigl(n_0(Y),n_{\mathrm{IM}}(c)\bigr)\) with \(n_0\) as in Remark~\ref{rem:r2star-status}, and
+\(n_{\mathrm{IM}}(c)\) is the threshold from the constant of~\cite{IM25} in Lemma~\ref{lem:containment-ratio}, which is not computed.
+\end{theorem}
+
+\begin{proof}
+Lower bound: Cauchy--Schwarz. Upper bound: the proof of Proposition~\ref{prop:peel-cubic-cancels} with the following
+bookkeeping (details in \texttt{v2/notes/r112\_peel.md}, checks in \texttt{v2/scripts/r112\_peel.py}).
+Part~(a) of Lemma~\ref{lem:containment-ratio} and~\eqref{eq:peel-upper} reduce the ratio, up to a factor
+\(e^{O((1+L^2)/n)}\), to \(e^{f(L)}\EE[(y^*)^T]\) with \(y^*=\lambda(Ln)^{-1}e^{C'(1/n+L^2/n^2)}\) a deterministic number.
+Since \(\lambda(Ln)=(m-Ln)/(N_0-Ln)\), \(m=en/2\), \(Ln\le n^{3/2}/2\) and \(n\ge n_0(Y)\), one has \(1\le y^*\le Y\) once
+\(n\ge n_{\mathrm{IM}}(c)\), so Remark~\ref{rem:r2star-status} applies at \(y=y^*\) for \(L\ge2\), and for \(L=1\) by the exact
+factorial moments \(\EE(T)_k=\prod_{i<k}(n/2-i)/(n-1-2i)\) of the overlap of two uniform perfect matchings, which give
+\(\EE y^T=e^{(y-1)/2}(1+O_Y(1/n))\) and \(\kappa_2=O(1/n)\).
+Remark~\ref{rem:r2star-status} gives \(\log\EE[y^{*T}]=(y^*-1)\kappa_1+(y^*-1)^2\kappa_2/2+O(L^4/n^2)\).
+Next, \(\psi(e)=(a+b)\log(a+b)-a\log a-b\log b\) with \(a=m-e\), \(b=N_0-m\), so
+\(\psi'=\log\lambda(e)\), \(\psi''=-1/a+1/(a+b)\), \(\psi'''=-a^{-2}+(a+b)^{-2}\), \(\psi''''=-2a^{-3}+2(a+b)^{-3}\) exactly, and
+\(f(L)=s^2\psi''(0)+s^3\psi'''(0)+O(s^4\max_{[0,2s]}|\psi''''|)\) with \(s=Ln/2\) and the error \(O_c(L^4/n^2)\).
+Here \(s^2\psi''(0)=-(\lambda^{-1}-1)\kappa_1\) exactly, with \(\kappa_1=L^2n/(2(n-1))\), and
+\(s^3\psi'''(0)=AL^3/n+O(L^3/n^2)\). With \(y^*=\lambda^{-1}(1+BL/n+O(L^2/n^2+1/n))\) the exact \(L^2\) orders cancel,
+and by the closed form of \(\kappa_2=-L^3/n+L^2/n+O(L^4/n^2)\) the \(L^3/n\) terms sum to
+\(A+B/(2\lambda)-(1-\lambda)^2/(2\lambda^2)=0\). What is left is \(O(L^2/n+L^4/n^2)=O(L^2/n)\) on \(L\le\sqrt n/(3w)\).
+\end{proof}
+
+\begin{corollary}[Ordered peel flatness through \(c'\sqrt n\)]
+\label{cor:peel-flat-sqrt}
+Fix \(c\in(0,1/2]\), let \(w'=\max(4/c-1,1)\), and assume the hypotheses of Theorem~\ref{thm:successive-peel}. For \(n\) large and
+\(L\le\sqrt n/(3w')\),
+\[
+\EE\Bigl|\frac{P_L^{(D)}}{\EE P_L^{(D)}}-1\Bigr|=O_c\Bigl(\frac Ln\Bigr).
+\]
+In particular the ordered peel is flat for every \(L=o(\sqrt n)\) at rate \(O(L/n)\), and at \(L=c'\sqrt n\) at rate \(O(n^{-1/2})\),
+which replaces the range \(L\le n^{1/3}\) of Corollary~\ref{cor:peel-flat-third}.
+\end{corollary}
+
+\begin{proof}
+As in Corollary~\ref{cor:peel-flat-third}, with Theorem~\ref{thm:peel-second-moment-sqrt} at \(c/2\) (so \(Y=4/c\)), degree
+\(e_j=n-D+j-1\ge cn\), \(n-1-e_j\ge n/2-1\), and \(j<L\le\sqrt n/(3w')\). Then \(1+B\le e^{C_*/(9w'^2)}\) in
+Theorem~\ref{thm:peel-bounded-to-flat}.
+\end{proof}
+
+\begin{remark}[What the promotion depends on]
+Theorem~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref{lem:containment-ratio} does: the
+cumulant comparison there is quoted in the averaged form of~\cite[Theorem~2.5]{IM25}, and its uniformity over every
+\(L\)-regular pair \((F_1,F_2)\), which~\eqref{eq:peel-upper} needs, is not re-derived. It also inherits the status of
+(R\(2^*\)) in Remark~\ref{rem:r2star-status} (interval-arithmetic constants of r110, unrefereed hand steps of r88).
+The threshold \(n_{\mathrm{IM}}(c)\) is not explicit. The range is \(\lambda\in[c,1-c]\) and \(L\le\sqrt n/(3w)\); beyond \(\sqrt n\)
+the containment lemma does not apply.
+\end{remark}
+
 \begin{remark}[The third cumulant, and no \(L^5/n^2\) term]
 \label{rem:peel-kappa3}
 For every \(S_n\)-invariant law of \(L\)-regular graphs, each three-edge shape
