@@ -1,26 +1,37 @@
-# Plan: close (R2*) toward L=o(n^{1/2}) (r88–r90)
+# Plan: cash in (R2*) and attack the remaining conjectures (r112–r115)
 
-Done: r84–r87 (thm:kcycle-r68 assembled in r86, proved modulo hand proofs in
-r77/r82/r84/r85, unrefereed; r87 proved gap 1's overlap tail, reducing gap 1
-to Hypothesis R). See `v2/notes/STATUS.md` tail and `v2/notes/r87_R2star.md`.
+Done: r88–r111 (previous plan, in git history). (R2*) is proved for fixed c,
+2 <= L <= sqrt(n)/(3w), n >= n0(Y); L=1 exact (main.tex rem:r2star-status).
+Gap 4 (kappa_k, k>=3) stays open and is not needed; not scheduled here
+((Z_R) at radius n/L^2 would only reach L=o(n^{1/3}), r103).
 
 All scripts: exact `fractions.Fraction` where possible, run with `python -I`,
 asserts pass. Each step appends one line to `v2/notes/STATUS.md`.
+Honest outcomes only: "proved", "partial (what is missing)", or "refuted".
 
-## Step 1 (r88): prove Hypothesis R
-r87 reduced gap 1 to Hypothesis R: for all m<=nL/2 the linearisation
-remainder of ln Z_j satisfies |eps_j(m)| <= A L m/n^2 + B m^2/n^3. Prove it
-with explicit A, B (it is a gap-2-type cluster-expansion statement about the
-dependence on the overlap F∩U; reuse r63/r83). Or show it fails and give the
-correct pointwise form and whether r87's argument still closes.
-Output: `v2/notes/r88_hypR.md`, `scripts/r88_hypR.py`. No dependencies.
+## Step 1 (r112): peel past n^{1/3} as an unconditional theorem
+The proposition ending at main.tex ~line 2726 says: if (R2*) then
+Var P_L/(E P_L)^2 -> 0 throughout L=o(n^{1/2}). (R2*) is now proved.
+Audit every other input of that proof (eq:peel-upper, Lemma containment-ratio,
+the cubic cancellation, the y-range lambda^{-1}(1+O(L/n)) lying in [1/2,Y]),
+fix or prove what is only checked numerically, and promote it to a theorem
+with explicit hypotheses. Then state what this gives for the ordered peel
+(PROGRAM.md workstream B item 5).
+Output: `v2/notes/r112_peel.md`, `v2/scripts/r112_peel.py`, main.tex edit.
 
-## Step 2 (r89): gap 3, recursion error propagation
-Prove the r36 backward-recursion error stays O(L^4/n^2) (r45/r46 have only
-numerics, given second-order gamma), with explicit constants.
-Output: `v2/notes/r89_gap3.md`, `scripts/r89_gap3.py`. No dependencies.
+## Step 2 (r113): Conjecture config-split (main.tex conj:config-split)
+Prove it, prove a weaker range, or find the obstruction. PROGRAM.md lists
+what is blocked; do not retry those routes.
+Output: `v2/notes/r113_config_split.md`, `v2/scripts/r113_config_split.py`.
 
-## Step 3 (r90): gap 4, kappa_k for k>=3 -- BYPASSED by r95+r100 (R2* proved for fixed c, L<=sqrt(n)/(3w)); (Lam) refuted r102; (Z_R) only for L=o((log n)^{1/4}) r92c
-Bound the higher cumulants kappa_k (k>=3) needed by R2* (r48 did k=3 only),
-uniformly enough for L=o(n^{1/2}), or show the barrier is intrinsic.
-Output: `v2/notes/r90_gap4.md`, `scripts/r90_gap4.py`. No dependencies.
+## Step 3 (r114): Conjecture residual-factor-sharp, m > 1
+The open part is the simple-graph transfer of the exact 1-D pairing sum for
+delta -> infinity (PROGRAM.md item 3; Theorem growing-degree-factor closes
+relvar -> 0 for delta^3=o(n)). Extend toward delta=o(n^{2/5}) or show the
+barrier.
+Output: `v2/notes/r114_residual_sharp.md`, `v2/scripts/r114_residual_sharp.py`.
+
+## Step 4 (r115): Conjecture residual-moment-bim
+Relative variance o(1) for m-factors of the residual at m=Theta(sqrt(d log n)).
+Prove, prove a partial range, or identify the obstruction.
+Output: `v2/notes/r115_bim.md`, `v2/scripts/r115_bim.py`.
