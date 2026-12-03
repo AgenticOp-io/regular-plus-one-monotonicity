@@ -20,7 +20,7 @@ Prove the r36 backward-recursion error stays O(L^4/n^2) (r45/r46 have only
 numerics, given second-order gamma), with explicit constants.
 Output: `v2/notes/r89_gap3.md`, `scripts/r89_gap3.py`. No dependencies.
 
-## Step 3 (r90): gap 4, kappa_k for k>=3
+## Step 3 (r90): gap 4, kappa_k for k>=3 -- BYPASSED by r95+r100 (R2* proved for fixed c, L<=sqrt(n)/(3w)); (Lam) refuted r102; (Z_R) only for L=o((log n)^{1/4}) r92c
 Bound the higher cumulants kappa_k (k>=3) needed by R2* (r48 did k=3 only),
 uniformly enough for L=o(n^{1/2}), or show the barrier is intrinsic.
 Output: `v2/notes/r90_gap4.md`, `scripts/r90_gap4.py`. No dependencies.
