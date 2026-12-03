@@ -2765,6 +2765,28 @@ including overlaps up to \(T=1810\)
 (\texttt{v2/scripts/residual/r2\_worker2\_peel.py}).
 \end{proof}
 
+\begin{remark}[Status of (R\(2^*\)) (rounds r95, r100, r101)]
+\label{rem:r2star-status}
+(R\(2^*\)) is proved, modulo the unrefereed inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
+and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
+per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
+(\texttt{v2/notes/r95\_link.md}, \texttt{v2/notes/r100\_ally.md}, \texttt{v2/notes/r101\_referee.md}).
+\emph{Hypotheses.} Fix \(c\) and put \(Y=2/c\), \(w=\max(Y-1,1)\). Then (R\(2^*\)) holds uniformly for
+\(y\in[1/2,Y]\), which contains \(\lambda^{-1}(1+O(L/n))\) for \(\lambda\in[c,1-c]\), when \(n\) is even,
+\(n\ge n_0(Y)=\max(10^6,\,6\cdot10^4w^2,\,4000Y^3)\) and \(2\le L\le\sqrt n/(3w)\). The constants are polynomial
+in \(Y\) (\(8.8\cdot10^4\) at \(Y=3\), \(1.4\cdot10^7\) at \(Y=10\)). Every sequence \(L=o(\sqrt n)\) eventually lies in this
+range. The case \(L=1\) is covered by an exact factorial-moment computation (r101): \(T\) is then the overlap of two uniform
+perfect matchings, \(\EE y^T=e^{(y-1)/2}(1+O_y(1/n))\), and the defect in (R\(2^*\)) is \(O(n^{-3})\) numerically.
+\emph{Not covered:} \(\lambda\to0\) or \(\lambda\to1\) with \(n\) (\(c\) and \(Y\) are fixed, and \(n_0\) depends on them).
+\emph{Caveats.} (i) The comparison Lemma~\(\Psi\) for \(x>3\) is checked numerically on an explicit bound, not proved
+symbolically; the worst ratio to its allowed size is \(0.95\) on r100's grid and \(0.90\) off the grid, a margin of about
+\(10\%\). (ii) The \(A_0\) constants of r88 come from an explicit rational bound evaluated on a grid
+(\(A_0=266\) at \(Y=3\), \(3100\) at \(Y=5\), \(9.5\cdot10^4\) at \(Y=10\)); a dense rescan found no larger value, but
+monotonicity is not proved. (iii) r63 (the Penrose tree bound and Mayer-series step, with hand constants) has not been
+refereed. (iv) The link from \(\nu_L\) to a sequential model needs a correction term; see
+Remark~\ref{rem:rounds-r40-r41}.
+\end{remark}
+
 \begin{remark}[The third cumulant, and no \(L^5/n^2\) term]
 \label{rem:peel-kappa3}
 For every \(S_n\)-invariant law of \(L\)-regular graphs, each three-edge shape
@@ -2784,9 +2806,13 @@ and produced a spurious barrier at \(n^{2/5}\). No piece of the expansion has an
 They are the \(s^4\) term of \(\psi\), \(T^2\psi''\), the second-order tilt, and
 the \(L^4\) parts of \(\kappa_2\) and \(\kappa_3\).
 This cancellation is not needed on \(L=o(n^{1/2})\). It assumes the cumulant part
-of Lemma~\ref{lem:containment-ratio} has no \(L^4/n^2\) piece. Still open are
-\(t_3=O(L^3/n^3)\) for \(\nu_L\), bounds on \(\kappa_k\) for \(k\ge4\), and summing
-the tail. Past \(n^{1/2}\) the containment lemma itself no longer applies.
+of Lemma~\ref{lem:containment-ratio} has no \(L^4/n^2\) piece. Bounds on \(\kappa_k\) for \(k\ge4\) and
+summing the cumulant tail are \emph{not} needed for the proposition: (R\(2^*\)) is
+proved by another route (Remark~\ref{rem:r2star-status}). Those bounds would be
+the cumulant route to the same statement; (Lam) of r96/r99, a variance bound on the
+Papangelou intensity that would give them, is false (r102: \(\mathrm{sd}(R)/c^2\sim\sqrt n\) at \(L=2\)), and its
+corrected form (Lam\(^\sharp\)) is open and equivalent to bounding the factorial-moment ratios.
+Past \(n^{1/2}\) the containment lemma itself no longer applies.
 For fixed \(L\) the \(k=4\) term is settled by
 Proposition~\ref{prop:cycle-first-order}.
 \end{remark}
@@ -2894,14 +2920,15 @@ Numerics (r45) show the gap-3 backward map is contractive. r45's total shift \(L
 
 A zero-freeness test (r47, r49; numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
 
-\emph{Not closed.}
-(R\(2^*\)) itself, for \(L\) past \(n^{1/3}\), remains open. The r36 chain has four
-listed gaps: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
+\emph{Superseded.}
+(R\(2^*\)) is now proved by rounds r95 and r100 on the range of Remark~\ref{rem:r2star-status}, and gap~4
+below is not an input to that proof. The r36 chain had four listed gaps, kept here as a record: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
 in \(m_j\) (circular with the \(O(L^3/n)\)-accurate Lemma~\ref{lem:avoid-overlap}
 unless bootstrapped); a rigorous Kotecky--Preiss bound with signed weights; error
 propagation through the backward recursion; and verification of \(\kappa_k\), \(k\ge3\),
-and of tail summability (only \(x=2\) was tested). The conditioning on
-disjointness is thus not discharged.
+and of tail summability (only \(x=2\) was tested). Gap~4 (\(\kappa_k\), \(k\ge3\), via (T3) or the zero-free disc (Z\(_R\)))
+is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (r92c, by \(\sigma\)-relabelling), Lemma K as
+stated is false there, and the Ursell and S-gas routes were refuted (r91b, r102).
 (r34) The uniform-in-\(D\) local-variation lemma L1\('\) for arbitrary degree
 sequences and \(D\le n^c\) is open. Asymptotic-enumeration formulas control
 \(\ln P_d\) only to an absolute error \(D^3/n\), too coarse for a difference at
@@ -2939,7 +2966,12 @@ then gives \(\PP(m_j\ge CL^2)\le e^{-cL^2}\); tilts \(y\in[1/2,2e]\) cost a
 deterministic \(e^{O(L)}\) per step. Only the one-step bound is proof-grade; the tilt,
 the tail, and the integration of \(m\) (needed because \(e^{-cL^2}\) alone is not enough when
 \(L^2\lesssim\log n\)) are sketched. Gaps 2--4 of r36 (signed KP constants, error
-propagation, \(\kappa_k\) for \(k\ge3\)) remain open. Numerics
+propagation, \(\kappa_k\) for \(k\ge3\)) are not needed for (R\(2^*\)) (Remark~\ref{rem:r2star-status}).
+\emph{Correction (r95):} r41 \S2 and r36 \S3 identified \(\nu_L\) with the sequential model (\(M_1\) uniform, \(M_i\)
+uniform on the perfect matchings of \(K_n-U_i\)) and said the avoid-factors cancel exactly. That is false:
+\(\nu_L\) is the sequential law reweighted by \(\prod_j\zeta(U_j)\), \(\zeta(U)=\PP(\text{uniform matching avoids }U)\), and
+\(\zeta\) is not constant on \((j-1)\)-regular \(U\) (at \(n=8\), \(\zeta(C_8)\neq\zeta(2C_4)\)). r95's Lemma Link repairs this at cost
+\(K(1)L^4/n^2\), proved from r63. The one-step overlap bound above concerns the sequential model only. Numerics
 (\texttt{v2/scripts/r41\_tail\_and\_x.py}): small-\(n\) Monte Carlo is sub-Poisson
 (not a test of tail constants); the \(x\)-scan residual \(\cdot n^2/L^4\) stays bounded
 (\(0.12,1,6.9,50\) for \(x=1.5,2,3,5\)), second-order formula only.
@@ -8977,8 +9009,7 @@ and the Mayer-series identity for \(\ln\Xi\).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
 The argument has not been refereed.
 It settles gap~2 only in the per-factor form of r52. It does not check that the r36 recursion consumes exactly
-this statement uniformly over its factors. Gaps 1, 3 and 4 of r36 remain open, so (R\(2^*\)) past \(n^{1/3}\) and the
-conditioning on disjointness remain open. L1\('\) and lemma (M) are not addressed here.
+this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100 (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
 \begin{remark}[Rounds r62--r68: lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
