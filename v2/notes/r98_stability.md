@@ -58,6 +58,5 @@ Even given K', the perturbation step needs a zero-free argument for the NON-real
 - OPEN (the real content): zero-freeness of f_CM(1+u) = sum c_k^2 W_k u^k on |u| <= c n/L. Stability of g gives no mixture structure for c_k^2
   (Stieltjes fails). Candidate next step: since g = prod(1 + u a_i) has an explicit positive structure, write c_k^2 W_k = e_k(a) c_k^2 and try a
   Grace-Walsh-Szego/Asano contraction in the a_i (apply the sequence c_k^2 as a composition of two real operators x^k -> x^k/(b)_k-type, each of which maps
-  the real-rooted g into a sector-bounded polynomial). I tested only that the multiplier {1/(b)_k} corresponds to a 1F1 symbol (Laguerre type), whose zeros are NOT all real for D ~ b; not
-  pursued further.
+  the real-rooted g into a sector-bounded polynomial). Not tested: the multiplier {1/(b)_k} has a 1F1 (Laguerre-type) symbol; whether its zeros are real was NOT checked.
 - OPEN: Lemma K', perturbation, y>3 consequences. (Z_R) is NOT closed by r98.
