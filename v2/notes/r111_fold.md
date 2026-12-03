@@ -1,0 +1,2 @@
+# r111: fold r105/r108/r110 into main.tex
+Rewrote the caveats of rem:r2star-status as a status list: Lemma Psi x>3 proved (r105, L>=2, L=1 exact via r101), A0=270 proved (r110, sharp 266.11), r63 refereed (r108; 0.027; F0∩U=∅, F∩U#=∅ stated). Removed "unrefereed" wording. Gap 4 stated as open and not an input. "0.0271" did not occur in main.tex (already 0.027). Other (Lam)/gap-4 mentions already say bypassed/refuted.

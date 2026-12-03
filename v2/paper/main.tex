@@ -2767,7 +2767,7 @@ including overlaps up to \(T=1810\)
 
 \begin{remark}[Status of (R\(2^*\)) (rounds r95, r100, r101)]
 \label{rem:r2star-status}
-(R\(2^*\)) is proved, modulo the unrefereed inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
+(R\(2^*\)) is proved, with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
 and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
 per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
 (\texttt{v2/notes/r95\_link.md}, \texttt{v2/notes/r100\_ally.md}, \texttt{v2/notes/r101\_referee.md}).
@@ -2778,13 +2778,15 @@ in \(Y\) (\(8.8\cdot10^4\) at \(Y=3\), \(1.4\cdot10^7\) at \(Y=10\)). Every sequ
 range. The case \(L=1\) is covered by an exact factorial-moment computation (r101): \(T\) is then the overlap of two uniform
 perfect matchings, \(\EE y^T=e^{(y-1)/2}(1+O_y(1/n))\), and the defect in (R\(2^*\)) is \(O(n^{-3})\) numerically.
 \emph{Not covered:} \(\lambda\to0\) or \(\lambda\to1\) with \(n\) (\(c\) and \(Y\) are fixed, and \(n_0\) depends on them).
-\emph{Caveats.} (i) The comparison Lemma~\(\Psi\) for \(x>3\) is checked numerically on an explicit bound, not proved
-symbolically; the worst ratio to its allowed size is \(0.95\) on r100's grid and \(0.90\) off the grid, a margin of about
-\(10\%\). (ii) The \(A_0\) constants of r88 come from an explicit rational bound evaluated on a grid
-(\(A_0=266\) at \(Y=3\), \(3100\) at \(Y=5\), \(9.5\cdot10^4\) at \(Y=10\)); a dense rescan found no larger value, but
-monotonicity is not proved. (iii) r63 (the Penrose tree bound and Mayer-series step, with hand constants) has not been
-refereed. (iv) The link from \(\nu_L\) to a sequential model needs a correction term; see
-Remark~\ref{rem:rounds-r40-r41}.
+\emph{Status of the inputs.} (i) The comparison Lemma~\(\Psi\) for \(x\in(3,Y]\) is proved (r105,
+\texttt{v2/notes/r105\_psi.md}; the constants depend only on \(x\varepsilon L\) being small, and \(C_\Psi\) is unchanged).
+It uses \(|B|\le\beta L^2/2\), which needs \(L\ge2\); this is why the range above starts at \(L=2\) and \(L=1\) is treated exactly.
+(ii) The constant \(A_0=270\) of r88 is proved by interval arithmetic (r110, \texttt{v2/notes/r110\_a0.md}; the sharp value of the bound is \(266.11\)).
+That check verifies the arithmetic of the bound given r88's steps (identity and the \(S\), \(\bar x\), \(\delta\) estimates), which r88 checked
+by brute force and r110 did not re-derive. (iii) r63 was refereed (r108, \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
+exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); r94 uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
+r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which r95 supplies;
+see Remark~\ref{rem:rounds-r40-r41}. The bounds on \(\kappa_k\), \(k\ge3\) (gap~4), are not an input and remain open.
 \end{remark}
 
 \begin{remark}[The third cumulant, and no \(L^5/n^2\) term]
