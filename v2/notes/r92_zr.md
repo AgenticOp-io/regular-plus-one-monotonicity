@@ -40,3 +40,41 @@ L>=2 (r9w2 sec 4); r47/r49/r51 dead ends (different polynomial P_H) not retried.
  (S2) the same for G(x)=E_H G_H(x) directly, via a representation as Z(y) with y_same=0 and a zero-free polydisc argument
       (Barvinok-type) that must tolerate the weight 0 on same-side pairs -- the missing idea.
 Independent-matchings model (drop D): Theorem A would give zero-freeness of g_H^L at radius c n/L, but f=E_H g_H^L still needs (b).
+
+## 5. r92b: Kotecky-Preiss and Barvinok routes (script `scripts/r92b_kp.py`, ~10 min; all asserts pass)
+
+**PROVED (Mayer representation).** Since F,H are independent, expanding (1+u)^{|F cap H|} = prod_{e}(1+u 1[e in F]1[e in H]) gives
+  f(1+u) = sum_{S subset E(K_n)} u^{|S|} p(S)^2,   p(S) = P_{nu_L}(S subset F).
+Same-side disjointness is now inside p(S) (p(S)=0 unless S has max degree <= L), so the weight 0 is absorbed, not perturbed.
+Checked exactly (Fractions) against direct enumeration at (n,L) = (6,1),(6,2),(8,1),(8,2),(8,3).
+For L=1: p(S) = (n-2k-1)!!/(n-1)!! for a matching S, so f(1+u) = sum_k u^k m_k(K_n) [(n-2k-1)!!/(n-1)!!]^2 (asserted n=6,8).
+
+**PROVED (the KP scale is n/L^2, not n/L).** p(e) = L/(n-1) exactly, so the single-edge activity summed over the edges at a
+vertex is |u| L^2/(n-1) (script confirms exactly). Any KP/Dobrushin condition therefore needs |u| <= eps n/L^2.
+The proposed "|u|L/n per shared edge" is per edge of a fixed H. There are L such edges per vertex, which gives L^2/n again.
+Radius eps n/L^2 is still sufficient iff n/L^2 >> L + (L^2 log n)^{1/3}, i.e. **only for L = o(n^{1/3})**.
+Exact zeros (NUMERICS): rho_u L/n ~ 0.43-0.45 for L=2,3 at n<=8, and rho_u L^2/n grows with L (0.88, 1.28). So the true
+radius looks like n/L and KP loses a factor L. For L=1 (closed form), rho_u/n = 0.322, 0.302, 0.290, 0.284 at n=10,20,40,80.
+
+**OPEN (why KP does not close).** p(S) is not a product over the components of S. Two vertex-disjoint edges already
+interact: p(e,f)/(p(e)p(f)) - 1 = +0.40, +0.17, +0.089 at n=8, L=1,2,3 (L=1: exactly 2/(n-3)). This is a soft pair
+interaction between ALL pairs of polymers, not a hard-core one, plus genuine k-body terms (L=1: log prod_j n/(n-1-2j)).
+Plain KP does not apply. A soft-core/many-body cluster expansion (Fernandez-Procacci type) would close at |u| <= eps n/L^2,
+given the following:
+  (Lemma K, OPEN) for |S| = k <= k0 with max degree <= L, log[p(S)/prod_e p(e)] = sum_{T subset S, |T|>=2} Phi_T, where
+  Phi_T = 0 unless T is "touching or short-range", and |Phi_T| <= (C L/n)^{|T|-1} after summation over T containing a given edge.
+Pair activity check: sum over all edges of |u| p(e)^2 * C/n = O(|u| L^2/n). This is the same order as the hard-core
+part, so Lemma K at that strength suffices. For L=1 Lemma K holds (explicit product), so **f is zero-free for |u| <= eps n
+when L=1** follows from the closed form. I have not written the soft-core expansion in full, so this stays a sketch.
+For L>=2, Lemma K is a statement about P(S subset F) for FIXED finite S under nu_L. That is local, unlike (S1)/(S2), and should be
+reachable by r62/r67c-style switching (edge marginals conditioned on forced edges, relative error O(kL/n)). That is the
+recommended next step.
+
+**Barvinok (NUMERICS + OPEN).** The one-edge ratio f_H(1+u)/f_{H-e}(1+u) at |u| = 0.5 n/L^2 has |arg| <= 0.30 rad (n=8,L=2)
+and <= 0.19 rad (n=8,L=3) over 20 H, all edges, and 49 angles. Small n only. The induction step needs
+P(e in F | S subset F, T cap F = empty)/P(e in F) in 1 + O(L/n) uniformly in forced/forbidden sets of size <= k0. That is the
+2-body form of Lemma K, so both routes reduce to the same lemma.
+
+**Verdict.** Neither (S1) nor (S2) is proved. Both routes reduce (Z_R) to Lemma K, a local correlation-decay statement for
+nu_L, at radius eps n/L^2. That radius is a full win only for L = o(n^{1/3}). For larger L a different idea is needed: the numerics
+say the true radius is ~ n/L.
