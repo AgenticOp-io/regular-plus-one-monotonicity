@@ -1,3 +1,62 @@
+# Plan: new attacks on the open items (r119-r125)
+
+Done: r112-r118 (previous plan, in git history). Open items after r118:
+(Z_R) beyond L=o((log n)^{1/4}); gap 4 (kappa_k, k>=3); config-split inputs
+(iii'_D), (Z2), (A2); residual-moment for the peel law; residual-factor-sharp
+for delta in [n^{1/5}, n^{2/5}]; explicit n0 for thm:peel-second-moment-sqrt.
+Every step below is a route NOT tried before (see STATUS.md). Each must put
+its idea to a concrete test (exact Fraction checks at small n, or MC at
+larger n) and report "proved", "partial (what is missing)" or "refuted".
+Scripts run with `python -I`, asserts pass; append one line to
+`v2/notes/STATUS.md`. Do not retry the retired routes: (Lam), (Lam#),
+termwise Ursell/tilted switching, Lemma K as stated.
+
+## Step 1 (r119): (Z_R) via stable polynomials / Heilmann-Lieb
+Write E x^T (r90) as a specialisation of a multivariate generating
+polynomial (matching/factor polynomial, multiaffine in edge weights) and test
+whether real stability, Heilmann-Lieb, Asano contraction or Grace-Walsh-Szego
+gives a zero-free disc |x-1|<R with R of order n/L. Test the predicted zero
+locations against r90/r103 numerics.
+Output: `v2/notes/r119_zr_stable.md`, `v2/scripts/r119_zr_stable.py`.
+
+## Step 2 (r120): kappa_3 (gap 4) via Stein exchangeable pairs, no zeros
+Bound kappa_3, kappa_4 of T directly with an exchangeable pair from one
+switching step (Stein / size-bias cumulant bounds, e.g. Chatterjee-type or
+Dobler moment identities), bypassing (Z_R). Target |kappa_k| <= C_k L^{k+1}/n^{k-1}.
+Exact check of the pair identity at n<=10.
+Output: `v2/notes/r120_kappa_stein.md`, `v2/scripts/r120_kappa_stein.py`.
+
+## Step 3 (r121): true zero scaling of E x^T, n/L vs n/L^2
+Settle r103's question numerically at larger n than r90 (n<=10): compute
+low cumulants of T by MC / importance sampling at n up to ~200 and several L,
+fit the nearest zero (Pade / ratio test) and decide which scaling holds.
+Output: `v2/notes/r121_zero_scaling.md`, `v2/scripts/r121_zero_scaling.py`.
+
+## Step 4 (r122): (Z2) via small subgraph conditioning
+Compute E Z_d^2/(E Z_d)^2 under nu_D by the Robinson-Wormald short-cycle
+method. If the limit is exp(sum lambda_k delta_k^2) with a nonzero sum,
+(Z2) L^2-flatness is false as stated; if it is 1 (or the cycle-conditioned
+version is), prove it. Test against exact n<=10 / MC.
+Output: `v2/notes/r122_z2_ssc.md`, `v2/scripts/r122_z2_ssc.py`.
+
+## Step 5 (r123): residual-factor-sharp via Liebenau-Wormald enumeration
+Replace the Gao20 Thm 6 black box (error m delta^2/n, the r114 barrier) with
+the Liebenau-Wormald asymptotic formula for graphs with a given degree
+sequence and see how far delta can go (target delta=o(n^{2/5}) and beyond).
+Output: `v2/notes/r123_residual_lw.md`, `v2/scripts/r123_residual_lw.py`.
+
+## Step 6 (r124): residual-moment for the peel law, decide by MC
+r118 left it undecided from exact n<=8. Sample the true peel law by MCMC at
+n up to ~40 for m=Theta(sqrt(d log n)) and measure the relative variance
+trend; then prove or refute whichever way the data point.
+Output: `v2/notes/r124_bim_mc.md`, `v2/scripts/r124_bim_mc.py`.
+
+## Step 7 (r125): explicit n0 for thm:peel-second-moment-sqrt
+Re-derive the IM25 Thm 2.5 cumulant comparison with explicit constants (the
+only non-explicit input after r116) and state n0(c) explicitly.
+Output: `v2/notes/r125_peel_n0.md`, `v2/scripts/r125_peel_n0.py`.
+---
+
 # Plan: cash in (R2*) and attack the remaining conjectures (r112–r115)
 
 Done: r88–r111 (previous plan, in git history). (R2*) is proved for fixed c,
