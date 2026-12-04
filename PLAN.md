@@ -1,3 +1,11 @@
+# Plan: the missing estimates (r140-r142)
+
+Same rules: exact Fraction checks or MC, `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired (KP on the slot conflict graph, r134; Rouche, r103; S-gas/(Lam), r102/r106).
+
+## Step 1 (r140): inverse-moment / lower-tail lemma for factor counts -- needed by (iii'_D) and M3 of (A2). Output `v2/notes/r140_inv_moment.md`.
+## Step 2 (r141): decoupling lemma for (G_Psi): write the omega(S)^2 weight as a mixture over one variable (as r92c's Beta mixture), then conclude zero-freeness. Closes (Z_R)/gap 4. Output `v2/notes/r141_decouple.md`.
+## Step 3 (r142): cancellation (M) in Gao's error term for (Z2) at n^{2/5} <~ d; state the reachable range honestly. Output `v2/notes/r142_cancel.md`.
+
 # Plan: close the open inputs to the full proof (r134-r139) -- DONE (r139 proved; r134-r138 partial, see STATUS.md)
 
 Same rules as below. Each step: prove, or say exactly what is missing.
