@@ -904,22 +904,15 @@ If \(D\ge n/2\), Theorem~\ref{thm:long-hamilton-dirac} supplies the coupling wit
 failure probability \(0\). Assume therefore \(D<n/2\), and sample \(H\sim\mu_D\).
 The coupling is the mixture below once \(\PP(H\text{ is Hamiltonian})=1-o(1)\).
 
-Along any subsequence of \(n\), pass to a further subsequence on which either \(D\)
-is constant or \(D\to\infty\).
-If \(D=r\ge 3\) is constant, \cite[Theorem~1]{RW94} gives the probability \(1-o(1)\).
-If \(D\to\infty\), the proof of \cite[Theorem~1(b)]{CFR02} gives the same
-probability whenever \(10^{7}\le D\le c_0 n\) for a sufficiently small absolute
-constant \(c_0>0\).
-The identity \(\lim_{n\to\infty}2\sqrt{n}\log n/n=0\) was checked, so
-\(\sqrt{n}\log n=o(n)\) and therefore \(\sqrt{n}\log n<c_0 n\) for all large \(n\).
-The identity \(\lim_{n\to\infty}10^{7}/(\sqrt{n}\log n)=0\) was checked, so
-\(10^{7}<\sqrt{n}\log n\) for all large \(n\).
-Thus, for large \(n\), either \(10^{7}\le D\le c_0 n\), in which case
-\cite[Theorem~1(b)]{CFR02} applies, or else \(D>c_0 n\).
-In the latter case \(D>\sqrt{n}\log n\), and \(D<n/2\) forces \(D\le n-4\) for every
-\(n\ge 8\), so \cite[Theorem~2.4]{KSVW01} applies.
-Every subsequence therefore has a further subsequence along which
-\(\PP(H\text{ is Hamiltonian})\to 1\), and the probability tends to \(1\).
+If \(3\le D\le c_0n\), where \(c_0>0\) is the small absolute constant of
+\cite[Theorem~1]{CFR02}, then \cite[Theorem~1(b)]{CFR02} states that \(H\) is
+Hamiltonian with probability \(1-o(1)\); this covers constant \(D\) as well
+(for constant \(D\) it is also \cite[Theorem~1]{RW94}).
+Otherwise \(D>c_0n\), so \(D>\sqrt n\log n\) for large \(n\), and \(D<n/2\) forces
+\(D\le n-4\) for every \(n\ge 8\); then \cite[Theorem~2.4]{KSVW01} (for
+\(\sqrt n\log n<d\le n-4\), a.a.s.\ \(d\)-connected and Hamiltonian) applies.
+(Both statements were checked against the papers, note r179.)
+So \(\PP(H\text{ is Hamiltonian})\to1\) uniformly over \(3\le D<n/2\): any sequence of degrees splits into subsequences lying in one of the two cases.
 
 On that event let \(C\) be a uniform random Hamilton cycle of \(H\); on the
 complementary event let \(C\) be an independent uniform Hamilton cycle of \(K_n\).
@@ -10222,7 +10215,7 @@ Random Structures Algorithms \textbf{18} (2001), 346--363.
 \bibitem{CFR02}
 C.~Cooper, A.~Frieze, and B.~Reed,
 \emph{Random regular graphs of non-constant degree: connectivity and Hamiltonicity},
-Combin.\ Probab.\ Comput.\ \textbf{11} (2002), 249--261.
+Combin.\ Probab.\ Comput.\ \textbf{11} (2002), 249--262.
 
 \end{thebibliography}
 
