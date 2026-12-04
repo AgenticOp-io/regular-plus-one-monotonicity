@@ -1,0 +1,7 @@
+K4 second difference = -2*(lam - 1)/lam
+   pole at a=0: 0
+T3 second difference = 0
+   pole at a=0: 0
+T1 second difference = -2*(lam - 1)/lam
+   pole at a=0: 0
+K4/4 - T3/12 - T1/4 second difference: 0

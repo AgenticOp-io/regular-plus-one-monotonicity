@@ -471,6 +471,12 @@ o\Bigl(\frac{L^3}{n^3}\Bigr),
 \]
 where \(\lambda=D/(n-1)\). In particular at \(\lambda=\tfrac12\) the relative
 variance is \(\sim\frac{287}{216\,L}\).
+This depends on Theorem~\ref{thm:mllt-sparse} (hence on the form of~\cite[Theorem~2.6 and
+Lemma~2.7]{IM25} quoted before it, which has not been checked against the source here),
+and on the Wick-contraction formulas, weights and covariances used in
+Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta}. The \(\lambda\)-dependence of
+those lemmas is now exact (computed symbolically in \(\mathbb Q(a,\lambda)\)); the
+formulas themselves were not re-derived independently of the scripts.
 \end{theorem}
 
 \begin{proof}
@@ -490,8 +496,10 @@ Combine Lemmas~\ref{lem:a-minus-two-class},~\ref{lem:phi6-varw-delta},
 \]
 Theorem~\ref{thm:mllt-sparse} and Lemma~\ref{lem:sparse-second-diff} give
 \(\EE[Z^2]/(\EE Z)^2=e^{\Delta\operatorname{Re}h}\), so the relative variance is
-\(\frac{287(1-\lambda)}{216\lambda\,L}+O(n^{-1}+L^{-2})\). For
-\(L=O(n^{3/4})\) one has \(1/L\ne o(L^3/n^3)\).
+\(\frac{287(1-\lambda)}{216\lambda\,L}+O(n^{-1}+n/L^3)\) (the error \(n/L^3=n^{-2}a^{-3}\) is the
+weight \(r-\ell/2=-3\) bound of Lemma~\ref{lem:a-minus-two-class}, and the square of the
+leading term is \(O(L^{-2})\le O(n/L^3)\)); it is \(o(1/L)\) because \(L\gg n^{1/2}\).
+For \(L=O(n^{3/4})\) one has \(1/L\ne o(L^3/n^3)\).
 \end{proof}
 
 \begin{theorem}[One deletion of a long factor]
@@ -3685,7 +3693,7 @@ Expand \(\chi(y+z)=\sum_s\pi_m(s)e^{i\langle y+z,s\rangle}
 
 \begin{theorem}[Multi-colour local limit past the square-root density]
 \label{thm:mllt-sparse}
-Fix \(c\in(0,1/4]\). Let \(\omega(n)\to\infty\) with \(\omega(n)\le n^{1/4}\).
+Fix \(c\in(0,1/4]\). Let \(\omega(n)\to\infty\) be arbitrary.
 Uniformly for \(n\) even, \(m\in\{1,2,3\}\), and
 \(a\ge\omega(n)\,n^{-1/2}\), \(\lambda-a\ge c\), \(1-\lambda\ge c\), with \(Dn\)
 and \(Ln\) even,
@@ -3696,11 +3704,19 @@ N_m=\frac{2^m\exp\bigl(\binom n2H(\pi_m)\bigr)}
 \]
 where the implied constant depends on \(c\) and \(m\) (not on \(\omega\)).
 In particular the error is \(O(\omega(n)^{-2})\to0\).
+The proof uses the cap \(\omega\le n^{1/4}\); it costs nothing, see the first
+paragraph of the proof.
 \end{theorem}
 
 \begin{proof}
 Constants \(C,c_1,c_2,\ldots\) depend only on \(c\) and \(m\).
 Put \(\varepsilon=1/24\) and let \(K\ge1\) be a constant fixed below.
+\emph{Reduction to \(\omega\le n^{1/4}\).} The conclusion depends on
+\(a\) only. If \(a\ge\omega(n)n^{-1/2}\), then also
+\(a\ge\omega'(n)n^{-1/2}\) with \(\omega'=\min(\omega,n^{1/4})\to\infty\), and the
+constants below do not depend on the choice of \(\omega'\). We may and do assume
+\(\omega(n)\le n^{1/4}\) from now on (the case \(a\ge n^{-1/4}\) is the
+case \(\omega=n^{1/4}\)).
 Then \(na\ge\omega(n)\,n^{1/2}\) and \(n^{-1}a^{-2}\le\omega(n)^{-2}\).
 
 \emph{Weights.} Give the \(G\) coordinate weight \(w=1\) and each factor
@@ -3798,7 +3814,7 @@ The untitled integral over \(B_s^{n-1}\) is
 \(G_{n-1}e^{c_m+O(n^{-1}a^{-2})}\) by the parallelepiped expansion of
 Step~5 below, applied to \(K_{n-1}\) (that expansion does not use the
 outer-region bound); the tilt changes each cumulant of order at most
-\(s=10\) by \(o(1)\). Hence
+\(s=16\) by \(o(1)\). Hence
 \(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/2}\,e^{o(1)}Ge^{c_m}\), and
 \[
 \sum_x\int_{\rho_s\le\|\xi\|_D\le\beta}|I(\xi)|\,d\xi
@@ -3874,8 +3890,11 @@ Since \(naq^3=C_0^3n\tau^3a^{-1/2}\) and \(q\to0\), the condition
 of~\cite[Theorem~2.6]{IM25} holds for every fixed \(s\) with
 \(\alpha=C_sn\tau^3a^{-1/2}\le C_sn^{-1/2+3\varepsilon}a^{-1/2}
 \le C_sn^{-1/4+3\varepsilon}\omega(n)^{-1/2}\).
-Take \(s=10\); then
-\(n\alpha^{s+1}=O\bigl(n^{1-11/8}\omega(n)^{-11/2}\bigr)=O(n^{-3/8})\to0\).
+Take \(s=16\); then
+\(n\alpha^{s+1}=O\bigl(n^{1-17/8}\omega(n)^{-17/2}\bigr)=O(n^{-9/8})\).
+(With \(s=10\) one only gets \(O(n^{-3/8})\), too weak for
+Lemma~\ref{lem:sparse-second-diff} and Theorem~\ref{thm:factor-rate-mid-fail}.
+Any \(s\ge15\) gives \(o(n^{-1})\); we fix \(s=16\).)
 
 Let \(\boldsymbol X\) have independent standard normal components conditioned on
 \([-n^\varepsilon,n^\varepsilon]\), and let \(\boldsymbol\Xi\) be standard normal. Then
@@ -3885,16 +3904,18 @@ Let \(\boldsymbol X\) have independent standard normal components conditioned on
 \]
 because \(\det\tilde A^{-1/2}\) and \(\det A^{-1/2}\) differ by the Jacobian
 \(\det(D_a)^{n/2}\) of the rescaling. Moreover
-\(|(1+K)^{mn}-1|\le Cn(100\alpha)^{s+1}\le n^{-1}\).
+\(|(1+K)^{mn}-1|\le Cn(100\alpha)^{s+1}\le C'n^{-9/8}\omega(n)^{-17/2}=o(n^{-1}a^{-1})\).
 
 \emph{The cumulants.}
-Let \(\ell_0=8s+48\) and write \(\tilde\Phi=\sum_{\ell=3}^{\ell_0}\tilde\Phi_\ell+\tilde\Phi_{>\ell_0}\),
+Let \(\ell_0=10s+60\) (so \(\ell_0=220\)) and write \(\tilde\Phi=\sum_{\ell=3}^{\ell_0}\tilde\Phi_\ell+\tilde\Phi_{>\ell_0}\),
 where \(\tilde\Phi_\ell=\sum_{j<k}\frac{i^\ell}{\ell!}\tilde\kappa^{(\ell)}(\tilde u_{jk})\).
 By the derivative bounds,
-\(|\tilde\Phi_{>\ell_0}|\le Cn^2a\,q^{\ell_0+1}\le n^{-2s-10}\) on \(T(\boldsymbol S)\), and
+\(|\tilde\Phi_{>\ell_0}|\le Cn^2a\,q^{\ell_0+1}\le n^{-2s-10}\) on \(T(\boldsymbol S)\)
+(indeed \(q\le Cn^{-5/24}\), and \(5(\ell_0+1)/24\ge2s+12\) since
+\(5(10s+61)/24\ge2s+12\); the former choice \(8s+48\) did not satisfy this), and
 \(|g|\le Cn^2\) there. Each cumulant \(\kappa_r\), \(r\le s\), is a polynomial in
 moments of order at most \(r\), so dropping \(\tilde\Phi_{>\ell_0}\) changes it by at
-most \(n^{-8}\). Replacing \(\boldsymbol X\) by \(\boldsymbol\Xi\) in moments of order at
+most \(n^{-12}\) (it is \(O(n^{2(s-1)}n^{-2s-10})\)). Replacing \(\boldsymbol X\) by \(\boldsymbol\Xi\) in moments of order at
 most \(s\) of the remaining polynomial changes them by \(e^{-n^{2\varepsilon}/5}\), by
 Cauchy--Schwarz against \(\PP(\boldsymbol\Xi\notin\boldsymbol S)\).
 Under \(\boldsymbol\Xi\), \(T\boldsymbol\Xi\) has covariance
@@ -3988,7 +4009,7 @@ Under the hypotheses of Theorem~\ref{thm:mllt-sparse},
 O\bigl(n^{-1}a^{-1}\bigr),
 \]
 where \(h_m=\sum_{r=1}^s\kappa_r^{(m)}/r!\) is the truncated cumulant sum of
-that theorem (with the same \(s=10\)).
+that theorem (with the same \(s=16\)).
 \end{lemma}
 
 \begin{proof}
@@ -4028,7 +4049,10 @@ weight-\(a^{-2}\) part is the orthogonal sum over factor colours of the
 corresponding \(\pi_2\) contractions. (Explicitly:
 \(\EE\Phi_6\) has no mixed \(a^{-2}\) term, and the second difference of the
 \(a^{-2}\) coefficients in \(\EE\Phi_6\) and in \(\tfrac12\operatorname{Var}W\) both
-vanish; these identities were checked by exact rational series.)
+vanish; for the packages that can matter this is now a symbolic fact:
+by Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} the exact second differences of
+the four package families have only a simple pole at \(a=0\), computed in
+\(\mathbb Q(a,\lambda)\) by \texttt{v2/scripts/r170\_residues\_symbolic.py}.)
 \end{itemize}
 Hence \(\alpha_m=(m-1)\alpha_2(\lambda)\) with \(\alpha_1=0\), so
 \(\Delta\alpha=0\) and \(\Delta e=O(n^{-1}a^{-1})\).
@@ -4043,8 +4067,10 @@ As \(a\to0\) with \(\lambda-a\ge c\) and \(1-\lambda\ge c\),
 \[
 d_3^{(6,4)}+d_1^{(6,4)}-2d_2^{(6,4)}
 =
-\frac{1-\lambda}{2\lambda\,a}+O(1).
+\frac{1-\lambda}{2a(\lambda-a)}-\frac{(1-\lambda)(13\lambda-1)}{8\lambda^2}
+=\frac{1-\lambda}{2\lambda\,a}+O(1),
 \]
+exactly, as rational functions of \((a,\lambda)\).
 In particular this package alone contributes
 \(\dfrac{1-\lambda}{2\lambda\,na}+O(n^{-1})\) to \(\Delta\operatorname{Re}h\).
 At \(\lambda=\tfrac12\) the expansion refines to \(\frac1{2a}-\frac38+O(a)\).
@@ -4055,15 +4081,21 @@ Each of \(\EE\Phi_6\) and \(\operatorname{Var}W\) is a fixed contraction of cumu
 tensors of \(\pi_m\) against \(\Sigma_m^{-1}\) with combinatorial factors from
 \(\gamma_{\mathrm{eq}}=2/(n-1)\) and \(\gamma_{\mathrm{share}}=(n-3)/((n-1)(n-2))\).
 Substituting the laws of Lemma~\ref{lem:two-factor-identities} produces
-rational functions of \((a,\lambda)\). The \(a^{-2}\) coefficients satisfy the
-\((m-1)\)-additivity of Lemma~\ref{lem:sparse-second-diff}, so the second
-difference has at most a simple pole at \(a=0\). The residue
-\(\lim_{a\to0}a\bigl(d_3^{(6,4)}+d_1^{(6,4)}-2d_2^{(6,4)}\bigr)\) equals
-\((1-\lambda)/(2\lambda)\), checked by exact rational arithmetic on a grid of
-\(\lambda\) larger than the degree of this rational function of \(\lambda\)
-(including \(\lambda\in\{1/3,2/5,1/2\}\), where the limits are \(1\), \(3/4\),
-and \(1/2\)). The refinement at \(\lambda=\tfrac12\) is the same series
-computation.
+rational functions of \((a,\lambda)\). We carry out the contractions in the field
+\(\mathbb Q(a,\lambda)\) (script \texttt{v2/scripts/r170\_residues\_symbolic.py}: cumulant
+tensors from the pair laws, \(\Sigma_m^{-1}\) by Gauss--Jordan, Wick sums by the
+memoised Isserlis recursion, with the same weights as the earlier fixed-\(\lambda\)
+scripts). No sampling or extrapolation is involved: the output is the exact rational
+function
+\[
+\Delta d^{(6,4)}=\frac{(1-\lambda)\bigl(4\lambda^2+a\lambda(1-13\lambda)+a^2(13\lambda-1)\bigr)}
+{8a\lambda^2(\lambda-a)},
+\]
+which equals the displayed form because
+\(4\lambda^2+a\lambda(1-13\lambda)+a^2(13\lambda-1)=4\lambda^2-(13\lambda-1)a(\lambda-a)\).
+It has a simple pole at \(a=0\) with residue \((1-\lambda)/(2\lambda)\), and at
+\(\lambda=\tfrac12\) it equals \(-(22a^2-11a+4)/(8a(2a-1))=\frac1{2a}-\frac38+O(a)\).
+The remainder is bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
 \end{proof}
 
 \begin{lemma}[Degree-eight cross term at order \(a^{-1}\)]
@@ -4075,8 +4107,12 @@ As \(a\to0\) with \(\lambda-a\ge c\) and \(1-\lambda\ge c\),
 \[
 d_3^{(3,5)}+d_1^{(3,5)}-2d_2^{(3,5)}
 =
-\frac{5(1-\lambda)}{3\lambda\,a}+O(1).
+\frac{5(1-\lambda)}{3a(\lambda-a)}-\frac{P_{35}(\lambda)}{6\lambda^2(1-\lambda)^2}
+=\frac{5(1-\lambda)}{3\lambda\,a}+O(1),
 \]
+with \(P_{35}(\lambda)=12\lambda^4+32\lambda^3-49\lambda^2-14\lambda+21\). Here
+\(d_1^{(3,5)}\) is taken as \(0\) (as in the scripts); the true host-only term is
+independent of \(a\), so it changes only the \(O(1)\) part and not the residue.
 In particular this package alone contributes
 \(\dfrac{5(1-\lambda)}{3\lambda\,na}+O(n^{-1})\) to \(\Delta\operatorname{Re}h\).
 At \(\lambda=\tfrac12\) the expansion refines to \(\frac5{3a}-14+O(a)\), with
@@ -4089,14 +4125,12 @@ closed form
 \end{lemma}
 
 \begin{proof}
-The same contraction calculus as in Lemma~\ref{lem:phi6-varw-delta}, now for
-the bilinear Wick moment \(\EE[\kappa^{(3)}(u_P)\kappa^{(5)}(u_{P'})]\) on
-adjacent edges, produces a rational function of \((a,\lambda)\). The residue
-\(\lim_{a\to0}a\Delta d^{(3,5)}\) equals \(\frac5{3}\frac{1-\lambda}{\lambda}\),
-checked by exact rational arithmetic on a grid of \(\lambda\) (including
-\(\lambda\in\{1/3,2/5,1/2,3/5,2/3\}\), where the limits are \(10/3\), \(5/2\),
-\(5/3\), \(10/9\), and \(5/6\)). The refinement at \(\lambda=\tfrac12\) is the
-same series computation.
+The same exact symbolic computation over \(\mathbb Q(a,\lambda)\) as in
+Lemma~\ref{lem:phi6-varw-delta}, now for the bilinear Wick moment
+\(\EE[\kappa^{(3)}(u_P)\kappa^{(5)}(u_{P'})]\) on adjacent edges, returns the displayed
+function. Its residue is \(\frac53\frac{1-\lambda}{\lambda}\) for every
+\(\lambda\in(0,1)\) (not only on a grid), and at \(\lambda=\tfrac12\) it is the
+displayed closed form.
 \end{proof}
 
 \begin{lemma}[Packages at the \(a^{-2}\) weight]
@@ -4128,9 +4162,23 @@ bound is \(O(n^{-2}a^{-3})\), which is \(o(n^{-1}a^{-1})\) once
 \(na^2\to\infty\). Expanding
 \(\operatorname{Re}h\) in cumulants of \(\Im\tilde\Phi\) and \(\Re\tilde\Phi\)
 as in Theorem~\ref{thm:mllt-sparse}, the only terms with \(\ell=2r+4\) and
-\(r\le s\) built from \(\Phi_3=iX\), \(\Phi_4=W\), and \(\Phi_5\) are the five
-displayed packages (higher \(\Phi_{\ell}\) force \(r-\ell/2\le-3\) or reduce to
-these after the mean-zero constraints on \(X\)).
+\(r\le s\) are the five displayed packages. Indeed a joint cumulant of
+\(\tilde\Phi_{\ell_1},\dots,\tilde\Phi_{\ell_r}\) has all \(\ell_i\ge3\), so
+\(3r\le\ell_1+\dots+\ell_r=2r+4\) forces \(r\le4\), and the multisets \(\{\ell_i\}\)
+are exactly \(\{6\}\), \(\{3,5\}\), \(\{4,4\}\), \(\{3,3,4\}\), \(\{3,3,3,3\}\).
+These give \(\EE\Phi_6\), \(\operatorname{Cov}(X,\Im\Phi_5)\), \(\operatorname{Var}W\),
+\(\kappa_3(X,X,W)\) and \(\kappa_4(X)\) (with \(\Phi_3=iX\), \(\Phi_4=W\)); the odd
+\(\Phi_\ell\) are purely imaginary and the even ones real, so no further real
+contributions arise. Corrections of relative size \(O(1/n)\) to the covariances
+\(\gamma_{\mathrm{eq}},\gamma_{\mathrm{share}}\) and to the combinatorial counts
+change a weight-\((-2)\) package by \(O(n^{-2}a^{-2})=o(n^{-1}a^{-1})\), and the
+weight-\((-1)\) terms (\(\EE W\), \(\operatorname{Var}X\)) have second difference of
+their \(O(1/n)\) corrections equal to \(O(1/n)\) as well, because the second
+differences of the contractions \(K_4,T_3,T_1\) are free of poles in \(a\)
+(they equal \(-2(\lambda-1)/\lambda\), \(0\), \(-2(\lambda-1)/\lambda\), exactly;
+\texttt{v2/scripts/r170\_const\_poles.py}), which also gives
+\(\tfrac14K_4-\tfrac1{12}T_3-\tfrac14T_1\) of second difference \(0\) for all
+\((a,\lambda)\).
 \end{proof}
 
 \begin{lemma}[Triple package at order \(a^{-1}\)]
@@ -4142,8 +4190,11 @@ As \(a\to0\) with \(\lambda-a\ge c\) and \(1-\lambda\ge c\),
 \[
 d_3^{(3,3,4)}+d_1^{(3,3,4)}-2d_2^{(3,3,4)}
 =
--\frac{131(1-\lambda)}{108\lambda\,a}+O(1).
+-\frac{131(1-\lambda)}{108\,a(\lambda-a)}-\frac{P_{334}(\lambda)}{432\lambda^2(1-\lambda)^2}
+=-\frac{131(1-\lambda)}{108\lambda\,a}+O(1),
 \]
+with \(P_{334}(\lambda)=510\lambda^4-3244\lambda^3+2942\lambda^2+598\lambda-927\)
+(\(d_1^{(3,3,4)}\) taken as \(0\) as in the scripts).
 At \(\lambda=\tfrac12\) the closed form is
 \[
 \Delta d^{(3,3,4)}
@@ -4153,16 +4204,11 @@ At \(\lambda=\tfrac12\) the closed form is
 \end{lemma}
 
 \begin{proof}
-The same contraction calculus as in Lemma~\ref{lem:c35-delta}, now for the
-connected three-edge Wick moment of two cubics and one quartic, produces a
-rational function of \((a,\lambda)\). The residue
-\(\lim_{a\to0}a\Delta d^{(3,3,4)}\) equals
-\(-\frac{131}{108}\frac{1-\lambda}{\lambda}\), checked by exact rational
-arithmetic at \(\lambda=\tfrac12\) (displayed closed form), by exact
-second-difference samples at \(\lambda=\tfrac25\) and
-\(a\in\{\tfrac18,\tfrac1{10},\tfrac1{12}\}\), and by high-precision
-linear extrapolation on
-\(\lambda\in\{1/3,2/5,1/2,3/5,2/3\}\) at \(a\in\{\tfrac1{20},\tfrac1{40}\}\).
+The same exact symbolic computation over \(\mathbb Q(a,\lambda)\), now for the
+connected three-edge Wick moments (star and path) of two cubics and one quartic,
+returns the displayed function. Its residue is
+\(-\frac{131}{108}\frac{1-\lambda}{\lambda}\) for every \(\lambda\in(0,1)\), and at
+\(\lambda=\tfrac12\) it is the displayed closed form.
 \end{proof}
 
 \begin{lemma}[Quartic package at order \(a^{-1}\)]
@@ -4174,8 +4220,11 @@ covariances of Lemma~\ref{lem:edge-cumulants}. As \(a\to0\) with
 \[
 d_3^{(4)}+d_1^{(4)}-2d_2^{(4)}
 =
-\frac{3(1-\lambda)}{8\lambda\,a}+O(1).
+\frac{3(1-\lambda)}{8\,a(\lambda-a)}+\frac{P_{4}(\lambda)}{1152\lambda^2(1-\lambda)^2}
+=\frac{3(1-\lambda)}{8\lambda\,a}+O(1),
 \]
+with \(P_{4}(\lambda)=662\lambda^4-2824\lambda^3+2172\lambda^2+608\lambda-727\)
+(\(d_1^{(4)}\) taken as \(0\) as in the scripts).
 At \(\lambda=\tfrac12\) one has
 \[
 a\Delta d^{(4)}
@@ -4185,17 +4234,13 @@ a\Delta d^{(4)}
 \end{lemma}
 
 \begin{proof}
-Each of the three \(n^5\)-scale trees contributes a fixed Wick contraction of
-four cubic tensors against \(\Sigma_m^{-1}\). At \(\lambda=\tfrac12\), cleared-denominator integer arithmetic yields
-\[
-a\Delta d^{(4)}\in\Bigl\{\tfrac{257}{1536},\tfrac{389}{1920},\tfrac{2629}{11520}\Bigr\}
-\]
-at \(a\in\{\tfrac18,\tfrac1{10},\tfrac1{12}\}\), which uniquely determines the
-displayed rational function with residue \(\frac38\). The general-\(\lambda\)
-residue equals \(\frac38\frac{1-\lambda}{\lambda}\), checked by the same
-contractions on \(\lambda\in\{2/5,1/2,3/5\}\) at
-\(a\in\{\tfrac1{10},\tfrac1{20}\}\) (linear extrapolation errors
-\(O(10^{-2})\), shrinking in \(a\)).
+Each of the three \(n^5\)-scale trees (star, path, fork) contributes a fixed Wick
+contraction of four cubic tensors against \(\Sigma_m^{-1}\), minus the three pair
+products. The same exact symbolic computation over \(\mathbb Q(a,\lambda)\) returns the
+displayed rational function; its residue is \(\frac38\frac{1-\lambda}{\lambda}\) for
+every \(\lambda\in(0,1)\), and at \(\lambda=\tfrac12\) it gives the closed form for
+\(a\Delta d^{(4)}\) displayed above (consistent with the earlier cleared-denominator
+values at \(a\in\{\tfrac18,\tfrac1{10},\tfrac1{12}\}\)).
 \end{proof}
 
 \begin{remark}[Mid-window residue]
@@ -4223,25 +4268,21 @@ and~\ref{lem:c35-delta}, the residues
 =
 \beta_{\mathrm{C35}}(\lambda)
 \]
-persist as \(\lambda\to0\) along any path with \(a=o(\lambda)\) and
-\(a/\lambda\to0\). In particular the exact C35 identity holds at
-\(\lambda\in\{1/10,1/5\}\) (residues \(15\) and \(20/3\)), and the
-\(\Phi_6+\tfrac12\operatorname{Var}W\) residue matches
-\(\beta_{\mathrm{p64}}\) at
-\(\lambda\in\{1/10,1/15,1/20\}\) under the two-point extrapolations
-\(a\in\{\lambda/8,\lambda/16\}\) (errors \(O(a/\lambda)\)).
+persist as \(\lambda\to0\) along any path with \(a/\lambda\to0\), in the sense that
+\(a\,\Delta d=\beta\,(1+O(a/\lambda))\) uniformly for \(0<a\le\lambda/2\),
+\(\lambda\le\tfrac12\). The same holds for the other two packages, with
+\(\beta_{\kappa_4}=3(1-\lambda)/(8\lambda)\) and
+\(\beta_{\kappa_3}=-131(1-\lambda)/(108\lambda)\).
 \end{lemma}
 
 \begin{proof}
-The C35 contractions produce a rational function of \((a,\lambda)\); clearing
-denominators and taking \(\lim_{a\to0}a\Delta d^{(3,5)}\) at
-\(\lambda=1/10\) and \(\lambda=1/5\) yields exactly
-\(\beta_{\mathrm{C35}}\) (exact arithmetic in
-\texttt{scripts/beta\_c35\_lam.py}). The
-\(\Phi_6+\tfrac12\operatorname{Var}W\) package is the same rational calculus as
-Lemma~\ref{lem:phi6-varw-delta}; evaluating at
-\(a\in\{\lambda/8,\lambda/16\}\) and extrapolating linearly in \(a\) recovers
-\(\beta_{\mathrm{p64}}\) to the displayed errors. These identities supply the
+By Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} each package is exactly
+\(\Delta d=\beta\lambda/(a(\lambda-a))+r(\lambda)\) with \(r\) a rational function of
+\(\lambda\) alone and \(r(\lambda)=O(\lambda^{-2})\) as \(\lambda\to0\) (the denominators
+are \(\lambda^2(1-\lambda)^2\), the numerators polynomial). Hence
+\(a\Delta d=\beta\,\lambda/(\lambda-a)+a\,r(\lambda)=\beta\bigl(1+O(a/\lambda)\bigr)\), since
+\(a\,r/\beta=O(a/\lambda)\). This is an identity of rational functions; there is no
+grid or extrapolation. These identities supply the
 leading \(\Delta\operatorname{Re}h\) package residues for a sparse-host
 multi-colour expansion at density \(\lambda\to0\); they do not by themselves
 extend Theorem~\ref{thm:mllt-sparse}, which still needs
