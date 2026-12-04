@@ -341,22 +341,18 @@ The canonical peel has
 equals \(\mu_D\) when \(S_n\) is transitive on \(\Omega_D\). Every peel law
 lives on \(\{F:Z_d(F)\ge1\}\), so its distance to \(\mu_D\) is at least
 \(\mu_D(Z_d=0)\) for any coupling. At fixed \((d,m)=(1,1)\) that bound tends to
-\(1\) (odd cycles), so \(d\to\infty\) cannot be dropped. The conjecture
-follows from three inputs: item (iii\('\)) at degree \(D\); relative variance
-\(o(1)\) of \(Z_d\) under \(\nu_D\), the host-restricted form of
-Theorem~\ref{thm:factor-moment}; and \(L^2(\nu_D)\)-flatness, up to a host
-constant, of \(A(F)=Z_d(F)^{-1}\sum_{G\in\Omega_d(F)}1/N_m(G^*_0\setminus G)\).
+\(1\) (odd cycles), so \(d\to\infty\) cannot be dropped. The conjecture is not known to follow from any set of
+per-host inputs. The earlier (r117) three-input list was replaced in round r140 by
+\((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) (Section~\ref{sec:status}),
+and round r146 gives numerical evidence that the per-host inputs fail, so any
+proof must average over hosts.
 Exact enumeration at \(n=6\) and Monte Carlo at \(n=8,10\) with bounded
 \(d,m\) show no decay in \(n\); most of the distance is the \(Z_d\)-tilt,
 which does not vanish at fixed degree. Those sizes do not test
 \(d\to\infty\) (\texttt{v2/notes/r117\_config\_split.md}).
-This three-input list is the r117 form. Round r140 replaces it by
-\((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) (Section~\ref{sec:status}); round r146 gives numerical
-evidence that the per-host inputs fail, so any proof must average over hosts.
-Read ``follows from'' as ``would follow from''. The regular-to-regular consequence
+The regular-to-regular consequence
 (\(G\sim\mu_d\), \(F\sim\mu_D\), \(G\subset F\)) also needs
-\(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\); this is
-not among the three inputs.
+\(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\).
 \end{remark}
 
 \begin{theorem}[Residual matching moment at exact degree, McKay scale]
@@ -437,24 +433,26 @@ Then \(L\le D/2\), hence \(D-L\ge D/2=\Theta(n)\) and
 \begin{theorem}[Factor rate]
 \label{thm:factor-rate}
 \label{conj:factor-rate}
-Let \(n\) be even, let \(\min(D,n-D)=\Theta(n)\), and let \(L\) satisfy \(Ln\) even,
-\(L\le D\), and \(\min(L,D-L)=\omega(n^{1/3})\). Suppose either
-\(n^{3/4}=o(L)=o(n)\), or \(L=\Theta(n)\), or \(\min(L,D-L)=o(n^{1/3})\) on a
-linear host, or the host is near-complete as in
-Theorem~\ref{thm:factor-rate-dense-host}.
-Then the number \(Z\) of \(L\)-factors of a uniform \(D\)-regular graph satisfies
-\(\Var Z/(\EE Z)^2=o(L^3/n^3)\).
+Let \(n\) be even, let \(Z\) be the number of \(L\)-factors of a uniform
+\(D\)-regular graph, and assume one of the following four alternatives
+(each carries its own hypotheses; there is no common standing assumption).
+\begin{enumerate}
+\item[(a)] \(n^{3/4}=o(L)=o(n)\), \(D-L\ge c(n-1)\) and \(n-1-D\ge c(n-1)\) for a fixed \(c\in(0,1/4]\);
+\item[(b)] \(L\ge c(n-1)\), \(D-L\ge c(n-1)\) and \(n-1-D\ge c(n-1)\) for a fixed \(c\in(0,1/4]\);
+\item[(c)] the hypotheses of Theorem~\ref{thm:factor-complementary}
+(\(\min(D,n-D)=\Theta(n)\), \(D-L=o(n^{1/3})\));
+\item[(d)] the hypotheses of Theorem~\ref{thm:factor-dense-host} (near-complete host).
+\end{enumerate}
+Then \(\Var Z/(\EE Z)^2=o(L^3/n^3)\).
+In (b), (c), (d) one has \(L=\Theta(n)\), so the statement is the weaker
+\(\Var Z/(\EE Z)^2=o(1)\); only (a) is a nontrivial rate.
 \end{theorem}
 
 \begin{proof}
-The complementary range on linear hosts is
-Theorem~\ref{thm:factor-rate-complementary}; near-complete hosts are
-Theorem~\ref{thm:factor-rate-dense-host}.
-At linear length, Theorem~\ref{thm:factor-moment-conditional} and
-Corollary~\ref{cor:factor-rate-linear} apply.
-For \(n^{3/4}=o(L)\) with two linear margins,
-Corollary~\ref{cor:factor-rate-sparse} applies (after complementation in the
-factor, as in Theorem~\ref{thm:factor-moment}).
+(c) is Theorem~\ref{thm:factor-rate-complementary} and (d) is
+Theorem~\ref{thm:factor-rate-dense-host}; (b) is
+Corollary~\ref{cor:factor-rate-linear}; (a) is
+Corollary~\ref{cor:factor-rate-sparse}.
 \end{proof}
 
 \begin{theorem}[Mid-window rate fails]
@@ -6786,9 +6784,16 @@ McKay error \(O(D^3/n)\) of the original proof becomes \(O(LD^2/n)\). The steps
 \(\sigma^2\le L^2/(D-1)\), the relative width is
 \(C_0(L+\sqrt{\log n})\sigma_K/(nq/2)=O((L+\sqrt{\log n})\sqrt{D/n}/L)\to0\). The class-sum and
 pairing-sum steps use only \(K=(nq/2)(1+o(1))\), and the McKay estimates for \(B,F_1^\circ,F_2^\circ\)
-only \(K\ge nq/4\), so they hold on \(W'\). For the dependence on \(K\), the exact slope satisfies
-\(\lvert n\,\partial_K\Phi_0\rvert\le4D/L^2\) (checked for \(3\le D\le300\); asymptotically it is
-\(D(1-2p)^2/(L^2(1-p)^2)\)), so
+only \(K\ge nq/4\), so they hold on \(W'\). For the dependence on \(K\), the exact slope (display above) satisfies
+\(\lvert n\,\partial_K\Phi_0\rvert\le4/L^2\le4D/L^2\); asymptotically it is
+\((1-2p)^2/(L^2(1-p)^2)\) with \(p=L/D\) (no factor \(D\)).
+Proof of the bound: write the slope as \(g(D)\,(D-2L)^2/((D-L)^2L^2)\) with
+\(g(D)=D^3/((D-1)^2(D-2))\); for \(L\le D/2\) one has \((D-2L)^2\le(D-L)^2\), and
+\(\frac{d}{dD}\log g=-(4D-6)/(D(D-1)(D-2))<0\) with \(g(4)=32/9<4\), so for \(D\ge4\)
+the slope is \(\le4/L^2\); for \(D=3\) only \(L=1\) occurs, where the slope is
+\(27/16\le4\). (Exact rational check over \(3\le D\le300\), \(1\le L\le D/2\): maximum of
+\(L^2\lvert n\,\partial_K\Phi_0\rvert\) is \(27/16\) at \((D,L)=(3,1)\).)
+so
 \(\sup_{W'}\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert
 =O\bigl((L+\sqrt{\log n})\sqrt{D/n}/L+(L^2+\log n)L^2/(Dn)\bigr)\to0\).
 
@@ -7541,8 +7546,8 @@ with \(m=n-1-D\) and \(pm=\Theta(D)\) is \(o(n^{-1})\) for large \(C\).
 \label{prop:host-switches}
 Let \(G_0\) be \(D\)-regular with \(2\le D=o(n^{1/2})\) and \(Dn\) even.
 The number of unordered pairs of vertex-disjoint edges of \(G_0\) is
-\(nD^2(n-2)/8\) for every such \(G_0\), the identity
-\(\binom{Dn/2}{2}-n\binom{D}{2}=nD^2(n-2)/8\) having difference \(0\).
+\(\binom{Dn/2}{2}-n\binom{D}{2}=nD\bigl(D(n-4)+2\bigr)/8=\Theta(n^2D^2)\) for every such \(G_0\)
+(all edge pairs minus the pairs sharing a vertex, \(n\binom D2\) of them).
 Each such pair has two pairings; a pairing is a \(2\)-switch when both
 completion edges lie in the complement.
 The number of labelled completions that already lie in \(G_0\) is
@@ -7664,11 +7669,12 @@ The same enumeration compares \(a\) to the target constant
 \(c_n=\PP(N\ge 1)/(\lvert\Omega_2\rvert p^{6})\) of
 Proposition~\ref{prop:target-cn}: one has \(\bar a=c_n\) exactly, while
 \[
-\frac{a(C_6)}{c_n}\in[1.011,1.019]
+\frac{a(C_6)}{c_n}\in[1.009,1.020]
 \qquad\text{and}\qquad
-\frac{a(C_3\cup C_3)}{c_n}\in[0.885,0.934]
+\frac{a(C_3\cup C_3)}{c_n}\in[0.885,0.942]
 \]
-for those five values of \(p\).
+for those five values of \(p\) (all intervals recomputed in exact rational arithmetic,
+\texttt{v2/scripts/r171\_small\_n\_inv.py}, rounded outward).
 Item~(iii) therefore fails on this finite instance by a definite relative gap
 between isomorphism types, even though the \(\mu_2\)-average of \(a\) is exactly
 the only possible constant.
@@ -7815,14 +7821,18 @@ c_n.
 Thus the uniform lower-tail bound
 \(\PP(N<1/c_n\mid\text{containment})=o(c_n)\) implies item (iii) at scale
 \(c_n\).
-Conversely, Markov's inequality gives
+Conversely, Markov's inequality applied to \(1/N\) at level \(c_n\) gives
 \[
 \PP\bigl(N<1/c_n\bigm|G_0\subset G^*_0\bigr)
+=\PP\bigl(1/N>c_n\bigm|G_0\subset G^*_0\bigr)
 \le
-c_n\,a(G_0),
+a(G_0)/c_n,
 \]
-so a uniform bound \(a\le(1+o(1))c_n\) forces that lower-tail probability to be
-\(O(c_n^2)\).
+so \(a\le(1+o(1))c_n\) gives only the vacuous bound \(1+o(1)\) on the lower-tail
+probability. Thus \(\PP(N<1/c_n\mid\text{containment})=o(c_n)\) is sufficient but is
+not shown to be necessary; no converse is claimed. (The displayed bound
+\(\PP\le c_n\,a\) that appeared in an earlier version was wrong: on the instance
+below \(c_n a\approx0.086<0.334\).)
 Item (iii) is therefore a statement about the lower tail of \(N\) at the bulk
 threshold \(1/c_n\), not about concentration of \(N\) about \(\EE[N]\).
 On the finite instance of Remark~\ref{rem:small-n-inv} with \(p=1/2\), one has
@@ -7834,7 +7844,7 @@ sufficient criterion fails on the same instance where \(a\) is not flat.
 \begin{proof}
 On \(\{N\ge M\}\) one has \(1/N\le 1/M\), and on \(\{N<M\}\) one has
 \(1/N\le 1\), which is the first display.
-The converse is Markov applied to the nonnegative random variable \(1/N\).
+The Markov display is \(\PP(1/N>c_n)\le \EE[1/N]/c_n\).
 The numerical values are exact enumeration as in Remark~\ref{rem:small-n-inv}.
 \end{proof}
 
@@ -8422,12 +8432,13 @@ Unconditionally,
 \[
 \frac{\EE[N_T]}{\EE[N]}
 =
-\frac{\lvert\Omega_T\rvert}{\lvert\Omega_D\rvert}\,p^{-3}
+\frac{\lvert\Omega_T\rvert}{\lvert\Omega_D\rvert}
 =
-\frac{\PP_{H\sim\mu_D}(T\subset H)}{p^3},
+\PP_{H\sim\mu_D}(T\subset H),
 \]
-so the unconditional first-moment proxy \(p^3\,\EE[N_T]/\EE[N]\) equals the
-\(\mu_D\)-triangle probability exactly.
+so the unconditional first-moment ratio equals the
+\(\mu_D\)-triangle probability exactly (every \(H\) is present with the same
+probability \(p^{Dn/2}\), whether or not it contains \(T\)); it sees \(\mu_D\), not \(\nu_D\).
 Given \(T\subset G^*_0\), grouping \(D\)-regular graphs by
 \(k=\lvert E(H)\cap E(T)\rvert\) yields
 \[
@@ -8476,8 +8487,9 @@ Neither first-moment proxy proves that \(\nu_D\) and \(\mu_D\) agree on triangle
 \end{proposition}
 
 \begin{proof}
-Unconditionally every \(H\in\Omega_T\) contributes \(p^{Dn/2-3}\) and every
-\(H\in\Omega_D\) contributes \(p^{Dn/2}\), which is the first display.
+Unconditionally every \(H\in\Omega_T\) and every
+\(H\in\Omega_D\) is present with probability \(p^{Dn/2}\), so the ratio
+is \(\lvert\Omega_T\rvert/\lvert\Omega_D\rvert\), the first display.
 Given \(T\subset G^*_0\), the three edges of \(T\) are present, so an \(H\) with
 intersection size \(k\) contributes \(p^{Dn/2-k}\); dividing numerator and
 denominator by \(p^{Dn/2-3}\) yields the conditional ratio.
@@ -8499,15 +8511,16 @@ summed over \(\Omega_T\).
 In the setting of Proposition~\ref{prop:host-switches},
 \(\EE[\log(1+X)\mid G_0\subset G^*_0]=O(\log D)\) on the event
 \(X=\Theta(D^4)\), which has probability \(1-o(1)\).
-Jensen's inequality for \(-\log\) therefore yields only
+the bound \(N\ge 1+X\) and monotonicity of \(1/x\) give only
 \[
 \EE\bigl[1/N\bigm|G_0\subset G^*_0\bigr]
 \le
-\exp\bigl(O(\log D)\bigr)
-=
-D^{O(1)}
+\EE\bigl[1/(1+X)\bigr]
+\le
+\frac{2}{D^4}+\PP\bigl(X<D^4/2\bigr)=o(1)
 \]
-from the switch lower bound \(N\ge 1+X\).
+(no Jensen step is needed; Jensen for the convex \(1/x\) would give a lower
+bound).
 The target of Proposition~\ref{prop:target-cn} is
 \(1/(\lvert\Omega_D\rvert p^{Dn/2})\).
 Already the factor \((1+\varepsilon)^{Dn/2}\) in that scale is
@@ -8529,8 +8542,11 @@ nor a polynomial-depth switch exploration, proves item (iii).
 On \(\{X\ge D^4/2\}\) one has \(\log(1+X)=O(\log D)\).
 That event has probability \(1-o(1)\) by Proposition~\ref{prop:host-switches}.
 The inequality \(N\ge 1+X\) and monotonicity of \(1/x\) give
-\(1/N\le 1/(1+X)\), and \(\EE[1/(1+X)]\le\exp(O(\log D))\) after discarding
-the \(o(1)\) probability event (where \(1/(1+X)\le 1\)).
+\(1/N\le 1/(1+X)\); split on \(\{X\ge D^4/2\}\), where \(1/(1+X)\le 2/D^4\), and its
+complement, where \(1/(1+X)\le 1\) and the probability is \(o(1)\).
+Hence the displayed bound is \(o(1)\): polynomially small in \(D\) plus the
+probability of the exceptional event, whereas the scale of
+Proposition~\ref{prop:target-cn} is exponentially small.
 The logarithmic cancellation for the leading \(Dn\) terms of an enumeration
 scale \((n/D)^{Dn/2}p^{Dn/2}\) is the checked identity.
 \end{proof}
@@ -9377,25 +9393,35 @@ moment; the host-restricted residual second moment remains.
 Let \(Z_L=\sum_F 1_{F\subseteq G}\) and \(P_L=\sum_F D(F)\,1_{F\subseteq G}\) count
 \(L\)-factors and ordered matching decompositions in a host \(G\), with
 \(D(F)\) the number of ordered \(1\)-factorizations of \(F\).
-If \(m\le D(F)\le M\) for every \(L\)-regular \(F\) with \(D(F)>0\), then
+Let \(\mathcal F\) be a set of \(L\)-regular graphs on the vertex set and write
+\(Z_{\mathcal F}=\sum_{F\in\mathcal F}1_{F\subseteq G}\),
+\(P_{\mathcal F}=\sum_{F\in\mathcal F}D(F)1_{F\subseteq G}\).
+If \(m\le D(F)\le M\) for every \(F\in\mathcal F\) (in particular \(m\ge1\) forces
+\(D(F)>0\) on \(\mathcal F\)), then
 \[
-\frac{\EE[P_L^2]}{(\EE P_L)^2}
+\frac{\EE[P_{\mathcal F}^2]}{(\EE P_{\mathcal F})^2}
 \le
 \Bigl(\frac{M}{m}\Bigr)^2
-\frac{\EE[Z_L^2]}{(\EE Z_L)^2}.
+\frac{\EE[Z_{\mathcal F}^2]}{(\EE Z_{\mathcal F})^2}.
 \]
-In particular, if \(M/m\to1\) and \(\Var Z_L/(\EE Z_L)^2\to0\), then
-\(\Var P_L/(\EE P_L)^2\to0\).
+Taking \(\mathcal F\) to be all \(L\)-regular graphs, the same holds for
+\(Z_L,P_L\) when \(m\le D(F)\le M\) for \emph{every} \(L\)-regular \(F\)
+(including the requirement \(D(F)\ge m\ge1\) for all \(F\)).
+In particular, if \(M/m\to1\) and \(\Var Z_{\mathcal F}/(\EE Z_{\mathcal F})^2\to0\), then
+\(\Var P_{\mathcal F}/(\EE P_{\mathcal F})^2\to0\).
 \end{lemma}
 
 \begin{proof}
 Write \(p_F=\PP(F\subseteq G)\) and \(p_{F,F'}=\PP(F\cup F'\subseteq G)\).
-Then \(\EE P_L=\sum_F D(F)p_F\) and
-\(\EE[P_L^2]=\sum_{F,F'}D(F)D(F')p_{F,F'}\), while
-\(\EE Z_L=\sum_F p_F\) and \(\EE[Z_L^2]=\sum_{F,F'}p_{F,F'}\).
-The bounds \(m\le D\le M\) give
-\(m\,\EE Z_L\le\EE P_L\le M\,\EE Z_L\) and
-\(\EE[P_L^2]\le M^2\,\EE[Z_L^2]\), which rearrange to the claim.
+Then \(\EE P_{\mathcal F}=\sum_{F\in\mathcal F}D(F)p_F\) and
+\(\EE[P_{\mathcal F}^2]=\sum_{F,F'\in\mathcal F}D(F)D(F')p_{F,F'}\), while
+\(\EE Z_{\mathcal F}=\sum_{F\in\mathcal F}p_F\) and
+\(\EE[Z_{\mathcal F}^2]=\sum_{F,F'\in\mathcal F}p_{F,F'}\).
+The bounds \(m\le D\le M\) on \(\mathcal F\) give
+\(\EE P_{\mathcal F}\ge m\,\EE Z_{\mathcal F}\) and
+\(\EE[P_{\mathcal F}^2]\le M^2\,\EE[Z_{\mathcal F}^2]\), which rearrange to the claim.
+For \(F\) with \(D(F)=0\) the lower bound fails, which is why the lemma is
+stated on a class \(\mathcal F\) on which \(D\ge m\ge1\).
 \end{proof}
 
 \begin{remark}[Dense \(1\)-factorization counts do not give \(M/m\to1\)]
@@ -9423,15 +9449,17 @@ Proposition~\ref{prop:im-containment}, or a sharper enumeration of \(D(F)\).
 Let \(n\) be even and let \(D,L\) satisfy the hypotheses of
 Theorem~\ref{thm:factor-moment}, so \(\Var Z_L/(\EE Z_L)^2\to0\). Write
 \(D(F)\) for the number of ordered \(1\)-factorizations of an \(L\)-factor \(F\),
-and suppose there exist \(m_n\le M_n\) with \(M_n/m_n\to1\) such that
+and suppose there exist \(m_n\le M_n\) with \(M_n/m_n\to1\) such that, with
+\(\mathcal F_n=\{F:m_n\le D(F)\le M_n\}\), \(Z_{\rm exc}=Z_L-Z_{\mathcal F_n}\) and
+\(P_{\rm exc}=P_L-P_{\mathcal F_n}\),
 \[
-\mu_L\bigl(\{F:D(F)\notin[m_n,M_n]\}\bigr)=o(1)
+\EE Z_{\rm exc}=o(\EE Z_L)
+\qquad\text{and}\qquad
+\EE[P_{\rm exc}^2]=o\bigl((\EE P_L)^2\bigr).
 \]
-and the contribution of that exceptional set to \(\EE[Z_L^2]\) and
-\(\EE[P_L^2]\) is \(o((\EE Z_L)^2)\) (respectively \(o((\EE P_L)^2)\)).
 Then \(\Var P_L/(\EE P_L)^2\to0\).
-In particular, once \(1\)-factorization counts are multiplicatively flat on the
-\(\mu_L\)-bulk, Theorem~\ref{thm:factor-moment} upgrades to an ordered-peel
+In particular, once \(1\)-factorization counts are multiplicatively flat off an
+exceptional set as above, Theorem~\ref{thm:factor-moment} upgrades to an ordered-peel
 second moment throughout \(n^{1/2}=o(L)=o(n)\) with two linear margins---past
 the \(n^{1/3}\) barrier of Theorem~\ref{thm:peel-second-moment-third}.
 Remark~\ref{rem:fjs-not-flat} records that the available dense
@@ -9439,17 +9467,19 @@ enumeration is not flat enough for this transfer.
 \end{proposition}
 
 \begin{proof}
-On the bulk event write \(m_n\le D(F)\le M_n\). Restricting the sums in
-Lemma~\ref{lem:peel-from-factor} to that event loses \(o(1)\) in both the
-\(Z_L\) and \(P_L\) second-moment ratios by the exceptional-set hypothesis.
-The lemma then gives
+Put \(\mathcal F=\mathcal F_n\) in Lemma~\ref{lem:peel-from-factor}.
+Since \(Z_{\mathcal F}\le Z_L\) and \(\EE Z_{\mathcal F}=(1-o(1))\EE Z_L\),
 \[
-\frac{\EE[P_L^2]}{(\EE P_L)^2}
+\frac{\EE[P_{\mathcal F}^2]}{(\EE P_{\mathcal F})^2}
 \le
 \Bigl(\frac{M_n}{m_n}\Bigr)^2
-\frac{\EE[Z_L^2]}{(\EE Z_L)^2}+o(1)
-\to1.
+\frac{\EE[Z_L^2]}{(1-o(1))^2(\EE Z_L)^2}\to1 .
 \]
+By Cauchy--Schwarz \(\EE P_{\rm exc}\le\sqrt{\EE[P_{\rm exc}^2]}=o(\EE P_L)\), so
+\(\EE P_{\mathcal F}=(1-o(1))\EE P_L\). By Minkowski,
+\(\sqrt{\EE[P_L^2]}\le\sqrt{\EE[P_{\mathcal F}^2]}+\sqrt{\EE[P_{\rm exc}^2]}
+\le(1+o(1))\EE P_{\mathcal F}+o(\EE P_L)=(1+o(1))\EE P_L\).
+Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \end{proof}
 
 \begin{remark}[Rounds r52--r60 on the gap-2 Chernoff and the Gamma-cumulant step]
@@ -9575,7 +9605,7 @@ Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform
 |\varepsilon|\le\frac{0.53k^4+10.5k^3+365k^2+1.41\cdot10^4\,kD}{n^2}.
 \]
 \end{outline}
-\noindent\emph{Status.} There is no complete proof in this paper: what follows is a prose outline and a list of what was checked and what was not.
+\noindent\emph{Status.} There is no referee-checked proof in this paper: what follows is a prose outline and a list of what was checked and what was not. After r86 the coefficients are \emph{derived modulo the hand proofs} listed below (r77, r82, r84, r85), which no outside referee has read; there is no gap known to the authors at the level of arithmetic, but the statement is not a complete proof.
 The constants are hand-derived, were re-derived over rounds r69--r86 with several corrections, and rest on hand proofs (r77, r82, r84, r85) that
 no outside referee has read; the ``referee-checked in r68'' of earlier versions was an internal check. The asymptotic first-order
 statement for fixed \(D\) (Proposition~\ref{prop:cycle-first-order}) is a separate, weaker result. Treat the displayed bound as a claim, not a theorem.
@@ -9591,11 +9621,11 @@ The case \(D=3,4\) needs no separate proposition, since the chain can be oriente
 
 \emph{Status; what is not rigorous.}
 \begin{itemize}
-\item \emph{Proof status after r74--r86.} Round r86 (\texttt{scripts/r86\_assembly.py}, exact fractions, asserts pass; \texttt{v2/notes/r86\_assembly.md}) chains every input through the \S4(e),(g) bookkeeping and the \S5 product: Lemma~A$'$, the law $Q$ and the conditioned moment bounds (r76, r80, r82), the two-switch identity for all $n$ (r84), the first-run marginals (r77, r85), $T,Z_s$ (r74, r79) and the \S4(c),(d) constants (r77, r81). The bookkeeping identity $k-S_u/D-X=B/D$ and the brackets $b_j$ are verified exactly for every chain step, $k\le40$. The audit found and fixed three points. (i) The cross term of $(1+l_1)/(1+l_2)$ was bounded with $|l_2|\le2.01/n$, which omits the error $e_3$ in $l_2$; with $|l_2|\le72/n$ it adds about $12k+140D$ to $\theta$. (ii) The tail of $a_vR_2$ carried a stray factor $18$, since $(K)_2/(d_v(d_v-1)(d_v-K))\le1$ for $K<d_v$; removing it lowers $c_D$ from $12162.5$ to $2780.8$, so $\theta=(5.763k^2+302.3k+2780.8D)/n^2$. (iii) The bound $|\Theta|\le1.01k\theta_{\max}$ in \S5 is false at the corner $k=3$, $D=n/30$ with the old $c_D$; it is replaced by $|\Theta|\le y/(1-y)$, $y=k\theta_{\max}\le0.0715$. The result is $n^2|\varepsilon|\le0.351k^4+7.51k^3+327.9k^2+3005kD$, so the coefficients of the theorem hold coefficientwise (a grid of $324$ corners with the exact products agrees). The $\theta$-constants rest on hand proofs in r77, r82, r84, r85 (the $n=8$ brute forces check identities only), the probability estimates were not re-derived line by line in r86, and there is no external referee: the theorem is proved modulo those hand proofs, unrefereed.
-\item The tail constants \(T=129.6\) and \(Z_s=66.3552\) are \emph{proved analytically} for all \(n\) in the regime (round r74, exact-rational check in \texttt{v2/scripts/r74\_tail\_constants.py}; first sketched in r69). Round r79 re-derives both values by a second, independent route, so they no longer rest on r74 (\texttt{v2/scripts/r79\_T\_Zs.py}, exact fractions; \texttt{v2/notes/r79\_T\_Zs.md}). The \(j=2\) terms give the suprema as below; the terms \(3\le j\le7\) are enumerated exactly at \(x=1/30\) (maximum \(39.83\)); and for \(j\ge8\), \(D\le3j\) and \(j^j/j!\le e^j<3^j\) give \(F(j)<2700j(0.432)^j\le g(8)<26.3\). The only inputs are \(x\le1/30\), \(d_v\in[\max(2,D-2),D]\) (r68 \S2, \S6) and \(e<3\). \(T\) enters the probability bounds through the moment bound \(P(K\ge m)\le2\lambda^m/m!\), which r79 does not cover. The \(kD\) coefficient is stated as \(1.41\cdot10^4\): with exact \(Z_s\) one gets \(1.1c_D=13999.76\), but with \(Z_s\) rounded to \(66.4\) it is \(14000.18\), so \(1.4\cdot10^4\) has a margin of only \(0.24\) and is not used. The argument: with \(x=D/n\le1/30\), the terms with \(m=2\) (resp.\ \(d_v=2\)) equal \(1.0368\,D^3\) with \(D\le5\) (resp.\ \(D\le4\)); every term with \(m\ge3\) is increasing in \(x\) and at most \(h(m)=900(2m+1)(0.048(2m+1))^m/m!\), and \(h\) is decreasing with \(h(3)<40\). The sups are attained, so these values are exact. See \texttt{v2/notes/r74\_tail\_constants.md}.
+\item \emph{Proof status after r74--r86.} Round r86 (\texttt{scripts/r86\_assembly.py}, exact fractions, asserts pass; \texttt{v2/notes/r86\_assembly.md}) chains every input through the \S4(e),(g) bookkeeping and the \S5 product: Lemma~A$'$, the law $Q$ and the conditioned moment bounds (r76, r80, r82), the two-switch identity for all $n$ (r84), the first-run marginals (r77, r85), $T,Z_s$ (r74, r79) and the \S4(c),(d) constants (r77, r81). The bookkeeping identity $k-S_u/D-X=B/D$ and the brackets $b_j$ are verified exactly for every chain step, $k\le40$. The audit found and fixed three points. (i) The cross term of $(1+l_1)/(1+l_2)$ was bounded with $|l_2|\le2.01/n$, which omits the error $e_3$ in $l_2$; with $|l_2|\le72/n$ it adds about $12k+140D$ to $\theta$. (ii) The tail of $a_vR_2$ carried a stray factor $18$, since $(K)_2/(d_v(d_v-1)(d_v-K))\le1$ for $K<d_v$; removing it lowers $c_D$ from $12162.5$ to $2780.8$, so $\theta=(5.763k^2+302.3k+2780.8D)/n^2$. (iii) The bound $|\Theta|\le1.01k\theta_{\max}$ in \S5 is false at the corner $k=3$, $D=n/30$ with the old $c_D$; it is replaced by $|\Theta|\le y/(1-y)$, $y=k\theta_{\max}\le0.0715$. The result is $n^2|\varepsilon|\le0.351k^4+7.51k^3+327.9k^2+3005kD$, where $3005\approx\Phi c_D=1.0806\cdot2780.8=3004.9$ (recomputed in r171 by running \texttt{scripts/r86\_assembly.py}; the product factor is $\Phi=1.0806$, not $1.1$; $1.1\cdot2780.8=3058.9$ would be the pre-r86 factor), so the coefficients of the theorem hold coefficientwise (a grid of $324$ corners with the exact products agrees). The $\theta$-constants rest on hand proofs in r77, r82, r84, r85 (the $n=8$ brute forces check identities only), the probability estimates were not re-derived line by line in r86, and there is no external referee: the theorem is proved modulo those hand proofs, unrefereed.
+\item The tail constants \(T=129.6\) and \(Z_s=66.3552\) are \emph{proved analytically} for all \(n\) in the regime (round r74, exact-rational check in \texttt{v2/scripts/r74\_tail\_constants.py}; first sketched in r69). Round r79 re-derives both values by a second, independent route, so they no longer rest on r74 (\texttt{v2/scripts/r79\_T\_Zs.py}, exact fractions; \texttt{v2/notes/r79\_T\_Zs.md}). The \(j=2\) terms give the suprema as below; the terms \(3\le j\le7\) are enumerated exactly at \(x=1/30\) (maximum \(39.83\)); and for \(j\ge8\), \(D\le3j\) and \(j^j/j!\le e^j<3^j\) give \(F(j)<2700j(0.432)^j\le g(8)<26.3\). The only inputs are \(x\le1/30\), \(d_v\in[\max(2,D-2),D]\) (r68 \S2, \S6) and \(e<3\). \(T\) enters the probability bounds through the moment bound \(P(K\ge m)\le2\lambda^m/m!\), which r79 does not cover. (Superseded by the r86 item below: the \(kD\) coefficient there is \(\Phi c_D=1.0806\cdot2780.8=3004.9\), not \(1.1c_D\); the old figures \(1.1c_D=13999.76\) (exact \(Z_s\)) and \(14000.18\) (\(Z_s\) rounded to \(66.4\)) belong to the pre-r86 constant \(c_D\approx12\,000\) and are history. The stated \(1.41\cdot10^4\) is kept as a loose bound.) The argument: with \(x=D/n\le1/30\), the terms with \(m=2\) (resp.\ \(d_v=2\)) equal \(1.0368\,D^3\) with \(D\le5\) (resp.\ \(D\le4\)); every term with \(m\ge3\) is increasing in \(x\) and at most \(h(m)=900(2m+1)(0.048(2m+1))^m/m!\), and \(h\) is decreasing with \(h(3)<40\). The sups are attained, so these values are exact. See \texttt{v2/notes/r74\_tail\_constants.md}.
 \item Round r75 re-derived most remaining constants in exact rationals (\texttt{v2/scripts/r75\_constants\_exact.py}) and found no error beyond the omitted cross term; the r68 \S4(e),(g) constants were then handled in r76 (next item).
-\item Round r76 (\texttt{v2/scripts/r76\_sec4eg\_exact.py}, exact fractions, asserts pass) re-derived the r68 \S4(e),(g) constants. The derived upper bounds are no larger than the stated ones, but three stated values do not hold as summed: \(153k\) (the rounded pieces give \(135+13.8+4.42=153.22\)), \(1260D\) (the stated pieces plus the wasteful \(100/n\) step give \(1305.1D\)), and \(1270D\) (since \(1260/0.99>1270\)). True bounds hold with corrected pieces: \(147.87k\); \(1195.5D\), using the sharper \(|\delta-a_v/d_v|\le8/n\); and \(1207.6D\le1270D\) for \(\theta\). The derived constants are \(c_D=12120.5\), \(1.1c_D=13332.5\); the theorem's \(kD\) coefficient \(1.41\cdot10^4\) is therefore safe. Still taken as given, not re-derived: \(|Q(ws\mid uw\text{ out})-Q(ws)|\le2.1b^2\); \(\mathbb E[1_{ws}K]\le2.1b(\lambda+b)\); \(|R_\sigma|\le k(3.7k+150)/n^2\); the expansion of \(q\); the \S4(c) constants \(3.74\) and \(4.7\); and the unwritten step constants \(100/n\), \(150\). So \S4(e),(g) are checked for arithmetic consistency, not fully derived from the text. Notes: \texttt{v2/notes/r76\_sec4eg.md}.
-\item Round r77 (\texttt{v2/scripts/r77\_inputs.py}, exact fractions, asserts pass) derived the inputs r76 took as given. Proved, each with a sharper constant than the text: \(|Q(ws\mid uw\text{ out})-Q(ws)|\le1.042b^2\) and \(\mathbb E[1_{ws}K\mid A]\le1.042\,b(\lambda+b)\) (the text's \(2.1\) holds); the \S4(c) bounds, via the exact identity \(\mathbb E_QK-D(d_v-1)/n=(d_v-1)kD/(n(n-k))-(\eta+\sigma'_v)/(n-k)\), give \(2.65kD^2/n^2\) (text \(3.74\)) and \(2.30D^3/n^2\) (text \(4.7\)); \(|q-(d_u-1)/n|\le1.2012kD/n^2\) (text \(2.21\)); and for the first run \(|\delta-a_v/d_v|\le48.67/n\) (text \(100/n\)), \(z/t\le18.14/n\), \(|\varepsilon_{us}|\le(3.653k+72.2)/n\) (text \(3.7k+150\)), hence \(|R_\sigma|\le k(3.7k+150)/n^2\). One r76 step was not proved: the bound \(|\delta-a_v/d_v|\le8/n\) used for the \((\delta-a_v/d_v)q\) term holds only for the main part. With the proved \(48.67/n\) the \(D\)-coefficient of \(e_3\) is \(1236.2\) (not \(1195.5\)), \(\theta_D=1248.7\le1270\), \(c_D=12162.5\) and \(1.1c_D=13378.7\le1.41\cdot10^4\). The theorem's coefficient is unchanged. The text's factor \(1.04\) in \(P(\cdot\mid A)\le1.04P(\cdot)\) is \(1/(1-b)=1.0417\); no constant is affected. Not re-proved: Lemma A' (checked only for \(n\le9\)), the moment bound \(P(K\ge m)\le2\lambda^m/m!\), the \S4(d) constants. Notes: \texttt{v2/notes/r77\_inputs.md}.
+\item Round r76 (\texttt{v2/scripts/r76\_sec4eg\_exact.py}, exact fractions, asserts pass) re-derived the r68 \S4(e),(g) constants. The derived upper bounds are no larger than the stated ones, but three stated values do not hold as summed: \(153k\) (the rounded pieces give \(135+13.8+4.42=153.22\)), \(1260D\) (the stated pieces plus the wasteful \(100/n\) step give \(1305.1D\)), and \(1270D\) (since \(1260/0.99>1270\)). True bounds hold with corrected pieces: \(147.87k\); \(1195.5D\), using the sharper \(|\delta-a_v/d_v|\le8/n\); and \(1207.6D\le1270D\) for \(\theta\). The derived constants were then \(c_D=12120.5\), \(1.1c_D=13332.5\) (history; superseded by \(c_D=2780.8\) in r86 below). Still taken as given, not re-derived: \(|Q(ws\mid uw\text{ out})-Q(ws)|\le2.1b^2\); \(\mathbb E[1_{ws}K]\le2.1b(\lambda+b)\); \(|R_\sigma|\le k(3.7k+150)/n^2\); the expansion of \(q\); the \S4(c) constants \(3.74\) and \(4.7\); and the unwritten step constants \(100/n\), \(150\). So \S4(e),(g) are checked for arithmetic consistency, not fully derived from the text. Notes: \texttt{v2/notes/r76\_sec4eg.md}.
+\item Round r77 (\texttt{v2/scripts/r77\_inputs.py}, exact fractions, asserts pass) derived the inputs r76 took as given. Proved, each with a sharper constant than the text: \(|Q(ws\mid uw\text{ out})-Q(ws)|\le1.042b^2\) and \(\mathbb E[1_{ws}K\mid A]\le1.042\,b(\lambda+b)\) (the text's \(2.1\) holds); the \S4(c) bounds, via the exact identity \(\mathbb E_QK-D(d_v-1)/n=(d_v-1)kD/(n(n-k))-(\eta+\sigma'_v)/(n-k)\), give \(2.65kD^2/n^2\) (text \(3.74\)) and \(2.30D^3/n^2\) (text \(4.7\)); \(|q-(d_u-1)/n|\le1.2012kD/n^2\) (text \(2.21\)); and for the first run \(|\delta-a_v/d_v|\le48.67/n\) (text \(100/n\)), \(z/t\le18.14/n\), \(|\varepsilon_{us}|\le(3.653k+72.2)/n\) (text \(3.7k+150\)), hence \(|R_\sigma|\le k(3.7k+150)/n^2\). One r76 step was not proved: the bound \(|\delta-a_v/d_v|\le8/n\) used for the \((\delta-a_v/d_v)q\) term holds only for the main part. With the proved \(48.67/n\) the \(D\)-coefficient of \(e_3\) is \(1236.2\) (not \(1195.5\)), \(\theta_D=1248.7\le1270\), \(c_D=12162.5\) and \(1.1c_D=13378.7\le1.41\cdot10^4\) (history; superseded by \(c_D=2780.8\) in r86 below). The theorem's coefficient is unchanged. The text's factor \(1.04\) in \(P(\cdot\mid A)\le1.04P(\cdot)\) is \(1/(1-b)=1.0417\); no constant is affected. Not re-proved: Lemma A' (checked only for \(n\le9\)), the moment bound \(P(K\ge m)\le2\lambda^m/m!\), the \S4(d) constants. Notes: \texttt{v2/notes/r77\_inputs.md}.
 \item Round r80 (\texttt{scripts/r80\_moment\_bound.py}, exact, asserts pass; \texttt{v2/notes/r80\_moment\_bound.md}). Proved: the counting step of Lemma~A' for all $n$ (switching $G\mapsto G-xy-ab+xa+yb$ with forward count $\ge M-2D^2-6D-2h$ and backward count $\le d_xd_y$; the $n\le9$ brute force was only a check), and the moment bound $\mathbb E(K)_m\le\lambda^m(1+m/(1.2D))\le 2\lambda^m$, hence $\mathbb P(K\ge m)\le 2\lambda^m/m!$, for every $m\ge0$ and every $n$ in the regime, for the unconditioned base law ($m>D$ is trivial since $K\le d_v\le D$). Not covered: the conditioned versions $\mathbb P(K\ge m\mid A)$ (rely on r76/r77's $1/(1-b)$ factor and law $Q$), and the carried-over base hypotheses $M\ge nD-2k$, $d_s\ge D-2$, $|F_s|\le2$. The \S4(d) constants and $T,Z_s$ are not touched.
 \item Round r82 (\texttt{v2/scripts/r82\_conditioned.py}, exact, asserts pass; \texttt{v2/notes/r82\_conditioned.md}) closes the conditioned bounds and the base hypotheses.
 \emph{Base hypotheses, derived.} Conditioning on a path \(H\subset G\) is exactly the uniform law on degrees \(D-\deg_H\) avoiding \(F=H\) (bijection \(G\mapsto G-H\)). So every chain base and every chain law \(Q_j\) has deficit \(\le2k\), \(d_s\ge D-2\) and \(|F_s|\le2\). This is brute-force checked at \(n=8\).
