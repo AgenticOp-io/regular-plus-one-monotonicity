@@ -24,7 +24,7 @@ r90 value) for n up to 64 (L=1,2), 32 (L=3), 24 (L=4,5), 18 (L=6). r98/r103: f_C
 | 6 | 12/18 | .668/1.03 | .334/.343 | 2.00-2.06 |
 
 ## Reading
-- At fixed L, rho is linear in n (rho L/n flat to ~2%, drifting <3% from n=16 to 48): the n-scaling is n^1, not sqrt n.
+- At fixed L, rho is close to linear in n, not sqrt n (rho L/n: L=1 .344->.285 over n=8..64, still falling ~7% from n=16 to 64; L=2 .466->.441 from n=16 to 48 (5%); L=3 flat to 0.5%). [r133c: corrected from 'flat to ~2%'.] A slow residual decline at L=1,2 is not excluded.
 - In L: rho L/n goes .45 (L=2,3) -> .40 -> .37 -> .34 (L=4,5,6) while rho L^2/n *rises* 0.9 -> 2.0. n/L^2 would make rho L^2/n flat and rho L/n fall like 1/L
   (.45 -> .15 by L=6); the data fall ~L^{-0.3} at most, and L=5,6 at n<=24 have L^2/n~1-1.5, i.e. outside the regime, where finite-size depression is expected.
 - Nearest zero is complex (arg 2.6-3.1), not on the negative axis, for L>=2.
