@@ -1,6 +1,6 @@
-"""r167: the cycle-variance condition (CV) of r163 via switchings.
+"""r167b: the cycle-variance condition (CV) of r163 via switchings.
 
-Run: python -I v2/scripts/r167_CV.py [quick]
+Run: python -I v2/scripts/r167b_CV_switch.py [quick]
 
 Part A (exact): switch formula.  G d-regular, switch ab,cd -> ad,cb, x=e_a-e_c, y=e_d-e_b,
   A_l = non-backtracking walk matrices of G, eta_xy = sum_l u^l x'A_l y + 2u, eta_xx = sum_l u^l x'A_l x - 2, same for y,
