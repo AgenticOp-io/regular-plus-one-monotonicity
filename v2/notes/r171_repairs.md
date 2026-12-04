@@ -14,8 +14,12 @@ main.tex rebuilds with pdflatex: 121 pages, 0 errors, 0 undefined references.
 9. **rem:small-n-inv**. Exact Fraction enumeration (v2/scripts/r171_small_n_inv.py, all 512 free-edge configs x 70 graphs, p in {1/4,1/3,1/2,2/3,3/4}): a(C3uC3)/abar = a(C3uC3)/c_n in [0.8853, 0.9415] (so 0.942 was right, 0.934 was wrong: 0.9336 is p=1/4 only, p=3/4 gives 0.9415); a(C6)/c_n in [1.0098, 1.0191] (paper had [1.011,1.019], now [1.009,1.020]); a(C6)/a(C3uC3) in [1.0725, 1.1512] (within the stated [1.07,1.16]); abar = c_n exactly at all five p.
 10. **rem:config-split-canonical**: stale r117 three-input list removed; text now says no per-host input list is known to suffice (r140 (H1),(H2),(N1) fail per r146; any proof must average over hosts).
 
+11. **thm:growing-degree-gao (c), numerical steps replaced by proofs (r171b).**
+    - C(c): expanded lambda via prop:overlap-not-weight and mu(g,X) via g_ig_j = gamma^2+gamma(eps_i+eps_j)+eps_i eps_j; the linear part is exactly -Q/n (X has degrees 2L-a_v, sum eps=0). Gives |log Pi_X - F| <= (1/2+1/(4c)+1/(1024c^2))L^2 + o(1) <= (3+1/c+1/c^2)L^2.
+    - G(x) >= G''(0)x^2/4: proved for |x| <= kappa p, kappa=c/4, every p <= 1/2-c, by writing G'' = T1(s)+T2(s) with T1(0)=u/(p(1-p)), T2(0)=u/(1-p)^2, u=1-2p, and bounding each numerator >= 7/8 and each denominator factor <= 9/8 of its s=0 value, so G'' >= G''(0)/2. The old window |x|<=p/4 is genuinely wrong near p=1/2 (first numerator changes sign), which is why it was only "checked on p<=0.48". Outside-window exponent becomes c^3 nL^2/(64D) (was c nL^2/(64D)); still >> log n. Numerical sanity: min G''/G''(0) = 0.889, min G/(G''(0)x^2/4) = 1.92 on a p-grid.
+
 ## Still open (not touched, not claimed)
-- thm:growing-degree-gao still rests on Hypothesis gao6 and two numerical steps: C(c)=3+1/c+1/c^2 ("exact arithmetic on random configurations") and G(x)>=G''(0)x^2/4 ("checked on p<=0.48", while any fixed c>0 allows larger p). Not proved here.
+- thm:growing-degree-gao still rests on Hypothesis gao6 and on the computer-algebra identity of prop:seq-gao Step 5. Its numerical steps (slope, C(c), G-window) are now all proved.
 - In (a) of thm:factor-rate the nontrivial rate still depends on lem:sparse-second-diff (thin, partly computational) and IM25 quotation (r165 items).
 - prop:peel-transfer-threshold hypotheses are not verified anywhere (rem:fjs-not-flat says the available D(F) enumeration is not flat); the repair only makes the implication correct.
 - Outline kcycle: remains an Outline; hand proofs r77/r82/r84/r85 unrefereed, Lemma A' counting only checked n<=9.

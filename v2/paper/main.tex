@@ -6836,21 +6836,54 @@ corresponding exponents are \(\ge-CL^2\). For \(R\), write \(\gamma=D-2L+\bar a\
 \qquad \mathsf F'(\bar a)=-\frac{2L-\bar a}2 .
 \]
 By Proposition~\ref{prop:overlap-not-weight}, \(\lambda(g)=\frac{\gamma-1}2+\frac{Q}{2n\gamma}\) with
-\(0\le Q\le nL^2/4\); and \(\lvert X\rvert=(2L-\bar a)n/2\) with \(g_v\in[D-2L,D-L]\) gives
-\(\lvert\mu(g,X)-(2L-\bar a)\gamma/2\rvert\le(2+\frac1{4c})L^2\). Hence
-\(\lvert\log\Pi_X-\mathsf F(\bar a)\rvert\le C(c)L^2+o(1)\) with \(C(c)=3+c^{-1}+c^{-2}\) (checked
-in exact arithmetic on random configurations, section~2), and
+\(Q=\sum_v\varepsilon_v^2\), \(\varepsilon_v=a_v-\bar a\), and \(0\le Q\le nL^2/4\) because
+\(g_v=D-2L+a_v\in[D-2L,D-L]\) ranges over an interval of length \(L\). Note
+\(\gamma\ge D-2L\ge2cD\), so \(L/\gamma\le1/(4c)\) and \(\gamma\ge1\).
+\emph{The \(\lambda\) terms.} Put \(\delta_\lambda=Q/(2n\gamma)\in[0,L^2/(8\gamma)]\). Then
+\(\lambda^2-((\gamma-1)/2)^2=\delta_\lambda(\gamma-1)+\delta_\lambda^2\in[0,\,L^2/8+L^4/(64\gamma^2)]\),
+and \(L^4/(64\gamma^2)\le L^2/(1024c^2)\).
+\emph{The \(\mu\) term.} Here \(2M=n\gamma\), \(X\) has degrees \(2L-a_v\) and
+\(\lvert X\rvert=(2L-\bar a)n/2\). Expanding \(g_ig_j=\gamma^2+\gamma(\varepsilon_i+\varepsilon_j)+\varepsilon_i\varepsilon_j\),
+\[
+\mu(g,X)-\frac{(2L-\bar a)\gamma}2
+=\frac1n\sum_v(2L-a_v)\varepsilon_v+\frac1{n\gamma}\sum_{ij\in X}\varepsilon_i\varepsilon_j
+=-\frac Qn+\frac1{n\gamma}\sum_{ij\in X}\varepsilon_i\varepsilon_j,
+\]
+using \(\sum_v\varepsilon_v=0\). With \(\lvert\varepsilon_v\rvert\le L\) and \(\lvert X\rvert\le Ln\), the
+modulus is at most \(L^2/4+L^3/\gamma\le L^2/4+L^2/(4c)\)
+(as \(L\le D/2\) and \(\gamma\ge2cD\)).
+Adding these to \(\lvert\rho_X\rvert=o(1)\) from~(a),
+\[
+\lvert\log\Pi_X-\mathsf F(\bar a)\rvert\le\Bigl(\frac12+\frac1{4c}+\frac1{1024c^2}\Bigr)L^2+o(1)\le C(c)L^2+o(1),
+\qquad C(c)=3+c^{-1}+c^{-2}.
+\]
+Also \(\lvert\mathsf F'\rvert\le L\) on \([0,L]\), so
 \(\lvert\mathsf F(\bar a)-\mathsf F(q)\rvert\le L\lvert\bar a-q\rvert\le L^2\). So for every
 configuration \(\Phi\le\Phi_0(nq/2)+C'L^2+o(1)\). On the pairing side, with \(\alpha=2K/n\) and
 \(x=(\alpha-\alpha_0)/L\), the weight of the overlap is at most \(Ce^{-n(I-\psi)(\alpha)}\) and
-\(n(I-\psi)\ge\frac{nL}2G(x)\). For \(\lvert x\rvert\le p/4\) one has
-\(G(x)\ge G''(0)x^2/4\) (checked on \(p\le0.48\), section~4) and \(G''(0)\ge2c/p\), so
+\(n(I-\psi)\ge\frac{nL}2G(x)\). Put \(u=1-2p\ge2c\) and \(\kappa=c/4\le u/8\).
+\emph{Claim: \(G(x)\ge G''(0)x^2/4\) for \(\lvert x\rvert\le\kappa p\).}
+From the formula for \(G'\) in Lemma~\ref{lem:factor-rate},
+\[
+G''(s)=\Bigl[\frac1{p+s}-\frac r{p-rs}\Bigr]+\Bigl[\frac1{1-p-s}-\frac r{1-p+rs}\Bigr]
+=\frac{p\bigl(u-s/(1-p)\bigr)/(1-p)}{(p+s)(p-rs)}+\frac{u+2rs}{(1-p-s)(1-p+rs)},
+\]
+using \(r(1-p)=p\), \(1+r=1/(1-p)\) and \((1-r)(1-p)=u\). At \(s=0\) the two brackets are
+\(T_1=u/(p(1-p))\) and \(T_2=u/(1-p)^2\), and \(G''(0)=T_1+T_2=u/(p(1-p)^2)\). Let
+\(\lvert s\rvert\le\kappa p\). Since \(p\le1-p\) and \(p^2/(1-p)\le\tfrac12\):
+\(\lvert s\rvert/(1-p)\le\kappa\le u/8\) and \(2r\lvert s\rvert\le\kappa\le u/8\), so both
+numerators are at least \(\tfrac78\) of their values at \(s=0\); and each of \(p+s\), \(p-rs\),
+\(1-p-s\), \(1-p+rs\) is at most \(1+\kappa\le\tfrac98\) times its value at \(s=0\) (and positive).
+Hence \(G''(s)\ge\frac78(\frac89)^2(T_1+T_2)\ge\frac12G''(0)\), and
+\(G(x)=\int_0^x(x-s)G''(s)\,ds\ge G''(0)x^2/4\) as \(G(0)=G'(0)=0\). This proves the claim for every
+\(p\le\tfrac12-c\) (the earlier window \(\lvert x\rvert\le p/4\) is not used: there the first numerator
+can change sign when \(u<1/2\)). Moreover \(G''(0)\ge2c/p\), so for \(\lvert x\rvert\le\kappa p\),
 \(n(I-\psi)\ge ncDx^2/4\ge\frac c{16}(\xi/\sigma_K)^2\) with \(\xi=K-nq/2\), using
-\(\sigma^2\ge L^2/(4D)\). For \(\lvert x\rvert\ge p/4\), monotonicity of \(G\) gives
-\(n(I-\psi)\ge cnL^2/(64D)\). Choose \(C_0\) with \(cC_0^2/16\ge C'+3\). The \(O(nL)\) overlaps
+\(\sigma^2\ge L^2/(4D)\). For \(\lvert x\rvert\ge\kappa p\), \(G\) decreases then increases, so
+\(G(x)\ge\min G(\pm\kappa p)\ge G''(0)\kappa^2p^2/4\) and \(n(I-\psi)\ge c^3nL^2/(64D)\). Choose \(C_0\) with \(cC_0^2/16\ge C'+3\). The \(O(nL)\) overlaps
 outside \(W'\) then contribute
 \[
-O\Bigl(nL\,e^{C'L^2}\bigl(e^{-(C'+3)(L^2+\log n)}+e^{-cnL^2/(64D)}\bigr)\Bigr)e^{\Phi_0(nq/2)}
+O\Bigl(nL\,e^{C'L^2}\bigl(e^{-(C'+3)(L^2+\log n)}+e^{-c^3nL^2/(64D)}\bigr)\Bigr)e^{\Phi_0(nq/2)}
 =o\bigl(e^{\Phi_0(nq/2)}\bigr),
 \]
 since \(n/D\to\infty\) and \(nL^2/D\gg\log n\). The same bound without the factor \(e^{C'L^2}\)
