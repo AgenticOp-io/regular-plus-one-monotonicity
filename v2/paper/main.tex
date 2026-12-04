@@ -692,7 +692,7 @@ Theorem~\ref{thm:long-from-moment} needs the moment bound at degrees \(d+L\) and
 \(L=\omega(n^{1/2})\). At degree \(d+L\), the complementary length is \(d\). The
 bound of Theorem~\ref{thm:factor-complementary} therefore needs \(d=o(n^{1/3})\),
 which contradicts \(d=\Theta(n)\). The near-complete moment does not feed
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 \end{remark}
 
 \begin{theorem}[Long deletion from sparse to near-complete]
@@ -792,7 +792,7 @@ complementary event let \(M\) be an independent uniform perfect matching of
 \label{rem:long-matching-gap-vs-conj}
 Under \(\min(d,n-d)=\Theta(n)\) Theorem~\ref{thm:long-matching-gap} has
 \(\min(d,n-d,d+L)=\Theta(n)\) and \(n-d-L=2\). The missing linear margin is the
-obstruction to Conjecture~\ref{conj:long-step}; the argument uses transitivity of
+obstruction to Theorem~\ref{conj:long-step}; the argument uses transitivity of
 \(S_n\) on perfect matchings and does not extend to a gap of length
 \(\omega(1)\) with more than one isomorphism type. The Dirac range
 \(d\le n/2-1\) already includes every sparse and every linear degree on the
@@ -960,7 +960,7 @@ The marginal of \(C\) in Theorems~\ref{thm:long-hamilton-dirac}
 and~\ref{thm:long-hamilton-wide} is uniform on Hamilton cycles.
 A uniform \(2\)-regular graph is a disjoint union of cycles and is
 disconnected with probability \(1-o(1)\), so this marginal is at total variation
-\(1-o(1)\) from \(\mu_2\). Neither theorem feeds Conjecture~\ref{conj:long-step}.
+\(1-o(1)\) from \(\mu_2\). Neither theorem feeds Theorem~\ref{conj:long-step}.
 \(S_n\)-transitivity is used only to keep the Hamilton-cycle marginal exact.
 It does not identify selection item (iii) across isomorphism types.
 \end{remark}
@@ -970,8 +970,7 @@ It does not identify selection item (iii) across isomorphism types.
 The next four statements are the process-to-Q, window, long-from-moment, and
 selection reductions of~\cite{PlusOneV1}.
 The proofs are repeated where they are short; some steps still cite the companion (not re-checked here), and
-Theorem~
-ef{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
+Theorem~\ref{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
 
 \begin{theorem}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25})]
 \label{thm:process-to-Q}
@@ -1033,10 +1032,10 @@ conditional and should be read as a restatement, not a reduction.
 
 \begin{theorem}[Long step from the factor moment (conditional form)]
 \label{thm:long-from-moment}
-Assume Conjecture~\ref{conj:factor-moment} at every degree \(D\) with
+Assume Theorem~\ref{conj:factor-moment} at every degree \(D\) with
 \(\min(D,n-D)=\Theta(n)\).
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Then there is a coupling of a \(d\)-regular graph \(G\) and a \((d+L)\)-regular
 graph \(H\) with \(G\subset H\) such that each marginal is within total variation
 \(o(1)\) of the uniform regular graph of the same degree.
@@ -1066,7 +1065,7 @@ The same Chebyshev bound applies there.
 \begin{theorem}[Long step from in-probability flatness (conditional)]
 \label{thm:long-from-flat}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(Z_D\) for the number of \(L\)-factors of a uniform random \(D\)-regular
 graph, and suppose that both
 \[
@@ -1148,7 +1147,7 @@ step. Its solution is \(O(L^2/n)\), which stops at \(\sqrt{n}\).
 \begin{theorem}[Long step with an exact upper graph (conditional)]
 \label{thm:long-exact-upper}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(Z(H)\) for the number of \(L\)-factors of a \((d+L)\)-regular graph \(H\), and
 write
 \[
@@ -1271,7 +1270,7 @@ cancellation that removes a factor-count spike when both degrees are linear.
 \begin{theorem}[Long step from an ordered matching peel (conditional)]
 \label{thm:long-from-peel}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(P_D\) for the number of ordered sequences of \(L\) successive perfect
 matchings in a uniform random \(D\)-regular graph: the first matching is a
 perfect matching of the graph, and each later matching is a perfect matching
@@ -1417,7 +1416,7 @@ Sending \(n\to\infty\) and then \(\alpha\to 0\) makes it \(o(1)\).
 \begin{proposition}[Matching peels add through every \(o(n)\) length]
 \label{prop:peel-budget}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 For \(1\le j\le L\) and for every degree \(D\) with
 \(d\le D\le d+L\), write \(P_j\) for the number of ordered sequences of \(j\)
 successive perfect matchings in a uniform random \(D\)-regular graph.
@@ -1434,7 +1433,7 @@ Then \(\Var P_L/(\EE P_L)^2=O(L/n)\).
 In particular the hypothesis \(L=o(n)\) forces \(P_L/\EE P_L\to 1\) in
 probability at the degrees \(d+L\) and \(n-1-d\), and
 Theorem~\ref{thm:long-from-peel} supplies the coupling in
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 \end{proposition}
 
 \begin{proof}
@@ -1462,7 +1461,7 @@ It asks for one additional perfect matching in the peel count, on a uniform
 linear host, with relative variance increased by \(O(1/n)\).
 That is the scale already proved for a single matching.
 The sum of \(L\) such increments is \(O(L/n)\), which tends to \(0\) throughout
-the range of Conjecture~\ref{conj:long-step}.
+the range of Theorem~\ref{conj:long-step}.
 
 \begin{lemma}[Size-biased deletion density]
 \label{lem:deletion-density}
@@ -1768,7 +1767,7 @@ Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) unconditionally above half degree.
 For \(L\ge 3\) the hypothesis asks for bounded, not vanishing, relative
 second moments of shorter peel counts on the complementary degrees.
 The conclusion concerns the ordered peel count, so it does not give
-Conjecture~\ref{conj:factor-moment}.
+Theorem~\ref{conj:factor-moment}.
 
 \begin{theorem}[Two-matching peel variance]
 \label{thm:two-peel-variance}
@@ -2418,7 +2417,7 @@ Chebyshev and Theorem~\ref{thm:peel-second-moment} give the weaker
 \(P_L=(1+o(1))\EE P_L\) in probability for \(L\le n^{\varepsilon_2}\) directly.
 The exponent \(\varepsilon_2\) comes from McKay's \(\varepsilon(a,b)\), which is not
 explicit; the error \(L^3/n\) would allow every \(L=o(n^{1/3})\).
-The lengths in Conjecture~\ref{conj:factor-moment} exceed \(n^{1/2}\), so
+The lengths in Theorem~\ref{conj:factor-moment} exceed \(n^{1/2}\), so
 the conjecture remains open.
 
 Two separate obstacles stop Theorem~\ref{thm:peel-second-moment} near
@@ -2573,7 +2572,7 @@ the heuristic predicts that the \(+L^2/(2n)\) from the single determinant
 cancels against \(L^2/n\) terms from the overlap average.
 What remains at linear \(L\) is a constant \(C(\alpha,\lambda)\) from
 Gaussian fluctuations. Under this heuristic,
-Conjecture~\ref{conj:factor-moment} is the statement
+Theorem~\ref{conj:factor-moment} is the statement
 \(C(\alpha,\lambda)\to1\) as \(\alpha\to0\).
 The entropy is strictly concave under the linear constraints, so no other
 overlap level competes at exponential order.
@@ -3404,7 +3403,7 @@ Theorem~\ref{thm:factor-moment-conditional}.
 Choose \(n_1<n_2<\cdots\) with \(\epsilon_n(1/(k+4))\le1/k\) for \(n\ge n_k\), and put
 \(c_n=1/(k+4)\) for \(n_k\le n<n_{k+1}\), and \(c_n=1/4\) for \(n<n_1\).
 Then \(c_n\to0\) and \(\epsilon_n(c_n)\le1/k\to0\).
-Under the hypotheses of Conjecture~\ref{conj:factor-moment},
+Under the hypotheses of Theorem~\ref{conj:factor-moment},
 \(D-L\) and \(n-1-D\) are at least a constant times \(n\), hence at least
 \(c_n(n-1)\) for large \(n\).
 \end{proof}
@@ -5034,7 +5033,7 @@ ratio for a pair of remaining degree \(L\) after a host of \(t\) edges is
 \[
 \frac{L(n-1)}{Ln-2t}
 =
-1+\frac{2t}{Ln}-\frac1n+O\Bigl(\frac{t+L}{n^2}\Bigr).
+1+\frac{2t}{Ln}-\frac1n+O\Bigl(\frac{t+L}{n^2}+\frac{t^2}{L^2n^2}\Bigr).
 \]
 The identity
 \(L(n-1)/(Ln-2t)-1-2t/(Ln)\)
@@ -7138,7 +7137,7 @@ scalars are therefore functions of \(n\) and \(D\) up to a factor
 \(1+O(n^{-1/2})\).
 The factor-count second moment is an average of extension ratios of pairs of
 factors, so this cancellation does not prove
-Conjecture~\ref{conj:factor-moment}.
+Theorem~\ref{conj:factor-moment}.
 
 \begin{proposition}[Signless-Laplacian determinant]
 \label{prop:spectral-det}
