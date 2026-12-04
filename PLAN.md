@@ -1,3 +1,11 @@
+# Plan: fix the rate claims and test BIM25 uniformity (r152-r154)
+
+Same rules: `python -I`, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired.
+
+## Step 1 (r152): revise main.tex so every use of the sandwich rates 1/9, 1/5, 1/3 is labelled conjecture/unverified, per r150 and r151; remove "C0 <= 3" as stated; rebuild with no errors. Output `v2/notes/r152_rate_edit.md`.
+## Step 2 (r153): check r151's lambda floor (log^-3 n <= lambda) against the BIM25 page images (not extracted text): is it a real limit or a proof artefact? Read BIM25 Cor 6.11, Lemmas 6.12-6.13. Output `v2/notes/r153_bim25_floor.md`.
+## Step 3 (r154): with no rate assumed, state the weakest host-closeness hypothesis under which host-averaged config-split would reach Q, and which known results give it for d <= n^sigma. Output `v2/notes/r154_weak_host.md`.
+
 # Plan: audit the premises and the direction (r143-r148) -- DONE (see STATUS.md r143-r148)
 
 Audit only: no new proof attempts. Each step writes one note and one line in `v2/notes/STATUS.md`. Say plainly what is wrong, unsupported or not worth pursuing.
