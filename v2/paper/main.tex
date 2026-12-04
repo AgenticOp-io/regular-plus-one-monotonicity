@@ -2340,11 +2340,6 @@ Then
 \le
 \exp\Bigl(\frac{L^2(x-1)n}{2(n-1)}+O_{x_0}\Bigl(\frac{L^3}{n}\Bigr)\Bigr).
 \]
-The matching lower bound is not proved here: the two-sided factor case of
-Lemma~\ref{lem:avoid-overlap} needs \(U_2\cap U_1=\emptyset\), and here
-\(U_2=F_1\) meets \(U_1\) in a random set.
-Jensen with \(\EE|F_1\cap F_2|=L^2n/(2(n-1))\) (by \(S_n\)-symmetry) gives only
-the exponent \(\log x\) in place of \(x-1\).
 \end{lemma}
 
 \begin{proof}
@@ -2376,6 +2371,50 @@ Multiplying the \(2L\) factors and dividing by \(\PP(\mathcal D)^2\) (the first
 claim bounds it from below), the terms
 \(\pm\binom L2\) cancel. What remains is at most
 \(L^2(x-1)n/(2(n-1))\) plus \(O(L^3/n)\).
+\emph{Lower bound.}
+Fix \(F_1\) (an \(L\)-regular union of \(L\) disjoint perfect matchings) and
+expose \(M_1',\ldots,M_L'\) in order, with \(K_i=|M_i'\cap F_1|\),
+\(Z_i=x^{K_i}1_{M_i'\cap U_1^{(i)}=\emptyset}\), \(U_1^{(i)}=M_1'\cup\cdots\cup M_{i-1}'\),
+and \(s_i=K_1+\cdots+K_{i-1}=|U_1^{(i)}\cap F_1|\) on the event where \(Z_1\cdots Z_{i-1}\ne0\).
+Since \(M_i'\) avoids \(U_1^{(i)}\), \(Z_i\) only sees \(U_2':=F_1\setminus U_1^{(i)}\), which is
+edge-disjoint from \(U_1^{(i)}\), has \(N'=Ln/2-s_i\) edges and maximum degree \(\le L\).
+This is the point missed in the earlier attempt: no disjointness of \(F_1\) from
+\(U_1\) is needed once \(U_2\) is replaced by \(U_2\setminus U_1\).
+
+\emph{One step.} If \(s_i\le Ln/4\), the greedy count of
+Lemma~\ref{lem:avoid-overlap} still gives
+\(m_k(U_2')\ge\frac{N'^k}{k!}\prod_{j<k}(1-2jL/N')\ge\frac{N'^k}{k!}e^{-\theta_k}\) with \(\theta_k\le 32k^2/n\)
+for \(k\le n/16\) (as \(2jL/N'\le 8j/n\)), and the proof of that lemma
+(avoidance factor, Poisson average, Jensen) yields
+\(a_i(s_i):=\EE[Z_i\mid\text{past}]\ge q_i\,e^{(x-1)(-s_i)/(n-1)}\), where
+\(q_i=\exp(-\tfrac{i-1}2+\tfrac{(x-1)Ln}{2(n-1)}-CL^2/n)\).
+For \(s_i>Ln/4\) use \(a_i\ge\PP(\text{avoid})\ge\exp(-\tfrac{i-1}2-CL^2/n)\ge q_ie^{-2cs_i}\),
+\(c:=(x-1)/(n-1)\). So \(a_i(s_i)\ge q_ie^{-2cs_i}\) always.
+
+\emph{Truncation.} Put \(Z_i'=Z_i1_{s_i+K_i\le Ln/4}\). Since
+\(\PP(K_i\ge m)\le(eN'/(m(n-1)))^m\le(4e/n)^m\) for \(m\ge Ln/8\) and \(K_i\le n/2\),
+\(\EE[Z_i'\mid\text{past}]\ge a_i(1-e^{-n/2})\) when \(s_i\le Ln/4\) (for \(n\) large, using
+\(a_i\ge e^{-n}\), as \(L\le n^{1/2}\)), and the \(Z_i'\) vanish once \(s\) exceeds \(Ln/4\).
+Hence \(a_i'\ge \tfrac12 q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
+\((1-e^{-n/2})^L\) overall.
+
+\emph{Tilt.} Let \(dQ=\prod Z_i'/\prod a_i'\,dP\), a probability measure.
+Then \(\EE\prod Z_i'=\EE_Q\prod a_i'\ge\prod q_i\cdot e^{-O(L^2/n)}\cdot\EE_Qe^{-2c\sum_is_i}
+\ge\prod q_i\,e^{-O(L^2/n)}\exp(-2c\,\EE_Q\sum_is_i)\) by Jensen.
+Under \(Q\), \(\EE_Q[K_i\mid\text{past}]=\EE[K_iZ_i'|\cdot]/a_i'\) with
+\(\EE[K_iZ_i]\le\sum_{e\in U_2'}\PP(e\in M_i')\,x\,\EE[x^{K'}1_{\text{avoid}}]\)
+on the remaining \(n-2\) vertices, bounded above by the first part of the lemma
+by \(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)Ln/(2(n-1))+CL^2/n}\), whereas, by the one-step lower bound,
+\(a_i'\ge\frac12e^{-|U_1^{(i)}|/n+(x-1)(Ln/2-s_i)/(n-1)-CL^2/n}\); dividing gives
+\(\EE_Q[K_i\mid\text{past}]\le C(x_0)L\) on \(\{s_i\le Ln/4\}\).
+So \(\EE_Q\sum_{i\le L}s_i\le CL^3\) and \(2c\,\EE_Q\sum s_i=O(L^3/n)\).
+Finally \(\prod_iq_i=\exp(-\tfrac12\binom L2+L^2(x-1)n/(2(n-1))-O(L^3/n))\).
+Averaging over \(F_1\) with weight \(\PP(\mathcal D_1)\) and dividing by
+\(\PP(\mathcal D)^2\), the terms \(\pm\tfrac12\binom L2\) cancel as in the upper bound.
+This proves the lower bound.
+(Exact enumeration at \(n=6,8\), \(L\le2\), script
+\texttt{v2/scripts/r177\_overlap\_exact.py}, shows the error is two-sided and below
+\(L^3/n\) in size; this proof was not independently reviewed.)
 \end{proof}
 
 \begin{theorem}[Second moment of the peel count at polynomial length]
@@ -2884,8 +2923,9 @@ Trace the proof of Theorem~\ref{thm:peel-second-moment-third}: after
 Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
 every quadratic contribution cancels up to \(O(L/n)\), leaving an
 upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
-that exponent is \(o(1)\); the converse would need the two-sided overlap lemma,
-which is not proved (Lemma~\ref{lem:decomp-overlap}).
+that exponent is \(o(1)\); the converse now has its overlap input (the two-sided
+Lemma~ef{lem:decomp-overlap}) but would also need a lower bound on the
+\(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
 \begin{proposition}[The cubic order cancels]
