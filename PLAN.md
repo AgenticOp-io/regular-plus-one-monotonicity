@@ -1,4 +1,4 @@
-# Plan: fix the rate claims and test BIM25 uniformity (r152-r154)
+# Plan: fix the rate claims and test BIM25 uniformity (r152-r154) -- DONE (r152-r157, see STATUS.md)
 
 Same rules: `python -I`, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired.
 
