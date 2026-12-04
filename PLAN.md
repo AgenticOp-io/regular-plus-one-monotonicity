@@ -1,4 +1,17 @@
-# Plan: close (L_d) and finish the BIM25 uniformity reading (r162-r164)
+# Plan: attack every remaining open item (r172-r179)
+
+Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired (KP on slot graph r134, Rouche r103, S-gas/(Lam) r102/r106, config-split as a route to Q r154). (Z_R)/gap 4 feed no theorem (r143) and are not scheduled.
+
+## Step 1 (r172): (CV) long-cycle window log n/log d <~ k <~ 2 log n/loglog n: prove (LV) local variance of NB cycle counts at an edge plus a non-bipartite Poincare (PI) or 4th-moment (QL) bound for the switch chain (r167, r167b). Output `v2/notes/r172_CV_window.md`.
+## Step 2 (r173): r168 G1 -- Laplace analysis of the Gaussian integrals E psi^n, E Psi^n: second-moment ratio of the pairing model for eps > 2/sqrt d. Output `v2/notes/r173_laplace.md`.
+## Step 3 (r174): r168 G2+G3 -- pairing -> simple graphs for growing d and the McKay lambda/mu_Y factors. Output `v2/notes/r174_simple.md`.
+## Step 4 (r175): r163 M1+M3 -- beyond-one-loop expansion of R(G) and level F2 (no escape under nu). Output `v2/notes/r175_level.md`.
+## Step 5 (r176): (U_k) upper half of Q (r154): uniform k-factor of G(n,(1+eps)k/n) TV-close to mu_k, any nontrivial range of k. Output `v2/notes/r176_Uk.md`.
+## Step 6 (r177): peel recurrence of prop:peel-budget and the two-sided overlap lemma (r169: needs U_2 edge-disjoint from U_1). Fix main.tex. Output `v2/notes/r177_peel.md`.
+## Step 7 (r178): remove conditions: r170's two mid-window inputs; r171's computer-algebra identity (verify by exact script) and Hypothesis gao6 for thm:growing-degree-gao. Output `v2/notes/r178_conditions.md`.
+## Step 8 (r179): citations from page images: IM25 Thm 2.5 quotation, the Hamilton-cycle results behind thm:long-hamilton-wide ("Theorem 2.4"), GIM 2011.09449 Thm 2.6/2.14 explicit xi (r156). Fix main.tex. Output `v2/notes/r179_citations.md`.
+
+# Plan: close (L_d) and finish the BIM25 uniformity reading (r162-r164) -- DONE (r162-r171, see STATUS.md)
 
 Same rules: `python -I`, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired. Start from `v2/notes/r161_Ld_cycle_expansion.md`.
 
