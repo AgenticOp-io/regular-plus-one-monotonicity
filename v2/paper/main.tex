@@ -36,8 +36,9 @@ AgenticOps\\
 The companion paper~\cite{PlusOneV1} proves that uniform random regular graphs
 satisfy exact \(+1\) nesting at every growing degree, assuming Gao's conditional
 edge probabilities on the two sparse sides.
-The same estimates give matching-count chains below \(\sqrt{n}\), linear-band
-chains of length \(o(n^{2/5})\), and, as claimed in~\cite{PlusOneV1}, vanishing
+The same estimates give matching-count chains below \(\sqrt{n}\), growing-degree \(m\)-factor
+second moments for \(D^3=o(n)\) (and for \(d=o(n^{2/5})\) under a strong
+reading of Gao's theorem, Hypothesis~\ref{hyp:gao6}), and, as claimed in~\cite{PlusOneV1}, vanishing
 Kim--Vu sandwich rates through the exponent \(1/3\); these rates are an unverified conjecture, resting on a
 re-reading of the proof of~\cite{BIM25} with changed parameters, which no one
 outside this project has checked (Section~\ref{sec:status}).
@@ -71,7 +72,7 @@ holds for matchings
 (Theorem~\ref{thm:residual-moment}); lengths \(1<m=o(\sqrt\delta)\) are not
 reached by a uniform-overlap estimate
 (Proposition~\ref{prop:overlap-mass}) and stay in
-Conjecture~\ref{conj:residual-factor-sharp}. The BIM-length residual,
+Conjecture~\ref{conj:residual-factor-sharp}. The BIM-length residual (probably false as stated),
 config-split, and Chernoff-scale Q remain open. The four-linear-margin
 deletion of every length \(L=o(n)\) is Theorem~\ref{thm:long-step}.
 For linear \(L\) the resulting long-step nesting is a corollary of~\cite{BIM25};
@@ -174,11 +175,11 @@ The mid-window rate fails for every linear density
 (Theorem~\ref{thm:factor-rate-mid-fail}). Residual moment on the McKay scale
 is settled for matchings (Theorem~\ref{thm:residual-moment}).
 Conjectures~\ref{conj:Q},~\ref{conj:config-split},
-~\ref{conj:residual-moment-bim}, and~\ref{conj:residual-factor-sharp}
+~\ref{conj:residual-moment-bim} (probably false as stated), and~\ref{conj:residual-factor-sharp}
 stay open.
 
 The attacks that stop at a signed \(O(L^3/n)\) or a disjoint-support
-comparison are proved in~\cite{PlusOneV1}.
+comparison are recorded in~\cite{PlusOneV1} (not re-checked here).
 They are not retried.
 
 \section{Status, prior art, and what is not claimed}
@@ -208,7 +209,7 @@ and free-splitting increments for \(d+m=o(n^{1/3})\) (Theorem~\ref{thm:free-cher
 Chernoff increment \(m\approx\sqrt{d\log n}\) at larger \(d\).
 \end{itemize}
 
-\paragraph{Proved here (modulo cited published theorems).}
+\paragraph{Proved here (modulo cited published theorems, and, for the recorded items of Section~\ref{sec:companion-results}, the unchecked companion).}
 The factor second moment and the four-linear-margin deletion (Theorem~\ref{thm:long-step}, Corollaries~\ref{cor:long-step-linear}
 and~\ref{cor:long-step-all}), the near-complete and below-\(\sqrt n\) cases, the Dirac/Hamilton/matching couplings, and the
 negative results (items that block second-moment methods). The bounds on \(\kappa_3,\kappa_4\) of the overlap of two uniform
@@ -224,7 +225,13 @@ Hypothesis~\ref{hyp:gao6}, which is a strong reading of a published theorem, not
 Conjecture~\ref{conj:Q} (Chernoff-scale sandwich with vanishing gap) is open. It follows from
 the process conjecture of~\cite[Conjecture~1.3]{BIM25} (Theorem~\ref{thm:process-to-Q}) or from a coupling with a binomial upper graph;
 \emph{Conjecture~\ref{conj:config-split} does not imply Conjecture~\ref{conj:Q}}: it outputs a \emph{regular} upper graph, Q needs a
-binomial one, and no link between them is known. Conjecture~\ref{conj:config-split} is believed true on average over hosts, but its
+binomial one. The link, at a Chernoff-density binomial host, is the one-stage statement \((\mathrm{U}_D)\) of round r154: for
+\(X\sim G(n,p_+)\), \(p_+=(1+\varepsilon)D/n\), a uniform \(D\)-factor of \(X\) (on \(\{N_D(X)\ge1\}\)) has law within total variation \(o(1)\) of
+\(\mu_D\), with \(\PP(N_D(X)\ge1)\to1\). Together with the lower-half statement \((\mathrm{L}_d)\) (draw \(G\) uniformly from the \(d\)-regular graphs
+containing \(Y\sim G(n,p_-)\); its law is within \(o(1)\) of \(\mu_d\)) it gives Conjecture~\ref{conj:Q} at degree \(d\) by gluing maximal couplings.
+Host-averaged Conjecture~\ref{conj:config-split} at such a host is \((\mathrm{U}_D)\) plus \(\dTV(\mathcal L,\nu_D)\to0\), so it is never the weaker
+route. No published result gives \((\mathrm{U}_D)\) or \((\mathrm{L}_d)\) for any growing range of \(d\); \((\mathrm{L}_d)\) has a plausible but unproved
+route for \(d=o(n^{2/5}(\log n)^{-1/5})\) (\texttt{v2/notes/r154\_weak\_host.md}). Conjecture~\ref{conj:config-split} is believed true on average over hosts, but its
 per-host inputs fail (round r146), and its real content is the exact-degree host second moment, a complement-avoidance flatness, and a
 host-conditional concentration (names \((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) in round r140); none has a proof route.
 Conjecture~\ref{conj:residual-moment-bim} is probably false as stated (the Bernoulli residual is refuted, and evidence for the peel law is
@@ -234,13 +241,14 @@ a few Monte Carlo runs at \(n\le16\)).
 The vanishing-rate sandwich with exponent \(1/3\) of~\cite{PlusOneV1} is this project's own re-reading of the proof of~\cite{BIM25}; the source
 states no rate, and its key estimate (its Theorem~2.4) carries an error term we had to re-derive. Everything below that starts from the
 rate-\(1/3\) sandwich (config-split, the residual conjectures, Theorem~\ref{thm:selection-reduces}) depends on it. It has not been
-refereed and this paper does not re-derive it. The same holds for the rates \(1/9\) and \(1/5\): all three are unverified conjectures. A referee check found that the step bound ``\(C_0\le3\)'' of~\cite{PlusOneV1} is unproved, and that uniformity of~\cite{BIM25} in \(\varepsilon\) is not established as stated (\(\lambda\) floor, square-root loss in its Lemma~7.1).
+refereed and this paper does not re-derive it. The same holds for the rates \(1/9\) and \(1/5\): all three are unverified conjectures. BIM25 states its sandwich for fixed \(\varepsilon\) with constants depending on \(\varepsilon\) and \(\mu\); every vanishing-\(\varepsilon\) statement, at any exponent, is an extrapolation (r150, r151). Everything using \(G^*_0\) with \(\varepsilon_0\to0\) depends on it: Conjecture~\ref{conj:config-split}, Theorem~\ref{thm:selection-reduces}, Theorem~\ref{thm:window}, and the peel sections. The quantifier order in~\cite{BIM25} is \(1/n\ll1/C\ll1/C_0\ll\varepsilon,\mu\ll1\), so its constants are not absolute; its Lemmas~6.3, 6.12, 6.13, 6.15 assume \(\lambda\ge\log^{-3}n\) (\(\log^{-4}n\) for 6.7, 6.9), which forces \(\mu\ge(\log n)^{-1/2}\) as stated; its Claim~7.2 loses a square root; and r150 found the condition \(\delta\le n^{\sigma}\) omitted in the one-vertex Chernoff lemma. A referee check found that the step bound ``\(C_0\le3\)'' of~\cite{PlusOneV1} is unproved, and that uniformity of~\cite{BIM25} in \(\varepsilon\) is not established as stated (\(\lambda\) floor, square-root loss in its Lemma~7.1).
 
 \paragraph{Retired.}
 The zero-free disc (\(Z_R\)) for the exponential generating function of the overlap, and bounds on \(\kappa_k\) for \(k\ge5\) (``gap~4''), feed no
 statement in this paper (Remark~\ref{rem:r2star-status}). They are not pursued.
 
 \section{Companion results}
+\label{sec:companion-results}
 
 \begin{theorem}[v1.0, recorded]
 \label{thm:plus-one-recorded}
@@ -251,6 +259,7 @@ Then there is a coupling of \(G_d\sim\Gnd\) and \(G_{d+1}\sim G(n,d+1)\) with
 \end{theorem}
 
 This is Theorem~1 of~\cite{PlusOneV1}.
+Recorded from the companion; not proved here and not re-checked in this audit.
 The sandwich rates \(1/9\), \(1/5\), and process-optimal \(1/3\) (unverified conjectures there), the hybrid
 container, and the matching peel also live in that paper.
 
@@ -265,6 +274,7 @@ graph \(H\) with \(G\subset H\) such that each marginal is within total variatio
 
 This is the one-deletion theorem of~\cite{PlusOneV1}, from the \(L\)-factor
 second moment below \(n^{1/3}\).
+Recorded from the companion; not proved here and not re-checked in this audit.
 
 \begin{theorem}[Chernoff increments by free splitting, recorded]
 \label{thm:free-chernoff-recorded}
@@ -278,6 +288,7 @@ Then there is a coupling of \(G\sim\Gnd\) with \(H\sim G(n,d+m)\) such that
 This is the free-splitting increment of~\cite{PlusOneV1}.
 The coupling is a free configuration split~\cite{Wormald99,JLR00}, not the
 matching peel of the rate-\(1/3\) residual.
+Recorded from the companion; not proved here and not re-checked in this audit.
 
 \section{Open problems}
 
@@ -337,6 +348,13 @@ Exact enumeration at \(n=6\) and Monte Carlo at \(n=8,10\) with bounded
 \(d,m\) show no decay in \(n\); most of the distance is the \(Z_d\)-tilt,
 which does not vanish at fixed degree. Those sizes do not test
 \(d\to\infty\) (\texttt{v2/notes/r117\_config\_split.md}).
+This three-input list is the r117 form. Round r140 replaces it by
+\((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) (Section~\ref{sec:status}); round r146 gives numerical
+evidence that the per-host inputs fail, so any proof must average over hosts.
+Read ``follows from'' as ``would follow from''. The regular-to-regular consequence
+(\(G\sim\mu_d\), \(F\sim\mu_D\), \(G\subset F\)) also needs
+\(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\); this is
+not among the three inputs.
 \end{remark}
 
 \begin{theorem}[Residual matching moment at exact degree, McKay scale]
@@ -949,9 +967,10 @@ It does not identify selection item (iii) across isomorphism types.
 
 The next four statements are the process-to-Q, window, long-from-moment, and
 selection reductions of~\cite{PlusOneV1}.
-The proofs are repeated so the sequel is self-contained.
+The proofs are repeated where they are short; some steps still cite the companion (not re-checked here), and
+Theorem~ef{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
 
-\begin{theorem}[Process conjecture implies Chernoff sandwich]
+\begin{theorem}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25})]
 \label{thm:process-to-Q}
 Assume~\cite[Conjecture~1.3]{BIM25}.
 Then Conjecture~\ref{conj:Q} holds: for every \(d\ge C\log n\) and
@@ -969,7 +988,7 @@ i_+:=\Bigl\lceil(1+\varepsilon)\frac{dn}{2}\Bigr\rceil.
 \]
 A Chernoff-plus-union bound gives
 \(\PP(\Delta(G_{i_-})>d)=o(1)\) and \(\PP(\delta(G_{i_+})<d)=o(1)\)
-once \(C\) is large enough (the Chernoff-floor proposition of~\cite{PlusOneV1}).
+once \(C\) is large enough (the Chernoff-floor proposition of~\cite{PlusOneV1}, which is not in this paper and is recorded, not re-checked here).
 On \(\{\Delta(G_{i_-})\le d\}\), Conjecture~1.3 of~\cite{BIM25} yields
 \(G_{i_-}\subset G\).
 On \(\{\delta(G_{i_+})\ge d\}\) it yields \(G\subset G_{i_+}\).
@@ -977,7 +996,7 @@ The process graphs \(G_{i_\pm}\) couple with the binomial graphs of matching
 density, losing \(o(1)\) probability.
 \end{proof}
 
-\begin{theorem}[Final-window reduction]
+\begin{theorem}[Final-window reduction (conditional; the hypothesis restates the conclusion)]
 \label{thm:window}
 Suppose that whenever \(d\ge C_3\log n\) and
 \[
@@ -1000,7 +1019,16 @@ The final-window hypothesis at the target Chernoff rate
 The symmetric argument produces the lower graph.
 \end{proof}
 
-\begin{theorem}[Long step from the factor moment]
+\begin{remark}[Status of Theorem~\ref{thm:window} (r145, r157)]
+This reduces nothing. The hypothesis is a binomial upper graph at
+\(\varepsilon=C\sqrt{\log n/d}\), which is the upper half of
+Conjecture~\ref{conj:Q}; the coupling \((G,G^*_0)\) is never used in the proof.
+The ``symmetric lower-window statement'' is stated nowhere in this paper and the
+``symmetric argument'' has no route written out. The result is labelled
+conditional and should be read as a restatement, not a reduction.
+\end{remark}
+
+\begin{theorem}[Long step from the factor moment (conditional form)]
 \label{thm:long-from-moment}
 Assume Conjecture~\ref{conj:factor-moment} at every degree \(D\) with
 \(\min(D,n-D)=\Theta(n)\).
@@ -1010,6 +1038,15 @@ Then there is a coupling of a \(d\)-regular graph \(G\) and a \((d+L)\)-regular
 graph \(H\) with \(G\subset H\) such that each marginal is within total variation
 \(o(1)\) of the uniform regular graph of the same degree.
 \end{theorem}
+
+\begin{remark}
+The label \texttt{conj:factor-moment} is an alias of the proved
+Theorem~\ref{thm:factor-moment}, and
+Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:long-step} give the moment unconditionally at
+linear length, so the hypothesis of Theorem~\ref{thm:long-from-moment} is not
+open in those ranges. Elsewhere it remains an assumption. Read the theorem as a
+conditional reduction.
+\end{remark}
 
 \begin{proof}
 Let \(v=o(1)\) be the relative variance of the \(L\)-factor count at degree
@@ -1023,7 +1060,7 @@ count at degree \(n-1-d\).
 The same Chebyshev bound applies there.
 \end{proof}
 
-\begin{theorem}[Long step from in-probability flatness]
+\begin{theorem}[Long step from in-probability flatness (conditional)]
 \label{thm:long-from-flat}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Conjecture~\ref{conj:long-step}.
@@ -1105,7 +1142,7 @@ full sequence is \(O(L/n)\) and the long step follows for every \(L=o(n)\).
 Proposition~\ref{prop:aligned-peel} is the Cauchy--Schwarz form of the same
 step. Its solution is \(O(L^2/n)\), which stops at \(\sqrt{n}\).
 
-\begin{theorem}[Long step with an exact upper graph]
+\begin{theorem}[Long step with an exact upper graph (conditional)]
 \label{thm:long-exact-upper}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Conjecture~\ref{conj:long-step}.
@@ -1228,7 +1265,7 @@ complement of a \(2\)-factor on eight vertices. The ratio
 cancellation that removes a factor-count spike when both degrees are linear.
 \end{remark}
 
-\begin{theorem}[Long step from an ordered matching peel]
+\begin{theorem}[Long step from an ordered matching peel (conditional)]
 \label{thm:long-from-peel}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Conjecture~\ref{conj:long-step}.
@@ -2894,7 +2931,7 @@ including overlaps up to \(T=1810\)
 
 \begin{remark}[Status of (R\(2^*\)) (rounds r95, r100, r101)]
 \label{rem:r2star-status}
-(R\(2^*\)) is proved, with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
+(R\(2^*\)) is proved modulo the r88 hand steps, which no one has refereed (the interval arithmetic of r110 and r139 checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
 and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
 per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
 (\texttt{v2/notes/r95\_link.md}, \texttt{v2/notes/r100\_ally.md}, \texttt{v2/notes/r101\_referee.md}).
@@ -2966,7 +3003,8 @@ Fix \(c\in(0,1/2]\), let \(w'=\max(4/c-1,1)\), and assume the hypotheses of Theo
 \EE\Bigl|\frac{P_L^{(D)}}{\EE P_L^{(D)}}-1\Bigr|=O_c\Bigl(\frac Ln\Bigr).
 \]
 In particular the ordered peel is flat for every \(L=o(\sqrt n)\) at rate \(O(L/n)\), and at \(L=c'\sqrt n\) at rate \(O(n^{-1/2})\),
-which replaces the range \(L\le n^{1/3}\) of Corollary~\ref{cor:peel-flat-third}.
+which would replace the range \(L\le n^{1/3}\) of Corollary~\ref{cor:peel-flat-third}
+(linear degrees only; conditional on the outline; no nesting range beyond Theorem~\ref{thm:long-step} follows).
 \end{corollary}
 
 \begin{proof}
@@ -3127,7 +3165,7 @@ in \(m_j\) (circular with the \(O(L^3/n)\)-accurate Lemma~\ref{lem:avoid-overlap
 unless bootstrapped); a rigorous Kotecky--Preiss bound with signed weights; error
 propagation through the backward recursion; and verification of \(\kappa_k\), \(k\ge3\),
 and of tail summability (only \(x=2\) was tested). Gap~4 (\(\kappa_k\), \(k\ge3\), via (T3) or the zero-free disc (Z\(_R\)))
-is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (r92c, by \(\sigma\)-relabelling), Lemma K as
+is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (r92c, by \(\sigma\)-relabelling; r128 gives a zero-free disc of radius about \(n/(1087L)\) for all \(L\) but only for the proxy \(f_{\mathrm{CM}}\), and (Z\(_R\)) for the true generating function is open and retired, Section~\ref{sec:status}), Lemma K as
 stated is false there, and the Ursell and S-gas routes were refuted (r91b, r102).
 (r34) The uniform-in-\(D\) local-variation lemma L1\('\) for arbitrary degree
 sequences and \(D\le n^c\) is open. Asymptotic-enumeration formulas control
@@ -4672,7 +4710,7 @@ Complementation, as in the linear-band chain of~\cite{PlusOneV1}, treats
 \(d\ge n/2\).
 \end{proof}
 
-\begin{theorem}[Selection reduction for the container]
+\begin{theorem}[Selection reduction for the container (conditional on item (iii))]
 \label{thm:selection-reduces}
 Let \(d\), \(m\), and \(G^*_0\sim G\bigl(n,(1+\varepsilon_0)d/n\bigr)\) be as in the
 matching-peel construction of~\cite{PlusOneV1}, and write
@@ -4683,7 +4721,7 @@ on \(N(G^*_0)\ge 1\).
 \begin{enumerate}
 \item For every \(D\)-regular graph \(G_0\) one has \(\PP(G_0\subset G^*_0)=p^{Dn/2}\).
 \item \(\nu_D(G_0)=\EE\bigl[1_{G_0\subset G^*_0}/N(G^*_0)\bigr]/\PP(N\ge 1)\).
-\item If there is a sequence \(c_n\) such that every \(D\)-regular graph \(G_0\) satisfies
+\item (Assumption; expected to fail as stated, see Remark~\ref{rem:iii-uniform-vs-averaged}; proved only for one orbit, Corollary~\ref{cor:iii-one-orbit}; the averaged form is Proposition~\ref{prop:iii-averaged}.) If there is a sequence \(c_n\) such that every \(D\)-regular graph \(G_0\) satisfies
 \[
 \EE\bigl[1/N(G^*_0)\bigm|G_0\subset G^*_0\bigr]
 =
@@ -6707,7 +6745,7 @@ Along \(Dn,Ln\) even, the number \(Z\) of \(L\)-factors of a uniform \(D\)-regul
 \frac{\EE[Z^2]}{(\EE Z)^2}=\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))=1+o(1),
 \qquad x=\frac1{D-1}.
 \]
-For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\).
+For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (under Hypothesis~\ref{hyp:gao6} in the strong form; the unconditional range is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
 The range contains that of Theorem~\ref{thm:growing-degree-factor}, since \(L^*D^2\le D^3\).
 \end{theorem}
 
@@ -6790,7 +6828,7 @@ In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
 Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
 own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
 and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter is automatic for \(m\le\delta^{2/3}\). In
-particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\). Not covered:
+particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (under Hypothesis~\ref{hyp:gao6} in the strong form). Not covered:
 the rate \(m^2/\delta^3\) (the errors are only shown to be \(o(1)\)); the part of the conjecture
 with \(\delta^2m\gtrsim n\), which exists only for \(\delta\gtrsim n^{1/3}\); the band
 \(m\approx\delta/2\); and nearly regular hosts. The remaining barrier \(\delta^2m=o(n)\) is the
@@ -6803,7 +6841,7 @@ them.
 
 \begin{theorem}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\)]
 \label{thm:sharp-rate-short}
-Assume~\cite[Theorem~14]{Gao21}. Let \(\delta\to\infty\), \(\delta n\) even,
+Assume~\cite[Theorem~14]{Gao21} (as quoted there from~\cite{McK85}; \cite[Theorem~4.6]{McK85} itself has not been re-read). Let \(\delta\to\infty\), \(\delta n\) even,
 \(1\le m\le\delta\), \(mn\) even, and suppose \(\delta^6=o(n)\). Write \(Z\) for
 the number of \(m\)-factors of a uniform \(\delta\)-regular graph. Then
 \[
@@ -8296,7 +8334,7 @@ exactly over all hosts at \(n\in\{6,7\}\)
 
 \begin{theorem}[Regular hosts satisfy (iii\('\))]
 \label{thm:tv-regular-host}
-Assume~\cite[Theorem~4.6]{McK85}. Replace the host by a uniform \(h\)-regular graph,
+Assume~\cite[Theorem~4.6]{McK85} (as quoted in~\cite{Gao21}; not re-read in~\cite{McK85}). Replace the host by a uniform \(h\)-regular graph,
 and let \(\nu^{\mathrm{reg}}\) be the law of a uniform \(D\)-factor of it. Under
 the hypotheses of Theorem~\ref{thm:growing-degree-factor} with degree \(h\) and
 factor degree \(D\), so \(h\to\infty\), \(h^3=o(n)\), \(\min(D,h-D)\le(\tfrac12-c)h\),
@@ -8653,7 +8691,7 @@ The Bernoulli comparison of~\cite{PlusOneV1} diverges and is not that model.
 Conjecture~\ref{conj:Q} asks for a Chernoff-scale sandwich.
 Hybrid thinning and freeze-and-sprinkle are blocked in~\cite{PlusOneV1}.
 The remaining routes are a proof of~\cite[Conjecture~1.3]{BIM25}, or a new
-coupling whose output is binomial rather than hybrid.
+coupling whose output is binomial rather than hybrid (no such coupling is known).
 \end{remark}
 
 \begin{proposition}[Residual moment lives on a nearly regular degree sequence]
@@ -9188,7 +9226,7 @@ rate \(m^2/\delta^3\). Under~\cite[Theorem~6]{Gao20}, which the conjecture
 assumes, Theorem~\ref{thm:growing-degree-gao} extends the conclusion to
 \(\min(m,\delta-m)\,\delta^2=o(n)\), with the same side conditions; this
 includes \(m=O(\sqrt\delta)\) for all \(\delta=o(n^{2/5})\)
-(Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
+(under Hypothesis~\ref{hyp:gao6} in the strong form; Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
 Theorem~\ref{thm:sharp-rate-short} for \(\delta=o(n^{1/6})\) (where the McKay
 error \(O(\delta^3/n)\) is sub-\(\delta^{-3}\)); the range
 \(n^{1/6}\lesssim\delta=o(n^{2/5})\) remains conjectural and needs a sharper
@@ -9225,7 +9263,7 @@ BIM range with \(\delta=o(n^{2/5})\) (in particular
 Substitute the displayed scales:
 \(m^2=\Theta(d\log n)\) and
 \(\delta^3=\Theta\bigl(d^2\log n\bigr)\), so
-\(m^2/\delta^3=\Theta(1/d)\), as checked. The constraint \(\delta=o(n^{2/5})\) is the range in which the Gao relative
+\(m^2/\delta^3=\Theta(1/d)\), as checked. The constraint \(\delta=o(n^{2/5})\) is the range in which, under Hypothesis~\ref{hyp:gao6} in the strong form, the Gao relative
 error \(O(\delta^2 m/n)\) of~\cite[Theorem~6]{Gao20} tends to \(0\) for
 \(m=o(\sqrt\delta)\). Under the longer length \(m=o(\delta^{3/2})\) one needs
 the separate requirement \(\delta^2 m/n\to0\).
@@ -9485,9 +9523,9 @@ hence a summed error \(O(L^4/n^2)=o(1)\) for \(L=o(\sqrt n)\).
 \emph{Status.} This is proved modulo one quoted standard input: Penrose's tree-graph inequality
 and the Mayer-series identity for \(\ln\Xi\).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
-The argument has not been refereed.
+The argument was refereed in r108 (sound, with the fixes in Remark~\ref{rem:r2star-status}).
 It settles gap~2 only in the per-factor form of r52. It does not check that the r36 recursion consumes exactly
-this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100 (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
+this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100, modulo the unrefereed r88 hand steps (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
 \begin{remark}[Rounds r62--r68: lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
@@ -9525,6 +9563,8 @@ r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\
 \emph{r67c, r68 (the \(k\)-cycle theorem).}
 \begin{outline}[\(k\)-cycle expectation; r67c; deferred, not refereed externally]
 \label{thm:kcycle-r68}
+\emph{This is an outline. No constant in it is verified outside this project; the passages below that read ``gap found and closed'', ``crude constants'' or ``partly computer algebra'' describe internal checks, not a finished proof.}
+
 Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform \(D\)-regular simple graph on \(n\) vertices,
 \[
 \mathbb E\,C_k=\frac{(D-1)^k}{2k}\Bigl(1+\frac{f_1}{n}+\varepsilon\Bigr),\qquad f_1=\frac{k\bigl(D(5-k)+2k-8\bigr)}{2D},
@@ -9755,11 +9795,11 @@ on the nearly regular residual degree sequence of scale \(\varepsilon_0 d\).
 Proposition~\ref{prop:zd-not-flat} shows that the third peel-weight flatness
 fails as a literal equality already on \(K_6\), so Conjecture~\ref{conj:config-split}
 needs asymptotic flatness of \(Z_d\) on the host.
-Conjectures~\ref{conj:config-split}, \ref{conj:residual-moment-bim}, and
+Conjectures~\ref{conj:config-split}, \ref{conj:residual-moment-bim} (probably false as stated), and
 \ref{conj:Q} stay open.
 The three peel-weight flatnesses of~\cite{PlusOneV1} are a separate
 identification of \(\mathcal{L}_{d,m}\) with \(\nu_D\).
-Together they are Conjecture~\ref{conj:config-split}.
+Together they would imply Conjecture~\ref{conj:config-split} (the second and third fail as literal identities at \(n=6\), Propositions~\ref{prop:nm-not-flat} and~\ref{prop:zd-not-flat}).
 A second moment on the residual \(R=G^*_0\setminus G\) itself, not on an
 independent Bernoulli graph, is Conjecture~\ref{conj:residual-moment-bim};
 Corollary~\ref{cor:residual-matching-proxy} and
@@ -9767,7 +9807,8 @@ Proposition~\ref{prop:residual-two-gaps} split that conjecture by \(m\).
 Lemma~\ref{lem:peel-from-factor} records the \(D(F)\)-transfer for the ordered
 peel past \(n^{1/3}\); Remark~\ref{rem:fjs-not-flat} removes one false shortcut.
 A thinning of that residual whose output is binomial, or a proof of
-~\cite[Conjecture~1.3]{BIM25}, is Conjecture~\ref{conj:Q}.
+~\cite[Conjecture~1.3]{BIM25}, would give Conjecture~\ref{conj:Q}; no argument
+is known for the thinning, which is listed as a possibility only.
 
 \section{What would close each statement}
 
@@ -9791,7 +9832,8 @@ ideas beyond the proof of their Theorem~1.1.
 Theorem~\ref{thm:process-to-Q} is the deduction of
 Conjecture~\ref{conj:Q} from that process statement.
 A thinning of the rate-\(1/3\) residual down to surplus \(\sqrt{d\log n}\)
-whose output is binomial is the other route.
+whose output is binomial would be another route; no argument is known, and it
+is listed as a possibility only.
 Hybrid-to-binomial and freeze-and-sprinkle are blocked.
 
 \paragraph{Conjecture~\ref{conj:config-split}.}
@@ -9809,6 +9851,9 @@ Remark~\ref{rem:iii-uniform-vs-averaged} expects to be false, by its
 \(\mu_D\)-averaged form, which is exactly \(\dTV(\nu_D,\mu_D)\to0\); what remains is
 the small-subgraph-conditioning bound on the cycle effects \(\eta_k\) as
 \(D\to\infty\).
+The regular-to-regular consequence (\(G\sim\mu_d\), \(F\sim\mu_D\), \(G\subset F\))
+additionally needs \(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\)
+(round r145); this is not among the inputs listed above.
 Free splitting already gives the increment throughout \(d+m=o(n^{1/3})\),
 and is a different coupling.
 
