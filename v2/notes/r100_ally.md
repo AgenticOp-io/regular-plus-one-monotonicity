@@ -1,5 +1,5 @@
 # r100: (R2*) for y in [1/2, Y], every fixed Y >= 3
-(Later: Lemma Psi at x>3 PROVED in r105, so the NUMERICS label below is stale. A0(Y) for Y>3 is still only a grid check, see r133b F1. Refereed: r101, r133b.)
+(Later: Lemma Psi at x>3 PROVED in r105, so the NUMERICS label below is stale. A0(Y) <= 1.2 Y^5 for all Y>=3 is now interval-certified in r139 (closes r133b F1). Refereed: r101, r133b.)
 
 Script: `scripts/r100_ally.py` (`python -I`, all asserts pass, ~2 s). main.tex and other rounds' notes untouched.
 Labels: **PROVED** = hand proof, conditional on the cited inputs (r63, r88, r89 s1, r94, r95). **NUMERICS** = grid/float evaluation
