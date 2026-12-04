@@ -1,4 +1,4 @@
-# Plan: attack every remaining open item (r172-r179)
+# Plan: attack every remaining open item (r172-r179) -- DONE (r177 overlap, r178 gao6 proved; rest partial, r176 k=o(log n) refuted; see STATUS.md)
 
 Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired (KP on slot graph r134, Rouche r103, S-gas/(Lam) r102/r106, config-split as a route to Q r154). (Z_R)/gap 4 feed no theorem (r143) and are not scheduled.
 
