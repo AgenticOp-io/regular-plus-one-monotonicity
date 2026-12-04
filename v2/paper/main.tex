@@ -37,8 +37,7 @@ The companion paper~\cite{PlusOneV1} proves that uniform random regular graphs
 satisfy exact \(+1\) nesting at every growing degree, assuming Gao's conditional
 edge probabilities on the two sparse sides.
 The same estimates give matching-count chains below \(\sqrt{n}\), growing-degree \(m\)-factor
-second moments for \(D^3=o(n)\) (and for \(d=o(n^{2/5})\) under a strong
-reading of Gao's theorem, Hypothesis~\ref{hyp:gao6}), and, as claimed in~\cite{PlusOneV1}, vanishing
+second moments for \(D^3=o(n)\) (and for \(d=o(n^{2/5})\) from Gao's Theorem~6, Lemma~\ref{hyp:gao6}), and, as claimed in~\cite{PlusOneV1}, vanishing
 Kim--Vu sandwich rates through the exponent \(1/3\); these rates are an unverified conjecture, resting on a
 re-reading of the proof of~\cite{BIM25} with changed parameters, which no one
 outside this project has checked (Section~\ref{sec:status}).
@@ -218,8 +217,7 @@ Lemmas~\ref{lem:size-bias} and~\ref{lem:host-averaged-tv}.
 
 \paragraph{Outlined, not finished.}
 Outline~\ref{thm:peel-second-moment-sqrt} (and so Corollary~\ref{cor:peel-flat-sqrt}) and
-Outline~\ref{thm:kcycle-r68} (the \(k\)-cycle expectation). Theorem~\ref{thm:growing-degree-gao} is conditional on
-Hypothesis~\ref{hyp:gao6}, which is a strong reading of a published theorem, not the theorem.
+Outline~\ref{thm:kcycle-r68} (the \(k\)-cycle expectation).
 
 \paragraph{Conjectures.}
 Conjecture~\ref{conj:Q} (Chernoff-scale sandwich with vanishing gap) is open. It follows from
@@ -906,22 +904,15 @@ If \(D\ge n/2\), Theorem~\ref{thm:long-hamilton-dirac} supplies the coupling wit
 failure probability \(0\). Assume therefore \(D<n/2\), and sample \(H\sim\mu_D\).
 The coupling is the mixture below once \(\PP(H\text{ is Hamiltonian})=1-o(1)\).
 
-Along any subsequence of \(n\), pass to a further subsequence on which either \(D\)
-is constant or \(D\to\infty\).
-If \(D=r\ge 3\) is constant, \cite[Theorem~1]{RW94} gives the probability \(1-o(1)\).
-If \(D\to\infty\), the proof of \cite[Theorem~1(b)]{CFR02} gives the same
-probability whenever \(10^{7}\le D\le c_0 n\) for a sufficiently small absolute
-constant \(c_0>0\).
-The identity \(\lim_{n\to\infty}2\sqrt{n}\log n/n=0\) was checked, so
-\(\sqrt{n}\log n=o(n)\) and therefore \(\sqrt{n}\log n<c_0 n\) for all large \(n\).
-The identity \(\lim_{n\to\infty}10^{7}/(\sqrt{n}\log n)=0\) was checked, so
-\(10^{7}<\sqrt{n}\log n\) for all large \(n\).
-Thus, for large \(n\), either \(10^{7}\le D\le c_0 n\), in which case
-\cite[Theorem~1(b)]{CFR02} applies, or else \(D>c_0 n\).
-In the latter case \(D>\sqrt{n}\log n\), and \(D<n/2\) forces \(D\le n-4\) for every
-\(n\ge 8\), so \cite[Theorem~2.4]{KSVW01} applies.
-Every subsequence therefore has a further subsequence along which
-\(\PP(H\text{ is Hamiltonian})\to 1\), and the probability tends to \(1\).
+If \(3\le D\le c_0n\), where \(c_0>0\) is the small absolute constant of
+\cite[Theorem~1]{CFR02}, then \cite[Theorem~1(b)]{CFR02} states that \(H\) is
+Hamiltonian with probability \(1-o(1)\); this covers constant \(D\) as well
+(for constant \(D\) it is also \cite[Theorem~1]{RW94}).
+Otherwise \(D>c_0n\), so \(D>\sqrt n\log n\) for large \(n\), and \(D<n/2\) forces
+\(D\le n-4\) for every \(n\ge 8\); then \cite[Theorem~2.4]{KSVW01} (for
+\(\sqrt n\log n<d\le n-4\), a.a.s.\ \(d\)-connected and Hamiltonian) applies.
+(Both statements were checked against the papers, note r179.)
+So \(\PP(H\text{ is Hamiltonian})\to1\) uniformly over \(3\le D<n/2\): any sequence of degrees splits into subsequences lying in one of the two cases.
 
 On that event let \(C\) be a uniform random Hamilton cycle of \(H\); on the
 complementary event let \(C\) be an independent uniform Hamilton cycle of \(K_n\).
@@ -2340,11 +2331,6 @@ Then
 \le
 \exp\Bigl(\frac{L^2(x-1)n}{2(n-1)}+O_{x_0}\Bigl(\frac{L^3}{n}\Bigr)\Bigr).
 \]
-The matching lower bound is not proved here: the two-sided factor case of
-Lemma~\ref{lem:avoid-overlap} needs \(U_2\cap U_1=\emptyset\), and here
-\(U_2=F_1\) meets \(U_1\) in a random set.
-Jensen with \(\EE|F_1\cap F_2|=L^2n/(2(n-1))\) (by \(S_n\)-symmetry) gives only
-the exponent \(\log x\) in place of \(x-1\).
 \end{lemma}
 
 \begin{proof}
@@ -2376,6 +2362,50 @@ Multiplying the \(2L\) factors and dividing by \(\PP(\mathcal D)^2\) (the first
 claim bounds it from below), the terms
 \(\pm\binom L2\) cancel. What remains is at most
 \(L^2(x-1)n/(2(n-1))\) plus \(O(L^3/n)\).
+\emph{Lower bound.}
+Fix \(F_1\) (an \(L\)-regular union of \(L\) disjoint perfect matchings) and
+expose \(M_1',\ldots,M_L'\) in order, with \(K_i=|M_i'\cap F_1|\),
+\(Z_i=x^{K_i}1_{M_i'\cap U_1^{(i)}=\emptyset}\), \(U_1^{(i)}=M_1'\cup\cdots\cup M_{i-1}'\),
+and \(s_i=K_1+\cdots+K_{i-1}=|U_1^{(i)}\cap F_1|\) on the event where \(Z_1\cdots Z_{i-1}\ne0\).
+Since \(M_i'\) avoids \(U_1^{(i)}\), \(Z_i\) only sees \(U_2':=F_1\setminus U_1^{(i)}\), which is
+edge-disjoint from \(U_1^{(i)}\), has \(N'=Ln/2-s_i\) edges and maximum degree \(\le L\).
+This is the point missed in the earlier attempt: no disjointness of \(F_1\) from
+\(U_1\) is needed once \(U_2\) is replaced by \(U_2\setminus U_1\).
+
+\emph{One step.} If \(s_i\le Ln/4\), the greedy count of
+Lemma~\ref{lem:avoid-overlap} still gives
+\(m_k(U_2')\ge\frac{N'^k}{k!}\prod_{j<k}(1-2jL/N')\ge\frac{N'^k}{k!}e^{-\theta_k}\) with \(\theta_k\le 32k^2/n\)
+for \(k\le n/16\) (as \(2jL/N'\le 8j/n\)), and the proof of that lemma
+(avoidance factor, Poisson average, Jensen) yields
+\(a_i(s_i):=\EE[Z_i\mid\text{past}]\ge q_i\,e^{(x-1)(-s_i)/(n-1)}\), where
+\(q_i=\exp(-\tfrac{i-1}2+\tfrac{(x-1)Ln}{2(n-1)}-CL^2/n)\).
+For \(s_i>Ln/4\) use \(a_i\ge\PP(\text{avoid})\ge\exp(-\tfrac{i-1}2-CL^2/n)\ge q_ie^{-2cs_i}\),
+\(c:=(x-1)/(n-1)\). So \(a_i(s_i)\ge q_ie^{-2cs_i}\) always.
+
+\emph{Truncation.} Put \(Z_i'=Z_i1_{s_i+K_i\le Ln/4}\). Since
+\(\PP(K_i\ge m)\le(eN'/(m(n-1)))^m\le(4e/n)^m\) for \(m\ge Ln/8\) and \(K_i\le n/2\),
+\(\EE[Z_i'\mid\text{past}]\ge a_i(1-e^{-n/2})\) when \(s_i\le Ln/4\) (for \(n\) large, using
+\(a_i\ge e^{-n}\), as \(L\le n^{1/2}\)), and the \(Z_i'\) vanish once \(s\) exceeds \(Ln/4\).
+Hence \(a_i'\ge \tfrac12 q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
+\((1-e^{-n/2})^L\) overall.
+
+\emph{Tilt.} Let \(dQ=\prod Z_i'/\prod a_i'\,dP\), a probability measure.
+Then \(\EE\prod Z_i'=\EE_Q\prod a_i'\ge\prod q_i\cdot e^{-O(L^2/n)}\cdot\EE_Qe^{-2c\sum_is_i}
+\ge\prod q_i\,e^{-O(L^2/n)}\exp(-2c\,\EE_Q\sum_is_i)\) by Jensen.
+Under \(Q\), \(\EE_Q[K_i\mid\text{past}]=\EE[K_iZ_i'|\cdot]/a_i'\) with
+\(\EE[K_iZ_i]\le\sum_{e\in U_2'}\PP(e\in M_i')\,x\,\EE[x^{K'}1_{\text{avoid}}]\)
+on the remaining \(n-2\) vertices, bounded above by the first part of the lemma
+by \(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)Ln/(2(n-1))+CL^2/n}\), whereas, by the one-step lower bound,
+\(a_i'\ge\frac12e^{-|U_1^{(i)}|/n+(x-1)(Ln/2-s_i)/(n-1)-CL^2/n}\); dividing gives
+\(\EE_Q[K_i\mid\text{past}]\le C(x_0)L\) on \(\{s_i\le Ln/4\}\).
+So \(\EE_Q\sum_{i\le L}s_i\le CL^3\) and \(2c\,\EE_Q\sum s_i=O(L^3/n)\).
+Finally \(\prod_iq_i=\exp(-\tfrac12\binom L2+L^2(x-1)n/(2(n-1))-O(L^3/n))\).
+Averaging over \(F_1\) with weight \(\PP(\mathcal D_1)\) and dividing by
+\(\PP(\mathcal D)^2\), the terms \(\pm\tfrac12\binom L2\) cancel as in the upper bound.
+This proves the lower bound.
+(Exact enumeration at \(n=6,8\), \(L\le2\), script
+\texttt{v2/scripts/r177\_overlap\_exact.py}, shows the error is two-sided and below
+\(L^3/n\) in size; this proof was not independently reviewed.)
 \end{proof}
 
 \begin{theorem}[Second moment of the peel count at polynomial length]
@@ -2884,8 +2914,9 @@ Trace the proof of Theorem~\ref{thm:peel-second-moment-third}: after
 Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
 every quadratic contribution cancels up to \(O(L/n)\), leaving an
 upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
-that exponent is \(o(1)\); the converse would need the two-sided overlap lemma,
-which is not proved (Lemma~\ref{lem:decomp-overlap}).
+that exponent is \(o(1)\); the converse now has its overlap input (the two-sided
+Lemma~ef{lem:decomp-overlap}) but would also need a lower bound on the
+\(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
 \begin{proposition}[The cubic order cancels]
@@ -6650,10 +6681,10 @@ and \(R'\) (and of \(\PP(\mathcal S)\)). Those steps are subgraph probabilities 
 Conjecture~\ref{conj:residual-factor-sharp} assumes, gives them to relative
 error \(O(D^2/n^2)\) per edge.
 
-\begin{hypothesis}[Uniform form of {\cite[Theorem~6]{Gao20}}]
+\begin{lemma}[Sequence form of {\cite[Theorem~6]{Gao20}}]
 \label{hyp:gao6}
-For every \(c\in(0,\tfrac12]\) there are \(C_G=C_G(c)\) and \(\varepsilon_0=\varepsilon_0(c)>0\)
-such that the following holds whenever \(D\le\varepsilon_0 n\). Let \(H_1\subseteq K_n\) have all
+Let \(c\in(0,\tfrac12]\) and let \(D=D_n\) with \(Dn\) even and \(D/n\to0\). There are \(C_G\) and \(n_0\), depending on \(c\) and the sequence \((D_n)\) only,
+such that for \(n\ge n_0\) the following holds. Let \(H_1\subseteq K_n\) have all
 degrees at most \(D\) and \(|H_1|\le(1-c)Dn/2\), and let \(uv\notin H_1\). Put
 \(\tilde d=D\mathbf 1-d^{H_1}\), \(\widetilde M=\sum_i\tilde d_i\),
 \(\widetilde M_2=\sum_i\tilde d_i(\tilde d_i-1)\), let \(\mathcal W\) be the set of ordered
@@ -6670,17 +6701,14 @@ Then
 \]
 with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
-\end{hypothesis}
-This is~\cite[Theorem~6]{Gao20} with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\),
-\(\Delta^5n/M^3=D^2/n^2\), and \(\widetilde M=Dn-2|H_1|\ge cM\).
-This is a \emph{reading} of the cited theorem, not a published statement. Two things go beyond what we have
-checked: that the constant in \(O(\cdot)\) depends on \(c\) alone and not on \(H_1\) (the theorem is stated for
-a given pair of graphs, and we have not verified its error constants are uniform over all \(H_1\) allowed
-here), and that the displayed main-term expression (with \(A\), \(B\)) is what the theorem gives
-at relative error \(D^2/n^2\) rather than only at the cruder error of its stated hypotheses.
-Moreover, an error \(O(D^2/n^2)\) per edge cannot distinguish the exponential from the product form of the
-second-order correction (round r142), and the range statements below that use it should be read as conditional
-on this hypothesis in the strong form stated.
+\end{lemma}
+\begin{proof}
+This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3, text read in round r178) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
+The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
+The earlier quantitative form with \(D\le\varepsilon_0n\) is not claimed; only \(D=o(n)\) is used, and every consumer is an asymptotic statement.
+\end{proof}
+An error \(O(D^2/n^2)\) per edge cannot distinguish the exponential from the product form of the
+second-order correction (round r142), so the range statements below that use it are limited by that black-box error.
 
 \begin{lemma}[Covariances of edge-indicator functions]
 \label{lem:seq-smooth}
@@ -6710,10 +6738,10 @@ expectations against \(Y\), use \(\Var X=4|E'|t(1-t)\le e\), and replace \(m^{-p
 
 \begin{proposition}[Subgraph probabilities to relative error \(D^2|H|/n^2\)]
 \label{prop:seq-gao}
-Assume Hypothesis~\ref{hyp:gao6}. Let \(c\in(0,\tfrac12]\), \(D\ge2\), \(Dn\) even, and let \(H\)
+Let \(c\in(0,\tfrac12]\), \(D=D_n\) with \(D/n\to0\), \(Dn\) even, \(n\ge n_0\) (Lemma~\ref{hyp:gao6}, which supplies \(C_G\)), and let \(H\)
 be a graph on \([n]\) with \(e\ge1\) edges, degrees \(h_v\le(1-c)D\) and maximum degree \(\Delta\).
 Put \(g=D\mathbf 1-h\), \(\bar h=2e/n\), and let \(\lambda=\lambda(g)\), \(\mu=\mu(g,H)\) be as
-in the McKay estimate. If \(D\le\varepsilon_0n\), \(C_GD^2\le n^2/2\) and \(18D\le c^3n\), then
+in the McKay estimate. If \(C_GD^2\le n^2/2\) and \(18D\le c^3n\), then
 \[
 \log\PP\bigl(H\subseteq G(n,D)\bigr)
 =\sum_v\log(D)_{h_v}-\sum_{k=0}^{e-1}\log(Dn-1-2k)-\lambda-\lambda^2-\mu+\frac{D^2-1}{4}+\rho,
@@ -6727,7 +6755,7 @@ in the McKay estimate. If \(D\le\varepsilon_0n\), \(C_GD^2\le n^2/2\) and \(18D\
 \begin{proof}
 \emph{Step 1 (exact chain).} For any ordering \(f_1,\dots,f_e\) of \(E(H)\),
 \(\PP(H\subseteq G)=\prod_k\PP(f_k\in G\mid f_1,\dots,f_{k-1}\in G)\). Each factor is
-Hypothesis~\ref{hyp:gao6} with \(H_1=\{f_1,\dots,f_{k-1}\}\): its degrees are at most \(h_v\le D\),
+Lemma~\ref{hyp:gao6} with \(H_1=\{f_1,\dots,f_{k-1}\}\): its degrees are at most \(h_v\le D\),
 and \(|H_1|<e\le(1-c)Dn/2\). Since \(|\eta_k|\le\frac12\), \(|\log(1+\eta_k)|\le2C_GD^2/n^2\).
 
 \emph{Step 2 (random order).} Give each edge an independent uniform arrival time in \([0,1]\) and
@@ -6806,7 +6834,7 @@ graphs; the discrepancy is \(0.6\)--\(3.9\,e/n^2\), inside the bound (same scrip
 
 \begin{theorem}[Growing degree past \(n^{1/3}\)]
 \label{thm:growing-degree-gao}
-Assume Hypothesis~\ref{hyp:gao6}. Let \(D\to\infty\) and \(1\le L\le D-1\), and put
+Let \(D\to\infty\) with \(D=o(n)\) and \(1\le L\le D-1\), and put
 \(L^*=\min(L,D-L)\). Suppose \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\), and
 \[
 L^*D^2=o(n),\qquad (L^*)^7=o(D^2n).
@@ -6816,7 +6844,7 @@ Along \(Dn,Ln\) even, the number \(Z\) of \(L\)-factors of a uniform \(D\)-regul
 \frac{\EE[Z^2]}{(\EE Z)^2}=\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))=1+o(1),
 \qquad x=\frac1{D-1}.
 \]
-For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (under Hypothesis~\ref{hyp:gao6} in the strong form; the unconditional range is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
+For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (under Lemma~\ref{hyp:gao6}; the unconditional range is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
 The range contains that of Theorem~\ref{thm:growing-degree-factor}, since \(L^*D^2\le D^3\).
 \end{theorem}
 
@@ -6939,11 +6967,11 @@ In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
 Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
 own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
 and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter is automatic for \(m\le\delta^{2/3}\). In
-particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (under Hypothesis~\ref{hyp:gao6} in the strong form). Not covered:
+particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (under Lemma~\ref{hyp:gao6}). Not covered:
 the rate \(m^2/\delta^3\) (the errors are only shown to be \(o(1)\)); the part of the conjecture
 with \(\delta^2m\gtrsim n\), which exists only for \(\delta\gtrsim n^{1/3}\); the band
 \(m\approx\delta/2\); and nearly regular hosts. The remaining barrier \(\delta^2m=o(n)\) is the
-black-box error of Hypothesis~\ref{hyp:gao6}, \(O(D^2/n^2)\) per edge, summed over
+black-box error of Lemma~\ref{hyp:gao6}, \(O(D^2/n^2)\) per edge, summed over
 \(\lvert X\rvert\le Ln\) edges; the per-edge error is attained at the empty host, so it is
 intrinsic to that hypothesis but not, as far as is known, to the second moment, since \(X\) and
 \(2F\) have nearly equal edge counts and a structured second-order error would cancel between
@@ -9348,7 +9376,7 @@ rate \(m^2/\delta^3\). Under~\cite[Theorem~6]{Gao20}, which the conjecture
 assumes, Theorem~\ref{thm:growing-degree-gao} extends the conclusion to
 \(\min(m,\delta-m)\,\delta^2=o(n)\), with the same side conditions; this
 includes \(m=O(\sqrt\delta)\) for all \(\delta=o(n^{2/5})\)
-(under Hypothesis~\ref{hyp:gao6} in the strong form; Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
+(under Lemma~\ref{hyp:gao6}; Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
 Theorem~\ref{thm:sharp-rate-short} for \(\delta=o(n^{1/6})\) (where the McKay
 error \(O(\delta^3/n)\) is sub-\(\delta^{-3}\)); the range
 \(n^{1/6}\lesssim\delta=o(n^{2/5})\) remains conjectural and needs a sharper
@@ -9385,7 +9413,7 @@ BIM range with \(\delta=o(n^{2/5})\) (in particular
 Substitute the displayed scales:
 \(m^2=\Theta(d\log n)\) and
 \(\delta^3=\Theta\bigl(d^2\log n\bigr)\), so
-\(m^2/\delta^3=\Theta(1/d)\), as checked. The constraint \(\delta=o(n^{2/5})\) is the range in which, under Hypothesis~\ref{hyp:gao6} in the strong form, the Gao relative
+\(m^2/\delta^3=\Theta(1/d)\), as checked. The constraint \(\delta=o(n^{2/5})\) is the range in which, under Lemma~\ref{hyp:gao6}, the Gao relative
 error \(O(\delta^2 m/n)\) of~\cite[Theorem~6]{Gao20} tends to \(0\) for
 \(m=o(\sqrt\delta)\). Under the longer length \(m=o(\delta^{3/2})\) one needs
 the separate requirement \(\delta^2 m/n\to0\).
@@ -10078,7 +10106,7 @@ near-complete moment does not supply both ends under four linear margins.
 \label{sec:unconditional}
 
 This section isolates what is proved here with no companion result, no
-sandwich-rate reading of~\cite{BIM25}, no Hypothesis~\ref{hyp:gao6} and no
+sandwich-rate reading of~\cite{BIM25}, no Lemma~\ref{hyp:gao6} and no
 numerics. The only inputs are Dirac's theorem, the $S_n$-invariance argument, and
 the published Hamiltonicity of random regular graphs.
 
@@ -10128,7 +10156,7 @@ Theorems~\ref{thm:long-matching-gap} (first part),
 \ref{thm:long-matching-at-least-three} (cited Hamiltonicity), and
 \ref{thm:unconditional-matching-gap-all}; the complementation bijection and exact
 identities used above. Everything resting on the
-companion, on \cite[Theorem~6]{Gao20} in the strong form, on the rate-\(1/9\)
+companion, on \cite[Theorem~6]{Gao20}, on the rate-\(1/9\)
 sandwich, on item~(iii), or on numerics remains conditional, as does
 Conjecture~\ref{conj:Q}.
 
@@ -10227,7 +10255,7 @@ Random Structures Algorithms \textbf{18} (2001), 346--363.
 \bibitem{CFR02}
 C.~Cooper, A.~Frieze, and B.~Reed,
 \emph{Random regular graphs of non-constant degree: connectivity and Hamiltonicity},
-Combin.\ Probab.\ Comput.\ \textbf{11} (2002), 249--261.
+Combin.\ Probab.\ Comput.\ \textbf{11} (2002), 249--262.
 
 \end{thebibliography}
 
