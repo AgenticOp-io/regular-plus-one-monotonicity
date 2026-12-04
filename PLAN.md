@@ -41,6 +41,21 @@ Output: `v2/notes/r132_a2.md`, `v2/scripts/r132_a2.py`.
 ## Step 8 (r133): referee pass on r100 and r119-r125
 Re-run every script, check each claimed PASS and each key step of the notes;
 fix or flag. Output: `v2/notes/r133_referee.md`.
+
+## Sub-tasks for steps 4-8 (worker slots are scarce: one short task each)
+Each sub-task is one worker; later letters read the earlier notes.
+- r129a: name r120's missing input exactly (note only, no proof).
+- r129b: exact n<=10 test of a second-order switching identity supplying it.
+- r129c: prove kappa_3 bound from r129a/b (kappa_4 only if kappa_3 closes).
+- r130a: D -> infinity limit of r122's short-cycle ratio.
+- r130b: transfer of r130a to nu_D.
+- r131a: dTV(nu_D, mu_D) trend at n=12..20 by MC (data only).
+- r131b: prove or refute (iii'_D) from the r131a trend.
+- r132a: exact (A2) check at n<=10 (data only).
+- r132b: prove or refute (A2).
+- r133a: re-run all r100, r119-r125 scripts, record PASS/FAIL (mechanical).
+- r133b: referee r100's math (constants polynomial in Y).
+- r133c: referee r121-r125 notes.
 ---
 
 # Plan: new attacks on the open items (r119-r125) -- DONE (see STATUS.md)
