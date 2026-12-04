@@ -1,4 +1,4 @@
-# Plan: close the open inputs to the full proof (r134-r139)
+# Plan: close the open inputs to the full proof (r134-r139) -- DONE (r139 proved; r134-r138 partial, see STATUS.md)
 
 Same rules as below. Each step: prove, or say exactly what is missing.
 
