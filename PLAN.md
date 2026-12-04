@@ -1,4 +1,15 @@
-# Plan: the missing estimates (r140-r142)
+# Plan: audit the premises and the direction (r143-r148)
+
+Audit only: no new proof attempts. Each step writes one note and one line in `v2/notes/STATUS.md`. Say plainly what is wrong, unsupported or not worth pursuing.
+
+## Step 1 (r143): dependency map. For every open input ((Z_R), gap 4, (Z2), (iii'_D), (A2), H1, H2, N1, (M), (T), residual-factor-sharp, residual-moment-bim) name the main.tex statement that needs it and what closing it would change. For every theorem in main.tex list external assumptions and any proof step resting on a sketch/partial note. Output `v2/notes/r143_dependency.md`.
+## Step 2 (r144): mechanical rerun. `python scripts/check_all.py`, every `v2/scripts/r8*..r14*` script with `python -I`, pdflatex build; PASS/FAIL table. Output `v2/notes/r144_rerun.md`.
+## Step 3 (r145): chain config-split => Conjecture Q. List every link between conj:config-split and conj:Q (thm:window, thm:selection-reduces, canonical-peel marginal, lower window) and mark each proved / assumed / open. Output `v2/notes/r145_chain_to_Q.md`.
+## Step 4 (r146): is config-split true? Collect all evidence on (iii'_D), (Z2), (A2), H1/H2/N1 and run the cheapest experiment that tests d growing with n. Output `v2/notes/r146_config_split_truth.md`.
+## Step 5 (r147): citations. Compare Gao20 Thm 6, IM25 Thm 2.5, BIM25 Conj 1.3, McK85 Thm 4.6, McK11 Cor 5 as stated in the sources with how main.tex uses them (hypotheses, ranges, uniformity). Output `v2/notes/r147_citations.md`.
+## Step 6 (r148): prior art. Which v1/v2 headline results are already in the literature (Gao21, Gao-Isaev-McKay, Hollom et al., BIM25)? Output `v2/notes/r148_prior_art.md`.
+
+# Plan: the missing estimates (r140-r142) -- DONE (all partial, see STATUS.md)
 
 Same rules: exact Fraction checks or MC, `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired (KP on the slot conflict graph, r134; Rouche, r103; S-gas/(Lam), r102/r106).
 
