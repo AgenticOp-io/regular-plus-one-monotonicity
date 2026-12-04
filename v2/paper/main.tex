@@ -2843,7 +2843,8 @@ perfect matchings, \(\EE y^T=e^{(y-1)/2}(1+O_y(1/n))\), and the defect in (R\(2^
 It uses \(|B|\le\beta L^2/2\), which needs \(L\ge2\); this is why the range above starts at \(L=2\) and \(L=1\) is treated exactly.
 (ii) The constant \(A_0=270\) of r88 is proved by interval arithmetic (r110, \texttt{v2/notes/r110\_a0.md}; the sharp value of the bound is \(266.11\)).
 That check verifies the arithmetic of the bound given r88's steps (identity and the \(S\), \(\bar x\), \(\delta\) estimates), which r88 checked
-by brute force and r110 did not re-derive. (iii) r63 was refereed (r108, \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
+by brute force and r110 did not re-derive. This covers \(Y=3\) only: for \(Y>3\) the \(Y\)-dependent constant \(A_0(Y)\) of r100
+(\(\le1.2Y^5\)) is a grid evaluation of the same explicit rational bound (r100, dense rescan in r101), not yet interval-certified (r133b). (iii) r63 was refereed (r108, \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
 exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); r94 uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
 r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which r95 supplies;
 see Remark~\ref{rem:rounds-r40-r41}. The bounds on \(\kappa_k\), \(k\ge3\) (gap~4), are not an input and remain open.
