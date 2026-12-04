@@ -222,12 +222,55 @@ between \(G\bigl(n,(1-\varepsilon)d/n\bigr)\) and \(G\bigl(n,(1+\varepsilon)d/n\
 with failure probability \(o(1)\).
 \end{conjecture}
 
-\begin{conjecture}[Host-restricted splitting]
+\begin{conjecture}[Host-restricted splitting, canonical peel]
 \label{conj:config-split}
-The law of the \((d+m)\)-regular graph obtained by peeling an \(m\)-factor from
-the rate-\(1/3\) residual is within total variation \(o(1)\) of \(\mu_{d+m}\),
-for \(m=\Theta\sqrt{d\log n}\).
+Let \(d\to\infty\), \(m=\Theta\sqrt{d\log n}\), \(D:=d+m\), and
+\(G^*_0\sim G(n,p)\) with \(p=(1+\varepsilon_0)d/n\), as in
+Theorem~\ref{thm:selection-reduces}.
+For a graph \(Y\) write \(\Omega_k(Y)\) for the set of \(k\)-regular spanning
+subgraphs of \(Y\), \(N_k(Y):=\lvert\Omega_k(Y)\rvert\), and
+\(\Omega_d^+(G^*_0):=\{G\in\Omega_d(G^*_0):N_m(G^*_0\setminus G)\ge1\}\).
+The canonical peel draws \(G\) uniformly from \(\Omega_d^+(G^*_0)\), on the
+event that this set is nonempty, and then \(H\) uniformly from
+\(\Omega_m(G^*_0\setminus G)\). Let \(\mathcal{L}_{d,m}\) be the law of
+\(G\cup H\). Then \(\dTV(\mathcal{L}_{d,m},\mu_D)\to0\).
 \end{conjecture}
+
+\begin{remark}[Why the canonical peel]
+\label{rem:config-split-canonical}
+An earlier statement took \(G\) from the sandwich coupling of~\cite{BIM25},
+whose conditional law given \(G^*_0\) is not specified
+(Proposition~\ref{prop:peel-first-not-free}), so the peel law depended on that
+coupling. Item (iv) of Theorem~\ref{thm:selection-reduces} is a triangle
+inequality and holds for any peel law, but the peel-weight route to its
+hypothesis (Section~\ref{sec:peel-gaps}) assumes the canonical posterior. A
+coupling with \(G\sim\mu_d\) whose posterior is uniform on
+\(\Omega_d(G^*_0)\) up to \(o(1)\) in averaged total variation forces
+\(\dTV(\nu_d,\mu_d)\to0\), which is item (iii\('\)) of
+Proposition~\ref{prop:iii-averaged} at degree \(d\). The canonical
+\(G\)-marginal is not \(\mu_d\): on \(K_6\) with \(d=2\), \(p=1/2\) its
+distance is \(0.0557\) (exact). If that distance tends to \(0\),
+Conjecture~\ref{conj:config-split} and gluing of maximal couplings give
+\(G\sim\mu_d\) and \(F\sim\mu_D\) with \(G\subset F\) with probability
+\(1-o(1)\).
+
+The canonical peel has
+\(\mathcal{L}_{d,m}(F\mid G^*_0)=W(F)/N_d^+(G^*_0)\), where
+\(W(F)=\sum_{G\in\Omega_d(F)}1/N_m(G^*_0\setminus G)\) and
+\(\sum_F W(F)=N_d^+(G^*_0)\). So \(\mathcal{L}_{d,m}\) is \(S_n\)-invariant and
+equals \(\mu_D\) when \(S_n\) is transitive on \(\Omega_D\). Every peel law
+lives on \(\{F:Z_d(F)\ge1\}\), so its distance to \(\mu_D\) is at least
+\(\mu_D(Z_d=0)\) for any coupling. At fixed \((d,m)=(1,1)\) that bound tends to
+\(1\) (odd cycles), so \(d\to\infty\) cannot be dropped. The conjecture
+follows from three inputs: item (iii\('\)) at degree \(D\); relative variance
+\(o(1)\) of \(Z_d\) under \(\nu_D\), the host-restricted form of
+Theorem~\ref{thm:factor-moment}; and \(L^2(\nu_D)\)-flatness, up to a host
+constant, of \(A(F)=Z_d(F)^{-1}\sum_{G\in\Omega_d(F)}1/N_m(G^*_0\setminus G)\).
+Exact enumeration at \(n=6\) and Monte Carlo at \(n=8,10\) with bounded
+\(d,m\) show no decay in \(n\); most of the distance is the \(Z_d\)-tilt,
+which does not vanish at fixed degree. Those sizes do not test
+\(d\to\infty\) (\texttt{v2/notes/r117\_config\_split.md}).
+\end{remark}
 
 \begin{theorem}[Residual matching moment at exact degree, McKay scale]
 \label{thm:residual-moment}
