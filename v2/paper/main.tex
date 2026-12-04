@@ -265,6 +265,23 @@ In the matching-peel setting of~\cite{PlusOneV1}, with
 \(R=G^*_0\setminus G\), conditionally on \(G\), has relative variance \(o(1)\).
 \end{conjecture}
 
+\begin{remark}[Status of Conjecture~\ref{conj:residual-moment-bim} (r115, r118)]
+\label{rem:residual-moment-bim-status}
+For a Bernoulli\((p)\) residual \(R\) on a fixed host \(C\) with \(N\) edges,
+\(\EE[Z\mid k]=F(C)\,(k)_j/(N)_j\) exactly (\(k=\lvert R\rvert\), \(j=nm/2\), \(Z\) the
+number of \(m\)-factors), so \(\Var(Z)/(\EE Z)^2\ge\exp(\Theta(nm^2/\delta))-1\to\infty\)
+on the BIM scale: the Bernoulli reading is false. In the peel law
+\(R\mid G\) is the \(1/N(G\cup R)\)-tilt of Bernoulli, \(N(\cdot)\) the number of
+\(d\)-factors, and the identity is no longer exact. We do \emph{not} prove the
+conjecture false for the peel law; exact enumeration (\(n\le 8\)) shows the tilt
+lowers but does not collapse \(\Var(k\mid G)\) and increases the relative variance of \(Z\).
+Conditioning on \(\lvert R\rvert\) alone does not repair it (the degree sequence of \(R\)
+still fluctuates, heuristically by \(m^2\sqrt n/\delta\) in \(\log\EE[Z\mid\cdot]\)).
+The statement that can be true is the exact-degree form: condition on \(\deg R=g\)
+(Theorem~\ref{thm:residual-matching-constrained} for \(m=1\),
+Conjecture~\ref{conj:residual-factor-sharp} for \(m>1\)). Unrefereed.
+\end{remark}
+
 \begin{theorem}[Factor second moment past \(\sqrt{n}\)]
 \label{thm:factor-moment}
 \label{conj:factor-moment}
