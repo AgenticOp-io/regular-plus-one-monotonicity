@@ -367,7 +367,7 @@ of~\cite{PlusOneV1}, write \(\delta:=\lfloor\varepsilon_0 d\rfloor\) with
 \[
 \frac{\delta(d+\delta)^2}{n}=o(1)
 \]
-(in particular \(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\)).
+(in particular \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\)).
 Let \(R\) be the Bernoulli residual on \(C=K_n\setminus G\) and \(g\) an exact
 residual degree sequence with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) for every \(v\)
 (\(\varepsilon_n\to0\)). The number \(Y\) of perfect matchings of \(R\), \emph{conditioned on}
@@ -1007,7 +1007,7 @@ C\sqrt{\frac{\log n}{d}}
 \le C_3\Bigl(\frac{\log n}{d}\Bigr)^{1/9},
 \]
 the following holds: if \((G,G^*_0)\) is a coupling at rate
-\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the process-optimal sandwich of~\cite{PlusOneV1} (an unverified conjecture),
+\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (an unverified conjecture),
 then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
 \(\PP(G\subset H)=1-o(1)\).
 Assume the symmetric lower-window statement.
@@ -4291,7 +4291,7 @@ that paragraph then replaces every occurrence of the constant \(c^3\) by
 
 \begin{proposition}[Formal BIM residual variance scale]
 \label{prop:bim-residual-scale}
-Write \(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim},
 and set \(\lambda=\delta/(n-1)\), \(a=m/(n-1)\). Suppose the five-package
 residue identity of Theorem~\ref{thm:factor-rate-mid-fail} continues to give
@@ -4738,7 +4738,7 @@ Conjecture~\ref{conj:config-split} holds.
 \begin{proof}
 Every \(D\)-regular graph has \(Dn/2\) edges, which is (i).
 Item (ii) is uniform selection among the subgraphs of a random host.
-The rate-\(1/3\) sandwich (an unverified conjecture) gives \(\PP(N\ge 1)\to 1\).
+The rate-\(1/9\) sandwich (an unverified conjecture) gives \(\PP(N\ge 1)\to 1\).
 Under (iii), \(\nu_D(G_0)=(1+o(1))\,p^{Dn/2}c_n\) for every \(D\)-regular \(G_0\),
 so \(\nu_D\) is a \((1+o(1))\) multiple of \(\mu_D\).
 The peel law is supported on \(D\)-regular subgraphs of \(G^*_0\), and the
@@ -6552,10 +6552,10 @@ theorem.
 \sqrt{\frac{D-1}{D-2}}\,e^{-x/2-x^2/4}(1+o(1)),
 \]
 and \(\sqrt{(D-1)/(D-2)}=e^{-\frac12\log(1-x)}\) gives the series.
-In the BIM range, \(D=\Theta(d^{2/3}(\log n)^{1/3})\) and
-\(L=\Theta\sqrt{d\log n}\), so \(L/D\to0\), \(D^3=O(d^2\log n)\) and
-\(L^7/(D^2n)=O(d^{13/6}(\log n)^{17/6}/n)\); both are \(o(1)\) when
-\(d=o(n^{9/26}(\log n)^{-1/3})\).
+In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
+\(L=\Theta\sqrt{d\log n}\), so \(L/D\to0\), \(D^3=O(d^{8/3}(\log n)^{1/3})\) and
+\(L^7/(D^2n)=O(d^{31/18}(\log n)^{59/18}/n)\); both are \(o(1)\) when
+\(d=o(n^{9/26}(\log n)^{-1/26})\).
 \end{proof}
 
 \begin{remark}[What the growing-degree theorem does and does not close]
@@ -8516,9 +8516,9 @@ Already the factor \((1+\varepsilon)^{Dn/2}\) in that scale is
 was checked.
 Throughout \(\varepsilon=\omega((\log D)/D)\) this exponential tends to
 infinity faster than every polynomial in \(D\).
-In particular, at the rate-\(1/3\) value
-\(\varepsilon=\Theta((\log n/D)^{1/3})\) one has
-\(\varepsilon Dn=\Theta\bigl(n D^{2/3}(\log n)^{1/3}\bigr)\).
+In particular, at the rate-\(1/9\) value
+\(\varepsilon=\Theta((\log n/D)^{1/9})\) one has
+\(\varepsilon Dn=\Theta\bigl(n D^{8/9}(\log n)^{1/9}\bigr)\).
 The switch bound does not reach the bulk scale.
 Combined with Propositions~\ref{prop:host-count-second}
 and~\ref{prop:switch-iterated}, neither a first nor a second moment of \(N\),
@@ -8554,8 +8554,8 @@ Even at depth \(k=D\), this is \(\exp(O(D\log D))\).
 The bulk scale of Proposition~\ref{prop:target-cn} contributes
 \(\exp\bigl((Dn/2)\log(1+\varepsilon)\bigr)\) from the factor
 \((1+\varepsilon)^{Dn/2}\) alone.
-At \(\varepsilon=\Theta((\log n/D)^{1/3})\) one has
-\((Dn/2)\log(1+\varepsilon)=\Theta\bigl(n D^{2/3}(\log n)^{1/3}\bigr)\), which
+At \(\varepsilon=\Theta((\log n/D)^{1/9})\) one has
+\((Dn/2)\log(1+\varepsilon)=\Theta\bigl(n D^{8/9}(\log n)^{1/9}\bigr)\), which
 dominates \(D\log D\) throughout \(D=o(n)\); the comparison was checked by
 exact arithmetic on representative \((n,D)\).
 A polynomial-depth switch exploration therefore cannot prove the upper bound
@@ -8566,7 +8566,7 @@ on \(\EE[1/N\mid\text{containment}]\) at the target scale.
 The branching bound is the crude tree majorant of the switch graph; overlaps
 only shrink the reachable set.
 The bulk exponent is Proposition~\ref{prop:switch-not-bulk}, and the numerical
-comparison \(n D^{2/3}(\log n)^{1/3}\) versus \(D\log D\) is recorded in the
+comparison \(n D^{8/9}(\log n)^{1/9}\) versus \(D\log D\) is recorded in the
 ledger.
 \end{proof}
 
@@ -8632,7 +8632,7 @@ The free-extension flatness of~\cite{PlusOneV1} states that for
 \(G\) is \((1+o(1))\) the same for every such \(G\).
 That count is McKay's enumeration in the complement of \(G\) inside \(K_n\).
 The residual \(R=G^*_0\setminus G\) is a random subgraph of that complement
-with irregular degrees of order \(d^{2/3}(\log n)^{1/3}\).
+with irregular degrees of order \(d^{8/9}(\log n)^{1/9}\).
 Flatness of \(N_m(K_n\setminus G)\) does not imply flatness of \(N_m(R)\), and
 does not identify \(\mathcal{L}_{d,m}\) with \(\mu_{d+m}\).
 \end{proposition}
@@ -8739,7 +8739,7 @@ This is Theorem~\ref{thm:factor-moment} with \((D,L)=(\delta,m)\).
 
 \begin{remark}[Constrained residual remains open]
 \label{rem:residual-unconstrained}
-Write \(\delta:=\varepsilon_0 d=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta:=\varepsilon_0 d=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:config-split}.
 Then \(\sqrt\delta=o(m)\) and \(m=o(\delta)\), so the degree scale sits in the
 past-\(\sqrt\delta\) factor-moment window relative to \(\delta\).
@@ -8762,12 +8762,12 @@ rules that persistence out already at \(m=1\).
 \label{prop:residual-sublinear}
 In the matching-peel setting of~\cite{PlusOneV1}, write
 \(\delta:=\varepsilon_0 d\) with \(\varepsilon_0=C_3(\log n/d)^{1/9}\).
-Whenever \(d=o(n^{3/2}/(\log n)^{1/2})\) one has \(\delta=o(n)\). In particular
+Whenever \(d=o(n^{9/8}/(\log n)^{1/8})\) one has \(\delta=o(n)\). In particular
 this holds throughout the BIM range \(d=O(n)\).
 \end{proposition}
 
 \begin{proof}
-\(\delta=d^{2/3}(\log n)^{1/3}=o(n)\) under the stated bound on \(d\).
+\(\delta=d^{8/9}(\log n)^{1/9}=o(n)\) under the stated bound on \(d\).
 \end{proof}
 
 \begin{corollary}[Residual matching moment: unconstrained regular case]
@@ -9053,8 +9053,8 @@ Corollary~\ref{cor:residual-matching-window} show this does \emph{not} lift to
 the residual-sharp window: the matching means move by \((n/\delta)^{\Theta(n)}\).
 Remark~\ref{rem:residual-not-unrestricted} records that
 unrestricted \(\mu_\delta\) is the wrong comparison.
-When \(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\) and
-\(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) one has
+When \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\) and
+\(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) one has
 \(\delta(d+\delta)^2/n=o(1)\), so Theorem~\ref{thm:residual-matching-constrained} applies at
 exact degree, but not on the window.
 \end{proposition}
@@ -9247,18 +9247,18 @@ The ratio \(\approx4\) between \(m=2\) and \(m=1\) that a sample on \(n=8\),
 
 \begin{proposition}[BIM unconstrained under sharp leftover]
 \label{prop:residual-sharp-bim}
-Write \(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim}.
 Then
 \[
 \frac{m^2}{\delta^3}
 =
-\Theta\Bigl(\frac1d\Bigr)\to0
+\Theta\Bigl(\frac{(\log n)^{2/3}}{d^{5/3}}\Bigr)\to0
 \]
 whenever \(d/\log n\to\infty\). Thus Conjecture~\ref{conj:residual-factor-sharp}
 would settle item~(i) of Proposition~\ref{prop:residual-two-gaps} throughout the
 BIM range with \(\delta=o(n^{2/5})\) (in particular
-\(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\)).
+\(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\)).
 \end{proposition}
 
 \begin{proof}
@@ -9311,9 +9311,9 @@ The scale claims are Proposition~\ref{prop:residual-sublinear} and
 \[
 \frac{m}{\sqrt\delta}
 =
-\Theta\Bigl(d^{1/6}(\log n)^{1/3}\Bigr),
+\Theta\Bigl(d^{1/18}(\log n)^{4/9}\Bigr),
 \]
-together with \(\delta/n^{1/2}=d^{2/3}(\log n)^{1/3}n^{-1/2}\).
+together with \(\delta/n^{1/2}=d^{8/9}(\log n)^{1/9}n^{-1/2}\).
 Item~(i) at linear degree is Theorem~\ref{thm:residual-unconstrained}; at
 sublinear degree it is Theorem~\ref{thm:residual-factor-fixed} for \(m=1\),
 and, for exactly regular hosts with \(\delta^3=o(n)\),
@@ -9939,6 +9939,64 @@ in every degree at least \(3\).
 Remark~\ref{rem:hamilton-not-mu2} records that the cycle marginal is not \(\mu_2\).
 Remark~\ref{rem:long-complement-empty} records that the
 near-complete moment does not supply both ends under four linear margins.
+
+\section{An unconditional nesting theorem}
+\label{sec:unconditional}
+
+This section isolates what is proved here with no companion result, no
+sandwich-rate reading of~\cite{BIM25}, no Hypothesis~\ref{hyp:gao6} and no
+numerics. The only inputs are Dirac's theorem, the $S_n$-invariance argument, and
+the published Hamiltonicity of random regular graphs.
+
+\begin{theorem}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\)]
+\label{thm:unconditional-matching-gap-all}
+Let \(n\) be even. For each \(d\) with \(1\le d\le n-4\) and \(dn\) even there is a
+coupling of \(G\sim\mu_d\) and \(H\sim\mu_{n-2}\), both exactly uniform, with
+\(\PP(G\not\subset H)\le\epsilon_n\), where \(\epsilon_n\) does not depend on \(d\)
+and \(\epsilon_n\to0\); moreover the failure probability is \(0\) whenever \(d\le n/2-1\).
+The deletion length is \(L=n-2-d\), so \(L\ge n/2-1\) for \(d\le n/2-1\).
+\end{theorem}
+
+\begin{proof}
+Put \(D=n-1-d\); then \(3\le D\le n-2\) and \(Dn\) is even. Take \(C\sim\mu_D\).
+If \(D\ge n/2\), Theorem~\ref{thm:long-matching-into-dirac} gives a uniform perfect
+matching \(M\subset C\) almost surely. If \(3\le D<n/2\),
+Theorem~\ref{thm:long-matching-at-least-three} gives such an \(M\) on an event of
+probability \(1-o(1)\) (Hamiltonicity of \(C\): \cite{RW94,CFR02,KSVW01}), and
+\(M\) is exactly uniform in both cases. Let \(G\) be the complement of \(C\) and
+\(H\) the complement of \(M\). Complementation is a bijection of \(D\)-regular
+and \(d\)-regular graphs, and of perfect matchings and \((n-2)\)-regular graphs,
+so \(G\sim\mu_d\), \(H\sim\mu_{n-2}\) exactly. On \(\{M\subset C\}\) one has
+\(G\cap M=\emptyset\), i.e.\ \(G\subset H\). Uniformity of \(\epsilon_n\) in \(d\):
+if \(\sup_d\) of the failure probability did not tend to \(0\), a sequence
+\(d_n\) would violate the sequence-wise statement of
+Theorem~\ref{thm:long-matching-at-least-three}.
+\end{proof}
+
+\begin{remark}[Scope]
+\label{rem:unconditional-scope}
+This is a nesting of two regular graphs with \emph{both} marginals exact, deletion
+length \(L=n-2-d\), and the \(G\)-degree \(d\) arbitrary up to \(n-4\). The upper
+degree is fixed at \(n-2\), so it is not Conjecture~\ref{conj:Q} (Chernoff-scale
+sandwich with the upper degree near \(d\)), and it does not give four linear
+margins. It is the first part of Theorem~\ref{thm:long-matching-gap} extended
+from \(d\le n/2-1\) (Dirac, \(\epsilon_n=0\)) to \(d\le n-4\)
+(Hamiltonicity, \(\epsilon_n=o(1)\)), replacing the matching-concentration step
+that the earlier statement needed for \(d>n/2-1\) and \(\min(d,n-d)=\Theta(n)\).
+The Hamilton-cycle analogue does not give an exact \(\mu_{n-3}\) marginal: the
+complement of a uniform Hamilton cycle is not uniform among \((n-3)\)-regular graphs.
+\end{remark}
+
+\paragraph{Unconditional inventory.} Proved with the inputs above:
+Theorems~\ref{thm:long-matching-gap} (first part),
+\ref{thm:long-matching-into-dirac}, \ref{thm:long-hamilton-dirac}
+(Dirac only, no citation), \ref{thm:long-hamilton-wide},
+\ref{thm:long-matching-at-least-three} (cited Hamiltonicity), and
+\ref{thm:unconditional-matching-gap-all}; the complementation bijection and exact
+identities used above. Everything resting on the
+companion, on \cite[Theorem~6]{Gao20} in the strong form, on the rate-\(1/9\)
+sandwich, on item~(iii), or on numerics remains conditional, as does
+Conjecture~\ref{conj:Q}.
 
 \section*{Acknowledgements}
 The exact \(+1\) theorem, the recorded reductions, and the blocked attacks
