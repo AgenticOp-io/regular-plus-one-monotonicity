@@ -1,4 +1,49 @@
-# Plan: new attacks on the open items (r119-r125)
+# Plan: push every open item at once (r126-r133)
+
+Done: r119-r125 (below). Same rules: exact Fraction checks or MC, `python -I`,
+asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial
+(what is missing)" or "refuted". Retired routes stay retired (see below and
+STATUS.md), plus r119's stable-polynomial routes.
+
+## Step 1 (r126): validate the f_CM proxy against exact E x^T at larger n
+r121 put the nearest zero at ~0.4 n/L but checked the proxy only to n=10.
+Compute exact E x^T (r90 definition) as far as possible (n=12..16, transfer
+matrix / symmetry reduction) and compare coefficients and nearest zero.
+Output: `v2/notes/r126_proxy_check.md`, `v2/scripts/r126_proxy_check.py`.
+
+## Step 2 (r127): (Z_R) at radius c n/L by polymer / Kotecky-Preiss
+Extend r92c's sigma-relabelling to all L <= sqrt(n)/3: write log E x^T as a
+polymer gas with activities O(L|x-1|/n) and verify the KP criterion on
+|x-1| < c n/L. Exact checks at n<=10.
+Output: `v2/notes/r127_zr_kp.md`, `v2/scripts/r127_zr_kp.py`.
+
+## Step 3 (r128): (Z_R) via the proxy: analytic disc + transfer
+Prove f_CM has no zeros in |x-1| < c n/L (it is explicit), then bound
+|E x^T - f_CM| on that disc tightly enough for Rouche (contrast r103).
+Output: `v2/notes/r128_zr_proxy.md`, `v2/scripts/r128_zr_proxy.py`.
+
+## Step 4 (r129): gap 4 kappa_3 directly, beyond r120
+r120 found the Stein pair needs the same information as (Z_R). Identify that
+missing input exactly and supply it from r63's sharp kappa_3 machinery
+(r63 refereed sound in r108) or a second-order switching identity; target
+|kappa_k| <= C_k L^{k+1}/n^{k-1}, k=3,4.
+Output: `v2/notes/r129_kappa3.md`, `v2/scripts/r129_kappa3.py`.
+
+## Step 5 (r130): (Z2) -- finish r122 (D -> infinity, transfer to nu_D)
+Output: `v2/notes/r130_z2.md`, `v2/scripts/r130_z2.py`.
+
+## Step 6 (r131): (iii'_D) dTV(nu_D, mu_D) -> 0
+Output: `v2/notes/r131_tv.md`, `v2/scripts/r131_tv.py`.
+
+## Step 7 (r132): (A2) inverse-count flatness on reverse-peel pairs
+Output: `v2/notes/r132_a2.md`, `v2/scripts/r132_a2.py`.
+
+## Step 8 (r133): referee pass on r100 and r119-r125
+Re-run every script, check each claimed PASS and each key step of the notes;
+fix or flag. Output: `v2/notes/r133_referee.md`.
+---
+
+# Plan: new attacks on the open items (r119-r125) -- DONE (see STATUS.md)
 
 Done: r112-r118 (previous plan, in git history). Open items after r118:
 (Z_R) beyond L=o((log n)^{1/4}); gap 4 (kappa_k, k>=3); config-split inputs
