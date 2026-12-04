@@ -19,6 +19,7 @@ AgenticOps\\
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{outline}[theorem]{Outline (proof incomplete)}
 
 \newcommand{\Gnp}{G(n,p)}
 \newcommand{\Gnd}{G(n,d)}
@@ -36,8 +37,10 @@ The companion paper~\cite{PlusOneV1} proves that uniform random regular graphs
 satisfy exact \(+1\) nesting at every growing degree, assuming Gao's conditional
 edge probabilities on the two sparse sides.
 The same estimates give matching-count chains below \(\sqrt{n}\), linear-band
-chains of length \(o(n^{2/5})\), and vanishing Kim--Vu sandwich rates through
-the process-optimal exponent \(1/3\).
+chains of length \(o(n^{2/5})\), and, as claimed in~\cite{PlusOneV1}, vanishing
+Kim--Vu sandwich rates through the exponent \(1/3\); that last rate rests on a
+re-reading of the proof of~\cite{BIM25} with changed parameters, which no one
+outside this project has checked (Section~\ref{sec:status}).
 This manuscript is the sequel: it records those reductions, proves that the
 binomial-host subgraph count is not flattened by a first or second moment,
 and isolates the named statements.
@@ -71,6 +74,11 @@ reached by a uniform-overlap estimate
 Conjecture~\ref{conj:residual-factor-sharp}. The BIM-length residual,
 config-split, and Chernoff-scale Q remain open. The four-linear-margin
 deletion of every length \(L=o(n)\) is Theorem~\ref{thm:long-step}.
+For linear \(L\) the resulting long-step nesting is a corollary of~\cite{BIM25};
+only \(L=o(n)\) is new here. The ordered-peel theorem through \(\sqrt n\) is a
+second proof at linear degree and is stated as an unfinished outline.
+Section~\ref{sec:status} lists what is proved, what is only outlined, and what is
+conjectured.
 \end{abstract}
 
 \tableofcontents
@@ -172,6 +180,65 @@ stay open.
 The attacks that stop at a signed \(O(L^3/n)\) or a disjoint-support
 comparison are proved in~\cite{PlusOneV1}.
 They are not retried.
+
+\section{Status, prior art, and what is not claimed}
+\label{sec:status}
+
+This section was added after an audit of the dependency structure (rounds r143--r148)
+and is the place to start. It overrides any stronger-sounding sentence elsewhere.
+
+\paragraph{Prior art.}
+\begin{itemize}
+\item \cite[Theorem~1.1]{BIM25} gives the sandwich \(G(n,p_-)\subset G_d\subset G(n,p_+)\)
+with \(p_\pm\) within a \emph{fixed} factor \(1\pm\varepsilon\) of \(d/n\), for every \(d\ge C(\varepsilon)\log n\), and
+a corollary gives nesting \(G_{d_1}\subset G_{d_2}\) with \(d_2-d_1=\Omega(d_1)\) for every \(d_1=\omega(\log n)\).
+Other nesting results: \cite{Gao21} (\(d\to d+1\) for \(\omega(1)=d\le n^{1/3}\)) and the dense
+results of Gao--Isaev--McKay. The full nesting conjecture is open. (Taken from the introductions of those papers;
+we have not re-read their proofs for this audit.)
+\item \textbf{The long step at linear length is not new.}
+Corollary~\ref{cor:long-step-all} for linear \(L\), and Corollary~\ref{cor:long-step-linear}, are
+implied by the \(\Omega(d)\) nesting of~\cite{BIM25}. What this paper adds is
+\(L=o(n)\) at linear degrees (Theorem~\ref{thm:long-step}) and the factor-moment statements behind it.
+\item \textbf{The ordered-peel theorem through \(\sqrt n\)} (Outline~\ref{thm:peel-second-moment-sqrt},
+Corollary~\ref{cor:peel-flat-sqrt}) holds at linear degree only, rests on the
+Isaev--McKay containment lemma~\cite{IM25} with a threshold that was never made explicit, and gives
+no nesting range beyond Theorem~\ref{thm:long-step}. It is a second proof, and is stated as an outline.
+\item For sparse degrees the nesting results of this paper are the companion's \(G_d\subset G_{d+1}\) (conditional on~\cite[Theorem~6]{Gao20})
+and free-splitting increments for \(d+m=o(n^{1/3})\) (Theorem~\ref{thm:free-chernoff-recorded}); nothing here gives a regular
+Chernoff increment \(m\approx\sqrt{d\log n}\) at larger \(d\).
+\end{itemize}
+
+\paragraph{Proved here (modulo cited published theorems).}
+The factor second moment and the four-linear-margin deletion (Theorem~\ref{thm:long-step}, Corollaries~\ref{cor:long-step-linear}
+and~\ref{cor:long-step-all}), the near-complete and below-\(\sqrt n\) cases, the Dirac/Hamilton/matching couplings, and the
+negative results (items that block second-moment methods). The bounds on \(\kappa_3,\kappa_4\) of the overlap of two uniform
+decompositions are Proposition~\ref{prop:kappa34}; the two size-bias reductions used for config-split are
+Lemmas~\ref{lem:size-bias} and~\ref{lem:host-averaged-tv}.
+
+\paragraph{Outlined, not finished.}
+Outline~\ref{thm:peel-second-moment-sqrt} (and so Corollary~\ref{cor:peel-flat-sqrt}) and
+Outline~\ref{thm:kcycle-r68} (the \(k\)-cycle expectation). Theorem~\ref{thm:growing-degree-gao} is conditional on
+Hypothesis~\ref{hyp:gao6}, which is a strong reading of a published theorem, not the theorem.
+
+\paragraph{Conjectures.}
+Conjecture~\ref{conj:Q} (Chernoff-scale sandwich with vanishing gap) is open. It follows from
+the process conjecture of~\cite[Conjecture~1.3]{BIM25} (Theorem~\ref{thm:process-to-Q}) or from a coupling with a binomial upper graph;
+\emph{Conjecture~\ref{conj:config-split} does not imply Conjecture~\ref{conj:Q}}: it outputs a \emph{regular} upper graph, Q needs a
+binomial one, and no link between them is known. Conjecture~\ref{conj:config-split} is believed true on average over hosts, but its
+per-host inputs fail (round r146), and its real content is the exact-degree host second moment, a complement-avoidance flatness, and a
+host-conditional concentration (names \((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) in round r140); none has a proof route.
+Conjecture~\ref{conj:residual-moment-bim} is probably false as stated (the Bernoulli residual is refuted, and evidence for the peel law is
+a few Monte Carlo runs at \(n\le16\)).
+
+\paragraph{Unverified premise.}
+The vanishing-rate sandwich with exponent \(1/3\) of~\cite{PlusOneV1} is this project's own re-reading of the proof of~\cite{BIM25}; the source
+states no rate, and its key estimate (its Theorem~2.4) carries an error term we had to re-derive. Everything below that starts from the
+rate-\(1/3\) sandwich (config-split, the residual conjectures, Theorem~\ref{thm:selection-reduces}) depends on it. It has not been
+refereed and this paper does not re-derive it.
+
+\paragraph{Retired.}
+The zero-free disc (\(Z_R\)) for the exponential generating function of the overlap, and bounds on \(\kappa_k\) for \(k\ge5\) (``gap~4''), feed no
+statement in this paper (Remark~\ref{rem:r2star-status}). They are not pursued.
 
 \section{Companion results}
 
@@ -2847,10 +2914,12 @@ by brute force and r110 did not re-derive. For all \(Y\ge3\) the \(Y\)-dependent
 third variable (r139, \texttt{v2/notes/r139\_a0.md}): \(A_0(Y)\le\frac{101}{100}\bigl((Y-1)(Y^4+6Y^2-4)+(Y-1)^2\bigr)\le1.2Y^5\), with the same caveat on r88's steps. (iii) r63 was refereed (r108, \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
 exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); r94 uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
 r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which r95 supplies;
-see Remark~\ref{rem:rounds-r40-r41}. The bounds on \(\kappa_k\), \(k\ge3\) (gap~4), are not an input and remain open.
+see Remark~\ref{rem:rounds-r40-r41}. Nothing on this page, and no statement of this paper, depends on bounds for \(\kappa_k\) with \(k\ge5\)
+(formerly ``gap~4'') or on a zero-free disc (\(Z_R\)); those are abandoned side questions (see Section~\ref{sec:status}). The bounds on \(\kappa_3,\kappa_4\) that
+are proved are in Proposition~\ref{prop:kappa34}.
 \end{remark}
 
-\begin{theorem}[Peel second moment through \(L\le c'\sqrt n\)]
+\begin{outline}[Peel second moment through \(L\le c'\sqrt n\); deferred]
 \label{thm:peel-second-moment-sqrt}
 Fix \(c\in(0,1/2]\), put \(Y=2/c\) and \(w=\max(Y-1,1)\). There are \(n_*(c)\) and \(C_*(c)\) such that
 for every even \(n\ge n_*\), every \(e\) with \(\min(e,n-1-e)\ge cn\), and every
@@ -2862,9 +2931,15 @@ uniform \(e\)-regular graph on \(n\) vertices satisfies
 Hence \(\Var P_L/(\EE P_L)^2=O_c(L^2/n)\), which tends to \(0\) exactly when \(L=o(\sqrt n)\).
 Here \(n_*(c)=\max\bigl(n_0(Y),n_{\mathrm{IM}}(c)\bigr)\) with \(n_0\) as in Remark~\ref{rem:r2star-status}, and
 \(n_{\mathrm{IM}}(c)\) is the threshold from the constant of~\cite{IM25} in Lemma~\ref{lem:containment-ratio}, which is not computed.
-\end{theorem}
+\end{outline}
 
-\begin{proof}
+\noindent\emph{Status.} This is a deferred outline, not a finished theorem. The argument below is complete only modulo
+(i) the hand steps of r88, which no one has refereed, (ii) the interval-arithmetic constants of r110 and r139, whose inputs are those same steps,
+(iii) the uniformity in the host of the comparison of~\cite{IM25}, argued in Remark~\ref{rem:peel-sqrt-depends}, and (iv) an uncomputed threshold
+\(n_{\mathrm{IM}}(c)\). Its content is a \emph{second proof} at linear degree: it gives no nesting range beyond Theorem~\ref{thm:long-step}, which already
+reaches every \(L=o(n)\) at linear degrees (round r143 found no statement in this paper for which it is needed).
+
+\begin{proof}[Sketch of proof]
 Lower bound: Cauchy--Schwarz. Upper bound: the proof of Proposition~\ref{prop:peel-cubic-cancels} with the following
 bookkeeping (details in \texttt{v2/notes/r112\_peel.md}, checks in \texttt{v2/scripts/r112\_peel.py}).
 Part~(a) of Lemma~\ref{lem:containment-ratio} and~\eqref{eq:peel-upper} reduce the ratio, up to a factor
@@ -2883,7 +2958,7 @@ and by the closed form of \(\kappa_2=-L^3/n+L^2/n+O(L^4/n^2)\) the \(L^3/n\) ter
 \(A+B/(2\lambda)-(1-\lambda)^2/(2\lambda^2)=0\). What is left is \(O(L^2/n+L^4/n^2)=O(L^2/n)\) on \(L\le\sqrt n/(3w)\).
 \end{proof}
 
-\begin{corollary}[Ordered peel flatness through \(c'\sqrt n\)]
+\begin{corollary}[Ordered peel flatness through \(c'\sqrt n\); conditional on Outline~\ref{thm:peel-second-moment-sqrt}]
 \label{cor:peel-flat-sqrt}
 Fix \(c\in(0,1/2]\), let \(w'=\max(4/c-1,1)\), and assume the hypotheses of Theorem~\ref{thm:successive-peel}. For \(n\) large and
 \(L\le\sqrt n/(3w')\),
@@ -2895,13 +2970,14 @@ which replaces the range \(L\le n^{1/3}\) of Corollary~\ref{cor:peel-flat-third}
 \end{corollary}
 
 \begin{proof}
-As in Corollary~\ref{cor:peel-flat-third}, with Theorem~\ref{thm:peel-second-moment-sqrt} at \(c/2\) (so \(Y=4/c\)), degree
+As in Corollary~\ref{cor:peel-flat-third}, with Outline~\ref{thm:peel-second-moment-sqrt} at \(c/2\) (so \(Y=4/c\)), degree
 \(e_j=n-D+j-1\ge cn\), \(n-1-e_j\ge n/2-1\), and \(j<L\le\sqrt n/(3w')\). Then \(1+B\le e^{C_*/(9w'^2)}\) in
 Theorem~\ref{thm:peel-bounded-to-flat}.
 \end{proof}
 
 \begin{remark}[What the promotion depends on]
-Theorem~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref{lem:containment-ratio} does: the
+\label{rem:peel-sqrt-depends}
+Outline~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref{lem:containment-ratio} does: the
 cumulant comparison there is the form of~\cite[Theorem~2.5]{IM25}. Its \(S_n\)-average is over relabellings of the
 indices of one fixed pair of covariance arrays, not over hosts, and the hypotheses are verified above from row-sum bounds
 that hold for every \(L\)-regular pair \((F_1,F_2)\); so the comparison is uniform in \((F_1,F_2)\) (r116). It also inherits the status of
@@ -3043,9 +3119,10 @@ Numerics (r45) show the gap-3 backward map is contractive. r45's total shift \(L
 
 A zero-freeness test (r47, r49; numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
 
-\emph{Superseded.}
+\emph{Superseded; retired.}
 (R\(2^*\)) is now proved by rounds r95 and r100 on the range of Remark~\ref{rem:r2star-status}, and gap~4
-below is not an input to that proof. The r36 chain had four listed gaps, kept here as a record: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
+below is not an input to that proof (nor to any statement here; the audit of round r143 found that closing it
+would change no theorem, so it is retired, not pursued). The r36 chain had four listed gaps, kept here as a record: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
 in \(m_j\) (circular with the \(O(L^3/n)\)-accurate Lemma~\ref{lem:avoid-overlap}
 unless bootstrapped); a rigorous Kotecky--Preiss bound with signed weights; error
 propagation through the backward recursion; and verification of \(\kappa_k\), \(k\ge3\),
@@ -3259,6 +3336,11 @@ If \(\alpha>0\), then \(L_n\ge\frac\alpha2n\) eventually, and
 Corollary~\ref{cor:long-step-linear} with \(\min(c,\alpha/2)\) gives a
 contradiction.
 \end{proof}
+
+\begin{remark}[Prior art for the long step]
+For \(L=\Omega(d)\) (in particular linear \(L\)), Corollaries~\ref{cor:long-step-linear} and~\ref{cor:long-step-all} follow from the nesting corollary of~\cite{BIM25}
+(\(G_{d_1}\subset G_{d_2}\) whenever \(d_2-d_1=\Omega(d_1)\) and \(d_1=\omega(\log n)\)), and dense nesting is also in Gao--Isaev--McKay. The new range is \(L=o(n)\) at linear degrees (Theorem~\ref{thm:long-step}). See Section~\ref{sec:status}.
+\end{remark}
 
 \begin{corollary}[Slowly vanishing densities]
 \label{cor:factor-moment-diagonal}
@@ -6481,8 +6563,15 @@ with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
 \end{hypothesis}
 This is~\cite[Theorem~6]{Gao20} with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\),
-\(\Delta^5n/M^3=D^2/n^2\), and \(\widetilde M=Dn-2|H_1|\ge cM\); the constant in
-\(O(\cdot)\) depends on \(c\) alone, which is how the theorem is stated.
+\(\Delta^5n/M^3=D^2/n^2\), and \(\widetilde M=Dn-2|H_1|\ge cM\).
+This is a \emph{reading} of the cited theorem, not a published statement. Two things go beyond what we have
+checked: that the constant in \(O(\cdot)\) depends on \(c\) alone and not on \(H_1\) (the theorem is stated for
+a given pair of graphs, and we have not verified its error constants are uniform over all \(H_1\) allowed
+here), and that the displayed main-term expression (with \(A\), \(B\)) is what the theorem gives
+at relative error \(D^2/n^2\) rather than only at the cruder error of its stated hypotheses.
+Moreover, an error \(O(D^2/n^2)\) per edge cannot distinguish the exponential from the product form of the
+second-order correction (round r142), and the range statements below that use it should be read as conditional
+on this hypothesis in the strong form stated.
 
 \begin{lemma}[Covariances of edge-indicator functions]
 \label{lem:seq-smooth}
@@ -9434,7 +9523,7 @@ r67a proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crud
 r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\le n/600\)) from the Euler identity \(d_uN(d)=\sum_v\sum_{j\ge1}(-1)^{j+1}N(d-je_u-je_v)\) plus the corrected two-switch identity, using only first-order inputs. Its constants are hand-computed, and the DP check stops at \(n\le32\), \(D\le6\).
 
 \emph{r67c, r68 (the \(k\)-cycle theorem).}
-\begin{theorem}[\(k\)-cycle expectation; r67c, referee-checked in r68]
+\begin{outline}[\(k\)-cycle expectation; r67c; deferred, not refereed externally]
 \label{thm:kcycle-r68}
 Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform \(D\)-regular simple graph on \(n\) vertices,
 \[
@@ -9443,7 +9532,11 @@ Fix \(k\ge3\). Let \(3\le D\le n/(10k)\) and \(n\ge100k^2+1000k\). For a uniform
 \[
 |\varepsilon|\le\frac{0.53k^4+10.5k^3+365k^2+1.41\cdot10^4\,kD}{n^2}.
 \]
-\end{theorem}
+\end{outline}
+\noindent\emph{Status.} There is no complete proof in this paper: what follows is a prose outline and a list of what was checked and what was not.
+The constants are hand-derived, were re-derived over rounds r69--r86 with several corrections, and rest on hand proofs (r77, r82, r84, r85) that
+no outside referee has read; the ``referee-checked in r68'' of earlier versions was an internal check. The asymptotic first-order
+statement for fixed \(D\) (Proposition~\ref{prop:cycle-first-order}) is a separate, weaker result. Treat the displayed bound as a claim, not a theorem.
 The \(k^4,k^3\) coefficients include the cross term \(-\Sigma\,k(k-1)/(2n)\) omitted in r68 (found by the machine check r73; r68 printed \(0.36k^4+9.6k^3\)).
 The proof writes \(P(C_k\subset G)=\prod_{j=1}^kP(c_j\in G\mid c_1,\dots,c_{j-1}\in G)\).
 Each factor is an edge marginal on a near-regular base with \(k\) special vertices and forbidden pairs.
@@ -9477,6 +9570,85 @@ Not re-audited in r82: the two-switch identity, r77's other \S4(f) steps, and th
 \item Lemma (M) as originally phrased (4th cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
 \end{itemize}
 \end{remark}
+
+\section{Results merged from rounds r129 and r140}
+\label{sec:r129-r140}
+
+\subsection{The third and fourth cumulants of the overlap}
+
+Let \(\nu_L\) be the uniform law on ordered \(L\)-tuples \((M_1,\dots,M_L)\) of pairwise disjoint perfect matchings of \(K_n\), let \(F\) be
+their union, let \(F_1,F_2\) be independent copies, and \(T=|F_1\cap F_2|\). Put \(\kappa_k=k!\,[u^k]\log\EE(1+u)^T\).
+
+\begin{proposition}[\(\kappa_3\) and \(\kappa_4\) of the overlap]
+\label{prop:kappa34}
+For even \(n\ge400\) and \(1\le L\le\sqrt n/3\), \(|\kappa_3|\le30\,L^4/n^2\); if \(n\ge900\), also \(|\kappa_4|\le600\,L^5/n^3\).
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (exact reduction).} \(\nu_L\) is \(S_n\)-invariant, so \(\PP(S\subseteq F)\) depends only on the isomorphism type \(\tau\) of the edge set \(S\), and
+\(\EE\binom Tk=\sum_{|S|=k}\PP(S\subseteq F_1)\PP(S\subseteq F_2)=\sum_\tau(\EE N_\tau(F))^2/N_\tau(K_n)\), with \(N_\tau\) the number of copies of \(\tau\).
+Every \(F\) is \(L\)-regular, so for \(k\le4\) each \(N_\tau(F)\) is an affine function of \(\#K_3(F)\) and \(\#C_4(F)\) with coefficients polynomial in \((n,L)\)
+(elementary inclusion--exclusion over paths and forks; for instance \(\#P_4=m(L-1)^2-3\#K_3\) with \(m=nL/2\)). Hence \(\kappa_3\) is an explicit rational function of
+\((n,L,\delta)\), \(\delta=\EE\#K_3\), and \(\kappa_4\) of \((n,L,\delta,Q)\), \(Q=\EE\#C_4\). The full list of type counts is in \texttt{v2/notes/r129\_kappa3.md}; the resulting
+formulas for \(\kappa_3,\kappa_4\) agree exactly (rational arithmetic) with full enumeration at \((n,L)\in\{(6,1),(8,1),(10,1),(6,2),(8,2),(6,3),(8,3)\}\).
+The leading part of \(\kappa_3\) is \(5L^4/n^2\) plus \(L^6/n^3\) terms that cancel at \(\delta=L^3/6\); that of \(\kappa_4\) is \(3(L^4-8Q)^2/n^4\).
+
+\emph{Step 2 (switching lemma).} Let \(G\) be a graph on \(N\) vertices whose complement has maximum degree \(\le h\), \(M\) a uniform perfect matching of \(G\), \(uv\in G\).
+Then \((1-\eta)/(N-1)\le\PP(uv\in M)\le1/(N-2h-1)\), \(\eta=(N-2)h/((N-2h-1)(N-2h-3))\).
+Upper bound: for \(M\ni uv\) and each \(x\in N_G(u)\setminus\{v\}\) with \(y=M(x)\in N_G(v)\), replace \(uv,xy\) by \(ux,vy\); there are at least \(N-2h-2\) such moves
+and the map is injective (\(x=M'(u)\), \(y=M'(v)\)), so \(\pi(N-2h-2)\le1-\pi\). Lower bound: the same double count is exact,
+\(\pi\,\EE[f\mid uv\in M]=\PP(uv\notin M,\ M(u)M(v)\in G)\), \(f\le N-2\), and the event that \(uv\notin M\) and \(M(u)M(v)\notin G\) has probability at most \(\eta\)
+by applying the upper bound twice. Conditionally on the other matchings, \(M_a\) is uniform on perfect matchings of \(K_n\) minus \(L-1\) matchings, so \(h=L-1\); peeling one matching at a time
+bounds every coloured edge-set probability above by \(\prod_i(n-2i-2L+1)^{-1}\) and below by \(\ell^k-k(L-1)u^{k+1}\), \(\ell=(1-\eta^*)/(n-1)\), \(u=1/(n-2L-3)\). This gives
+\(0\le\delta\le L^3n^2/(6(n-2\sqrt n/3)^2)\) and \(|8Q-L^4|\le6L^3\) (for \(n\ge36\)).
+
+\emph{Step 3 (constants).} Bound every monomial of the exact numerator in absolute value using \(L^a\le L^{k+1}(\sqrt n/3)^{\max(a-k-1,0)}\) and the bounds on \(\delta,Q\). With \(s=\sqrt n\), the quantity
+(\(C\)\,denominator minus \(s^{2k-2}\) times the bound) is a polynomial in \(s\) whose Taylor coefficients at \(s_0=20\) (\(k=3\), \(C=30\)) and \(s_0=30\) (\(k=4\), \(C=600\)) are all nonnegative;
+this was verified exactly by computer algebra (\texttt{v2/scripts/r129b\_switch.py}, certificates D1--D3). The constants are crude (the termwise limits are \(220/9\) and \(1652/3\)).
+\end{proof}
+
+\noindent\emph{What this is not.} It gives the Taylor data of \(\EE(1+u)^T\) at \(u=0\) up to order four only. It does not bound \(\kappa_k\), \(k\ge5\), and says nothing about a zero-free disc.
+The type-count formulas are proved by the counting arguments above; the brute-force check is a consistency test. Steps~1 and~3 are partly computer algebra; no outside referee has read them.
+
+\subsection{Two size-bias reductions}
+
+Let \(Q\) be a finite law on graphs on \([n]\), \(N(X)\in\mathbb Z_{\ge0}\) a count of structures in \(X\) with \(\EE_QN>0\), \(Y=N/\EE_QN\), \(P=Q(N\ge1)\),
+\(\mathrm{rv}=\Var_QN/(\EE_QN)^2\). Let \(\nu\) be the law of \((X,F)\) with \(X\sim Q(\cdot\mid N\ge1)\) and \(F\) a uniform structure of \(X\), and let
+\(\mathrm{pl}(X,F)=Q(X)\mathbf 1\{F\in X\}/\EE_QN\) (the planted law; its \(X\)-marginal is the size-biased \(Q\)).
+
+\begin{lemma}[Size bias]
+\label{lem:size-bias}
+(a) \(\EE_{\mathrm{pl}}[\EE_QN/N]=P\). (b) \(\EE_{\mathrm{pl}}[(\EE_QN/N)^2]=\EE_Q[\EE_QN/N;\,N\ge1]\). (c)
+\(\dTV(\nu,\mathrm{pl})=\tfrac12\EE_Q\bigl[|1/P-Y|;\,N\ge1\bigr]\le\tfrac12(\mathrm{rv}+\sqrt{\mathrm{rv}})\).
+\end{lemma}
+
+\begin{proof}
+\(\EE_{\mathrm{pl}}f(X)=\EE_Q[Yf(X)]\); take \(f=1/Y\) and \(f=1/Y^2\) on \(\{N\ge1\}\) for (a), (b). For (c), summing \(|\nu-\mathrm{pl}|\) over \(F\in X\) gives \(Q(X)N\,|1/(PN)-1/\EE_QN|=Q(X)|1/P-Y|\), and
+\(|1/P-Y|\le(1/P-1)+|Y-1|\). Now \(Q(N\ge1)(1/P-1)=Q(N=0)\le\mathrm{rv}/(1+\mathrm{rv})\) (Cauchy--Schwarz gives \((\EE N)^2\le P\,\EE N^2\)) and \(\EE|Y-1|\le\sqrt{\mathrm{rv}}\).
+\end{proof}
+
+Now fix \(d<D\), \(m=D-d\). For a graph \(F\) let \(Z_d(F)\) be the number of \(d\)-factors of \(F\), and for a graph \(Y\) let \(N_m(Y)\) be its number of \(m\)-factors. Fix a host \(X\) with
+at least one \(D\)-factor, let \(U\) be uniform on the \(D\)-factors \(\Omega_D(X)\), \(\bar Z=\EE_UZ_d\), let \(\Omega_d^+(X)\) be the \(d\)-factors \(G\) of \(X\) with \(N_m(X\setminus G)\ge1\), and
+\(\bar n=\EE_{G\sim\mathrm{Unif}\,\Omega_d^+(X)}N_m(X\setminus G)\). Let \(L^{\mathrm{can}}(\cdot\mid X)\) be the law of \(G\cup H\) with \(G\) uniform on \(\Omega_d^+(X)\) and \(H\) uniform on the \(m\)-factors of \(X\setminus G\).
+
+\begin{lemma}[Host-averaged total variation without inverse moments]
+\label{lem:host-averaged-tv}
+\[
+\dTV\bigl(L^{\mathrm{can}}(\cdot\mid X),U\bigr)\le\tfrac12\Bigl[\EE_U\Bigl|\tfrac{Z_d}{\bar Z}-1\Bigr|+\EE_{G\sim\mathrm{Unif}\,\Omega_d^+(X)}\Bigl|\tfrac{N_m(X\setminus G)}{\bar n}-1\Bigr|\Bigr],
+\]
+reading the first term as \(2\) if \(\bar Z=0\).
+\end{lemma}
+
+\begin{proof}
+On pairs \((G,H)\) with \(G\in\Omega_d^+(X)\), \(H\) an \(m\)-factor of \(X\setminus G\) (equivalently \(G\subseteq F\in\Omega_D(X)\)), define
+\(\mathrm{law}_1=1/(|\Omega_d^+|N_m(X\setminus G))\), \(\mathrm{law}_2=1/(|\Omega_D(X)|\,Z_d(G\cup H))\) and \(\mathrm{law}_3=1/\#\text{pairs}\), where \(\#\text{pairs}=|\Omega_D|\bar Z=|\Omega_d^+|\bar n\).
+Then \(\sum|\mathrm{law}_1-\mathrm{law}_3|=\EE_{\mathrm{Unif}\,\Omega_d^+}|1-N_m/\bar n|\) and \(\sum|\mathrm{law}_3-\mathrm{law}_2|+U(Z_d=0)=\EE_U|Z_d/\bar Z-1|\). The \(F\)-marginals of \(\mathrm{law}_1\) and \(\mathrm{law}_2\) are
+\(L^{\mathrm{can}}(\cdot\mid X)\) and \(U\) (on \(\{Z_d\ge1\}\)); apply the triangle inequality and halve.
+\end{proof}
+
+These two lemmas show that the config-split inputs need only \emph{second} moments of counts under null laws, never an inverse moment \(\EE[1/N]\) or a lower tail.
+They do not prove Conjecture~\ref{conj:config-split}: what remains is stated in Section~\ref{sec:status}. The identity of Lemma~\ref{lem:size-bias} was checked in
+exact arithmetic on all hosts at \(n\le7\) (\texttt{v2/scripts/r140\_inv\_moment.py}, \texttt{v2/notes/r140\_out.txt}); small \(n\) says nothing about the asymptotic regime.
 
 \section{Program}
 \label{sec:program}
