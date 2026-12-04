@@ -1,0 +1,15 @@
+p = 1/2
+n=4 (d,m)=(1,1) P(N_D>=1)=0.1562 R=0 Rlit=0 fracZ0=0 worst_host_relvar=0None worst_pt|A/al-1|=0
+n=4 (d,m)=(1,2) P(N_D>=1)=0.01562 R=0 Rlit=0 fracZ0=0 worst_host_relvar=0None worst_pt|A/al-1|=0
+n=5 (d,m)=(2,2) P(N_D>=1)=0.0009766 R=0 Rlit=0 fracZ0=0 worst_host_relvar=0None worst_pt|A/al-1|=0
+n=6 (d,m)=(1,1) P(N_D>=1)=0.3179 R=0.00741324 Rlit=0.133881 fracZ0=0.1429 worst_host_relvar=0.05556(10, 6, 5) worst_pt|A/al-1|=0.5
+n=6 (d,m)=(1,2) P(N_D>=1)=0.05176 R=0.000402901 Rlit=0.000402901 fracZ0=0 worst_host_relvar=0.00519(13, 7, 7) worst_pt|A/al-1|=0.1765
+n=6 (d,m)=(2,2) P(N_D>=1)=0.002319 R=0 Rlit=0 fracZ0=0 worst_host_relvar=0None worst_pt|A/al-1|=0
+n=7 (d,m)=(2,2) P(N_D>=1)=0.007058 R=0.000739761 Rlit=0.000739761 fracZ0=0 worst_host_relvar=0.009861(18, 7, 7) worst_pt|A/al-1|=0.2432
+n=8 (d,m)=(1,1) P(N_D>=1)=0.5829 R=0.0118456 Rlit=0.194161 fracZ0=0.1916 worst_host_relvar=0.1147(13, 7, 7) worst_pt|A/al-1|=1.115
+n=8 (d,m)=(1,2) P(N_D>=1)=0.1805 R=0.00738591 Rlit=0.00738591 fracZ0=0 worst_host_relvar=0.08477(18, 10, 10) worst_pt|A/al-1|=0.7834
+n=8 (d,m)=(2,2) P(N_D>=1)=0.01932 R=0.00282182 Rlit=0.00282182 fracZ0=0 worst_host_relvar=0.02036(22, 17, 17) worst_pt|A/al-1|=0.462
+MC n=9 (d,m)=(2,2) hosts_with_F=0/0 R~0 max_host_relvar=0 worst_pt=0
+MC n=10 (d,m)=(1,1) hosts_with_F=0/0 R~0 max_host_relvar=0 worst_pt=0
+MC n=10 (d,m)=(1,2) hosts_with_F=0/0 R~0 max_host_relvar=0 worst_pt=0
+PASS
