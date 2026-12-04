@@ -38,7 +38,7 @@ satisfy exact \(+1\) nesting at every growing degree, assuming Gao's conditional
 edge probabilities on the two sparse sides.
 The same estimates give matching-count chains below \(\sqrt{n}\), linear-band
 chains of length \(o(n^{2/5})\), and, as claimed in~\cite{PlusOneV1}, vanishing
-Kim--Vu sandwich rates through the exponent \(1/3\); that last rate rests on a
+Kim--Vu sandwich rates through the exponent \(1/3\); these rates are an unverified conjecture, resting on a
 re-reading of the proof of~\cite{BIM25} with changed parameters, which no one
 outside this project has checked (Section~\ref{sec:status}).
 This manuscript is the sequel: it records those reductions, proves that the
@@ -92,11 +92,11 @@ The companion~\cite{PlusOneV1} proves
 \]
 whenever \(d\to\infty\) and \(n-d\to\infty\), assuming~\cite[Theorem~6]{Gao20}
 for \(\min(d,n-d)=o(n)\).
-That paper also extracts sandwich rates
+That paper also claims, as unverified conjectures (not established; see Section~\ref{sec:status}), sandwich rates
 \(\varepsilon\ge C(\log n/d)^{1/9}\),
 \(\varepsilon\ge C(\log n/d)^{1/5}\), and
 \(\varepsilon\ge C(\log n/d)^{1/3}\)
-from the Kim--Vu proof of~\cite{BIM25}, and a Chernoff increment
+read off the Kim--Vu proof of~\cite{BIM25}, and a Chernoff increment
 \(G(n,d)\subset G(n,d+m)\) by free splitting throughout \(d+m=o(n^{1/3})\).
 
 What remains is a Chernoff-scale sandwich, identification of the matching peel
@@ -234,7 +234,7 @@ a few Monte Carlo runs at \(n\le16\)).
 The vanishing-rate sandwich with exponent \(1/3\) of~\cite{PlusOneV1} is this project's own re-reading of the proof of~\cite{BIM25}; the source
 states no rate, and its key estimate (its Theorem~2.4) carries an error term we had to re-derive. Everything below that starts from the
 rate-\(1/3\) sandwich (config-split, the residual conjectures, Theorem~\ref{thm:selection-reduces}) depends on it. It has not been
-refereed and this paper does not re-derive it.
+refereed and this paper does not re-derive it. The same holds for the rates \(1/9\) and \(1/5\): all three are unverified conjectures. A referee check found that the step bound ``\(C_0\le3\)'' of~\cite{PlusOneV1} is unproved, and that uniformity of~\cite{BIM25} in \(\varepsilon\) is not established as stated (\(\lambda\) floor, square-root loss in its Lemma~7.1).
 
 \paragraph{Retired.}
 The zero-free disc (\(Z_R\)) for the exponential generating function of the overlap, and bounds on \(\kappa_k\) for \(k\ge5\) (``gap~4''), feed no
@@ -251,7 +251,7 @@ Then there is a coupling of \(G_d\sim\Gnd\) and \(G_{d+1}\sim G(n,d+1)\) with
 \end{theorem}
 
 This is Theorem~1 of~\cite{PlusOneV1}.
-The sandwich rates \(1/9\), \(1/5\), and process-optimal \(1/3\), the hybrid
+The sandwich rates \(1/9\), \(1/5\), and process-optimal \(1/3\) (unverified conjectures there), the hybrid
 container, and the matching peel also live in that paper.
 
 \begin{theorem}[One deletion of length \(o(n^{1/3})\), recorded]
@@ -986,7 +986,7 @@ C\sqrt{\frac{\log n}{d}}
 \le C_3\Bigl(\frac{\log n}{d}\Bigr)^{1/3},
 \]
 the following holds: if \((G,G^*_0)\) is a coupling at rate
-\(\varepsilon_0:=C_3(\log n/d)^{1/3}\) from the process-optimal sandwich of~\cite{PlusOneV1},
+\(\varepsilon_0:=C_3(\log n/d)^{1/3}\) from the process-optimal sandwich of~\cite{PlusOneV1} (an unverified conjecture),
 then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
 \(\PP(G\subset H)=1-o(1)\).
 Assume the symmetric lower-window statement.
@@ -994,7 +994,7 @@ Then Conjecture~\ref{conj:Q} holds for all \(d\ge C_3\log n\).
 \end{theorem}
 
 \begin{proof}
-Apply the rate-\(1/3\) sandwich of~\cite{PlusOneV1} to obtain \(G\subset G^*_0\).
+Apply the rate-\(1/3\) sandwich of~\cite{PlusOneV1} (unverified conjecture, assumed here) to obtain \(G\subset G^*_0\).
 The final-window hypothesis at the target Chernoff rate
 \(\varepsilon=C\sqrt{(\log n)/d}\le\varepsilon_0\) produces the upper graph.
 The symmetric argument produces the lower graph.
@@ -4698,7 +4698,7 @@ Conjecture~\ref{conj:config-split} holds.
 \begin{proof}
 Every \(D\)-regular graph has \(Dn/2\) edges, which is (i).
 Item (ii) is uniform selection among the subgraphs of a random host.
-The rate-\(1/3\) sandwich gives \(\PP(N\ge 1)\to 1\).
+The rate-\(1/3\) sandwich (an unverified conjecture) gives \(\PP(N\ge 1)\to 1\).
 Under (iii), \(\nu_D(G_0)=(1+o(1))\,p^{Dn/2}c_n\) for every \(D\)-regular \(G_0\),
 so \(\nu_D\) is a \((1+o(1))\) multiple of \(\mu_D\).
 The peel law is supported on \(D\)-regular subgraphs of \(G^*_0\), and the
@@ -9897,7 +9897,7 @@ near-complete moment does not supply both ends under four linear margins.
 The exact \(+1\) theorem, the recorded reductions, and the blocked attacks
 are those of~\cite{PlusOneV1}.
 The edge probabilities assumed there are~\cite[Theorem~6]{Gao20}.
-The sandwich rates read~\cite{BIM25}.
+The sandwich rates are conjectural readings of~\cite{BIM25}, not verified.
 
 \begin{thebibliography}{99}
 
