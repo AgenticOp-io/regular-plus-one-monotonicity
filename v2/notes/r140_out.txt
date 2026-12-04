@@ -1,0 +1,29 @@
+
+== Lemma S, n=6, D=2: 70 D-factors of K_n, 32768 hosts, P(N>=1)=0.3179
+   dTV(nu_D, mu_D) at p=1/2: 1.639e-02
+   conditioning       #cls     E_w rv  E_w dTV(nu,pl)  E_w boundS  E_w dTV(pl,mu)      chain  E_w(J-P^2)
+   all (G(n,1/2))        1  6.563e+00       3.730e-01   1.033e+00       0.000e+00  3.730e-01   9.779e-02
+   edge count M         16  1.933e+00       1.623e-01   5.879e-01       0.000e+00  1.623e-01   1.385e-01
+   degree seq         6944  9.556e-02       6.083e-02   1.294e-01       5.097e-01  5.705e-01   3.913e-02
+
+== Lemma S, n=6, D=3: 70 D-factors of K_n, 32768 hosts, P(N>=1)=0.0518
+   dTV(nu_D, mu_D) at p=1/2: 5.307e-03
+   conditioning       #cls     E_w rv  E_w dTV(nu,pl)  E_w boundS  E_w dTV(pl,mu)      chain  E_w(J-P^2)
+   all (G(n,1/2))        1  5.951e+01       3.923e-01   1.422e+00       0.000e+00  3.923e-01   2.287e-03
+   edge count M         16  5.118e+00       1.502e-01   7.782e-01       0.000e+00  1.502e-01   8.480e-02
+   degree seq         6944  3.303e-02       1.516e-02   5.111e-02       6.565e-01  6.717e-01   5.896e-03
+
+== Lemma S, n=7, D=2: 465 D-factors of K_n, 2097152 hosts, P(N>=1)=0.4466
+   dTV(nu_D, mu_D) at p=1/2: 1.056e-02
+   conditioning       #cls     E_w rv  E_w dTV(nu,pl)  E_w boundS  E_w dTV(pl,mu)      chain  E_w(J-P^2)
+   all (G(n,1/2))        1  6.480e+00       4.465e-01   9.349e-01       0.000e+00  4.465e-01   4.290e-01
+   edge count M         22  1.565e+00       2.066e-01   5.540e-01       0.000e+00  2.066e-01   2.440e-01
+   degree seq       111850  1.382e-01       9.282e-02   1.528e-01       4.066e-01  4.994e-01   7.327e-02
+
+== Lemma T, n=6, (d,m)=(1,1), D=2: 10078 hosts with N_D>=1, N_d^+>=1 (340 with N_D>=1, N_d^+=0)
+   host-avg (p=1/2) per-host TV 1.0431e-01 <= bound 1.4890e-01; max TV/bound 1.000; max r138 J(X) 1.133 (not used)
+
+== Lemma T, n=6, (d,m)=(1,2), D=3: 1696 hosts with N_D>=1, N_d^+>=1 (0 with N_D>=1, N_d^+=0)
+   host-avg (p=1/2) per-host TV 1.3258e-02 <= bound 6.4180e-02; max TV/bound 1.000; max r138 J(X) 1.111 (not used)
+
+PASS
