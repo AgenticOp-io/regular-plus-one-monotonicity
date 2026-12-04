@@ -1,4 +1,4 @@
-# Plan: audit the premises and the direction (r143-r148)
+# Plan: audit the premises and the direction (r143-r148) -- DONE (see STATUS.md r143-r148)
 
 Audit only: no new proof attempts. Each step writes one note and one line in `v2/notes/STATUS.md`. Say plainly what is wrong, unsupported or not worth pursuing.
 
