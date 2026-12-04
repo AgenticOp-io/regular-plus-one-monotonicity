@@ -308,6 +308,23 @@ In the matching-peel setting of~\cite{PlusOneV1}, with
 \(R=G^*_0\setminus G\), conditionally on \(G\), has relative variance \(o(1)\).
 \end{conjecture}
 
+\begin{remark}[Status of Conjecture~\ref{conj:residual-moment-bim} (r115, r118)]
+\label{rem:residual-moment-bim-status}
+For a Bernoulli\((p)\) residual \(R\) on a fixed host \(C\) with \(N\) edges,
+\(\EE[Z\mid k]=F(C)\,(k)_j/(N)_j\) exactly (\(k=\lvert R\rvert\), \(j=nm/2\), \(Z\) the
+number of \(m\)-factors), so \(\Var(Z)/(\EE Z)^2\ge\exp(\Theta(nm^2/\delta))-1\to\infty\)
+on the BIM scale: the Bernoulli reading is false. In the peel law
+\(R\mid G\) is the \(1/N(G\cup R)\)-tilt of Bernoulli, \(N(\cdot)\) the number of
+\(d\)-factors, and the identity is no longer exact. We do \emph{not} prove the
+conjecture false for the peel law; exact enumeration (\(n\le 8\)) shows the tilt
+lowers but does not collapse \(\Var(k\mid G)\) and increases the relative variance of \(Z\).
+Conditioning on \(\lvert R\rvert\) alone does not repair it (the degree sequence of \(R\)
+still fluctuates, heuristically by \(m^2\sqrt n/\delta\) in \(\log\EE[Z\mid\cdot]\)).
+The statement that can be true is the exact-degree form: condition on \(\deg R=g\)
+(Theorem~\ref{thm:residual-matching-constrained} for \(m=1\),
+Conjecture~\ref{conj:residual-factor-sharp} for \(m>1\)). Unrefereed.
+\end{remark}
+
 \begin{theorem}[Factor second moment past \(\sqrt{n}\)]
 \label{thm:factor-moment}
 \label{conj:factor-moment}
@@ -2597,8 +2614,8 @@ bounds hold.
 \(\|\varDelta_XW_\emptyset^{-1}e_j\|_2=O(L/n)\) and \(\|W_X^{-1}\|=O(1/n)\).
 \end{itemize}
 The diagonal entries of \(\varDelta_X\) are \(O(L)\).
-Averaged over \(S_n\), the off-diagonal entries are
-\(O(L/n)\), since \(X\) has density \(O(L/n)\).
+Averaged over index relabellings \(g\in S_n\) (for the fixed host \(X\)), the off-diagonal entries are
+\(O(L/n)\), since the rows of \(\varDelta_X\) have \(\ell_1\)-norm \(O(L)\) for every \(X\).
 So the covariance differences, averaged over \(S_n\) as
 in~\cite[Theorem~2.5]{IM25}, are \(O(\mu)\) times the size of the covariances, with
 \(\mu=O(L^2/n)\).
@@ -2884,8 +2901,9 @@ Theorem~\ref{thm:peel-bounded-to-flat}.
 
 \begin{remark}[What the promotion depends on]
 Theorem~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref{lem:containment-ratio} does: the
-cumulant comparison there is quoted in the averaged form of~\cite[Theorem~2.5]{IM25}, and its uniformity over every
-\(L\)-regular pair \((F_1,F_2)\), which~\eqref{eq:peel-upper} needs, is not re-derived. It also inherits the status of
+cumulant comparison there is the form of~\cite[Theorem~2.5]{IM25}. Its \(S_n\)-average is over relabellings of the
+indices of one fixed pair of covariance arrays, not over hosts, and the hypotheses are verified above from row-sum bounds
+that hold for every \(L\)-regular pair \((F_1,F_2)\); so the comparison is uniform in \((F_1,F_2)\) (r116). It also inherits the status of
 (R\(2^*\)) in Remark~\ref{rem:r2star-status} (interval-arithmetic constants of r110, unrefereed hand steps of r88).
 The threshold \(n_{\mathrm{IM}}(c)\) is not explicit. The range is \(\lambda\in[c,1-c]\) and \(L\le\sqrt n/(3w)\); beyond \(\sqrt n\)
 the containment lemma does not apply.
