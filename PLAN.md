@@ -1,3 +1,11 @@
+# Plan: close (L_d) and finish the BIM25 uniformity reading (r162-r164)
+
+Same rules: `python -I`, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired. Start from `v2/notes/r161_Ld_cycle_expansion.md`.
+
+## Step 1 (r162): Monte Carlo spread check from r154: does the spread over d-regular hosts G of the McKay main term fall like (eps^2 d)^{-3/2}? Sample n up to ~200, d growing. Output `v2/notes/r162_spread_mc.md`, `v2/scripts/r162_spread_mc.py`.
+## Step 2 (r163): prove or refute estimate (F) of r161 (host-averaged McKay main term is flat in L1(mu_d)), including the non-Gaussian g_i! factors and cycle-count moments for lengths up to log n/log log n. Output `v2/notes/r163_F.md`.
+## Step 3 (r164): read BIM25 Sec 10 (lower half), the Sec 3 conversion and Kim-Vu (ref [19]) from page images; decide whether the whole sandwich is eps-uniform for d<n^sigma. Output `v2/notes/r164_bim25_lower.md`.
+
 # Plan: fix the rate claims and test BIM25 uniformity (r152-r154) -- DONE (r152-r157, see STATUS.md)
 
 Same rules: `python -I`, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired.
