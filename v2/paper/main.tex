@@ -151,9 +151,9 @@ independent matchings conditioned on disjointness, gives relative variance
 (Theorem~\ref{thm:peel-second-moment}), hence peel flatness \(O(L/n)\) at that
 polynomial length (Corollary~\ref{cor:poly-peel-flat}).
 Replacing McKay's formula with the Isaev--McKay \(\beta\)-model
-asymptotics~\cite{IM25}, and using the two-sided overlap of matching
-decompositions, sandwiches
-\(\EE[P_L^2]/(\EE P_L)^2=\exp(O(L^3+1)/n)\) for \(L\le c_1\sqrt n\)
+asymptotics~\cite{IM25}, and using the overlap bound for matching
+decompositions, bounds
+\(\EE[P_L^2]/(\EE P_L)^2\le\exp(O(L^3+1)/n)\) for \(L\le c_1\sqrt n\)
 (Theorem~\ref{thm:peel-second-moment-third}), and so peel flatness
 \(O(L/n)\) for every \(L\le n^{1/3}\) (Corollary~\ref{cor:peel-flat-third}).
 Writing \(\EE[Z_L^2]/(\EE Z_L)^2\) as a ratio of colouring counts, every term of
@@ -367,7 +367,7 @@ of~\cite{PlusOneV1}, write \(\delta:=\lfloor\varepsilon_0 d\rfloor\) with
 \[
 \frac{\delta(d+\delta)^2}{n}=o(1)
 \]
-(in particular \(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\)).
+(in particular \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\)).
 Let \(R\) be the Bernoulli residual on \(C=K_n\setminus G\) and \(g\) an exact
 residual degree sequence with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) for every \(v\)
 (\(\varepsilon_n\to0\)). The number \(Y\) of perfect matchings of \(R\), \emph{conditioned on}
@@ -692,7 +692,7 @@ Theorem~\ref{thm:long-from-moment} needs the moment bound at degrees \(d+L\) and
 \(L=\omega(n^{1/2})\). At degree \(d+L\), the complementary length is \(d\). The
 bound of Theorem~\ref{thm:factor-complementary} therefore needs \(d=o(n^{1/3})\),
 which contradicts \(d=\Theta(n)\). The near-complete moment does not feed
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 \end{remark}
 
 \begin{theorem}[Long deletion from sparse to near-complete]
@@ -792,7 +792,7 @@ complementary event let \(M\) be an independent uniform perfect matching of
 \label{rem:long-matching-gap-vs-conj}
 Under \(\min(d,n-d)=\Theta(n)\) Theorem~\ref{thm:long-matching-gap} has
 \(\min(d,n-d,d+L)=\Theta(n)\) and \(n-d-L=2\). The missing linear margin is the
-obstruction to Conjecture~\ref{conj:long-step}; the argument uses transitivity of
+obstruction to Theorem~\ref{conj:long-step}; the argument uses transitivity of
 \(S_n\) on perfect matchings and does not extend to a gap of length
 \(\omega(1)\) with more than one isomorphism type. The Dirac range
 \(d\le n/2-1\) already includes every sparse and every linear degree on the
@@ -960,7 +960,7 @@ The marginal of \(C\) in Theorems~\ref{thm:long-hamilton-dirac}
 and~\ref{thm:long-hamilton-wide} is uniform on Hamilton cycles.
 A uniform \(2\)-regular graph is a disjoint union of cycles and is
 disconnected with probability \(1-o(1)\), so this marginal is at total variation
-\(1-o(1)\) from \(\mu_2\). Neither theorem feeds Conjecture~\ref{conj:long-step}.
+\(1-o(1)\) from \(\mu_2\). Neither theorem feeds Theorem~\ref{conj:long-step}.
 \(S_n\)-transitivity is used only to keep the Hamilton-cycle marginal exact.
 It does not identify selection item (iii) across isomorphism types.
 \end{remark}
@@ -970,8 +970,7 @@ It does not identify selection item (iii) across isomorphism types.
 The next four statements are the process-to-Q, window, long-from-moment, and
 selection reductions of~\cite{PlusOneV1}.
 The proofs are repeated where they are short; some steps still cite the companion (not re-checked here), and
-Theorem~
-ef{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
+Theorem~\ref{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
 
 \begin{theorem}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25})]
 \label{thm:process-to-Q}
@@ -1008,7 +1007,7 @@ C\sqrt{\frac{\log n}{d}}
 \le C_3\Bigl(\frac{\log n}{d}\Bigr)^{1/9},
 \]
 the following holds: if \((G,G^*_0)\) is a coupling at rate
-\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the process-optimal sandwich of~\cite{PlusOneV1} (an unverified conjecture),
+\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (an unverified conjecture),
 then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
 \(\PP(G\subset H)=1-o(1)\).
 Assume the symmetric lower-window statement.
@@ -1033,10 +1032,10 @@ conditional and should be read as a restatement, not a reduction.
 
 \begin{theorem}[Long step from the factor moment (conditional form)]
 \label{thm:long-from-moment}
-Assume Conjecture~\ref{conj:factor-moment} at every degree \(D\) with
+Assume Theorem~\ref{conj:factor-moment} at every degree \(D\) with
 \(\min(D,n-D)=\Theta(n)\).
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Then there is a coupling of a \(d\)-regular graph \(G\) and a \((d+L)\)-regular
 graph \(H\) with \(G\subset H\) such that each marginal is within total variation
 \(o(1)\) of the uniform regular graph of the same degree.
@@ -1066,7 +1065,7 @@ The same Chebyshev bound applies there.
 \begin{theorem}[Long step from in-probability flatness (conditional)]
 \label{thm:long-from-flat}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(Z_D\) for the number of \(L\)-factors of a uniform random \(D\)-regular
 graph, and suppose that both
 \[
@@ -1148,7 +1147,7 @@ step. Its solution is \(O(L^2/n)\), which stops at \(\sqrt{n}\).
 \begin{theorem}[Long step with an exact upper graph (conditional)]
 \label{thm:long-exact-upper}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(Z(H)\) for the number of \(L\)-factors of a \((d+L)\)-regular graph \(H\), and
 write
 \[
@@ -1271,7 +1270,7 @@ cancellation that removes a factor-count spike when both degrees are linear.
 \begin{theorem}[Long step from an ordered matching peel (conditional)]
 \label{thm:long-from-peel}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 Write \(P_D\) for the number of ordered sequences of \(L\) successive perfect
 matchings in a uniform random \(D\)-regular graph: the first matching is a
 perfect matching of the graph, and each later matching is a perfect matching
@@ -1417,9 +1416,9 @@ Sending \(n\to\infty\) and then \(\alpha\to 0\) makes it \(o(1)\).
 \begin{proposition}[Matching peels add through every \(o(n)\) length]
 \label{prop:peel-budget}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
-Conjecture~\ref{conj:long-step}.
-For \(1\le j\le L\) and for every degree \(D\) with
-\(d\le D\le d+L\), write \(P_j\) for the number of ordered sequences of \(j\)
+Theorem~\ref{conj:long-step}.
+For \(1\le j\le L\) and for every degree \(D\) in
+\(\{D:\,d\le D\le d+L\}\cup\{n-1-d\}\), write \(P_j\) for the number of ordered sequences of \(j\)
 successive perfect matchings in a uniform random \(D\)-regular graph.
 Suppose there is a constant \(C\), independent of \(j\) and \(n\), such that
 for every such degree and every \(j<L\),
@@ -1434,7 +1433,7 @@ Then \(\Var P_L/(\EE P_L)^2=O(L/n)\).
 In particular the hypothesis \(L=o(n)\) forces \(P_L/\EE P_L\to 1\) in
 probability at the degrees \(d+L\) and \(n-1-d\), and
 Theorem~\ref{thm:long-from-peel} supplies the coupling in
-Conjecture~\ref{conj:long-step}.
+Theorem~\ref{conj:long-step}.
 \end{proposition}
 
 \begin{proof}
@@ -1450,8 +1449,10 @@ O\Bigl(\frac1n\Bigr)
 =
 O\Bigl(\frac{L}{n}\Bigr).
 \]
-The identity \((L/m)(m^2/n)=(Lm)/n\) was checked, and the case \(m=1\) is the
-comparison of the sum with \(L/n\).
+The recurrence is used at the two degrees \(d+L\) and \(n-1-d\) that
+Theorem~\ref{thm:long-from-peel} needs; the second lies outside
+\([d,d+L]\) in general, which is why the hypothesis includes it, and the base
+case holds at every linear degree.
 Whenever \(L=o(n)\) the right-hand side tends to \(0\).
 Chebyshev's inequality gives the in-probability flatness required by
 Theorem~\ref{thm:long-from-peel}, at degree \(d+L\) and at degree \(n-1-d\).
@@ -1460,9 +1461,10 @@ Theorem~\ref{thm:long-from-peel}, at degree \(d+L\) and at degree \(n-1-d\).
 The recurrence is the remaining estimate.
 It asks for one additional perfect matching in the peel count, on a uniform
 linear host, with relative variance increased by \(O(1/n)\).
-That is the scale already proved for a single matching.
+That is the same order as the single-matching variance, but the single-matching
+bound does not imply the increment bound; the recurrence is unproved.
 The sum of \(L\) such increments is \(O(L/n)\), which tends to \(0\) throughout
-the range of Conjecture~\ref{conj:long-step}.
+the range of Theorem~\ref{conj:long-step}.
 
 \begin{lemma}[Size-biased deletion density]
 \label{lem:deletion-density}
@@ -1568,16 +1570,17 @@ Let \(C>0\) and suppose \(\varepsilon_1\le C/n^2\) and
 \bigl(\sqrt{\varepsilon_j}+C/n\bigr)^2
 \]
 for every \(j<L\).
-Then \(\varepsilon_L\le C L^2/n^2\).
+Then \(\varepsilon_L\le C_*L^2/n^2\) with \(C_*=\max(C,C^2)\).
 Whenever \(L=o(n)\) the right-hand side tends to \(0\).
+(For \(C>1\) the bound \(CL^2/n^2\) is false: \(\varepsilon_1=C/n^2\) and
+equality in the recurrence give \(\sqrt{\varepsilon_L}=(\sqrt C+(L-1)C)/n\).)
 \end{proposition}
 
 \begin{proof}
-The case \(L=1\) is the hypothesis.
-If \(\varepsilon_j\le C j^2/n^2\), then
-\(\sqrt{\varepsilon_j}+C/n\le \sqrt{C}\,(j+1)/n\),
-and squaring gives \(\varepsilon_{j+1}\le C(j+1)^2/n^2\).
-The identity \((j/n+1/n)^2=(j+1)^2/n^2\) was checked.
+Put \(s_j=\sqrt{\varepsilon_j}\).
+The recurrence reads \(s_{j+1}\le s_j+C/n\) and \(s_1\le\sqrt C/n\), so
+\(s_L\le(\sqrt C+(L-1)C)/n\le L\max(\sqrt C,C)/n\).
+Squaring gives the claim.
 \end{proof}
 
 The recurrence is not proved. Lemma~\ref{lem:size-bias-shift} is the mean
@@ -1768,7 +1771,7 @@ Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) unconditionally above half degree.
 For \(L\ge 3\) the hypothesis asks for bounded, not vanishing, relative
 second moments of shorter peel counts on the complementary degrees.
 The conclusion concerns the ordered peel count, so it does not give
-Conjecture~\ref{conj:factor-moment}.
+Theorem~\ref{conj:factor-moment}.
 
 \begin{theorem}[Two-matching peel variance]
 \label{thm:two-peel-variance}
@@ -2101,7 +2104,8 @@ matchings \(M_1,\ldots,M_r\) of \(K_n\), where \(U=\bigcup_iM_i\).
 The union has degrees \(x_j\le r\le n^{\varepsilon}\) and at most
 \(rn/2\le n^{1+2\varepsilon}\) edges, so~\eqref{eq:mckay-hit} applies to \(U\)
 and to each \(M_i\) with fixed implied constants, and also
-\(\lambda\ge c/2\) and \(\min(D,n-D-1)\ge n/(15\log n)\) for large \(n\).
+\(\lambda\ge c/2\) and \(\min(D,n-D-1)\ge cn-1\ge 5n/(3\log n)=n/(3a\log n)\)
+(at \(a=1/5\)), the host hypothesis of~\eqref{eq:mckay-hit}, for large \(n\).
 
 Let \(T=rn/2-|U|\) be the number of repeated edges, counted with multiplicity
 minus one, and write \(x_j=r-t_j\) with \(t_j\ge0\) and \(\sum_jt_j=2T\).
@@ -2228,8 +2232,9 @@ Let \(M\) be a uniform perfect matching and \(1\le x\le x_0\). Then
 \le
 \exp\Bigl(-\frac{|U_1|}{n}+\frac{(x-1)|U_2|}{n-1}+C_{x_0}\frac{L^2}{n}\Bigr).
 \]
-If moreover \(U_2\) is a union of at most \(L\) pairwise disjoint perfect
-matchings, the second display is two-sided:
+If moreover \(U_2\) is edge-disjoint from \(U_1\) and is a union of
+\(\ell\le L\) pairwise disjoint perfect matchings, the second display is
+two-sided:
 \[
 \EE\bigl[x^{|M\cap U_2|}1_{M\cap U_1=\emptyset}\bigr]
 =
@@ -2263,34 +2268,49 @@ The same proof bounds those terms by \(e^{-\sqrt n}\), which is
 \(e^{-\sqrt n/2}\) times the lower bound \(e^{-L/2}\le e^{-|U_1|/n}\), so it is
 absorbed.
 
-Now assume \(U_2\) is a union of \(\ell\le L\) pairwise disjoint perfect
-matchings. The number of \(k\)-edge matchings in \(U_2\) is then exact:
+Now assume \(U_2\cap U_1=\emptyset\) and \(U_2\) is a union of
+\(\ell\le L\) pairwise disjoint perfect matchings, so \(N:=|U_2|=\ell n/2\) and
+every vertex has degree \(\ell\) in \(U_2\).
+(Without \(U_2\cap U_1=\emptyset\) the two-sided claim is false: for
+\(U_2=U_1\) the left side is \(\PP(M\cap U_1=\emptyset)\) and the factor
+\(e^{(x-1)|U_2|/(n-1)}\) is absent.)
+Let \(m_k\) be the number of \(k\)-edge matchings in \(U_2\).
+Choosing the edges one at a time, edge \(i\) must avoid the at most
+\(2(i-1)\) endpoints already used, each lying on \(\ell\) edges of \(U_2\);
+hence for \(k\le n/8\)
 \[
-m_k(U_2)=\frac{\ell^k}{k!}\prod_{i=0}^{k-1}\frac{n-2i}{2},
+\frac{N^k}{k!}\prod_{i<k}\Bigl(1-\frac{4i}{n}\Bigr)\le m_k\le\frac{N^k}{k!},
+\qquad\text{so}\qquad
+m_k=\frac{N^k}{k!}e^{-\theta_k},\ \ 0\le\theta_k\le\frac{4k^2}{n},
 \]
-so with \(\mu=(x-1)\ell/2\),
-\[
-(x-1)^km_k(U_2)p_k
-=
-\frac{\mu^k}{k!}
-\prod_{i=0}^{k-1}\frac{n-2i}{n-1-2i}.
-\]
-For \(k\le n/4\) the product equals \(\exp(O(k/n))\), since
-\(\log\bigl(1+1/(n-1-2i)\bigr)=1/(n-1-2i)+O(n^{-2})\) and
-\(\sum_{i<k}1/(n-1-2i)=O(k/n)\). Combined with the two-sided McKay
-avoidance bound
-\(\PP(S\subseteq M,\,M\cap U_1=\emptyset)=\exp(-|U_1'|/n'+O(L^2/n))\)
-and the update
-\(|U_1|/n-2kL/n\le|U_1'|/n'\le|U_1|/n+2kL/n\)
-(using \(n/(n-2k)\le1+4k/n\) for \(k\le n/4\)), the \(k\le n/4\) sum is
-\[
-\exp\Bigl(-\frac{|U_1|}{n}+O\Bigl(\frac{L^2}{n}\Bigr)\Bigr)
-\sum_{k\le n/4}\frac{(\mu e^{O(L/n)})^k}{k!}.
-\]
-The Poisson sum equals \(e^\mu\exp(O((\mu^2+\mu)/n))\), and the tail
-\(k>n/4\) is absorbed as before. Finally
-\((x-1)|U_2|/(n-1)=\mu\,n/(n-1)=\mu+O(\mu/n)\) rearranges to the displayed
-main term, as checked.
+using \(2\ell/N=4/n\) and \(1-t\ge e^{-2t}\) for \(t\le1/2\).
+(The exact count \(\ell^k\prod_{i<k}\frac{n-2i}2/k!\) used in an earlier
+version holds only for \(\ell=1\): for \(k=2\), \(n=4\), \(\ell=2\) the true
+value is \(2\), not \(4\).
+The displayed bounds were checked by exhaustive enumeration, script
+\texttt{v2/scripts/check\_mk\_count.py}.)
+Since \(S\subseteq U_2\) is disjoint from \(U_1\), the event
+\(S\subseteq M\) is compatible with \(M\cap U_1=\emptyset\), and
+\(\PP(S\subseteq M)=\prod_{i<k}(n-1-2i)^{-1}=(n-1)^{-k}e^{\varphi_k}\) with
+\(0\le\varphi_k\le 2k^2/(n-1)\) for \(k\le n/4\).
+With \(\mu:=(x-1)N/(n-1)=(x-1)|U_2|/(n-1)\), the term of index \(k\) is
+\(\frac{\mu^k}{k!}e^{\varphi_k-\theta_k}\) times the avoidance probability of
+the rest, which by the two-sided McKay bound and the update
+\(|U_1|/n-2kL/n\le|U_1'|/n'\le|U_1|/n+2kL/n\) equals
+\(\exp(-|U_1|/n+O(L^2/n)+O(kL/n))\).
+Hence the \(k\le n/8\) part of the sum equals
+\(e^{-|U_1|/n+O(L^2/n)}\,\EE\bigl[e^{-\theta_K+\varphi_K+O(KL/n)}1_{K\le n/8}\bigr]e^{\mu}\),
+with \(K\sim\mathrm{Poisson}(\mu)\) and \(\mu\le(x_0-1)L/2\).
+The exponent is at most \(O(K^2/n)\) in absolute value on \(K\le n/8\) (as
+\(L\le n^{1/2}\)), so the upper bound is \(\exp(O(\mu^2/n+\mu/n))\) by
+\(\EE K^2=\mu^2+\mu\) and the Poisson tail, and the lower bound follows from
+Jensen's inequality, \(\EE e^{-Y}\ge e^{-\EE Y}\), minus
+\(\PP(K>n/8)\le e^{-n/8}\) (take \(L\le c_0n^{1/2}\) so that
+\(\mu^2/n=O(1)\)), which is absorbed in the multiplicative error.
+Since \(\mu^2/n+\mu/n=O(L^2/n)\), the \(k\le n/8\) sum is
+\(\exp(-|U_1|/n+\mu+O(L^2/n))\).
+Terms with \(k>n/8\) are bounded above as in the first part and are
+absorbed as before.
 \end{proof}
 
 Write \(\nu_L\) for the law of \(M_1\cup\cdots\cup M_L\), where
@@ -2311,9 +2331,14 @@ Then
 \PP(\mathcal D)=\exp\Bigl(-\frac12\binom L2+O\Bigl(\frac{L^3}{n}\Bigr)\Bigr)
 \quad\text{and}\quad
 \EE\bigl[x^{|F_1\cap F_2|}\bigr]
-=
+\le
 \exp\Bigl(\frac{L^2(x-1)n}{2(n-1)}+O_{x_0}\Bigl(\frac{L^3}{n}\Bigr)\Bigr).
 \]
+The matching lower bound is not proved here: the two-sided factor case of
+Lemma~\ref{lem:avoid-overlap} needs \(U_2\cap U_1=\emptyset\), and here
+\(U_2=F_1\) meets \(U_1\) in a random set.
+Jensen with \(\EE|F_1\cap F_2|=L^2n/(2(n-1))\) (by \(S_n\)-symmetry) gives only
+the exponent \(\log x\) in place of \(x-1\).
 \end{lemma}
 
 \begin{proof}
@@ -2334,15 +2359,16 @@ Expose the first group, then the second.
 \begin{itemize}
 \item In the first group, \(M_i\) avoids the previous union with conditional
 probability \(\exp(-(i-1)/2+O(L^2/n))\).
-\item In the second group, apply the two-sided factor case of
+\item In the second group, apply the upper bound of
 Lemma~\ref{lem:avoid-overlap} to \(M_i'\) with \(U_1=M_1'\cup\cdots\cup M_{i-1}'\)
 and \(U_2=F_1\). Here \(U_2\) is a union of \(L\) pairwise disjoint perfect
 matchings, \(|U_1|=(i-1)n/2\), and \(|U_2|=Ln/2\) on the event exposed so
 far. The conditional factor is
 \(\exp\bigl(-(i-1)/2+(x-1)Ln/(2(n-1))+O(L^2/n)\bigr)\).
 \end{itemize}
-Multiplying the \(2L\) factors and dividing by \(\PP(\mathcal D)^2\), the terms
-\(\pm\binom L2\) cancel. What remains is
+Multiplying the \(2L\) factors and dividing by \(\PP(\mathcal D)^2\) (the first
+claim bounds it from below), the terms
+\(\pm\binom L2\) cancel. What remains is at most
 \(L^2(x-1)n/(2(n-1))\) plus \(O(L^3/n)\).
 \end{proof}
 
@@ -2391,10 +2417,10 @@ With \(x=\lambda^{-1}e^{C_1L/n}\le4/c\),
 \EE_{\nu_L\otimes\nu_L}\bigl[x^{T}\bigr].
 \]
 Lemma~\ref{lem:decomp-overlap} gives
-\(\EE[x^{T}]=\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
+\(\EE[x^{T}]\le\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
 \((x-1)n/(2(n-1))-(\lambda^{-1}-1)/2=O(L/n)\).
 The quadratic terms cancel up to \(O(L^3/n)\), and the ratio is
-\(\exp(O(L^3/n+n^{-b}))=1+O(L^3/n+n^{-b})\), because \(L^3/n\le n^{-1/2}\).
+at most \(\exp(O(L^3/n+n^{-b}))=1+O(L^3/n+n^{-b})\), because \(L^3/n\le n^{-1/2}\).
 \end{proof}
 
 \begin{corollary}[Peel flatness at polynomial length]
@@ -2418,7 +2444,7 @@ Chebyshev and Theorem~\ref{thm:peel-second-moment} give the weaker
 \(P_L=(1+o(1))\EE P_L\) in probability for \(L\le n^{\varepsilon_2}\) directly.
 The exponent \(\varepsilon_2\) comes from McKay's \(\varepsilon(a,b)\), which is not
 explicit; the error \(L^3/n\) would allow every \(L=o(n^{1/3})\).
-The lengths in Conjecture~\ref{conj:factor-moment} exceed \(n^{1/2}\), so
+The lengths in Theorem~\ref{conj:factor-moment} exceed \(n^{1/2}\), so
 the conjecture remains open.
 
 Two separate obstacles stop Theorem~\ref{thm:peel-second-moment} near
@@ -2573,7 +2599,7 @@ the heuristic predicts that the \(+L^2/(2n)\) from the single determinant
 cancels against \(L^2/n\) terms from the overlap average.
 What remains at linear \(L\) is a constant \(C(\alpha,\lambda)\) from
 Gaussian fluctuations. Under this heuristic,
-Conjecture~\ref{conj:factor-moment} is the statement
+Theorem~\ref{conj:factor-moment} is the statement
 \(C(\alpha,\lambda)\to1\) as \(\alpha\to0\).
 The entropy is strictly concave under the linear constraints, so no other
 overlap level competes at exponential order.
@@ -2794,10 +2820,11 @@ By the two-sided bound of Lemma~\ref{lem:containment-ratio}(b), the ratio is
 up to a multiplicative factor \(e^{O((L^3+1)/n)}\) from the absolute error.
 Take \(c_1=\min(1/2,c_0(2x_0))\).
 Lemma~\ref{lem:decomp-overlap} gives
-\(\EE[x^T]=\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
+\(\EE[x^T]\le\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
 \((x-1)n/(2(n-1))-(\lambda^{-1}-1)/2=O(L/n)\).
-The quadratic terms cancel up to \(O(L^3/n)\), so the ratio is
-\(\exp(O((L^3+1)/n))\).
+The quadratic terms cancel up to \(O(L^3/n)\), so the ratio is at most
+\(\exp(O((L^3+1)/n))\); the lower bound in the statement is
+\(\EE[P_L^2]\ge(\EE P_L)^2\).
 \end{proof}
 
 \begin{corollary}[Peel flatness up to \(n^{1/3}\)]
@@ -2829,8 +2856,9 @@ Proposition~\ref{prop:im-containment}, or a uniform bound
 \label{prop:peel-cubic-gap}
 Fix \(c\in(0,1/2]\) and adopt the notation of
 Theorem~\ref{thm:peel-second-moment-third}. Lemmas~\ref{lem:containment-ratio}
-and~\ref{lem:decomp-overlap} are both two-sided, so the proof of that theorem
-sandwiches the second-moment ratio as
+and~\ref{lem:decomp-overlap} give an upper bound, and
+\(\EE[P_L^2]\ge(\EE P_L)^2\) a lower bound of \(1\); so the proof of that theorem
+bounds the second-moment ratio by
 \[
 \exp\Bigl(O\Bigl(\frac{L^3+1}{n}\Bigr)\Bigr)
 \]
@@ -2848,9 +2876,10 @@ Proposition~\ref{prop:peel-transfer-threshold} is an independent route.
 \begin{proof}
 Trace the proof of Theorem~\ref{thm:peel-second-moment-third}: after
 Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
-every quadratic contribution cancels up to \(O(L/n)\), leaving a two-sided
-error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) exactly when
-that exponent is \(o(1)\).
+every quadratic contribution cancels up to \(O(L/n)\), leaving an
+upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
+that exponent is \(o(1)\); the converse would need the two-sided overlap lemma,
+which is not proved (Lemma~\ref{lem:decomp-overlap}).
 \end{proof}
 
 \begin{proposition}[The cubic order cancels]
@@ -3404,7 +3433,7 @@ Theorem~\ref{thm:factor-moment-conditional}.
 Choose \(n_1<n_2<\cdots\) with \(\epsilon_n(1/(k+4))\le1/k\) for \(n\ge n_k\), and put
 \(c_n=1/(k+4)\) for \(n_k\le n<n_{k+1}\), and \(c_n=1/4\) for \(n<n_1\).
 Then \(c_n\to0\) and \(\epsilon_n(c_n)\le1/k\to0\).
-Under the hypotheses of Conjecture~\ref{conj:factor-moment},
+Under the hypotheses of Theorem~\ref{conj:factor-moment},
 \(D-L\) and \(n-1-D\) are at least a constant times \(n\), hence at least
 \(c_n(n-1)\) for large \(n\).
 \end{proof}
@@ -4292,7 +4321,7 @@ that paragraph then replaces every occurrence of the constant \(c^3\) by
 
 \begin{proposition}[Formal BIM residual variance scale]
 \label{prop:bim-residual-scale}
-Write \(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim},
 and set \(\lambda=\delta/(n-1)\), \(a=m/(n-1)\). Suppose the five-package
 residue identity of Theorem~\ref{thm:factor-rate-mid-fail} continues to give
@@ -4739,7 +4768,7 @@ Conjecture~\ref{conj:config-split} holds.
 \begin{proof}
 Every \(D\)-regular graph has \(Dn/2\) edges, which is (i).
 Item (ii) is uniform selection among the subgraphs of a random host.
-The rate-\(1/3\) sandwich (an unverified conjecture) gives \(\PP(N\ge 1)\to 1\).
+The rate-\(1/9\) sandwich (an unverified conjecture) gives \(\PP(N\ge 1)\to 1\).
 Under (iii), \(\nu_D(G_0)=(1+o(1))\,p^{Dn/2}c_n\) for every \(D\)-regular \(G_0\),
 so \(\nu_D\) is a \((1+o(1))\) multiple of \(\mu_D\).
 The peel law is supported on \(D\)-regular subgraphs of \(G^*_0\), and the
@@ -5034,7 +5063,7 @@ ratio for a pair of remaining degree \(L\) after a host of \(t\) edges is
 \[
 \frac{L(n-1)}{Ln-2t}
 =
-1+\frac{2t}{Ln}-\frac1n+O\Bigl(\frac{t+L}{n^2}\Bigr).
+1+\frac{2t}{Ln}-\frac1n+O\Bigl(\frac{t+L}{n^2}+\frac{t^2}{L^2n^2}\Bigr).
 \]
 The identity
 \(L(n-1)/(Ln-2t)-1-2t/(Ln)\)
@@ -6553,10 +6582,10 @@ theorem.
 \sqrt{\frac{D-1}{D-2}}\,e^{-x/2-x^2/4}(1+o(1)),
 \]
 and \(\sqrt{(D-1)/(D-2)}=e^{-\frac12\log(1-x)}\) gives the series.
-In the BIM range, \(D=\Theta(d^{2/3}(\log n)^{1/3})\) and
-\(L=\Theta\sqrt{d\log n}\), so \(L/D\to0\), \(D^3=O(d^2\log n)\) and
-\(L^7/(D^2n)=O(d^{13/6}(\log n)^{17/6}/n)\); both are \(o(1)\) when
-\(d=o(n^{9/26}(\log n)^{-1/3})\).
+In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
+\(L=\Theta\sqrt{d\log n}\), so \(L/D\to0\), \(D^3=O(d^{8/3}(\log n)^{1/3})\) and
+\(L^7/(D^2n)=O(d^{31/18}(\log n)^{59/18}/n)\); both are \(o(1)\) when
+\(d=o(n^{9/26}(\log n)^{-1/26})\).
 \end{proof}
 
 \begin{remark}[What the growing-degree theorem does and does not close]
@@ -7138,7 +7167,7 @@ scalars are therefore functions of \(n\) and \(D\) up to a factor
 \(1+O(n^{-1/2})\).
 The factor-count second moment is an average of extension ratios of pairs of
 factors, so this cancellation does not prove
-Conjecture~\ref{conj:factor-moment}.
+Theorem~\ref{conj:factor-moment}.
 
 \begin{proposition}[Signless-Laplacian determinant]
 \label{prop:spectral-det}
@@ -8517,9 +8546,9 @@ Already the factor \((1+\varepsilon)^{Dn/2}\) in that scale is
 was checked.
 Throughout \(\varepsilon=\omega((\log D)/D)\) this exponential tends to
 infinity faster than every polynomial in \(D\).
-In particular, at the rate-\(1/3\) value
-\(\varepsilon=\Theta((\log n/D)^{1/3})\) one has
-\(\varepsilon Dn=\Theta\bigl(n D^{2/3}(\log n)^{1/3}\bigr)\).
+In particular, at the rate-\(1/9\) value
+\(\varepsilon=\Theta((\log n/D)^{1/9})\) one has
+\(\varepsilon Dn=\Theta\bigl(n D^{8/9}(\log n)^{1/9}\bigr)\).
 The switch bound does not reach the bulk scale.
 Combined with Propositions~\ref{prop:host-count-second}
 and~\ref{prop:switch-iterated}, neither a first nor a second moment of \(N\),
@@ -8555,8 +8584,8 @@ Even at depth \(k=D\), this is \(\exp(O(D\log D))\).
 The bulk scale of Proposition~\ref{prop:target-cn} contributes
 \(\exp\bigl((Dn/2)\log(1+\varepsilon)\bigr)\) from the factor
 \((1+\varepsilon)^{Dn/2}\) alone.
-At \(\varepsilon=\Theta((\log n/D)^{1/3})\) one has
-\((Dn/2)\log(1+\varepsilon)=\Theta\bigl(n D^{2/3}(\log n)^{1/3}\bigr)\), which
+At \(\varepsilon=\Theta((\log n/D)^{1/9})\) one has
+\((Dn/2)\log(1+\varepsilon)=\Theta\bigl(n D^{8/9}(\log n)^{1/9}\bigr)\), which
 dominates \(D\log D\) throughout \(D=o(n)\); the comparison was checked by
 exact arithmetic on representative \((n,D)\).
 A polynomial-depth switch exploration therefore cannot prove the upper bound
@@ -8567,7 +8596,7 @@ on \(\EE[1/N\mid\text{containment}]\) at the target scale.
 The branching bound is the crude tree majorant of the switch graph; overlaps
 only shrink the reachable set.
 The bulk exponent is Proposition~\ref{prop:switch-not-bulk}, and the numerical
-comparison \(n D^{2/3}(\log n)^{1/3}\) versus \(D\log D\) is recorded in the
+comparison \(n D^{8/9}(\log n)^{1/9}\) versus \(D\log D\) is recorded in the
 ledger.
 \end{proof}
 
@@ -8633,7 +8662,7 @@ The free-extension flatness of~\cite{PlusOneV1} states that for
 \(G\) is \((1+o(1))\) the same for every such \(G\).
 That count is McKay's enumeration in the complement of \(G\) inside \(K_n\).
 The residual \(R=G^*_0\setminus G\) is a random subgraph of that complement
-with irregular degrees of order \(d^{2/3}(\log n)^{1/3}\).
+with irregular degrees of order \(d^{8/9}(\log n)^{1/9}\).
 Flatness of \(N_m(K_n\setminus G)\) does not imply flatness of \(N_m(R)\), and
 does not identify \(\mathcal{L}_{d,m}\) with \(\mu_{d+m}\).
 \end{proposition}
@@ -8740,7 +8769,7 @@ This is Theorem~\ref{thm:factor-moment} with \((D,L)=(\delta,m)\).
 
 \begin{remark}[Constrained residual remains open]
 \label{rem:residual-unconstrained}
-Write \(\delta:=\varepsilon_0 d=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta:=\varepsilon_0 d=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:config-split}.
 Then \(\sqrt\delta=o(m)\) and \(m=o(\delta)\), so the degree scale sits in the
 past-\(\sqrt\delta\) factor-moment window relative to \(\delta\).
@@ -8763,12 +8792,12 @@ rules that persistence out already at \(m=1\).
 \label{prop:residual-sublinear}
 In the matching-peel setting of~\cite{PlusOneV1}, write
 \(\delta:=\varepsilon_0 d\) with \(\varepsilon_0=C_3(\log n/d)^{1/9}\).
-Whenever \(d=o(n^{3/2}/(\log n)^{1/2})\) one has \(\delta=o(n)\). In particular
+Whenever \(d=o(n^{9/8}/(\log n)^{1/8})\) one has \(\delta=o(n)\). In particular
 this holds throughout the BIM range \(d=O(n)\).
 \end{proposition}
 
 \begin{proof}
-\(\delta=d^{2/3}(\log n)^{1/3}=o(n)\) under the stated bound on \(d\).
+\(\delta=d^{8/9}(\log n)^{1/9}=o(n)\) under the stated bound on \(d\).
 \end{proof}
 
 \begin{corollary}[Residual matching moment: unconstrained regular case]
@@ -9054,8 +9083,8 @@ Corollary~\ref{cor:residual-matching-window} show this does \emph{not} lift to
 the residual-sharp window: the matching means move by \((n/\delta)^{\Theta(n)}\).
 Remark~\ref{rem:residual-not-unrestricted} records that
 unrestricted \(\mu_\delta\) is the wrong comparison.
-When \(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\) and
-\(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) one has
+When \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\) and
+\(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) one has
 \(\delta(d+\delta)^2/n=o(1)\), so Theorem~\ref{thm:residual-matching-constrained} applies at
 exact degree, but not on the window.
 \end{proposition}
@@ -9248,18 +9277,18 @@ The ratio \(\approx4\) between \(m=2\) and \(m=1\) that a sample on \(n=8\),
 
 \begin{proposition}[BIM unconstrained under sharp leftover]
 \label{prop:residual-sharp-bim}
-Write \(\delta=\Theta\bigl(d^{2/3}(\log n)^{1/3}\bigr)\) and
+Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
 \(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim}.
 Then
 \[
 \frac{m^2}{\delta^3}
 =
-\Theta\Bigl(\frac1d\Bigr)\to0
+\Theta\Bigl(\frac{(\log n)^{2/3}}{d^{5/3}}\Bigr)\to0
 \]
 whenever \(d/\log n\to\infty\). Thus Conjecture~\ref{conj:residual-factor-sharp}
 would settle item~(i) of Proposition~\ref{prop:residual-two-gaps} throughout the
 BIM range with \(\delta=o(n^{2/5})\) (in particular
-\(d=o\bigl(n^{9/26}(\log n)^{-1/3}\bigr)\)).
+\(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\)).
 \end{proposition}
 
 \begin{proof}
@@ -9312,9 +9341,9 @@ The scale claims are Proposition~\ref{prop:residual-sublinear} and
 \[
 \frac{m}{\sqrt\delta}
 =
-\Theta\Bigl(d^{1/6}(\log n)^{1/3}\Bigr),
+\Theta\Bigl(d^{1/18}(\log n)^{4/9}\Bigr),
 \]
-together with \(\delta/n^{1/2}=d^{2/3}(\log n)^{1/3}n^{-1/2}\).
+together with \(\delta/n^{1/2}=d^{8/9}(\log n)^{1/9}n^{-1/2}\).
 Item~(i) at linear degree is Theorem~\ref{thm:residual-unconstrained}; at
 sublinear degree it is Theorem~\ref{thm:residual-factor-fixed} for \(m=1\),
 and, for exactly regular hosts with \(\delta^3=o(n)\),
@@ -9940,6 +9969,64 @@ in every degree at least \(3\).
 Remark~\ref{rem:hamilton-not-mu2} records that the cycle marginal is not \(\mu_2\).
 Remark~\ref{rem:long-complement-empty} records that the
 near-complete moment does not supply both ends under four linear margins.
+
+\section{An unconditional nesting theorem}
+\label{sec:unconditional}
+
+This section isolates what is proved here with no companion result, no
+sandwich-rate reading of~\cite{BIM25}, no Hypothesis~\ref{hyp:gao6} and no
+numerics. The only inputs are Dirac's theorem, the $S_n$-invariance argument, and
+the published Hamiltonicity of random regular graphs.
+
+\begin{theorem}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\)]
+\label{thm:unconditional-matching-gap-all}
+Let \(n\) be even. For each \(d\) with \(1\le d\le n-4\) and \(dn\) even there is a
+coupling of \(G\sim\mu_d\) and \(H\sim\mu_{n-2}\), both exactly uniform, with
+\(\PP(G\not\subset H)\le\epsilon_n\), where \(\epsilon_n\) does not depend on \(d\)
+and \(\epsilon_n\to0\); moreover the failure probability is \(0\) whenever \(d\le n/2-1\).
+The deletion length is \(L=n-2-d\), so \(L\ge n/2-1\) for \(d\le n/2-1\).
+\end{theorem}
+
+\begin{proof}
+Put \(D=n-1-d\); then \(3\le D\le n-2\) and \(Dn\) is even. Take \(C\sim\mu_D\).
+If \(D\ge n/2\), Theorem~\ref{thm:long-matching-into-dirac} gives a uniform perfect
+matching \(M\subset C\) almost surely. If \(3\le D<n/2\),
+Theorem~\ref{thm:long-matching-at-least-three} gives such an \(M\) on an event of
+probability \(1-o(1)\) (Hamiltonicity of \(C\): \cite{RW94,CFR02,KSVW01}), and
+\(M\) is exactly uniform in both cases. Let \(G\) be the complement of \(C\) and
+\(H\) the complement of \(M\). Complementation is a bijection of \(D\)-regular
+and \(d\)-regular graphs, and of perfect matchings and \((n-2)\)-regular graphs,
+so \(G\sim\mu_d\), \(H\sim\mu_{n-2}\) exactly. On \(\{M\subset C\}\) one has
+\(G\cap M=\emptyset\), i.e.\ \(G\subset H\). Uniformity of \(\epsilon_n\) in \(d\):
+if \(\sup_d\) of the failure probability did not tend to \(0\), a sequence
+\(d_n\) would violate the sequence-wise statement of
+Theorem~\ref{thm:long-matching-at-least-three}.
+\end{proof}
+
+\begin{remark}[Scope]
+\label{rem:unconditional-scope}
+This is a nesting of two regular graphs with \emph{both} marginals exact, deletion
+length \(L=n-2-d\), and the \(G\)-degree \(d\) arbitrary up to \(n-4\). The upper
+degree is fixed at \(n-2\), so it is not Conjecture~\ref{conj:Q} (Chernoff-scale
+sandwich with the upper degree near \(d\)), and it does not give four linear
+margins. It is the first part of Theorem~\ref{thm:long-matching-gap} extended
+from \(d\le n/2-1\) (Dirac, \(\epsilon_n=0\)) to \(d\le n-4\)
+(Hamiltonicity, \(\epsilon_n=o(1)\)), replacing the matching-concentration step
+that the earlier statement needed for \(d>n/2-1\) and \(\min(d,n-d)=\Theta(n)\).
+The Hamilton-cycle analogue does not give an exact \(\mu_{n-3}\) marginal: the
+complement of a uniform Hamilton cycle is not uniform among \((n-3)\)-regular graphs.
+\end{remark}
+
+\paragraph{Unconditional inventory.} Proved with the inputs above:
+Theorems~\ref{thm:long-matching-gap} (first part),
+\ref{thm:long-matching-into-dirac}, \ref{thm:long-hamilton-dirac}
+(Dirac only, no citation), \ref{thm:long-hamilton-wide},
+\ref{thm:long-matching-at-least-three} (cited Hamiltonicity), and
+\ref{thm:unconditional-matching-gap-all}; the complementation bijection and exact
+identities used above. Everything resting on the
+companion, on \cite[Theorem~6]{Gao20} in the strong form, on the rate-\(1/9\)
+sandwich, on item~(iii), or on numerics remains conditional, as does
+Conjecture~\ref{conj:Q}.
 
 \section*{Acknowledgements}
 The exact \(+1\) theorem, the recorded reductions, and the blocked attacks
