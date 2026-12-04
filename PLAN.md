@@ -1,4 +1,16 @@
-# Plan: push every open item at once (r126-r133)
+# Plan: close the open inputs to the full proof (r134-r139)
+
+Same rules as below. Each step: prove, or say exactly what is missing.
+
+## Step 1 (r134): (G_Psi) -- Gamma-gas with weights omega(S)^2 zero-free for |lam| < gamma/(nL^3), by Kotecky-Preiss on the slot conflict graph Gamma (r128). Closes (Z_R), hence gap 4. Output `v2/notes/r134_gpsi.md`.
+## Step 2 (r135): nu_D transfer of (Z2) -- uniform integrability of g*W under mu_D (r130 exact condition). Output `v2/notes/r135_ui.md`.
+## Step 3 (r136): growing-D (Z2) for n^{2/5} <~ d = o(n) -- beat Gao's m D^2/n error (r130). Output `v2/notes/r136_window.md`.
+## Step 4 (r137): (iii'_D) -- variance-reduced estimator of f(F)=E[1/N(F u R)]/mean (r131), then prove or refute. Output `v2/notes/r137_iii.md`.
+## Step 5 (r138): (A2) -- concentration of N_m(X\G) over G under the reverse-peel law (r132, r117). Output `v2/notes/r138_a2.md`.
+## Step 6 (r139): F1 -- interval-arithmetic A0(Y) for Y>3 with 1/Y as a third variable (r110, r133b). Output `v2/notes/r139_a0.md`.
+
+# Plan: push every open item at once (r126-r133) -- DONE
+r126-r128, r130-r132 partial; r129 kappa_3/kappa_4 PROVED (refereed sound r133b); r133 referee done.
 
 Done: r119-r125 (below). Same rules: exact Fraction checks or MC, `python -I`,
 asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial
