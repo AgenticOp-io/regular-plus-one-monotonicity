@@ -1,0 +1,26 @@
+# r171: repairs of the r165-flagged defects in v2/paper/main.tex (2026-12-04)
+
+main.tex rebuilds with pdflatex: 121 pages, 0 errors, 0 undefined references.
+
+## Fixed (proof corrected)
+1. **prop:host-switches** disjoint-pair count. Correct value is C(Dn/2,2) - n C(D,2) = nD(D(n-4)+2)/8 = Theta(n^2 D^2). Checked in code for (n,D) = (4,2),(6,3),(10,4),(12,5). Theta(n^2D^2) conclusion unchanged.
+2. **prop:iii-as-tail** converse. Markov on 1/N at level c_n gives P(N<1/c_n) <= a/c_n (not c_n a). With a<=(1+o(1))c_n this is vacuous. Converse removed; statement now says the tail bound is sufficient, no necessity claimed.
+3. **prop:triangle-proxy** unconditional ratio. Every H is present with probability p^{Dn/2}, so E N_T / E N = |Omega_T|/|Omega_D| = P_mu(T in H) exactly, no p^-3. The conditional formula (with p^{3-k}) was already correct and is untouched.
+4. **prop:switch-not-bulk**. Jensen step deleted. N >= 1+X and monotonicity of 1/x give E[1/N] <= E[1/(1+X)] <= 2/D^4 + P(X<D^4/2) = o(1), which is polynomially small at best versus the exponentially small c_n scale. Conclusion (switch bound misses the bulk scale) stands.
+5. **lem:peel-from-factor**. Restated on a class F of L-regular graphs with m <= D(F) <= M on F (so D>0 on F); the full-Z_L version needs D(F)>=m>=1 for ALL F and is now stated as such. **prop:peel-transfer-threshold** restated with explicit hypotheses E Z_exc = o(E Z_L) and E[P_exc^2] = o((E P_L)^2) (the undefined mu_L is gone) and re-proved by the lemma on F_n + Cauchy-Schwarz/Minkowski for the exceptional part.
+6. **thm:factor-rate**. Hypotheses were inconsistent (min(L,D-L)=omega(n^{1/3}) vs o(n^{1/3}); min(D,n-D)=Theta(n) vs near-complete). Replaced by four independent alternatives (a) n^{3/4}=o(L)=o(n) with linear margins, (b) linear L, (c) thm:factor-complementary hypotheses, (d) thm:factor-dense-host hypotheses, each matched to its proof (cor:factor-rate-sparse, cor:factor-rate-linear, thm:factor-rate-complementary, thm:factor-rate-dense-host). Only (a) is a nontrivial rate; (b)-(d) have L=Theta(n) so o(L^3/n^3)=o(1).
+7. **thm:growing-degree-gao** slope. Exact slope D^3(D-2L)^2/(L^2(D-1)^2(D-2)(D-L)^2) is asymptotically (1-2p)^2/(L^2(1-p)^2) (no factor D). Now proved |slope| <= 4/L^2 <= 4D/L^2 for L<=D/2: g(D)=D^3/((D-1)^2(D-2)) is decreasing, g(4)=32/9<4, (D-2L)^2<=(D-L)^2, D=3 only L=1 (27/16). Exact-rational scan 3<=D<=300: max L^2|slope| = 27/16 at (3,1). Replaces "checked for 3<=D<=300".
+8. **Outline kcycle** constants. Re-ran scripts/r86_assembly.py (PASS): kD coefficient = Phi*c_D = 1.0806*2780.8 = 3004.9 (the product factor is Phi=1.0806, not 1.1; 1.1*c_D=3058.9 was the audit's confusion). The stale figures 13999.76, 14000.18, 12120.5, 12162.5, 13378.7 are now marked history/superseded. The "no complete proof" vs "proved modulo hand proofs" wording is reconciled: derived modulo hand proofs, no referee.
+9. **rem:small-n-inv**. Exact Fraction enumeration (v2/scripts/r171_small_n_inv.py, all 512 free-edge configs x 70 graphs, p in {1/4,1/3,1/2,2/3,3/4}): a(C3uC3)/abar = a(C3uC3)/c_n in [0.8853, 0.9415] (so 0.942 was right, 0.934 was wrong: 0.9336 is p=1/4 only, p=3/4 gives 0.9415); a(C6)/c_n in [1.0098, 1.0191] (paper had [1.011,1.019], now [1.009,1.020]); a(C6)/a(C3uC3) in [1.0725, 1.1512] (within the stated [1.07,1.16]); abar = c_n exactly at all five p.
+10. **rem:config-split-canonical**: stale r117 three-input list removed; text now says no per-host input list is known to suffice (r140 (H1),(H2),(N1) fail per r146; any proof must average over hosts).
+
+11. **thm:growing-degree-gao (c), numerical steps replaced by proofs (r171b).**
+    - C(c): expanded lambda via prop:overlap-not-weight and mu(g,X) via g_ig_j = gamma^2+gamma(eps_i+eps_j)+eps_i eps_j; the linear part is exactly -Q/n (X has degrees 2L-a_v, sum eps=0). Gives |log Pi_X - F| <= (1/2+1/(4c)+1/(1024c^2))L^2 + o(1) <= (3+1/c+1/c^2)L^2.
+    - G(x) >= G''(0)x^2/4: proved for |x| <= kappa p, kappa=c/4, every p <= 1/2-c, by writing G'' = T1(s)+T2(s) with T1(0)=u/(p(1-p)), T2(0)=u/(1-p)^2, u=1-2p, and bounding each numerator >= 7/8 and each denominator factor <= 9/8 of its s=0 value, so G'' >= G''(0)/2. The old window |x|<=p/4 is genuinely wrong near p=1/2 (first numerator changes sign), which is why it was only "checked on p<=0.48". Outside-window exponent becomes c^3 nL^2/(64D) (was c nL^2/(64D)); still >> log n. Numerical sanity: min G''/G''(0) = 0.889, min G/(G''(0)x^2/4) = 1.92 on a p-grid.
+
+## Still open (not touched, not claimed)
+- thm:growing-degree-gao still rests on Hypothesis gao6 and on the computer-algebra identity of prop:seq-gao Step 5. Its numerical steps (slope, C(c), G-window) are now all proved.
+- In (a) of thm:factor-rate the nontrivial rate still depends on lem:sparse-second-diff (thin, partly computational) and IM25 quotation (r165 items).
+- prop:peel-transfer-threshold hypotheses are not verified anywhere (rem:fjs-not-flat says the available D(F) enumeration is not flat); the repair only makes the implication correct.
+- Outline kcycle: remains an Outline; hand proofs r77/r82/r84/r85 unrefereed, Lemma A' counting only checked n<=9.
+- Rest of the r165 list (rate 1/3 vs 1/9 residue, thm:mllt-sparse n^{-3/8} remainder, lem:avoid-overlap, prop:aligned-peel-square, prop:peel-budget, omega cap) is out of scope of this round.
