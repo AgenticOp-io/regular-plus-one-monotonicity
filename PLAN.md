@@ -15,7 +15,7 @@ User goal (2026-12-04): actually prove these if possible; if not, derive a new s
 ## Step 8 (r200): prove hyp:matching-cumulant (r193): second difference over the four hosts of the Isaev-McKay cumulant term is O((1+T)^k/n^2). Needs a finer expansion of the Gaussian covariance carried through every cumulant (rem:r193-status), esp. vertex-disjoint edge pairs. Closing it restores thm:matching-linear-rate and gives W1, hence the long-step window via prop:chain-budget. Output `v2/notes/r200_matching_cumulant.md`.
 ## Step 9 (r201): independent referee of lem:diagram-weights and the rewritten Step 6 of thm:mllt-sparse (r197), which now carry thm:long-step for L >= C0 sqrt n. Output `v2/notes/r201_diagram_weights_check.md`.
 
-## Step 10 (r202): independent referee of r200: lem (ex-hyp) matching-cumulant, the interpolation + counting lemma (esp. vertex-disjoint pairs, covariance entry bounds along the whole path), the upgrade of thm:matching-linear-rate, and the window closure of thm:long-step via prop:chain-budget. Output `v2/notes/r202_matching_cumulant_check.md`.
+## Step 10 (r202) [DONE]: independent referee of r200: lem (ex-hyp) matching-cumulant, the interpolation + counting lemma (esp. vertex-disjoint pairs, covariance entry bounds along the whole path), the upgrade of thm:matching-linear-rate, and the window closure of thm:long-step via prop:chain-budget. Output `v2/notes/r202_matching_cumulant_check.md`.
 
 # Plan: integrate into one cohesive proof (r180-r192)
 
