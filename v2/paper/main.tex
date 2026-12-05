@@ -946,7 +946,8 @@ Let \(n\) be even and let \(d,\ell\to\infty\) satisfy \(dn\) and \(\ell n\) even
 \(d+\ell=o(n^{1/3})\). Set \(L:=n-1-d-\ell\). Then \(L=\Theta(n)\) with
 \(n^{1/2}=o(L)=o(n)\), and there is a coupling of a \(d\)-regular graph \(G\) and
 a \((d+L)\)-regular graph \(H\) with \(G\subset H\) such that each marginal is
-within total variation \(o(1)\) of the uniform regular graph of the same degree.
+contiguous to the uniform regular graph of the same degree. (Contiguity is what the
+argument gives; it does not give total variation \(o(1)\), and that upgrade is open.)
 \end{theorem}
 
 \begin{proof}
@@ -966,16 +967,20 @@ any little-o forces the display to \(0\).
 Hence \(\PP(G'\cap F'=\emptyset\mid F')\) is \(1+o(1)\) times a constant independent
 of the \(\ell\)-regular host \(F'\), and the \(F'\)-marginal of \(\mu_d\oplus\mu_\ell\) is
 within total variation \(o(1)\) of \(\mu_\ell\).
-Contiguity passes that marginal bound to the free-split factor \(F\).
+Contiguity passes that marginal bound to the free-split factor \(F\) only in the
+sense of contiguity: \(F\) is contiguous to \(\mu_\ell\), and total variation does not
+transfer. (A total variation bound on \(F\) would need the density ratio to be
+\(1+o(1)\) for the law of \(F\) itself, which is not shown.)
 Let \(H\) be the complement of \(F\). Complementation is a bijection of
-\(\ell\)-regular graphs with \((n-1-\ell)\)-regular graphs, so the marginal of
-\(H\) is within total variation \(o(1)\) of \(\mu_{n-1-\ell}\).
+\(\ell\)-regular graphs with \((n-1-\ell)\)-regular graphs, so \(H\) is contiguous
+to \(\mu_{n-1-\ell}\) (complementation preserves contiguity, not total variation as a
+claim here).
 The degree identity \(d+L=n-1-\ell\) was checked.
 On the event that \(G\) and \(F\) are edge-disjoint one has \(G\subset H\), and that
 event holds with probability \(1\) in the free-split coupling.
 The identity \(\lim_{n\to\infty}(n-1-n^{1/3})/n^{1/2}=\infty\) was checked, so
 \(L=\Theta(n)\) throughout \(d+\ell=o(n^{1/3})\) forces \(n^{1/2}=o(L)=o(n)\).
-The \(G\)-marginal is within total variation \(o(1)\) of \(\mu_d\) by the same
+The \(G\)-marginal is contiguous to \(\mu_d\) by the same
 flatness-plus-contiguity argument with the roles of \(d\) and \(\ell\) exchanged.
 \end{proof}
 
@@ -7585,12 +7590,11 @@ gives \(\EE_Q[e^{\Phi_{\mathrm{cl}}-\Phi_0(K)}\mid K]=1+o(1)\) uniformly on
 sums at their means under the exchangeable law given \(K\) (the exponential tilt of \(h\) with mean \(\bar a\)), one computes
 exactly (\texttt{v2/scripts/r3\_worker3\_ell.py}) at \(K=nq/2\)
 \[
-n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2},\qquad |n^2\partial_K^2\Phi_0|=O(1),
+n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2}.
 \]
+Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (r216; the earlier sampled grid missed it). The argument uses instead the conditional bound \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\) (true numerically to four digits for \(D\le1000\); no closed-form proof yet), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
 the \(-\lambda(g)^2\) slope \(\approx-(D-2L)/n\) being cancelled by the other three exponents.  So
-\(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and \(\partial_K^2\Phi_0=O(n^{-2})\) uniformly on \(W\). The second bound is a computed fact, not a printed closed form: \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0\) is evaluated symbolically and bounded on a sample grid by \texttt{v2/scripts/r186\_second\_derivative.py}. Hence
-\(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert=O\bigl(C_0D\sigma_K/(nL^2)+C_0^2D^2\sigma_K^2/n^2\bigr)
-=O\bigl(\sqrt{D/n}/L+L^2D/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) and \(D^3=o(n)\), using \(\sigma_K^2=O(nL^2/D)\) and \(D^3=o(n)\).  Therefore
+\(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and, conditionally on the bound stated above, \(\partial_K^2\Phi_0=O(D/(L^2n^2))\) uniformly on \(W\) (the bare form \(O(n^{-2})\) is false for fixed \(L\ge2\)). Hence, with \(\xi=K-nq/2\), \(|\xi|\le\omega\sigma_K\) on \(W\), \(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert\le |\ell|\,\omega\sigma_K+\tfrac12\sup_W|\partial_K^2\Phi_0|\,\omega^2\sigma_K^2 =O\bigl(\omega/(L\sqrt{nD})+\omega^2/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) (no use of \(D^3=o(n)\) here). Therefore
 \(\EE_Q[e^{\Phi_0(K)}\mathbf 1_W]=e^{\Phi_0(nq/2)}\,Q(W)\,(1+o(1))\).  No local limit theorem beyond the centre is used:
 \(Q(W)\to1\) is the statement that the terms outside \(W\) are negligible, which is the Chernoff bound of the next paragraph
 (there \(x_{\mathrm e}/p=O(D^{3/2}/(L\sqrt n))\to0\) is exactly \(D^3=o(L^2n)\), implied by \(D^3=o(n)\)); the inside sum is
@@ -9937,8 +9941,10 @@ Immediate from the cited support-disjoint proposition and
 Lemma~residual-sharp of~\cite{PlusOneV1}.
 \end{proof}
 
-\begin{proposition}[Nearly regular unconstrained matching moment]
+\begin{proposition}[Nearly regular unconstrained matching moment --- conditional, r217]
 \label{prop:residual-nearly-regular-matching}
+% r217: downgraded. Only constant g is proved (Theorem thm:residual-matching-constrained);
+% the uniform O(eps_n) error for non-constant g in the window is not derived.
 Assume~\cite[Theorem~6]{Gao20} for graphical degree sequences \(g\) with
 maximum degree \(\Delta(g)=o(n^{1/2})\). Let \(\delta\to\infty\) satisfy
 \(\delta=o(n^{1/2})\), and let \(g=(g_v)\) be a degree sequence with
@@ -9968,8 +9974,13 @@ of~\cite{PlusOneV1} returns
 1+O\Bigl(\frac1\delta+\frac{\delta^2}{n}+\varepsilon_n\Bigr)
 \to1.
 \]
-(The \(\varepsilon_n\) error tracks the relative shift of the McKay/Gao principal
-term between \(g\) and the constant sequence \(\delta\).)
+The \(\varepsilon_n\) error term is \emph{not} established. The earlier remark that it
+``tracks the relative shift of the principal term'' is unsupported: that shift is
+exp(\(\Theta(n\log(n/\delta))\)) in the mean (Lemma~\ref{lem:residual-window-means}),
+and a first-order sensitivity estimate of the second-moment ratio suggests an
+exponent movement of order \(n\varepsilon_n/\delta\), not \(\varepsilon_n\) (estimate
+only, not verified). So the displayed bound is conditional on an unproved uniform
+error bound (hypothesis (H\(_\varepsilon\))); it is proved only for constant \(g\).
 \end{proof}
 
 \begin{theorem}[Bernoulli degree conditioning is constrained uniform]
@@ -10198,8 +10209,8 @@ the exact residual degree sequence \(\deg R=g\) (not merely the window \(\mathca
 {\bigl(\EE[Y(R)\mid G,\,\deg R=g\bigr]\bigr)^2}
 \to0
 \]
-uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) and in the peeled
-\(d\)-factor \(G\), by Theorem~\ref{thm:residual-matching-constrained} for constant \(g\); for nonconstant \(g\) in the window it is conditional on the assumed extension in Proposition~\ref{prop:residual-nearly-regular-matching}, which is not proved here.
+uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) (uniformity over the window is conditional, r217) and in the peeled
+\(d\)-factor \(G\): proved for constant \(g\) by Theorem~\ref{thm:residual-matching-constrained}; for nonconstant \(g\) in the window it is conditional on Proposition~\ref{prop:residual-nearly-regular-matching}, which is downgraded and not proved here.
 The window-conditioned form, i.e.\ the same ratio conditioned only on \(\mathcal E_\delta\),
 \emph{fails}: it diverges by Corollary~\ref{cor:residual-matching-window}.
 \end{corollary}
@@ -10442,8 +10453,9 @@ Propositions~bernoulli-moment, free-not-residual, and hybrid-singular
 of~\cite{PlusOneV1}.
 \end{proof}
 
-\begin{proposition}[Residual moment implies asymptotic second peel-weight flatness]
+\begin{proposition}[Residual moment implies asymptotic second peel-weight flatness --- conditional, r217]
 \label{prop:residual-to-peel-weight}
+% r217: its m=1 input is prop:residual-nearly-regular-matching (conditional); constant-g case only.
 In the matching-peel setting of~\cite{PlusOneV1}, write
 \(N_m(R_G)\) for the number of \(m\)-factors of the residual
 \(R_G=G^*_0\setminus G\). Suppose that on the residual event there is a
@@ -10482,9 +10494,8 @@ Chebyshev's inequality at relative height \(\varepsilon_n\to 0\) slowly enough t
 \(N_m(R_G)=(1+o(1))\EE[N_m(R_G)\mid G]\) in probability.
 The first-moment hypothesis replaces the conditional mean by
 \((1+o(1))\nu_n\), uniformly in \(G\).
-At \(m=1\), Theorem~\ref{thm:residual-factor-fixed} and
-Proposition~\ref{prop:residual-nearly-regular-matching} settle unconstrained
-(nearly) regular matching moments, and
+At \(m=1\), Theorem~\ref{thm:residual-factor-fixed} settles unconstrained
+regular matching moments; the nearly regular case (Proposition~\ref{prop:residual-nearly-regular-matching}) is conditional after r217, and
 Corollary~\ref{cor:residual-first-moment} supplies the Bernoulli first
 moment; the host-restricted residual second moment remains.
 \end{proof}
@@ -11056,8 +11067,8 @@ Proposition~\ref{prop:entropy-ceiling} bounds every host by one exponential.
 Proposition~\ref{prop:six-det-mass} shows that a vanishing determinant
 contributes one fifth of the sum of the counts on six vertices.
 The extension ratio of a pair of factors is still open.
-Theorem~\ref{thm:long-sparse-near-complete} settles the sparse-to-near-complete
-regime; Theorem~\ref{thm:long-matching-gap} settles the matching-gap deletion to
+Theorem~\ref{thm:long-sparse-near-complete} gives contiguity (not total variation) of the
+two marginals in the sparse-to-near-complete regime; Theorem~\ref{thm:long-matching-gap} settles the matching-gap deletion to
 degree \(n-2\) for every \(d\le n/2-1\); Theorem~\ref{thm:long-matching-into-dirac}
 settles matching nesting into every Dirac host; Theorem~\ref{thm:long-matching-growing}
 settles matching nesting into every growing degree.
