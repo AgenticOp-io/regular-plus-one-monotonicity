@@ -783,6 +783,14 @@ N_m=\frac{2^m\exp\bigl(\binom n2H(\pi_m)\bigr)}
 where \(H\) is the Shannon entropy.
 \end{hypothesis}
 
+\begin{lemma}[Hypothesis~\ref{hyp:mllt} for \(m=1\), from IM25]
+\label{lem:mllt-m1}
+Fix \(c\in(0,1/4]\). Uniformly for \(c\le\lambda\le1-c\) and \(n\) even with \(Ln\) even, Hypothesis~\ref{hyp:mllt} holds for \(m=1\), as a consequence of Theorem~1.2 of~\cite{IM25} alone.
+\end{lemma}
+\begin{proof}
+Take \(G=K_n\), \(\boldsymbol d=L\mathbf 1\), \(\beta_j\equiv\beta=\tfrac12\log\frac\lambda{1-\lambda}\). Then \(\lambda_{jk}=\lambda\), \(\boldsymbol\delta=0\), and Assumptions~1.1 hold with \(\sigma=1\) and constants depending on \(c\) only. Take \(p=2\), so \(\ell_0=6\), \(r_0=4\). Here \(nA=(n-2)I+J\), so \(|A|n^n=\det Q_n\), and \(M=(1-\lambda)^{-\binom n2}(\lambda/(1-\lambda))^{-\lambda\binom n2}=\exp(\binom n2H(\lambda))\). Thus the prefactor in Theorem~1.2 is the prefactor of Hypothesis~\ref{hyp:mllt} for \(m=1\), with \(\Sigma_1=\varLambda\). It remains to show \(\sum_{r\le4}\kappa_r(R_6(\boldsymbol Y))/r!\to c_1\). Now \(R_6=\sum_{\ell=3}^6c_\ell\sum_{jk}Z_{jk}^\ell\) with \(Z_{jk}=Y_j+Y_k\), and \(\operatorname{Cov}(Z_e,Z_f)\) equals \(s=\frac2{\varLambda(n-1)}\), \(a=\frac{n-3}{\varLambda(n-1)(n-2)}\), \(b=-\frac2{\varLambda(n-1)(n-2)}\) according as \(e=f\), \(|e\cap f|=1\), \(e\cap f=\emptyset\). Each \(\kappa_r\) is a sum over ordered \(r\)-tuples of edges. Grouping tuples by their vertex-coincidence pattern gives multiplicities \(2^{-r}(n)_v\), and for each pattern the joint cumulant of the powers \(Z_{e_i}^{\ell_i}\) is an integer polynomial in \((s,a,b)\), computed by the Isserlis recursion. Hence each \((r;\ell_1,\dots,\ell_r)\) contribution is an explicit rational function of \(n\) with coefficients in \(\mathbb Q(\lambda)\). The enumeration (all \(r\le4\), \(\ell_i\in\{3,\dots,6\}\); odd total degree vanishes) is carried out exactly in \texttt{v2/scripts/r232c\_m1\_full.py}. Every contribution has limit \(0\) as \(n\to\infty\), except \(r=1,\ell=(4)\), with limit \(\frac{1-6\varLambda}{4\varLambda}\), and \(r=2,\ell=(3,3)\), with limit \(-\frac{1-4\varLambda}{3\varLambda}\). Their sum is \(-\frac16-\frac1{12\varLambda}=c_1\) (Lemma~\ref{lem:cumulant-constant}). The coefficients are continuous in \(\lambda\) on \([c,1-c]\), so the limit is uniform there.
+\end{proof}
+
 \begin{lemma}[The cumulant constant cancels]
 \label{lem:cumulant-constant}
 For \(0<a<\lambda<1\), write \(\varLambda=\lambda(1-\lambda)\). Then
