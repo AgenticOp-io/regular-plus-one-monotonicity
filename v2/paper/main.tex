@@ -227,7 +227,26 @@ The coupling is a free configuration split~\cite{Wormald99,JLR00}, not the
 matching peel of the rate-\(1/3\) residual.
 Recorded from the companion; not proved here and not re-checked in this audit.
 
-\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}]
+\begin{hypothesis}[Large-overlap tail and uniform series remainder (r225)]
+\label{hyp:linear-tail}
+In the setting of Proposition~\ref{thm:linear-below-sqrt} (respectively Proposition~\ref{thm:half-below-sqrt}),
+with \(\kappa\) the constant fixed there (respectively \(\kappa=2\)):
+\begin{enumerate}
+\item[(T)] the part of the average of the extension ratio
+\(N(F_1\cup F_2)N(\emptyset)/(N(F_1)N(F_2))\) over pairs with \(|F_1\cap F_2|>\kappa L^2\) tends to \(0\);
+\item[(S)] the \(n\to\infty\) series displayed in that proof equals its \(1/n\) term plus \(O(L^4/n^2)\) uniformly in
+\(L\) with \(L^2=o(n)\).
+\end{enumerate}
+\end{hypothesis}
+
+Why this is a hypothesis. The expansion of the extension ratio is derived only for intersections of size at most
+\(\kappa L^2\). For larger intersections the proof bounds the number of configurations (Gao's Theorem~6 and a
+Poisson tail), but no bound on the ratio itself is given, and the determinant ratio there is only
+\(O((k+L^2)/n)\) in the exponent, which is not \(o(1)\) for \(k\) of order \(Ln\). Part (S) holds term by term
+for fixed \(L\); uniformity in \(L\) is not shown. The Bernoulli identity below is applied to the series truncated at
+\(|A|\le\kappa L^2\), where it is exact; the complement is the tail (T).
+
+\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded} and Hypothesis~\ref{hyp:linear-tail}]
 \label{thm:linear-below-sqrt}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(L\to\infty\) satisfy \(Ln\) even, \(L\le D\), and
@@ -284,12 +303,12 @@ The tail of the comparison series satisfies
 \Bigl(\frac{e}{4}\Bigr)^{4\mu_{\star}}
 \sum_{j\ge 0}\Bigl(\frac{e}{4}\Bigr)^{j}.
 \]
-The inner sum equals \(1/(1-e/4)\). The inequality \(256>e^5\) was checked, so
+The inner sum equals \(1/(1-e/4)\). Since \(e^5<149<256\),
 \((e/4)^{4\mu_{\star}}=(e^4/256)^{\mu_{\star}}\le e^{-\mu_{\star}}\), and the
 product is \(\exp(-8L^2/c+O(1))\).
-The origin prefactor is \(\exp\bigl(-\Theta_c(L^2)\bigr)\), and the product of
-the two tends to \(0\).
-The average of the extension ratio is therefore
+This bounds the number of configurations of size above \(T\); the ratio average over those
+configurations is Hypothesis~\ref{hyp:linear-tail}(T).
+The average of the extension ratio over intersections of size at most \(\kappa L^2\) is therefore
 \[
 \exp\Bigl(
 -\frac{L^2}{2}\bigl(\lambda^{-1}-1\bigr)
@@ -309,8 +328,8 @@ Proposition~\ref{lem:stub-wedge} therefore gives
 \EE_\alpha\bigl[\exp(\Xi)\,1_{K\le\kappa L^2}\bigr]
 =\exp\Bigl(\frac{m(m-1)}{Ln}-\frac{\mu}{L}+o(1)\Bigr),
 \]
-where \(m=s\alpha\). The tail \(K>\kappa L^2\) was removed before the Bernoulli
-step, so the same asymptotic holds for \(\EE_\alpha[\exp(\Xi)]\).
+where \(m=s\alpha\). The truncation \(K\le\kappa L^2\) is exactly the truncation of the sum over \(A\) at
+\(|A|\le\kappa L^2\), so this is the truncated expectation; the rest is Hypothesis~\ref{hyp:linear-tail}(T).
 
 The series at \(n=\infty\), with \(a\) and \(L\) held fixed, of
 \[
@@ -324,8 +343,9 @@ The series at \(n=\infty\), with \(a\) and \(L\) held fixed, of
 \]
 is
 \[
-\frac{L(a-1)\bigl(L(a-1)+a\bigr)}{2a^2 n}+O_c\Bigl(\frac{L^4}{n^2}\Bigr).
+\frac{L(a-1)\bigl(L(a-1)+a\bigr)}{2a^2 n}+O_c\Bigl(\frac{L^4}{n^2}\Bigr)
 \]
+(the remainder is Hypothesis~\ref{hyp:linear-tail}(S)).
 The coefficient of \(1/n\) splits as the origin-binomial contribution
 \(L^3(a-1)^2/(4a^2)\) plus the stub contribution
 \(-L(a-1)\bigl(L^2(a-1)-2L(a-1)-2a\bigr)/(4a^2)\),
@@ -336,9 +356,9 @@ and
 -\frac{L(a-1)\bigl(L(a-1)+a\bigr)}{2a^2}
 =0
 \]
-was checked. Both \(L^2/n\) and \(L^4/n^2\) tend to \(0\) under
+holds as an exact identity (\texttt{v2/scripts/r225\_g9\_identity.py}). Both \(L^2/n\) and \(L^4/n^2\) tend to \(0\) under
 \(L^2=o(n)\), uniformly for \(a\in[c,1-c]\).
-Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\).
+Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), given Hypothesis~\ref{hyp:linear-tail}.
 \end{proof}
 
 The identified logarithm equals
@@ -676,6 +696,27 @@ the containment ratio, with error of cubic order.
 That bound extends Theorem~\ref{thm:peel-second-moment} to every
 \(L\le n^{1/3}\) without McKay's exponent \(\varepsilon\).
 
+\begin{remark}[Definition of the constant \(c_m\)]
+\label{def:cm}
+For \(m\in\{1,2,3\}\), let \(\pi_m\) be the state law of Lemma~\ref{lem:two-factor-identities}
+on \(S\in\{0,1\}^m\): Bernoulli\((\lambda)\) for \(m=1\); \((1_F,1_G)\) with
+probabilities \((a,\lambda-a,1-\lambda)\) on \((1,1),(0,1),(0,0)\) for \(m=2\); and
+\((1_{F_1},1_{F_2},1_G)\) with the five probabilities of that lemma for \(m=3\).
+Let \(\Sigma_m\) be the covariance of \(S\), \(P=\Sigma_m^{-1}\), and let
+\(\kappa^{(3)},\kappa^{(4)}\) be its third and fourth cumulant tensors.
+Summing over repeated indices, put
+\[
+K_4=\kappa^{(4)}_{abcd}P_{ab}P_{cd},\quad
+T_3=\kappa^{(3)}_{abc}\kappa^{(3)}_{def}P_{ad}P_{be}P_{cf},\quad
+T_1=w_cP_{cf}w_f,\ \ w_c=\kappa^{(3)}_{abc}P_{ab},
+\]
+and \(c_m=\tfrac14K_4-\tfrac1{12}T_3-\tfrac14T_1\).
+This is the only definition of \(c_m\) in the paper. It arises in
+Step~5 of Theorem~\ref{thm:mllt}: \(\tfrac14K_4\) is the limit of the mean of the quartic
+term, and \(-\tfrac1{12}T_3-\tfrac14T_1=-\tfrac12\lim\operatorname{Var}X\) comes from the
+cubic term.
+\end{remark}
+
 \begin{hypothesis}[Multi-colour local limit at linear densities]
 \label{hyp:mllt}
 Fix \(c\in(0,1/4]\). Uniformly for \(n\) even, \(m\in\{1,2,3\}\), and
@@ -704,9 +745,11 @@ The cancellation is not termwise: the same second difference is
 \end{lemma}
 
 \begin{proof}
-The moments of \(S\) under \(\pi_m\) are polynomials in \(a\), \(\lambda\) and
-\(a^2/\lambda\), so \(c_m\) is a rational function, computed exactly by
-symbolic algebra from the definitions.
+By Definition~\ref{def:cm}, \(c_m\) is a rational function of \(a\) and \(\lambda\).
+\texttt{v2/scripts/r225\_g7\_cm.py} computes the cumulant tensors of \(\pi_m\) from
+\(\log\EE e^{\langle t,S\rangle}\) by exact symbolic differentiation, forms
+\(K_4,T_3,T_1\), and asserts that \(\tfrac14K_4-\tfrac1{12}T_3-\tfrac14T_1\) minus the displayed
+formula for \(c_m\) cancels to \(0\) in \(\mathbb Q(a,\lambda)\), for \(m=1,2,3\).
 For the identity, put \(a=t\lambda\). After clearing the denominator
 \(12t\lambda^3(1-t)(1-\lambda)\), the numerator of \(c_3+c_1-2c_2\) is a
 polynomial of degree less than \(7\) in \(t\) and in \(\lambda\).
@@ -837,7 +880,7 @@ any positive definite \(m\times m\) matrix.
 Since \(Q_n^{-1}=\frac1{n-2}\bigl(I-\frac{J}{2n-2}\bigr)\),
 \(\operatorname{Cov}(u_P,u_{P'})=\gamma(P,P')\Sigma_m^{-1}\), with
 \(\gamma=\frac2{n-1}\) if \(P=P'\), \(\gamma=\frac{n-3}{(n-1)(n-2)}\) if \(P,P'\)
-share one vertex, and \(\gamma=-\frac2{(n-1)(n-2)}\) if they are disjoint; each is read off the displayed formula for \(Q_n^{-1}\) (cross-check of these values not separately scripted). So every entry is \(O(1/n)\), and \(O(1/n^2)\) for disjoint pairs.
+share one vertex, and \(\gamma=-\frac2{(n-1)(n-2)}\) if they are disjoint; each is read off the displayed formula for \(Q_n^{-1}\) (checked exactly at \(n=6,7,9\) in \texttt{v2/scripts/r225\_g7\_cm.py}). So every entry is \(O(1/n)\), and \(O(1/n^2)\) for disjoint pairs.
 By multilinearity, \(\kappa_r\) is a sum over \((P_1,\ldots,P_r)\) of joint cumulants
 of products of Gaussian coordinates. Each joint cumulant is the sum, over
 Wick pairings of the \(r\ell\) factors that connect all \(r\) groups, of
@@ -945,6 +988,60 @@ independently in r185 (\texttt{v2/scripts/r185\_wick\_independent.py}, exact rat
 \((a,\lambda)\)) and agrees exactly.
 \end{proof}
 
+\begin{lemma}[Scaling in \(a\) of \(\Sigma_m^{-1}\) and of the cumulants]
+\label{lem:a-scaling}
+Fix \(c\in(0,1/4]\) and let \(m\in\{2,3\}\), \(0<a\le\lambda-c\), \(\lambda\le1-c\). Call the coordinates \(1_F\)
+(for \(m=2\)) or \(1_{F_1},1_{F_2}\) (for \(m=3\)) the \emph{F-coordinates} and \(1_G\) the G-coordinate of \(S\sim\pi_m\).
+\begin{enumerate}
+\item (i) In the F-F block of \(P=\Sigma_m^{-1}\) every entry is \(\le C/a\) in absolute value, and every other entry is \(\le C\).
+Explicitly, for \(m=2\)
+\[
+P=\begin{pmatrix}\dfrac{\lambda}{a(\lambda-a)}&-\dfrac1{\lambda-a}\\[2mm]
+-\dfrac1{\lambda-a}&\dfrac{1-a}{(1-\lambda)(\lambda-a)}\end{pmatrix},
+\]
+and for \(m=3\) the F-F block is \(\frac{\lambda}{a(\lambda-a)}I_2\), the F-G entries are \(-1/(\lambda-a)\), and the
+G-G entry is \(\frac{\lambda+a-2a\lambda}{\lambda(1-\lambda)(\lambda-a)}\).
+\item (ii) Every joint cumulant of \(S\) of order \(\ell\le6\) that involves at least one F-coordinate is at most \(C a\)
+in absolute value.
+\end{enumerate}
+Here \(C\) depends only on \(c\). Consequently, in Lemma~\ref{lem:edge-cumulants} (with \(\Sigma_m^{-1}\) the
+covariance of \(u_P\)), a covariance between two F-coordinates of edge variables is at most \(C\gamma/a\), and
+every other covariance at most \(C\gamma\), with \(\gamma\) the corresponding value \(\frac2{n-1}\),
+\(\frac{n-3}{(n-1)(n-2)}\) or \(\frac{2}{(n-1)(n-2)}\) in absolute value. For polynomials \(f_i=\sum_P p_{i,P}(u_P)\) of degrees
+\(\ell_i\ge3\) whose coefficients are joint cumulants of \(S\) of order \(\ell_i\) (as for \(\Phi_{\ell_i}\)) and
+\(\ell=\ell_1+\cdots+\ell_r\le 6r\) fixed,
+\begin{equation}\label{eq:a-scaling-cum}
+|\kappa(f_1,\ldots,f_r)|\le C\,n\,(na)^{\,r-\ell/2}\qquad(0<a\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) The matrices \(\Sigma_2,\Sigma_3\) are explicit by Lemma~\ref{lem:two-factor-identities}, with
+\(\det\Sigma_2=a(1-\lambda)(\lambda-a)\) and the displayed \(\det\Sigma_3\). The inverses are the matrices shown;
+\texttt{v2/scripts/r225\_g8\_ascaling.py} inverts \(\Sigma_m\) exactly and asserts that \(a\,P_{FF}\), \(P_{FG}\), \(P_{GG}\)
+are rational functions whose denominators are products of powers of \(\lambda\), \(\lambda-a\), \(1-\lambda\) only. All three
+are \(\ge c\), so the bounds follow.
+
+(ii) A joint cumulant of \(S\) is a sum over set partitions of signed products of moments \(\EE\prod_{i\in B}S_i\), \(B\) a
+block. The block containing an F-coordinate has moment at most \(\EE S_F\le a\) (the \(S_i\) are \(\{0,1\)-valued), and
+all other moments are at most \(1\). The number of partitions depends only on \(\ell\). The script also confirms, for
+all index multisets of order \(3,\dots,6\), that \(\kappa/a\) is a rational function with no pole at \(a=0\).
+
+The covariance of edge variables is \(\gamma(P,P')\,P\) as in the proof of Lemma~\ref{lem:edge-cumulants}, so (i)
+gives the covariance bounds. For \eqref{eq:a-scaling-cum}, expand each \(f_i\) into monomials and write
+\(\kappa(f_1,\dots,f_r)\) as in the proof of Lemma~\ref{lem:edge-cumulants}: a sum over \((P_1,\dots,P_r)\), and over Wick
+pairings with \(L=\ell/2\) links that connect the \(r\) groups. Fix a pairing. Let \(f\) be the number of groups (monomials)
+containing an F-coordinate, and \(q\) the number of links joining two F-coordinates. By (ii) the coefficient of a monomial
+with an F-coordinate is at most \(Ca\), and by the covariance bounds the product of the links is at most
+\(C\,a^{-q}\) times the product of the \(\gamma\)'s. The vertex-counting of Lemma~\ref{lem:edge-cumulants} (at most \(n^2\) choices of
+\(P_1\), at most \(2n\) or \(n^2\) for each later pair, the latter with an extra \(n^{-1}\) from the disjoint covariance)
+gives at most \(Cn^{r+1-L}\) for the sum of the \(\gamma\)-products. Altogether the pairing contributes at most
+\(C n^{r+1-L}a^{f-q}\). Let \(A\) be the set of the \(r-f\) groups with no F-coordinate. Every link at a group of \(A\) is
+not F-F, and each of the \(\ge\sum_{i\in A}\ell_i\ge3|A|\) slots of these groups lies on a link, with at most two slots
+per link. Hence \(L-q\ge\tfrac32|A|\ge r-f\), that is \(f-q\ge r-L\). Since \(a\le1\), \(a^{f-q}\le a^{r-L}\), which gives
+\eqref{eq:a-scaling-cum}.
+\end{proof}
+
 \begin{lemma}[Packages at the \(a^{-2}\) weight]
 \label{lem:a-minus-two-class}
 Under the hypotheses of Proposition~\ref{thm:mllt-sparse}, write
@@ -967,7 +1064,8 @@ of \(K_n\).
 \end{lemma}
 
 \begin{proof}
-Lemma~\ref{lem:edge-cumulants} bounds a joint cumulant of \(r\) edge
+Lemma~\ref{lem:a-scaling}, which makes explicit the dependence on \(a\) that
+Lemma~\ref{lem:edge-cumulants} leaves in \(\|\Sigma_m^{-1}\|\sim1/a\), bounds a joint cumulant of \(r\) edge
 polynomials of total degree \(\ell\) by \(Cn\,(na)^{r-\ell/2}\). The weight
 \(n^{-1}a^{-2}\) is exactly \(r-\ell/2=-2\). For \(r-\ell/2\le-3\) the same
 bound is \(O(n^{-2}a^{-3})\), which is \(o(n^{-1}a^{-1})\) once
@@ -2368,7 +2466,7 @@ So \(\EE|e^W-e^{\EE W}|1_B\to0\) by Cauchy--Schwarz.
 \item \(\EE X=0\). By the covariances in the proof of
 Lemma~\ref{lem:edge-cumulants}, \(\operatorname{Var}X\to\frac1{36}(6T_3+18T_1)\):
 pairs sharing a vertex give \(6T_3+36T_1\), disjoint pairs give \(-18T_1\), and
-equal pairs give \(O(1/n)\); these limits are read off the covariance values of Lemma~\ref{lem:edge-cumulants} by counting pairs of each type.
+equal pairs give \(O(1/n)\); these limits come from the exact count. With \(\gamma=2/(n-1)\) (equal), \((n-3)/((n-1)(n-2))\) (shared vertex) and \(-2/((n-1)(n-2))\) (disjoint), the covariance of \(\kappa^{(3)}(u_P)\) and \(\kappa^{(3)}(u_{P'})\) is \(6\gamma_{PP'}^3T_3+9\gamma_{PP}^2\gamma_{PP'}T_1\) (all-cross pairings, and one cross link with one self link in each factor). Multiplying by the \(\binom n2\), \(n(n-1)(n-2)\), \(\binom n2\binom{n-2}2\) ordered pairs of each type and letting \(n\to\infty\) gives the three limits; \texttt{v2/scripts/r225\_g7\_cm.py} does this exactly, for \(m=1,2,3\), and checks the three \(\gamma\) values from \(Q_n^{-1}\).
 For \(r\ge3\), \(\kappa_r(X)=O(n^{1-r/2})\to0\) by
 Lemma~\ref{lem:edge-cumulants} with \(\ell=3\). By the method of moments,
 \(X\) is asymptotically normal, so
@@ -3030,7 +3128,7 @@ is the content of Proposition~\ref{thm:matching-linear-rate} (proved by a differ
 route, from~\cite{IM25}, in r200).
 \end{remark}
 
-\begin{proposition}[Half-degree factor moment below the square root; (conditional on PlusOneV1)]
+\begin{proposition}[Half-degree factor moment below the square root; (conditional on PlusOneV1 and Hypothesis~\ref{hyp:linear-tail})]
 \label{thm:half-below-sqrt}
 Let \(n\) be even, let the host degree be \(n/2\), and let \(L\to\infty\)
 satisfy \(Ln\) even, \(L\le n/2\), and \(L^2=o(n)\).
@@ -3072,15 +3170,15 @@ integral outside the box.
 
 Let \(K\) be the number of edges shared by a fixed \(L\)-regular graph \(F_1\)
 and a uniform random \(L\)-regular graph, and write \(p=L/(n-1)\).
-The contribution of the event \(K>2L^2\) is negligible against \(z^K\):
+For the number of configurations with \(K>2L^2\):
 Theorem~6 of~\cite{Gao20} bounds each conditional probability by \(O(L/n)\)
 while fewer than \(Ln/4\) edges have been exposed, and by \(1\) afterwards, so
 \[
 \sum_{k>2L^2}\binom{s}{k}\Bigl(\frac{CL}{n}\Bigr)^k z^k
-\le\exp\bigl(-\Omega(L^2)\bigr),
+\le\exp\bigl(-\Omega(L^2)\bigr).
 \]
-while \((1-p+pz)^s=\exp(O(L^2))\). The ratio of the two tends to \(0\).
-The average of the extension ratio is therefore
+This is not yet a bound on the ratio average over those configurations, which is Hypothesis~\ref{hyp:linear-tail}(T).
+The average of the extension ratio over \(K\le2L^2\) is therefore
 \[
 \exp\Bigl(-\frac{L^2}{2}-\frac{L^2(3L-1)}{2n}\Bigr)\,\EE[z^K]\,(1+o(1)).
 \]
@@ -3101,8 +3199,8 @@ Proposition~\ref{lem:stub-wedge} therefore gives
 \EE_\alpha\bigl[\exp(\Xi)\,1_{K\le 2L^2}\bigr]
 =\exp\Bigl(\frac{m(m-1)}{Ln}-\frac{\mu}{L}+o(1)\Bigr).
 \]
-The tail \(K>2L^2\) was removed before the Bernoulli step, so the same
-asymptotic holds for \(\EE_\alpha[\exp(\Xi)]\).
+The truncation \(K\le2L^2\) is exactly the truncation of the sum over \(A\) at \(|A|\le2L^2\), so this is the
+truncated expectation; the rest is Hypothesis~\ref{hyp:linear-tail}(T).
 The series of
 \[
 \frac{Ln}{2}\log(1-p+pz)-\frac{L^2}{2}-\frac{L^2(3L-1)}{2n}
@@ -3112,12 +3210,11 @@ at \(n=\infty\) is \(L(L-1)/(2n)+O(L^4/n^2)\). The identity
 \[
 \frac{L^3}{4}-\frac{L(L^2-2L+2)}{4}-\frac{L(L-1)}{2}=0
 \]
-was checked, and it is the cancellation of the cubic part of the \(1/n\) coefficient: the
+holds exactly (\texttt{v2/scripts/r225\_g9\_identity.py}), and it is the cancellation of the cubic part of the \(1/n\) coefficient: the
 origin-binomial contribution \(L^3/(4n)\) against the stub contribution
 \(-L(L^2-2L+2)/(4n)\). The remaining \(1/n\) term \(L(L-1)/(2n)\) and the
-\(L^4/n^2\) terms tend to \(0\) under \(L^2=o(n)\) (checked numerically,
-the r183 referee note). Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), which is the
-claim.
+\(L^4/n^2\) terms tend to \(0\) under \(L^2=o(n)\), the \(L^4/n^2\) part being Hypothesis~\ref{hyp:linear-tail}(S).
+Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), given Hypothesis~\ref{hyp:linear-tail}.
 \end{proof}
 
 The range \(L^2=o(n)\) is every length \(o(\sqrt{n})\). It stops short of \(\sqrt{n}\).
@@ -6642,15 +6739,7 @@ All prescribed degrees are equal, so the natural tilt is uniform and the
 pair law is exactly the law \(\pi_m\) of Lemma~\ref{lem:two-factor-identities}
 (\(m=3\)), its two-state marginal (\(m=2\)), or Bernoulli\((\lambda)\) (\(m=1\)),
 with \(\lambda=D/(n-1)\) and \(a=L/(n-1)\).
-For the state vector \(S\in\{0,1\}^m\) under \(\pi_m\), let \(\Sigma_m\) be
-its covariance, \(\kappa^{(3)},\kappa^{(4)}\) its third and fourth cumulant
-tensors, and \(P=\Sigma_m^{-1}\). Define
-\[
-K_4=\kappa^{(4)}_{abcd}P_{ab}P_{cd},\quad
-T_3=\kappa^{(3)}_{abc}\kappa^{(3)}_{def}P_{ad}P_{be}P_{cf},\quad
-T_1=w_cP_{cf}w_f,\ \ w_c=\kappa^{(3)}_{abc}P_{ab},
-\]
-summing over repeated indices, and \(c_m=\tfrac14K_4-\tfrac1{12}T_3-\tfrac14T_1\).
+With \(S\), \(\Sigma_m\), \(K_4\), \(T_3\), \(T_1\) and \(c_m\) as in Definition~\ref{def:cm}.
 
 \begin{proposition}[Degree-window mixture \emph{fails}; (conditional)]
 \label{cor:residual-matching-window}
@@ -6733,7 +6822,7 @@ Not re-audited in r82: the two-switch identity, r77's other \S4(f) steps, and th
 Let \(\nu_L\) be the uniform law on ordered \(L\)-tuples \((M_1,\dots,M_L)\) of pairwise disjoint perfect matchings of \(K_n\), let \(F\) be
 their union, let \(F_1,F_2\) be independent copies, and \(T=|F_1\cap F_2|\). Put \(\kappa_k=k!\,[u^k]\log\EE(1+u)^T\).
 
-\begin{proposition}[\(\kappa_3\) and \(\kappa_4\) of the overlap]
+\begin{proposition}[\(\kappa_3\) and \(\kappa_4\) of the overlap; (exact computer-algebra certificates D1--D3)]
 \label{prop:kappa34}
 For even \(n\ge400\) and \(1\le L\le\sqrt n/3\), \(|\kappa_3|\le30\,L^4/n^2\); if \(n\ge900\), also \(|\kappa_4|\le600\,L^5/n^3\).
 \end{proposition}
@@ -6743,8 +6832,44 @@ For even \(n\ge400\) and \(1\le L\le\sqrt n/3\), \(|\kappa_3|\le30\,L^4/n^2\); i
 \(\EE\binom Tk=\sum_{|S|=k}\PP(S\subseteq F_1)\PP(S\subseteq F_2)=\sum_\tau(\EE N_\tau(F))^2/N_\tau(K_n)\), with \(N_\tau\) the number of copies of \(\tau\).
 Every \(F\) is \(L\)-regular, so for \(k\le4\) each \(N_\tau(F)\) is an affine function of \(\#K_3(F)\) and \(\#C_4(F)\) with coefficients polynomial in \((n,L)\)
 (elementary inclusion--exclusion over paths and forks; for instance \(\#P_4=m(L-1)^2-3\#K_3\) with \(m=nL/2\)). Hence \(\kappa_3\) is an explicit rational function of
-\((n,L,\delta)\), \(\delta=\EE\#K_3\), and \(\kappa_4\) of \((n,L,\delta,Q)\), \(Q=\EE\#C_4\). The full list of type counts is in \texttt{v2/notes/r129\_kappa3.md}; the resulting
-formulas for \(\kappa_3,\kappa_4\) agree exactly (rational arithmetic) with full enumeration at \((n,L)\in\{(6,1),(8,1),(10,1),(6,2),(8,2),(6,3),(8,3)\}\).
+\((n,L,\delta)\), \(\delta=\EE\#K_3\), and \(\kappa_4\) of \((n,L,\delta,Q)\), \(Q=\EE\#C_4\). The type counts are displayed below. With \(a_k=\EE\binom Tk\) and \(a_0=1\), the cumulants are
+\(\kappa_3=6a_3-6a_1a_2+2a_1^3\) and \(\kappa_4=24\bigl(a_4-a_1a_3-\tfrac12a_2^2+a_1^2a_2-\tfrac14a_1^4\bigr)\), the coefficients of \(u^3,u^4\) in \(k!\log\sum a_ju^j\).
+Put \(m=nL/2\), \(P=n\binom L2\), \(m_0=m-3L+2\), \(\delta=\EE\#K_3(F)\), \(Q=\EE\#C_4(F)\), and write \(D,q\) for \(\#K_3(F),\#C_4(F)\). For an \(L\)-regular \(F\):
+\begin{center}\small
+\begin{tabular}{ll}
+type \(\tau\) & \(N_\tau(F)\)\\ \hline
+\(K_2\) & \(m\)\\
+\(P_3\) & \(P\)\\
+\(2K_2\) & \(\binom m2-P\)\\
+\(K_3\) & \(D\)\\
+\(K_{1,3}\) & \(n\binom L3\)\\
+\(P_4\) & \(m(L-1)^2-3D\)\\
+\(P_3{+}K_2\) & \(Pm_0+3D\)\\
+\(3K_2\) & \(\binom m3-\)(the other \(3\)-edge counts)\\
+\(C_4\) & \(q\)\\
+paw & \(3(L-2)D\)\\
+\(K_{1,4}\) & \(n\binom L4\)\\
+fork & \(3(L-1)n\binom L3-6(L-2)D\)\\
+\(P_5\) & \(P(L-1)^2-(6L-9)D-4q\)\\
+\(K_3{+}K_2\) & \(D(m-3L+3)\)\\
+\(K_{1,3}{+}K_2\) & \(n\binom L3(m-4L+3)+3(L-2)D\)\\
+\(P_4{+}K_2\) & \(N_{P_4}(m-4L+3)+6(L-2)D+4q\)\\
+\(P_3{+}P_3\) & \(\tfrac12 s_{P_3}\)\\
+\(P_3{+}2K_2\) & \(P\binom{m_0}2+3Dm_0-s_{P_3}\)\\
+\(4K_2\) & \(\binom m4-\)(the other \(4\)-edge counts)
+\end{tabular}
+\end{center}
+with \(s_{P_3}=P(n-3)\binom L2-(L-1)\bigl(P(3L-4)-6D\bigr)+6(L-2)D+4q\).
+Derivations: for \(P_4\), choose the middle edge and one further edge at each end, then subtract the triangles
+(each counted three times). For \(P_3{+}K_2\), a path \(u\)-\(v\)-\(w\) leaves \(m-3L+2+1[uw\in F]\) edges avoiding \(\{u,v,w\}\), and summing
+\(1[uw\in F]\) over paths gives \(3D\). For \(P_5\), inclusion--exclusion over coincidences \(a=d\), \(b=e\), \(a=e\) of a walk \(a,b,c,d,e\) centred at \(c\). For \(P_3{+}P_3\) and
+\(P_3{+}2K_2\), count for each \(P_3\) the \(P_3\)'s and pairs of edges in \(F\) minus its three vertices: a vertex \(x\) with \(c_x\) neighbours on the path is the centre of
+\(\binom{L-c_x}2=\binom L2-c_x(L-1)+\binom{c_x}2\) of them, with \(\sum c_x=P(3L-4)-6D\) and \(\sum\binom{c_x}2=6(L-2)D+4q\) (from \(\sum_{P_3}\mathrm{codeg}(u,w)=P+4q\) and
+\(\sum_{(P_3,e)}\#\{\text{triangles on }e\}=6(L-1)D\)). The paw, \(K_{1,4}\), fork, \(K_3{+}K_2\) and \(K_{1,3}{+}K_2\) counts are read off the same way, and \(3K_2,4K_2\) are the
+remainders. \(N_\tau(K_n)\) is the same expression at \(L=n-1\), \(D=\binom n3\), \(q=3\binom n4\).
+Every row was compared with brute-force counts on random regular graphs with \(n=8,\dots,12\) (\texttt{v2/scripts/r129b\_switch.py}, part A), and the resulting
+\(\kappa_3,\kappa_4\) agree exactly (rational arithmetic) with full enumeration at \((n,L)\in\{(6,1),(8,1),(10,1),(6,2),(8,2),(6,3),(8,3)\}\) (part B). These two checks are consistency tests; the
+derivations above are the proof.
 The leading part of \(\kappa_3\) is \(5L^4/n^2\) plus \(L^6/n^3\) terms that cancel at \(\delta=L^3/6\); that of \(\kappa_4\) is \(3(L^4-8Q)^2/n^4\).
 
 \emph{Step 2 (switching lemma).} Let \(G\) be a graph on \(N\) vertices whose complement has maximum degree \(\le h\), \(M\) a uniform perfect matching of \(G\), \(uv\in G\).
@@ -6758,11 +6883,18 @@ bounds every coloured edge-set probability above by \(\prod_i(n-2i-2L+1)^{-1}\) 
 
 \emph{Step 3 (constants).} Bound every monomial of the exact numerator in absolute value using \(L^a\le L^{k+1}(\sqrt n/3)^{\max(a-k-1,0)}\) and the bounds on \(\delta,Q\). With \(s=\sqrt n\), the quantity
 (\(C\)\,denominator minus \(s^{2k-2}\) times the bound) is a polynomial in \(s\) whose Taylor coefficients at \(s_0=20\) (\(k=3\), \(C=30\)) and \(s_0=30\) (\(k=4\), \(C=600\)) are all nonnegative;
-this was verified exactly by computer algebra (\texttt{v2/scripts/r129b\_switch.py}, certificates D1--D3). The constants are crude (the termwise limits are \(220/9\) and \(1652/3\)).
+this was verified exactly by computer algebra (\texttt{v2/scripts/r129b\_switch.py}, certificates D1--D3).
+Precisely: write \(\kappa_k=\mathrm{Num}_k/\mathrm{Den}_k\) with \(\mathrm{Num}_k,\mathrm{Den}_k\) integer polynomials in \(n,L,\delta,\sigma\), where \(Q=(L^4+\sigma)/8\) and
+\(|\sigma|\le6L^3\). Replace each monomial of \(\mathrm{Num}_k\) by its absolute value, with \(L^a\) bounded by \(L^{k+1}(s/3)^{\max(a-k-1,0)}\),
+\(\delta\) by \(L^3n^2/(6(n-2s/3)^2)\) and \(\sigma\) by \(6L^3\); this gives a polynomial \(U_k(s)\) and a denominator polynomial \(D_k(s)\) (the script prints them).
+D1 (\(k=3\)): \(30D_3-s^4U_3\) has, in \(t=s-20\), all coefficients \(\ge0\) in numerator and denominator. D3 (\(k=4\)): the same for \(600D_4-s^6U_4\) in \(t=s-30\).
+D2 is the bound \(|8Q-L^4|\le6L^3\) for \(n\ge36\), from the switching bounds of Step~2, again as nonnegativity of explicit polynomials in \(t=s-6\).
+Exact sympy arithmetic, no floating point; rerunning the script re-establishes all three.
+The constants are crude (the termwise limits are \(220/9\) and \(1652/3\)).
 \end{proof}
 
 \noindent\emph{What this is not.} It gives the Taylor data of \(\EE(1+u)^T\) at \(u=0\) up to order four only. It does not bound \(\kappa_k\), \(k\ge5\), and says nothing about a zero-free disc.
-The type-count formulas are proved by the counting arguments above; the brute-force check is a consistency test. Steps~1 and~3 are partly computer algebra; no outside referee has read them.
+The type-count formulas are proved by the counting arguments in Step~1; the brute-force check is a consistency test. Step~3 is an exact computer-algebra certificate, and no outside referee has read it.
 
 \subsection{Two size-bias reductions}
 
@@ -7080,7 +7212,7 @@ Gluing maximal couplings of each marginal with its uniform law gives exact
 uniform marginals with \(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
 \end{proof}
 
-\begin{proposition}[Long step at every length; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt, thm:long-step, thm:plus-one-recorded)]
+\begin{proposition}[Long step at every length; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt, hyp:linear-tail, thm:long-step, thm:plus-one-recorded)]
 \label{cor:long-step-all}
 Fix \(c\in(0,1/4]\), let \(n\) be even, and let \(d\ge cn\), \(L\ge1\) and
 \(n-1-d-L\ge cn\).
@@ -9896,7 +10028,7 @@ The reformulation is the definition of Conjecture~residual-moment-BIM
 on that event, together with the blocked Bernoulli comparison.
 \end{proof}
 
-\begin{proposition}[Unconstrained residual moment; (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)]
+\begin{proposition}[Unconstrained residual moment; (conditional on IM25, PlusOneV1, thm:linear-below-sqrt, hyp:linear-tail)]
 \label{thm:residual-unconstrained}
 Let \(n\) be even and let \(\delta\) and \(m\) satisfy \(\min(\delta,n-\delta)=\Theta(n)\),
 \(n^{1/2}=o(m)=o(n)\), \(\min(m,\delta-m)=\omega(n^{1/3})\), and \(\delta n\), \(mn\) even.
@@ -10317,7 +10449,7 @@ earlier draft does not control the second moment
 (Proposition~\ref{prop:overlap-mass}).
 \end{proposition}
 
-\begin{proposition}[Factor second moment past \(\sqrt{n}\); (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)]
+\begin{proposition}[Factor second moment past \(\sqrt{n}\); (conditional on IM25, PlusOneV1, thm:linear-below-sqrt, hyp:linear-tail)]
 \label{thm:factor-moment}
 \label{conj:factor-moment}
 Let \(n\) be even, let \(\min(D,n-D)=\Theta(n)\), and let \(L\) satisfy \(Ln\) even,
