@@ -5919,14 +5919,35 @@ Lemma~\ref{lem:decomp-overlap}) but would also need a lower bound on the
 \(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
-\begin{hypothesis}[Second factorial cumulant of the overlap]
-\label{hyp:peel-kappa2}
-Under \(\nu_L\otimes\nu_L\), for \(L\)-regular \(F_1,F_2\) with \(L\le n^{1/2}/2\), the second factorial cumulant of \(T=|F_1\cap F_2|\) equals \(-L^3/n+L^2/n+O(L^4/n^2)\). This is the closed form asserted in the proof of Proposition~\ref{prop:peel-cubic-cancels} (adjacent pairs of edges contribute \(-2\), disjoint pairs \(+1\)). It is not derived in this paper. Exact enumeration of \(\nu_L\) at \((n,L)\in\{(6,2),(6,3),(8,2),(8,3)\}\) is consistent with it but is not a proof.
-\end{hypothesis}
+\begin{lemma}[Second factorial cumulant of the overlap]
+\label{lem:peel-kappa2}
+Let \(n\ge6\) be even and \(1\le L\le n-1\). Under \(\nu_L\otimes\nu_L\), with \(T=|F_1\cap F_2|\), the second factorial cumulant is
+\[
+\kappa_{[2]}(T)=\EE[T(T-1)]-(\EE T)^2=-\frac{L^3-L^2}{n}+R,\qquad |R|\le\frac{228\,L^4}{n^2}.
+\]
+In particular \(\kappa_{[2]}(T)=-L^3/n+L^2/n+O(L^4/n^2)\) uniformly in \(L\le n^{1/2}/2\).
+\end{lemma}
 
-\begin{proposition}[The cubic order cancels (conditional on hyp:peel-kappa2 and (R\(2^*\)))]
+\begin{proof}
+Each \(F\) in the support of \(\nu_L\) is the edge set of \(L\) pairwise disjoint perfect matchings, so \(F\) is a simple \(L\)-regular graph with \(|F|=E:=nL/2\). The law \(\nu_L\) is invariant under \(S_n\). Hence \(q(e)=\PP(e\in F)=E/N_0=L/(n-1)\), \(N_0=\binom n2\), and \(q(e,f)=\PP(e,f\in F)\) for distinct edges depends only on whether \(e,f\) are adjacent (\(n(n-1)(n-2)\) ordered pairs, value \(a\)) or disjoint (\(D:=n(n-1)(n-2)(n-3)/4\) ordered pairs, value \(b\)). Because \(F_1,F_2\) are independent with law \(\nu_L\),
+\[
+\EE[T(T-1)]=\sum_{e\ne f}\PP(e,f\in F)^2=n(n-1)(n-2)\,a^2+D\,b^2,\qquad \EE T=\sum_e q(e)^2=\frac{nL^2}{2(n-1)}.
+\]
+Every \(F\) has exactly \(\sum_v\deg(v)(\deg(v)-1)=nL(L-1)\) ordered pairs of adjacent edges and \(N_{\rm dis}:=E(E-1)-nL(L-1)\) ordered pairs of disjoint edges, so taking expectations, \(n(n-1)(n-2)a=nL(L-1)\) and \(Db=N_{\rm dis}\). Therefore
+\[
+\kappa_{[2]}(T)=\frac{nL^2(L-1)^2}{(n-1)(n-2)}+\frac{4N_{\rm dis}^2}{n(n-1)(n-2)(n-3)}-\frac{n^2L^4}{4(n-1)^2}.
+\]
+Clearing denominators (common denominator \(4n(n-1)^2(n-2)(n-3)\), in which the factor \(n-2\) cancels from the total) gives the exact rational identity
+\[
+\kappa_{[2]}(T)+\frac{L^3-L^2}{n}=R=\frac{L^2\bigl(L^2n^2-8Ln^2+14Ln-6L+8n^2-14n+6\bigr)}{2n(n-3)(n-1)^2}.
+\]
+This identity is exact polynomial algebra; it was checked by exact symbolic simplification (\texttt{v2/scripts/r235\_peel\_kappa2.py}, which also asserts it against the defining formula on a grid, as a sanity check only). For the bound, the numerator \(N\) of \(R\) satisfies \(|N|\le 57\,L^2n^2\) for \(L\ge1\), since each of its seven monomial terms (after taking absolute values) is at most \(L^2n^2\) times its coefficient, and the coefficients sum to \(57\). For \(n\ge6\), \(n-3\ge n/2\) and \(n-1\ge n/2\), so \(2n(n-3)(n-1)^2\ge n^4/4\). Hence \(|R|\le L^2\cdot57L^2n^2\cdot4/n^4=228L^4/n^2\).
+\end{proof}
+
+
+\begin{proposition}[The cubic order cancels (conditional on (R\(2^*\)))]
 \label{prop:peel-cubic-cancels}
-Assume Hypothesis~\ref{hyp:peel-kappa2} and (R\(2^*\)) (status: Remark~\ref{rem:r2star-status}). In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
+Assume (R\(2^*\)) (status: Remark~\ref{rem:r2star-status}). In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
 \(\psi(e)=(N_0-e)H(\lambda(e))\) with \(H\) the binary entropy, \(N_0=\binom n2\),
 \(\lambda(e)\) as in the proof of Lemma~\ref{lem:containment-ratio}, and
 \(s=Ln/2\). The second difference of \(\psi\) in
@@ -5969,7 +5990,7 @@ The derivatives \(\psi'(e)=\log\lambda(e)\) and
 \(\psi'''(0)=-(1-\lambda^2)/(\lambda^2N_0^2)\) are exact; \(A\) is
 \(s^3\psi'''(0)\) at \(s=Ln/2\), and \(B\) is the first-order change of
 \(-\log\lambda(2s)\). The factorial cumulant \(\kappa_2\) is taken from
-Hypothesis~\ref{hyp:peel-kappa2}; it is not derived here. With \(\log\EE[x^T]=\sum_k\kappa_k(x-1)^k/k!\), the cubic coefficient
+Lemma~\ref{lem:peel-kappa2}; it is derived there. With \(\log\EE[x^T]=\sum_k\kappa_k(x-1)^k/k!\), the cubic coefficient
 \(C(x)\) is \(\kappa_2\)'s \(-L^3/n\) times \((x-1)^2/2\). The three coefficients
 and their zero sum are exact symbolic identities. Floating-point comparisons of \(A\) and \(B\) with \(\psi\)
 (\texttt{v2/scripts/residual/worker2\_peel\_cubic.py}) are supplementary sanity checks and are not used above.
@@ -6001,7 +6022,7 @@ A floating-point run at \(n=400\), including overlaps up to \(T=1810\)
 
 \begin{remark}[Status of (R\(2^*\))]
 \label{rem:r2star-status}
-Proposition~\ref{prop:peel-cubic-cancels} needs (R\(2^*\)) as well as Hypothesis~\ref{hyp:peel-kappa2}; so it is conditional on both, and (R\(2^*\)) is not an unconditional input (status below).
+Proposition~\ref{prop:peel-cubic-cancels} needs (R\(2^*\)) only; so it is conditional on (R\(2^*\)), and (R\(2^*\)) is not an unconditional input (status below).
 (R\(2^*\)) is proved modulo the hand steps behind \(A_0=270\), which no one has refereed (the interval arithmetic checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
 and without zero-freeness; it uses the exact one-factor exposure identity at the single real \(y\), the
 per-factor bound, and the comparison lemmas

@@ -298,3 +298,5 @@ r196 (2026-12-04): PARTIAL. thm:mllt-sparse refereed: s=16 remainder, cumulant o
 - r230 G45 (2026-12-05): PROVED (rechecked). Proof of prop:residual-moment (line ~10486) follows its statement (~10458). v2/notes/r229.md
 r233 (2026-12-05): PROVED. Lemma lem:contain-step (one exposure step, from Gao20 Thm 6 via lem:gao6) and the telescoped Proposition lem:contain-short now unconditional; hypothesis removed; added Ln even; remainder bound as displayed. v2/notes/r233.md, v2/scripts/r233_contain_expansion.py; build main 138 pp, program 8 pp, 0 err 0 undef.
 r234 (2026-12-05): PROVED. hyp:d2phi is now lem:d2phi (D>=3, 1<=L<=D/2, strict): closed form of d^2 Phi0 checked exactly; with u=L-1, v=D-2L, R -/+ D^3 N have positive coefficients. Growing-degree factor/Gao props and tv-regular-host drop the d2phi condition; build main 137pp, program 8pp, 0 err, 0 undef. Note v2/notes/r234.md.
+
+r235 (2026-12-05): PROVED. kappa_[2](T) = -(L^3-L^2)/n + R, |R| <= 228 L^4/n^2 (n>=6), from exact S_n-invariant pair counting; now lem:peel-kappa2 in main.tex; prop:peel-cubic-cancels now conditional on (R2*) only. v2/notes/r235.md
