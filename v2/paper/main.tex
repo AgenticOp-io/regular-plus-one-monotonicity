@@ -73,7 +73,9 @@ reached by a uniform-overlap estimate
 (Proposition~\ref{prop:overlap-mass}) and stay in
 Conjecture~\ref{conj:residual-factor-sharp}. The BIM-length residual (probably false as stated),
 config-split, and Chernoff-scale Q remain open. The four-linear-margin
-deletion of every length \(L=o(n)\) is Theorem~\ref{thm:long-step}.
+deletion of every length \(L=o(n)\) is Theorem~\ref{thm:long-step}
+(unconditional for \(L^2=o(n)\) and \(n^{1/2}=o(L)\); for \(L\asymp\sqrt n\) it assumes
+Theorems~1.2 and~1.3 of~\cite{IM25}).
 For linear \(L\) the resulting long-step nesting is a corollary of~\cite{BIM25};
 only \(L=o(n)\) is new here. The ordered-peel theorem through \(\sqrt n\) is a
 second proof at linear degree and is stated as an unfinished outline.
@@ -373,7 +375,7 @@ The regular-to-regular consequence
 \begin{theorem}[Residual matching moment at exact degree, McKay scale]
 \label{thm:residual-moment}
 Assume~\cite[Theorem~4.6]{McK85}. In the matching-peel setting
-of~\cite{PlusOneV1}, write \(\delta:=\lfloor\varepsilon_0 d\rfloor\) with
+of~\cite{PlusOneV1} (which uses the unverified rate-\(1/9\) sandwich), write \(\delta:=\lfloor\varepsilon_0 d\rfloor\) with
 \(\varepsilon_0=C_3(\log n/d)^{1/9}\) and \(d/\log n\to\infty\), and assume
 \[
 \frac{\delta(d+\delta)^2}{n}=o(1)
@@ -826,10 +828,11 @@ The same hypotheses force \(L=\Theta(n)\), so \(L^3/n^3=\Theta(1)\). Thus
 \(o(1)=o(L^3/n^3)\).
 If \(D-L=1\), Proposition~\ref{prop:factor-complement-bijection} identifies \(Z\) with
 the number of perfect matchings of a uniform \(D\)-regular graph.
-Proposition~band-rate of~\cite{PlusOneV1}, applied with host degree \(D\), supplies
-relative variance \(O(1/n)\).
-Writing \(D=n/2+t\) with \(|t|\le n/3\), Proposition~distance-rate of~\cite{PlusOneV1}
-improves this to \(O((t^2+1)/n^2)\).
+Theorem~\ref{thm:matching-rate-one-over-n} (relative variance \(O(1/n)\) at every
+linear degree, proved from~\cite{IM25}), applied with host degree \(D\), supplies
+the bound. The band and distance rates of~\cite{PlusOneV1} are not used: their
+proofs are a formal expansion (r181). Under the assumptions of
+Theorem~\ref{thm:matching-linear-rate} the bound improves to \(O(1/n^2)\).
 \end{proof}
 
 \begin{theorem}[Factor second moment for co-length one on sublinear hosts]
@@ -961,7 +964,7 @@ Let \(H\) be the complement of \(F\). Complementation is a bijection of
 The degree identity \(d+L=n-1-\ell\) was checked.
 On the event that \(G\) and \(F\) are edge-disjoint one has \(G\subset H\), and that
 event holds with probability \(1\) in the free-split coupling.
-The identity \(\lim_{n\to\infty}(n-1-2n^{1/4})/n^{1/2}=\infty\) was checked, so
+The identity \(\lim_{n\to\infty}(n-1-n^{1/3})/n^{1/2}=\infty\) was checked, so
 \(L=\Theta(n)\) throughout \(d+\ell=o(n^{1/3})\) forces \(n^{1/2}=o(L)=o(n)\).
 The \(G\)-marginal is within total variation \(o(1)\) of \(\mu_d\) by the same
 flatness-plus-contiguity argument with the roles of \(d\) and \(\ell\) exchanged.
@@ -1010,7 +1013,7 @@ The degree identities \(L=(n-2)-d\) and \(n-d-L=2\) were checked. The identity
 Now assume instead \(\min(d,n-d)=\Theta(n)\) and \(d\le n-3\), allowing
 \(d>n/2-1\). Sample \(G\sim\mu_d\) and let \(C\) be its complement, so
 \(C\sim\mu_{n-1-d}\) with \(\min(n-1-d,d)=\Theta(n)\). Let \(Y\) be the number of
-perfect matchings of \(C\). Proposition~band-rate of~\cite{PlusOneV1} supplies
+perfect matchings of \(C\). Theorem~\ref{thm:matching-rate-one-over-n} (which assumes Theorems~1.2 and~1.3 of~\cite{IM25}) supplies
 \(\Var Y/(\EE Y)^2=O(1/n)\). Chebyshev's inequality at relative height \(1/4\)
 yields \(\PP(Y=0)=O(1/n)=o(1)\); the identity \((1/n)/(1/4)^2=16/n\) was checked.
 On \(\{Y\ge 1\}\) let \(M\) be a uniform random perfect matching of \(C\); on the
@@ -1076,7 +1079,7 @@ Throughout \(\min(D,n-D)=\Theta(n)\) one has \(L=\Theta(n)\).
 The case \(D\ge n/2\) is Theorem~\ref{thm:long-matching-into-dirac}.
 Assume therefore \(D<n/2\). Sample \(H\sim\mu_D\), and write \(Y\) for the number of
 perfect matchings of \(H\).
-If \(\min(D,n-D)=\Theta(n)\), Proposition~band-rate of~\cite{PlusOneV1} supplies
+If \(\min(D,n-D)=\Theta(n)\), Theorem~\ref{thm:matching-rate-one-over-n} (which assumes Theorems~1.2 and~1.3 of~\cite{IM25}) supplies
 \(\Var Y/(\EE Y)^2=O(1/n)\). Chebyshev's inequality at relative height \(1/2\) yields
 \(\PP(Y=0)=O(1/n)\); the identity \((1/n)/(1/2)^2=4/n\) was checked.
 If instead \(D=o(n)\), the sublinear nesting theorem of~\cite{PlusOneV1} supplies
@@ -1270,8 +1273,8 @@ graph \(H\) with \(G\subset H\) such that each marginal is within total variatio
 \begin{remark}
 The label \texttt{conj:factor-moment} is an alias of the proved
 Theorem~\ref{thm:factor-moment}, and
-Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:long-step} give the moment unconditionally at
-linear length, so the hypothesis of Theorem~\ref{thm:long-from-moment} is not
+Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:factor-moment-sparse} give the moment unconditionally at
+linear length and for \(n^{1/2}=o(L)\), so the hypothesis of Theorem~\ref{thm:long-from-moment} is not
 open in those ranges. Elsewhere it remains an assumption. Read the theorem as a
 conditional reduction.
 \end{remark}
@@ -1664,7 +1667,7 @@ Theorem~\ref{conj:long-step}.
 \end{proposition}
 
 \begin{proof}
-Proposition~band-rate of~\cite{PlusOneV1} gives
+Theorem~\ref{thm:matching-rate-one-over-n} gives
 \(\Var P_1/(\EE P_1)^2=O(1/n)\) at every linear degree.
 The recurrence therefore yields
 \[
@@ -1838,7 +1841,7 @@ Flatness of \(P_L\) does not identify flatness of the factor count \(Z_L\).
 The additive increment in Proposition~\ref{prop:peel-budget} remains a
 separate unproved cancellation.
 
-\begin{theorem}[Successive uniform peeling above half degree]
+\begin{theorem}[Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:successive-peel}
 Let \(n\) be even, let \(c\in(0,1/2]\), and let \(D\) and \(L\ge 1\) satisfy
 \(D\le(1-c)n\) and \(D-L+1\ge n/2\).
@@ -1889,7 +1892,7 @@ successive uniform perfect matchings of the complement to a uniform
 containment is sure, and the upper law is within \(C_cL/n\) of
 \(\mu_{d+L}\).
 
-\begin{theorem}[Bounded peel moments give peel flatness]
+\begin{theorem}[Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:peel-bounded-to-flat}
 Assume the hypotheses of Theorem~\ref{thm:successive-peel}.
 Write \(P_j^{(e)}\) for the number of ordered sequences of \(j\) successive
@@ -1994,7 +1997,7 @@ The sum of the absolute differences of the projections is
 
 For \(L=2\) the hypothesis is the matching variance at degree \(e_1=n-D\),
 which Theorem~\ref{thm:matching-linear-rate} supplies.
-Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) unconditionally above half degree.
+Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) above half degree, assuming Theorems~1.2 and~1.3 of~\cite{IM25}.
 For \(L\ge 3\) the hypothesis asks for bounded, not vanishing, relative
 second moments of shorter peel counts on the complementary degrees.
 The conclusion concerns the ordered peel count, so it does not give
@@ -2151,7 +2154,7 @@ For real \(q\), Lyapunov's inequality gives
 \(\EE[Y^q]\le\EE[Y^{\lceil q\rceil}]^{q/\lceil q\rceil}\).
 \end{proof}
 
-\begin{theorem}[Bounded peel moments at fixed length]
+\begin{theorem}[Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:peel-moments}
 Fix \(c\in(0,1/2]\), an integer \(j\ge1\), and a real \(q\ge1\).
 Let \(n\) be even and let \(e\) satisfy \(\min(e-j+1,n-e)\ge cn\).
