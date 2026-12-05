@@ -65,8 +65,8 @@ Dirac's theorem likewise places a uniform Hamilton cycle inside every host of
 degree at least \(n/2\), and Hamiltonicity of a random regular graph extends
 that coupling to every degree at least \(3\). The same fact places a uniform
 perfect matching inside every degree at least \(3\).
-The mid-window rate fails for every linear density
-(Theorem~\ref{thm:factor-rate-mid-fail}). Residual moment on the McKay scale
+The mid-window rate is not established; an earlier claim that it fails was wrong
+(Proposition~\ref{prop:mid-window-residue}). Residual moment on the McKay scale
 holds for matchings
 (Theorem~\ref{thm:residual-moment}); lengths \(1<m=o(\sqrt\delta)\) are not
 reached by a uniform-overlap estimate
@@ -170,8 +170,8 @@ second moment for every \(n^{1/2}=o(L)\)
 (Theorems~\ref{thm:factor-moment-sparse} and~\ref{thm:factor-moment}), and the
 factor rate \(o(L^3/n^3)\) whenever \(n^{3/4}=o(L)\)
 (Theorem~\ref{thm:factor-rate}, Corollary~\ref{cor:factor-rate-sparse}).
-The mid-window rate fails for every linear density
-(Theorem~\ref{thm:factor-rate-mid-fail}). Residual moment on the McKay scale
+The mid-window rate is not established; an earlier claim that it fails was wrong
+(Proposition~\ref{prop:mid-window-residue}). Residual moment on the McKay scale
 is settled for matchings (Theorem~\ref{thm:residual-moment}).
 Conjectures~\ref{conj:Q},~\ref{conj:config-split},
 ~\ref{conj:residual-moment-bim} (probably false as stated), and~\ref{conj:residual-factor-sharp}
@@ -453,49 +453,69 @@ Corollary~\ref{cor:factor-rate-linear}; (a) is
 Corollary~\ref{cor:factor-rate-sparse}.
 \end{proof}
 
-\begin{theorem}[Mid-window rate fails]
-\label{thm:factor-rate-mid-fail}
-\label{conj:factor-rate-mid}
-Under the hypotheses of Theorem~\ref{thm:factor-moment} with
-\(n^{1/2}\ll L=O(n^{3/4})\),
+\begin{proposition}[Mid-window variance: the residue \(287/216\) is wrong]
+\label{prop:mid-window-residue}
+\emph{Retraction (r185).} Earlier versions stated here that for
+\(n^{1/2}\ll L=O(n^{3/4})\) one has
+\(\Var Z/(\EE Z)^2\sim 287(1-\lambda)/(216\lambda L)\ne o(L^3/n^3)\).
+That statement is false as derived. Write \(a=L/(n-1)\), \(\lambda=D/(n-1)\) and assume the
+hypotheses of Theorem~\ref{thm:mllt-sparse} (so \(a\ge\omega(n)n^{-1/2}\),
+\(\lambda-a\ge c\), \(1-\lambda\ge c\)). By Lemma~\ref{lem:a-minus-two-class},
 \[
-\frac{\Var Z}{(\EE Z)^2}
-\sim
-\frac{287(1-\lambda)}{216\,\lambda\,L}
-\ne
-o\Bigl(\frac{L^3}{n^3}\Bigr),
+\Delta\operatorname{Re}h=\frac{\Delta_2(a,\lambda)}n+O\bigl(n^{-1}+n^{-2}a^{-3}\bigr),
+\qquad
+\frac{\Var Z}{(\EE Z)^2}=e^{\Delta\operatorname{Re}h}-1,
 \]
-where \(\lambda=D/(n-1)\). In particular at \(\lambda=\tfrac12\) the relative
-variance is \(\sim\frac{287}{216\,L}\).
-This depends on Theorem~\ref{thm:mllt-sparse} (hence on the form of~\cite[Theorem~2.6 and
-Lemma~2.7]{IM25} quoted before it, which has not been checked against the source here),
-and on the Wick-contraction formulas, weights and covariances used in
-Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta}. The \(\lambda\)-dependence of
-those lemmas is now exact (computed symbolically in \(\mathbb Q(a,\lambda)\)); the
-formulas themselves were not re-derived independently of the scripts.
-\end{theorem}
+where \(\Delta_2\) is the sum over the five packages of
+\(\EE\Phi_6\), \(\tfrac12\operatorname{Var}W\), \(-\operatorname{Cov}(X,\Im\Phi_5)\),
+\(-\tfrac12\kappa_3(X,X,W)\) (all orderings), \(\tfrac1{24}\kappa_4(X)\) of the second difference
+\(m=3,1,2\). Computed with the complete Wick diagram set and exact rational arithmetic,
+\[
+\Delta_2(a,\lambda)=0
+\]
+at every point of the grid \(a\in\{\tfrac1{10},\tfrac1{20},\tfrac1{30}\}\),
+\(\lambda\in\{\tfrac12,\tfrac13,\tfrac23\}\), and as a polynomial identity in \(a\) at
+\(\lambda=\tfrac12\); in fact the \(n^{-1}\)-coefficient of \(\log N_m\) equals \(-m/4\) at all these
+points. This is \emph{not} proved for all \((a,\lambda)\).
+Hence the constant \(287(1-\lambda)/(216\lambda)\) is wrong, and the failure of the
+mid-window rate claimed here is withdrawn: it is neither proved nor refuted. If \(\Delta_2\equiv0\)
+holds throughout the window, then
+\(\Var Z/(\EE Z)^2=O(n^{-1}+n/L^3)\), which is \(o(L^3/n^3)\) only for \(L\gg n^{2/3}\); the proved
+range of Theorem~\ref{thm:factor-rate} is unchanged.
+\end{proposition}
 
 \begin{proof}
-Combine Lemmas~\ref{lem:a-minus-two-class},~\ref{lem:phi6-varw-delta},
-~\ref{lem:c35-delta},~\ref{lem:k3xxw-delta}, and~\ref{lem:k4-delta}:
-\[
-\Delta\operatorname{Re}h
-=
-\Biggl(
-\frac{1-\lambda}{2\lambda}
-+\frac{5(1-\lambda)}{3\lambda}
-+\frac{3(1-\lambda)}{8\lambda}
--\frac{131(1-\lambda)}{108\lambda}
-\Biggr)\frac1{na}+O(n^{-1})
-=
-\frac{287(1-\lambda)}{216\lambda\,na}+O(n^{-1}).
-\]
-Theorem~\ref{thm:mllt-sparse} and Lemma~\ref{lem:sparse-second-diff} give
-\(\EE[Z^2]/(\EE Z)^2=e^{\Delta\operatorname{Re}h}\), so the relative variance is
-\(\frac{287(1-\lambda)}{216\lambda\,L}+O(n^{-1}+n/L^3)\) (the error \(n/L^3=n^{-2}a^{-3}\) is the
-weight \(r-\ell/2=-3\) bound of Lemma~\ref{lem:a-minus-two-class}, and the square of the
-leading term is \(O(L^{-2})\le O(n/L^3)\)); it is \(o(1/L)\) because \(L\gg n^{1/2}\).
-For \(L=O(n^{3/4})\) one has \(1/L\ne o(L^3/n^3)\).
+The old value came from a list of diagrams that kept only pairs of edges sharing a vertex
+(covariance \(\gamma_{\mathrm{share}}\)) and dropped pairs of disjoint edges. After counting
+edge positions, a link between disjoint edges
+(\(\sim n^2\) positions, covariance \(\gamma_{\mathrm{dis}}=-2/((n-1)(n-2))\)) contributes at the same
+order as a link through a shared vertex (\(\sim 2n\) positions, covariance \(\gamma_{\mathrm{share}}\)),
+as already used in Step 5 of Theorem~\ref{thm:mllt} for \(\operatorname{Var}X\). The weights were also not
+the cumulant weights \(\tfrac1{r!}\prod_i\tfrac{i^{\ell_i}}{\ell_i!}\) times the number of orderings.
+We recomputed independently (\texttt{v2/scripts/r185\_wick\_independent.py}, notes
+\texttt{v2/notes/r185\_midfail.md}):
+\begin{enumerate}
+\item The covariances of \(u_P=\Theta_j+\Theta_k\) follow from
+\(Q_n=(n-2)I+J\), \(Q_n^{-1}=\frac1{n-2}\bigl(I-\frac J{2n-2}\bigr)\): \(\gamma_{\mathrm{eq}}=\frac2{n-1}\),
+\(\gamma_{\mathrm{share}}=\frac{n-3}{(n-1)(n-2)}\), \(\gamma_{\mathrm{dis}}=-\frac2{(n-1)(n-2)}\). These agree with
+the values used before.
+\item A joint cumulant of \(\sum_Pf_1(u_P),\dots,\sum_Pf_r(u_P)\) is the sum over Wick pairings
+connected across the \(r\) groups. We sum over edge tuples by exact pattern enumeration in \(n\), with no
+list of tree shapes. This was checked against brute-force Gaussian moments at \(n=4,5\), with \(m=1,2,3\)
+colours (\texttt{r185\_wick\_selftest.py}).
+\item The same machinery reproduces the McKay--Wormald constant
+\(c_1=-\tfrac16-\tfrac1{12\lambda(1-\lambda)}\), gives \(c_3+c_1-2c_2=0\)
+(Lemma~\ref{lem:cumulant-constant}), and predicts the \(1/n\) correction to the exact numbers of
+\(D\)-regular graphs (\(n\le24\)) and of pairs of edge-disjoint graphs (\(n\le14\)), where the
+residual after subtracting it is \(O(n^{-2})\) (\texttt{r185\_exact\_counts.py}).
+\item The five packages then sum to zero in the second difference, while the three values
+printed before for \(\operatorname{Cov}(X,\Im\Phi_5)\), \(\kappa_3(X,X,W)\) and \(\kappa_4(X)\) are wrong;
+only the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) value of Lemma~\ref{lem:phi6-varw-delta} is confirmed.
+\end{enumerate}
+The inputs of Theorem~\ref{thm:mllt-sparse} from \cite[Theorem~2.6 and Lemma~2.7]{IM25} were checked
+against the source (notes \texttt{r185\_midfail.md}); they are not the problem.
+The remaining statement \(\Delta_2\equiv0\) for all \((a,\lambda)\) is a rational-function identity
+that we verified only at the points above.
 \end{proof}
 
 \begin{theorem}[One deletion of a long factor]
@@ -2915,7 +2935,8 @@ Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
 every quadratic contribution cancels up to \(O(L/n)\), leaving an
 upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
 that exponent is \(o(1)\); the converse now has its overlap input (the two-sided
-Lemma~ef{lem:decomp-overlap}) but would also need a lower bound on the
+Lemma~
+ef{lem:decomp-overlap}) but would also need a lower bound on the
 \(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
@@ -3952,7 +3973,7 @@ of~\cite[Theorem~2.6]{IM25} holds for every fixed \(s\) with
 Take \(s=16\); then
 \(n\alpha^{s+1}=O\bigl(n^{1-17/8}\omega(n)^{-17/2}\bigr)=O(n^{-9/8})\).
 (With \(s=10\) one only gets \(O(n^{-3/8})\), too weak for
-Lemma~\ref{lem:sparse-second-diff} and Theorem~\ref{thm:factor-rate-mid-fail}.
+Lemma~\ref{lem:sparse-second-diff}.
 Any \(s\ge15\) gives \(o(n^{-1})\); we fix \(s=16\).)
 
 Let \(\boldsymbol X\) have independent standard normal components conditioned on
@@ -4155,41 +4176,34 @@ which equals the displayed form because
 It has a simple pole at \(a=0\) with residue \((1-\lambda)/(2\lambda)\), and at
 \(\lambda=\tfrac12\) it equals \(-(22a^2-11a+4)/(8a(2a-1))=\frac1{2a}-\frac38+O(a)\).
 The remainder is bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
+This value, including the two-edge diagrams with \(\gamma_{\mathrm{eq}},\gamma_{\mathrm{share}}\) and the
+disjoint link (which does not contribute at this order for \(\operatorname{Var}W\)), was re-derived
+independently in r185 (\texttt{v2/scripts/r185\_wick\_independent.py}, exact rational arithmetic at nine points
+\((a,\lambda)\)) and agrees exactly.
 \end{proof}
 
 \begin{lemma}[Degree-eight cross term at order \(a^{-1}\)]
 \label{lem:c35-delta}
 Let \(d_m^{(3,5)}\) be the coefficient of \(n^{-1}\) in
 \(-\operatorname{Cov}(X,\Im\Phi_5)\), computed from the pair law \(\pi_m\) with
-the leading adjacent-edge covariances of Lemma~\ref{lem:edge-cumulants}.
-As \(a\to0\) with \(\lambda-a\ge c\) and \(1-\lambda\ge c\),
+the covariances \(\gamma_{\mathrm{eq}},\gamma_{\mathrm{share}},\gamma_{\mathrm{dis}}\) of
+Proposition~\ref{prop:mid-window-residue}. At \(\lambda=\tfrac12\), for all \(0<a<\tfrac12\),
 \[
 d_3^{(3,5)}+d_1^{(3,5)}-2d_2^{(3,5)}
-=
-\frac{5(1-\lambda)}{3a(\lambda-a)}-\frac{P_{35}(\lambda)}{6\lambda^2(1-\lambda)^2}
-=\frac{5(1-\lambda)}{3\lambda\,a}+O(1),
+=\frac{224a^2-112a+11}{6a(1-2a)}=\frac{11}{6a}+O(1),
 \]
-with \(P_{35}(\lambda)=12\lambda^4+32\lambda^3-49\lambda^2-14\lambda+21\). Here
-\(d_1^{(3,5)}\) is taken as \(0\) (as in the scripts); the true host-only term is
-independent of \(a\), so it changes only the \(O(1)\) part and not the residue.
-In particular this package alone contributes
-\(\dfrac{5(1-\lambda)}{3\lambda\,na}+O(n^{-1})\) to \(\Delta\operatorname{Re}h\).
-At \(\lambda=\tfrac12\) the expansion refines to \(\frac5{3a}-14+O(a)\), with
-closed form
-\[
-\Delta d^{(3,5)}
-=
-\frac{-104a^2+52a-5}{3a(2a-1)}.
-\]
+and the residue \(\lim_{a\to0}a\,\Delta d^{(3,5)}\) equals \(\tfrac{11}6\cdot\tfrac{1-\lambda}\lambda\) at
+\(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
+\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-The same exact symbolic computation over \(\mathbb Q(a,\lambda)\) as in
-Lemma~\ref{lem:phi6-varw-delta}, now for the bilinear Wick moment
-\(\EE[\kappa^{(3)}(u_P)\kappa^{(5)}(u_{P'})]\) on adjacent edges, returns the displayed
-function. Its residue is \(\frac53\frac{1-\lambda}{\lambda}\) for every
-\(\lambda\in(0,1)\) (not only on a grid), and at \(\lambda=\tfrac12\) it is the
-displayed closed form.
+Exact rational arithmetic, \texttt{v2/scripts/r185\_wick\_independent.py}: at \(\lambda=\tfrac12\) the
+quantity \(6a(1-2a)\Delta d\) is checked at eight values of \(a\) against the displayed quadratic.
+The residue values at the other \(\lambda\) are read from the fitted degree-two numerator of
+\(a(\lambda-a)\Delta d\), checked at a sixth point. These are verified, not proved, for general
+\((a,\lambda)\).
 \end{proof}
 
 \begin{lemma}[Packages at the \(a^{-2}\) weight]
@@ -4242,121 +4256,61 @@ differences of the contractions \(K_4,T_3,T_1\) are free of poles in \(a\)
 
 \begin{lemma}[Triple package at order \(a^{-1}\)]
 \label{lem:k3xxw-delta}
-Let \(d_m^{(3,3,4)}\) be the coefficient of \(n^{-1}\) in
-\(-\kappa_3(X,X,W)/6\) from the star and path diagrams on three edges, with
-the leading share covariances of Lemma~\ref{lem:edge-cumulants}.
-As \(a\to0\) with \(\lambda-a\ge c\) and \(1-\lambda\ge c\),
+Let \(d_m^{(3,3,4)}\) be the coefficient of \(n^{-1}\) in the contribution of the multiset
+\(\{3,3,4\}\) of \(\Phi_\ell\) to \(\log\EE e^{\Phi}\), namely
+\(-\tfrac12\kappa_3(X,X,W)\) in the notation above (three orderings, factor \(1/3!\)), with all
+link positions between edges (shared vertex and disjoint). At \(\lambda=\tfrac12\), for all \(0<a<\tfrac12\),
 \[
 d_3^{(3,3,4)}+d_1^{(3,3,4)}-2d_2^{(3,3,4)}
-=
--\frac{131(1-\lambda)}{108\,a(\lambda-a)}-\frac{P_{334}(\lambda)}{432\lambda^2(1-\lambda)^2}
-=-\frac{131(1-\lambda)}{108\lambda\,a}+O(1),
+=\frac{-802a^2+401a-52}{12a(1-2a)}=-\frac{13}{3a}+O(1),
 \]
-with \(P_{334}(\lambda)=510\lambda^4-3244\lambda^3+2942\lambda^2+598\lambda-927\)
-(\(d_1^{(3,3,4)}\) taken as \(0\) as in the scripts).
-At \(\lambda=\tfrac12\) the closed form is
-\[
-\Delta d^{(3,3,4)}
-=
-\frac{4258a^2-2129a+262}{216\,a\,(2a-1)}.
-\]
+and the residue equals \(-\tfrac{13}3\cdot\tfrac{1-\lambda}\lambda\) at
+\(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
+\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-The same exact symbolic computation over \(\mathbb Q(a,\lambda)\), now for the
-connected three-edge Wick moments (star and path) of two cubics and one quartic,
-returns the displayed function. Its residue is
-\(-\frac{131}{108}\frac{1-\lambda}{\lambda}\) for every \(\lambda\in(0,1)\), and at
-\(\lambda=\tfrac12\) it is the displayed closed form.
+As for Lemma~\ref{lem:c35-delta}.
 \end{proof}
 
 \begin{lemma}[Quartic package at order \(a^{-1}\)]
 \label{lem:k4-delta}
-Let \(d_m^{(4)}\) be the coefficient of \(n^{-1}\) in \(\kappa_4(X)/24\) from the
-star, path, and fork diagrams on four edges, with the leading share
-covariances of Lemma~\ref{lem:edge-cumulants}. As \(a\to0\) with
-\(\lambda-a\ge c\) and \(1-\lambda\ge c\),
+Let \(d_m^{(4)}\) be the coefficient of \(n^{-1}\) in \(\kappa_4(X)/24\), with all link
+positions between the four edges (shared vertex and disjoint). At \(\lambda=\tfrac12\), for all \(0<a<\tfrac12\),
 \[
 d_3^{(4)}+d_1^{(4)}-2d_2^{(4)}
-=
-\frac{3(1-\lambda)}{8\,a(\lambda-a)}+\frac{P_{4}(\lambda)}{1152\lambda^2(1-\lambda)^2}
-=\frac{3(1-\lambda)}{8\lambda\,a}+O(1),
+=\frac{214a^2-107a+16}{8a(1-2a)}=\frac2a+O(1),
 \]
-with \(P_{4}(\lambda)=662\lambda^4-2824\lambda^3+2172\lambda^2+608\lambda-727\)
-(\(d_1^{(4)}\) taken as \(0\) as in the scripts).
-At \(\lambda=\tfrac12\) one has
-\[
-a\Delta d^{(4)}
-=
-\frac{-1022a^2+511a-72}{192(2a-1)}.
-\]
+and the residue equals \(2\cdot\tfrac{1-\lambda}\lambda\) at
+\(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
+\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-Each of the three \(n^5\)-scale trees (star, path, fork) contributes a fixed Wick
-contraction of four cubic tensors against \(\Sigma_m^{-1}\), minus the three pair
-products. The same exact symbolic computation over \(\mathbb Q(a,\lambda)\) returns the
-displayed rational function; its residue is \(\frac38\frac{1-\lambda}{\lambda}\) for
-every \(\lambda\in(0,1)\), and at \(\lambda=\tfrac12\) it gives the closed form for
-\(a\Delta d^{(4)}\) displayed above (consistent with the earlier cleared-denominator
-values at \(a\in\{\tfrac18,\tfrac1{10},\tfrac1{12}\}\)).
+As for Lemma~\ref{lem:c35-delta}.
 \end{proof}
 
 \begin{remark}[Mid-window residue]
 \label{rem:factor-rate-mid-obstruction}
+With the complete diagram set, the four package families of
 Lemmas~\ref{lem:phi6-varw-delta},~\ref{lem:c35-delta},~\ref{lem:k3xxw-delta},
-and~\ref{lem:k4-delta} sum to
-\(\frac{287(1-\lambda)}{216\lambda\,na}\). By
-Lemma~\ref{lem:a-minus-two-class} that is the full residue of
-\(\Delta\operatorname{Re}h\). Theorem~\ref{thm:factor-rate-mid-fail} records the
-consequence for the mid-window rate.
+and~\ref{lem:k4-delta} have residues \(\tfrac12,\tfrac{11}6,-\tfrac{13}3,2\), times \((1-\lambda)/\lambda\),
+which sum to \(0\), not to \(287(1-\lambda)/(216\lambda)\) as printed in earlier versions
+(Proposition~\ref{prop:mid-window-residue}). By Lemma~\ref{lem:a-minus-two-class}
+the weight \(-2\) part of \(\Delta\operatorname{Re}h\) is therefore \(0\) at the points checked.
 \end{remark}
 
-\begin{lemma}[Package residues at vanishing host density]
+\begin{remark}[Package residues at vanishing host density]
 \label{lem:sparse-package-residues}
-Write \(\beta_{\mathrm{p64}}(\lambda):=(1-\lambda)/(2\lambda)\) and
-\(\beta_{\mathrm{C35}}(\lambda):=5(1-\lambda)/(3\lambda)\). For the same
-contraction calculus as in Lemmas~\ref{lem:phi6-varw-delta}
-and~\ref{lem:c35-delta}, the residues
-\[
-\lim_{a\to0}a\bigl(d_3^{(6,4)}+d_1^{(6,4)}-2d_2^{(6,4)}\bigr)
-=
-\beta_{\mathrm{p64}}(\lambda),
-\qquad
-\lim_{a\to0}a\bigl(d_3^{(3,5)}+d_1^{(3,5)}-2d_2^{(3,5)}\bigr)
-=
-\beta_{\mathrm{C35}}(\lambda)
-\]
-persist as \(\lambda\to0\) along any path with \(a/\lambda\to0\), in the sense that
-\(a\,\Delta d=\beta\,(1+O(a/\lambda))\) uniformly for \(0<a\le\lambda/2\),
-\(\lambda\le\tfrac12\). The same holds for the other two packages, with
-\(\beta_{\kappa_4}=3(1-\lambda)/(8\lambda)\) and
-\(\beta_{\kappa_3}=-131(1-\lambda)/(108\lambda)\).
-\end{lemma}
-
-\begin{proof}
-By Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} each package is exactly
-\(\Delta d=\beta\lambda/(a(\lambda-a))+r(\lambda)\) with \(r\) a rational function of
-\(\lambda\) alone and \(r(\lambda)=O(\lambda^{-2})\) as \(\lambda\to0\) (the denominators
-are \(\lambda^2(1-\lambda)^2\), the numerators polynomial). Hence
-\(a\Delta d=\beta\,\lambda/(\lambda-a)+a\,r(\lambda)=\beta\bigl(1+O(a/\lambda)\bigr)\), since
-\(a\,r/\beta=O(a/\lambda)\). This is an identity of rational functions; there is no
-grid or extrapolation. These identities supply the
-leading \(\Delta\operatorname{Re}h\) package residues for a sparse-host
-multi-colour expansion at density \(\lambda\to0\); they do not by themselves
-extend Theorem~\ref{thm:mllt-sparse}, which still needs
+The residues of the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) package and of the three other packages are
+\((1-\lambda)/\lambda\) times \(\tfrac12,\tfrac{11}6,-\tfrac{13}3,2\) at the checked values of \(\lambda\)
+(Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta}); they sum to \(0\). The earlier lemma here
+claimed persistence as \(\lambda\to0\) from closed forms that were wrong, and is withdrawn. These residues do not by
+themselves extend Theorem~\ref{thm:mllt-sparse}, which still needs
 \(\lambda-a\ge c\) and \(1-\lambda\ge c\).
-Algebraically,
-\[
-\beta_{\mathrm{p64}}+\beta_{\mathrm{C35}}+\beta_{\kappa_4}+\beta_{\kappa_3}
-=
-\frac{287(1-\lambda)}{216\lambda}
-\]
-with \(\beta_{\kappa_4}=3(1-\lambda)/(8\lambda)\) and
-\(\beta_{\kappa_3}=-131(1-\lambda)/(108\lambda)\) as in
-Lemmas~\ref{lem:k4-delta} and~\ref{lem:k3xxw-delta}, so persistence of the four
-package forms is equivalent to the mid-window residue at vanishing \(\lambda\).
-\end{proof}
+\end{remark}
 
 \begin{proposition}[Linear margins are sharp for the sparse MLLT weights]
 \label{prop:mllt-vanishing-margin}
@@ -4389,93 +4343,15 @@ that paragraph then replaces every occurrence of the constant \(c^3\) by
 \(\Theta(\lambda)\).
 \end{proof}
 
-\begin{proposition}[Formal BIM residual variance scale]
+\begin{remark}[Retracted: formal BIM variance scale]
 \label{prop:bim-residual-scale}
-Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
-\(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim},
-and set \(\lambda=\delta/(n-1)\), \(a=m/(n-1)\). Suppose the five-package
-residue identity of Theorem~\ref{thm:factor-rate-mid-fail} continues to give
-\[
-\Delta\operatorname{Re}h
-\sim
-\frac{287(1-\lambda)}{216\lambda\,na}
-\]
-as \(\lambda\to0\) with \(a=o(\lambda)\)---as Lemma~\ref{lem:sparse-package-residues}
-and the \(\kappa_3,\kappa_4\) forms \(\beta\propto(1-\lambda)/\lambda\) of
-Lemmas~\ref{lem:k3xxw-delta} and~\ref{lem:k4-delta} suggest.
-Then the unconstrained \(m\)-factor relative variance at host degree \(\delta\)
-satisfies
-\[
-\frac{\Var Z}{(\EE Z)^2}
-\sim
-\frac{287(1-\lambda)}{216\lambda\,m}
-=
-\Theta\Bigl(\frac{n}{\delta m}\Bigr)
-=
-\Theta\Bigl(\frac{n}{d^{7/6}(\log n)^{5/6}}\Bigr).
-\]
-In particular this tends to \(0\) if and only if
-\(d=\omega\bigl(n^{6/7}(\log n)^{-5/7}\bigr)\), and tends to infinity throughout
-\(d=o\bigl(n^{6/7}(\log n)^{-5/7}\bigr)\).
-Whenever moreover \(\delta=o(n^{1/2})\) and \(m\le\delta\) one has
-\(\delta m=o(n)\), so the same prediction forces relative variance \(\to\infty\)
-for every such past-\(\sqrt\delta\) moment---in particular throughout the BIM
-range \(d=o\bigl(n^{3/4}/(\log n)^{1/2}\bigr)\).
-This is not a proof of divergence, nor of Conjecture~\ref{conj:residual-moment-bim}:
-Proposition~\ref{prop:package-not-persist} rules out persistence of the residue
-already at matching length, the local-limit error of
-Theorem~\ref{thm:mllt-sparse} fails to transfer at vanishing \(\lambda\) by
-Proposition~\ref{prop:mllt-vanishing-margin}, and the conjecture asks for a
-host-restricted moment inside \(E(R)\).
-\end{proposition}
-
-\begin{proposition}[Sparse package residue cannot persist at matchings]
 \label{prop:package-not-persist}
-Let \(n\) be even and let \(\delta\to\infty\) with \(\delta=o(n)\) and \(\delta n\) even.
-The number \(Y\) of perfect matchings of a uniform \(\delta\)-regular graph
-satisfies
-\[
-\frac{\Var Y}{(\EE Y)^2}
-=
-\frac1{6\delta^3}+O(\delta^{-4})+O\Bigl(\frac\delta n\Bigr)
-\to0
-\]
-by the sublinear nesting theorem of~\cite{PlusOneV1}. The formal five-package
-scale of Proposition~\ref{prop:bim-residual-scale} at \(m=1\) is instead
-\(\Theta(n/\delta)\), which tends to infinity throughout \(\delta=o(n)\).
-Consequently the mid-window residue
-\(287(1-\lambda)/(216\lambda\,na)\) of Theorem~\ref{thm:factor-rate-mid-fail}
-cannot persist as \(\lambda\to0\) with \(a=1/(n-1)\): any sparse-host
-expansion of \(\EE[Z^2]/(\EE Z)^2\) must have a different leading term at
-matching length.
-\end{proposition}
-
-\begin{proof}
-The matching expansion is Corollary~\ref{cor:residual-matching-proxy}. Substituting
-\(m=1\) into \(\Theta(n/(\delta m))\) gives \(\Theta(n/\delta)\to\infty\) under
-\(\delta=o(n)\), which contradicts \(\Var Y/(\EE Y)^2\to0\). Persistence of the
-displayed residue would force the latter to diverge, so the residue cannot
-persist at \(a=1/(n-1)\).
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:bim-residual-scale}]
-Under the displayed residue,
-\(\EE[Z^2]/(\EE Z)^2=\exp\bigl(\Delta\operatorname{Re}h+o(1/(\lambda na))\bigr)\)
-gives relative variance \(\sim 287(1-\lambda)/(216\lambda m)\). Substituting
-\(\lambda\sim\delta/n\) yields \(\Theta(n/(\delta m))\). With the BIM scales of
-\(\delta\) and \(m\),
-\[
-\delta m
-=
-\Theta\bigl(d^{7/6}(\log n)^{5/6}\bigr),
-\]
-so \(n/(\delta m)=\Theta\bigl(n/(d^{7/6}(\log n)^{5/6})\bigr)\). Writing
-\(d=n^\alpha(\log n)^\beta\), the power of \(n\) is \(1-7\alpha/6\), which is
-negative precisely when \(\alpha>6/7\); on the critical line \(\alpha=6/7\) the
-ratio tends to \(0\) iff \(\beta>-5/7\). Equivalently
-\(d=\omega\bigl(n^{6/7}(\log n)^{-5/7}\bigr)\). If \(\delta=o(n^{1/2})\) and
-\(m\le\delta\) then \(\delta m=o(n)\), whence \(n/(\delta m)\to\infty\).
-\end{proof}
+Earlier versions had a formal variance scale \(\Theta(n/(\delta m))\) obtained by letting the
+residue \(287(1-\lambda)/(216\lambda\,na)\) persist as \(\lambda\to0\), and a proposition showing
+that this persistence fails at matching length. Both rested on the wrong residue of
+Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums to \(0\) at the points checked) and are
+withdrawn. Nothing about the BIM scale follows from them.
+\end{remark}
 
 \begin{theorem}[Factor second moment past \(\sqrt n\)]
 \label{thm:factor-moment-sparse}
@@ -4544,9 +4420,9 @@ removes that barrier. Odd cumulants contribute only to the phase; the
 \(a^{-2}\) second difference vanishes by Lemma~\ref{lem:sparse-second-diff},
 leaving \(O(n^{-1}a^{-1})\) in the ratio, which is \(o(a^3)\) precisely when
 \(a=\omega(n^{-1/4})\).
-The residue is \(\frac{287(1-\lambda)}{216\lambda\,na}\)
-(Theorem~\ref{thm:factor-rate-mid-fail}), so the mid-window \(o(a^3)\) rate
-fails for \(n^{1/2}\ll L=O(n^{3/4})\).
+An earlier version claimed the residue \(\frac{287(1-\lambda)}{216\lambda\,na}\) here, so that the
+mid-window \(o(a^3)\) rate fails; that claim is withdrawn (Proposition~\ref{prop:mid-window-residue}).
+The rate is simply not proved for \(n^{1/2}\ll L=O(n^{3/4})\).
 \end{remark}
 The ordered peel \(P_L\) past \(n^{1/3}\) stays open.
 For \(L=o(n^{1/3})\) the factor count \(Z_L\) is already controlled by
@@ -5934,8 +5810,8 @@ Theorem~\ref{thm:half-below-sqrt}, and for every fixed density it is
 asymptotic to \(L^2(1-a)^2/(2a^2 n)\).
 That quantity is not \(o(L^3/n^3)\), and \(L^2/n\) leaves the expansion
 once \(L=\omega(\sqrt{n})\). The past-square-root moment is
-Theorem~\ref{thm:factor-moment}; the mid-window rate fails by
-Theorem~\ref{thm:factor-rate-mid-fail}.
+Theorem~\ref{thm:factor-moment}; the mid-window rate is not
+established (Proposition~\ref{prop:mid-window-residue}).
 
 \begin{remark}[The square-root logarithm is not the excess]
 \label{rem:eight-factors}
@@ -8901,9 +8777,8 @@ independent sparse graph and diverges. The unconstrained moment at density
 The remaining target is the host-restricted moment at scale
 \(\varepsilon_0 d\): nearly regular hosts, avoidance of \(G\), and the window
 mixture.
-Proposition~\ref{prop:bim-residual-scale} records the formal package-residue
-scale \(\Theta(n/(\delta m))\) under persistence; Proposition~\ref{prop:package-not-persist}
-rules that persistence out already at \(m=1\).
+Remark~\ref{prop:bim-residual-scale} records that the formal package-residue scale
+once stated here was withdrawn.
 \end{remark}
 
 \begin{proposition}[Residual scale is sublinear]
@@ -9444,9 +9319,7 @@ Conjecture~\ref{conj:residual-factor-sharp} asks for the rate
 range and the BIM length by Proposition~\ref{prop:residual-sharp-bim}.
 The fallback is a sparse-host analogue of Theorem~\ref{thm:factor-moment}
 (multi-colour LLT at density \(\lambda\to0\)).
-Lemma~\ref{lem:sparse-package-residues} records the leading
-\(\Phi_6+\tfrac12\operatorname{Var}W\) and C35 residues as \(\lambda\to0\) with
-\(a=o(\lambda)\); the local-limit hypotheses of
+Remark~\ref{lem:sparse-package-residues} records the corrected package residues; the local-limit hypotheses of
 Theorem~\ref{thm:mllt-sparse} still require linear margins
 (Proposition~\ref{prop:mllt-vanishing-margin}).
 When \(d=o\bigl(n^{3/4}/(\log n)^{1/2}\bigr)\) one has \(\delta=o(n^{1/2})\), so a
@@ -9879,7 +9752,7 @@ Free-extension flatness does: Theorems~\ref{thm:factor-dense-host} and
 The sublinear matching variance does: Theorem~\ref{thm:factor-sublinear-colength-one}
 settles co-length one on every host of degree \(o(n)\).
 The mid-window rate fails for every linear density
-(Theorem~\ref{thm:factor-rate-mid-fail}).
+(Proposition~\ref{prop:mid-window-residue}, withdrawn claim).
 The four-linear-margin deletion is Theorem~\ref{thm:long-step}.
 Theorem~\ref{thm:long-from-flat} reduces that long step to in-probability
 flatness of the two factor counts.
@@ -10041,14 +9914,12 @@ moments past \(\sqrt\delta\), together with the residual-law comparison
 (Proposition~\ref{prop:residual-two-gaps}).
 Conjecture~\ref{conj:residual-factor-sharp} is the unconstrained half at rate
 \(O(m^2/\delta^3)\); Proposition~\ref{prop:residual-sharp-bim} records that
-this rate vanishes on the BIM scale. Lemma~\ref{lem:sparse-package-residues}
-records package residues as \(\lambda\to0\), but does not extend
+this rate vanishes on the BIM scale. Remark~\ref{lem:sparse-package-residues}
+records corrected package residues, but does not extend
 Theorem~\ref{thm:mllt-sparse}. Proposition~\ref{prop:mllt-vanishing-margin}
 shows the obstruction is sharp: state-pair products degrade to
-\(\Theta(\lambda)\). Proposition~\ref{prop:bim-residual-scale} converts the
-five-package residue into a formal variance scale \(\Theta(n/(\delta m))\)
-under persistence; Proposition~\ref{prop:package-not-persist} rules that
-persistence out at matching length. Past the McKay scale the constrained
+\(\Theta(\lambda)\). The formal variance scale once derived from the five-package residue is withdrawn
+(Remark~\ref{prop:bim-residual-scale}). Past the McKay scale the constrained
 enumeration error is no longer negligible. Unconditional Bernoulli second
 moments remain blocked.
 
@@ -10063,8 +9934,8 @@ complementary lengths are Theorems~\ref{thm:factor-complementary},
 \paragraph{Theorem~\ref{thm:factor-rate}.}
 The rate \(o(L^3/n^3)\) on every range listed in that theorem: complementary
 and dense-host sides, linear length, and \(n^{3/4}=o(L)\).
-Theorem~\ref{thm:factor-rate-mid-fail} is the mid-window failure: relative
-variance \(\sim 287(1-\lambda)/(216\lambda L)\).
+Proposition~\ref{prop:mid-window-residue} retracts an earlier claim that the rate fails in the mid window
+(relative variance \(\sim 287(1-\lambda)/(216\lambda L)\)); the weight \(-2\) residue is \(0\) at the points checked.
 The formal cubic \(L^3/(4n)\) is not the relative variance.
 
 \paragraph{Theorem~\ref{thm:long-step}.}
