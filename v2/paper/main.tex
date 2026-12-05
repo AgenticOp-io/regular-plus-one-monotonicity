@@ -33,168 +33,49 @@ AgenticOps\\
 \maketitle
 
 \begin{abstract}
-The companion paper~\cite{PlusOneV1} proves that uniform random regular graphs
-satisfy exact \(+1\) nesting at every growing degree, assuming Gao's conditional
-edge probabilities on the two sparse sides.
-The same estimates give matching-count chains below \(\sqrt{n}\), growing-degree \(m\)-factor
-second moments for \(D^3=o(n)\) (and for \(d=o(n^{2/5})\) from Gao's Theorem~6, Lemma~\ref{hyp:gao6}), and, as claimed in~\cite{PlusOneV1}, vanishing
-Kim--Vu sandwich rates through the exponent \(1/3\); these rates are an unverified conjecture, resting on a
-re-reading of the proof of~\cite{BIM25} with changed parameters, which no one
-outside this project has checked (Section~\ref{sec:status}).
-This manuscript is the sequel: it records those reductions, proves that the
-binomial-host subgraph count is not flattened by a first or second moment,
-and isolates the named statements.
-Inside a \(D\)-regular host the \(L\)-factors are the \((D-L)\)-factors, so the
-factor second moment of~\cite{PlusOneV1} below \(n^{1/3}\) yields the same bound
-for near-complete lengths \(D-L=o(n^{1/3})\) on linear hosts, including past
-\(\sqrt{n}\).
-Free-extension flatness yields the same bound for near-complete hosts
-throughout the McKay range \(\ell(s+\ell)^2/n=o(1)\).
-The sublinear matching variance gives co-length one on every host of degree
-\(o(n)\), including past \(\sqrt{n}\).
-The factor-rate theorem holds on the linear, near-complete-host, and
-\(n^{3/4}=o(L)\) sides as well.
-A free split plus complementation yields a one-deletion of length \(\Theta(n)\)
-from degree \(o(n^{1/3})\) to a near-complete degree.
-The same complementation, fed by Dirac's theorem on the complement,
-gives a one-deletion of length \(\Theta(n)\) from every degree
-\(d\le n/2-1\) to an \((n-2)\)-regular graph, and Dirac nesting places a
-matching inside every host of degree at least \(n/2\), and, with failure
-probability \(o(1)\), inside every host of growing degree.
-Dirac's theorem likewise places a uniform Hamilton cycle inside every host of
-degree at least \(n/2\), and Hamiltonicity of a random regular graph extends
-that coupling to every degree at least \(3\). The same fact places a uniform
-perfect matching inside every degree at least \(3\).
-The mid-window rate is not established; an earlier claim that it fails was wrong
-(Proposition~\ref{prop:mid-window-residue}). Residual moment on the McKay scale
-holds for matchings
-(Proposition~\ref{thm:residual-moment}); lengths \(1<m=o(\sqrt\delta)\) are not
-reached by a uniform-overlap estimate
-(Proposition~\ref{prop:overlap-mass}) and stay in
-Conjecture~\ref{conj:residual-factor-sharp}. The BIM-length residual (probably false as stated),
-config-split, and Chernoff-scale Q remain open. The four-linear-margin
-deletion of every length \(L=o(n)\) is Proposition~\ref{thm:long-step}
-(unconditional for \(L^2=o(n)\) and \(n^{1/2}=o(L)\); for \(L\asymp\sqrt n\) it assumes
-Theorems~1.2 and~1.3 of~\cite{IM25}).
-For linear \(L\) the resulting long-step nesting is a corollary of~\cite{BIM25};
-only \(L=o(n)\) is new here. The ordered-peel theorem through \(\sqrt n\) is a
-second proof at linear degree and is stated as an unfinished outline.
-Section~\ref{sec:status} lists what is proved, what is only outlined, and what is
-conjectured.
+Let \(G(n,d)\) be a uniform random \(d\)-regular graph on \(n\) labelled vertices.
+We prove a family of nesting and factor-moment statements for \(G(n,d)\) and \(G(n,d+L)\).
+Some are unconditional. The main long-step coupling is not: it rests on the
+unpublished companion~\cite{PlusOneV1} and on the preprint~\cite{IM25}, and it is stated as a
+conditional proposition with those inputs named. Conjecture~Q, the sandwich at Chernoff scale,
+and the remaining open items are stated and not proved.
 \end{abstract}
 
 \tableofcontents
 
 \section{Introduction}
+\label{sec:intro}
 
-Let \(\Gnd\) be the uniform random \(d\)-regular graph on \(n\) labelled vertices.
-The companion~\cite{PlusOneV1} proves
-\[
-\PP\bigl(G(n,d)\subset G(n,d+1)\bigr)=1-o(1)
-\]
-whenever \(d\to\infty\) and \(n-d\to\infty\), assuming~\cite[Theorem~6]{Gao20}
-for \(\min(d,n-d)=o(n)\).
-That paper also claims, as unverified conjectures (not established; see Section~\ref{sec:status}), sandwich rates
-\(\varepsilon\ge C(\log n/d)^{1/9}\),
-\(\varepsilon\ge C(\log n/d)^{1/5}\), and
-\(\varepsilon\ge C(\log n/d)^{1/3}\)
-read off the Kim--Vu proof of~\cite{BIM25}, and a Chernoff increment
-\(G(n,d)\subset G(n,d+m)\) by free splitting throughout \(d+m=o(n^{1/3})\).
+\paragraph{Main results.}
+Statements are labelled by status. A \emph{Theorem} is proved from cited published results
+only, read at source where the citation is listed in Section~\ref{sec:tools}. A
+\emph{Proposition (conditional)} is proved only under the named input.
+\begin{enumerate}
+\item \textbf{Unconditional.} Nesting by a Hamilton cycle inside every Dirac host and,
+with failure probability \(o(1)\), inside every degree at least \(3\)
+(Theorems~\ref{thm:long-hamilton-dirac} and~\ref{thm:long-hamilton-wide}), and a matching
+inside every Dirac host (Theorem~\ref{thm:long-matching-into-dirac}).
+\item \textbf{Unconditional.} Concentration of \(L\)-factors in growing degree:
+for \(D^3=o(n)\) (Theorem~\ref{thm:growing-degree-factor}) and past \(n^{1/3}\), through
+\cite[Theorem~6]{Gao20} (Theorem~\ref{thm:growing-degree-gao}).
+\item \textbf{Unconditional.} The multi-colour local limit theorem at linear densities
+(Theorem~\ref{thm:mllt}) and the moments of the matching count, uniform in the order
+(Theorem~\ref{thm:uniform-moments}). The second moment of the peel count at polynomial length
+is Theorem~\ref{thm:peel-second-moment}.
+\item \textbf{Conditional on~\cite{PlusOneV1} and/or~\cite{IM25}.} The long step
+\(G(n,d)\subseteq G(n,d+L)\) for \(L=o(n)\), with its factor second moment and factor rate
+(Proposition~\ref{thm:long-step}, Proposition~\ref{thm:factor-moment-sparse},
+Proposition~\ref{thm:factor-rate}); the matching variance \(O(1/n^2)\) at every linear degree
+(Proposition~\ref{thm:matching-linear-rate}); and the peel flatness up to \(n^{1/3}\)
+(Proposition~\ref{thm:peel-second-moment-third}).
+\item \textbf{Open.} Conjecture~\ref{conj:Q} (Chernoff-scale sandwich) and
+Conjecture~\ref{conj:config-split}. They are in the section ``Open problems and program''.
+\end{enumerate}
+The labels in the status table of Section~\ref{sec:status} give the status of every
+named statement. The input table is generated from the dependency ledger.
 
-What remains is a Chernoff-scale sandwich, identification of the matching peel
-with the uniform regular law, and concentration of balanced long \(L\)-factors
-past \(\sqrt{n}\).
-The companion already proved the implications that convert those statements
-into nesting theorems.
-This paper does not re-prove the implications.
-It records them, adds the second-moment identity for the binomial-host
-subgraph count, and closes the near-complete side of the factor second-moment
-and factor-rate conjectures by complementation in the host
-(Theorems~\ref{thm:factor-complementary} and~\ref{thm:factor-rate-complementary})
-and by free-extension flatness for near-complete hosts
-(Theorems~\ref{thm:factor-dense-host} and~\ref{thm:factor-rate-dense-host}),
-by the sublinear matching variance for co-length one
-(Proposition~\ref{thm:factor-sublinear-colength-one}),
-together with long deletions past \(\sqrt{n}\) from sparse degrees
-(Proposition~\ref{thm:long-sparse-near-complete}) and from every degree
-\(d\le n/2-1\) to an \((n-2)\)-regular host
-(Proposition~\ref{thm:long-matching-gap}), and from a matching into every host of
-degree at least \(n/2\) (Theorem~\ref{thm:long-matching-into-dirac}) and into
-every growing degree (Proposition~\ref{thm:long-matching-growing}) and every
-degree at least \(3\) (Proposition~\ref{thm:long-matching-at-least-three}), and a
-Hamilton cycle into every Dirac host (Theorem~\ref{thm:long-hamilton-dirac})
-and, with failure probability \(o(1)\), into every degree at least \(3\)
-(Theorem~\ref{thm:long-hamilton-wide}).
-Proposition~\ref{thm:linear-below-sqrt} gives the factor second moment on every
-linear host for \(L^2=o(n)\), and
-Proposition~\ref{thm:deletion-below-sqrt} turns that moment into one deletion of
-the same length between linear degrees.
-Proposition~\ref{thm:long-step} is the four-linear-margin deletion for every
-\(L=o(n)\) outside the window \(L\asymp\sqrt n\): below it by
-Proposition~\ref{thm:deletion-below-sqrt}, above it by the factor moment of
-Proposition~\ref{thm:factor-moment-sparse}
-(Remark~\ref{rem:long-step-window}). That the matching count has relative
-variance \(O(1/n^2)\) at every linear degree is
-Proposition~\ref{thm:matching-linear-rate} (r200, assuming Theorems~1.2 and~1.3
-of~\cite{IM25}); one deletion of a perfect matching
-then has total variation \(O(1/n)\)
-(Lemma~\ref{lem:matching-step-l1}), and under the same assumption the window closes:
-a chain of \(L\) matching deletions gives the coupling for every \(L=o(n)\)
-(Proposition~\ref{cor:long-step-all-L}). Peeling \(L\) successive uniform perfect matchings from a uniform graph
-above half degree keeps containment sure and the lower law within \(O(L/n)\)
-of uniform (Proposition~\ref{thm:successive-peel}), and bounded second moments of
-shorter peel counts give \(L^1\) flatness of the ordered peel count
-(Proposition~\ref{thm:peel-bounded-to-flat}).
-Every fixed moment of the peel count at fixed length is bounded
-(Proposition~\ref{thm:peel-moments}), so for each fixed \(L\) the ordered peel
-count is flat at rate \(O(1/n)\) (Proposition~\ref{cor:fixed-peel-flat}).
-McKay's subgraph formula bounds the moments of the matching count uniformly
-up to order \(n^{\varepsilon_0}\) (Theorem~\ref{thm:uniform-moments}), which
-extends peel flatness to \(L\le\varepsilon_1\log n\) at rate \(O(L/n)\)
-(Proposition~\ref{thm:log-peel-flat}).
-A direct second moment, with the ordered-decomposition law written as
-independent matchings conditioned on disjointness, gives relative variance
-\(O(L^3/n+n^{-b})\) for \(L\le n^{\varepsilon_2}\)
-(Theorem~\ref{thm:peel-second-moment}), hence peel flatness \(O(L/n)\) at that
-polynomial length (Proposition~\ref{cor:poly-peel-flat}).
-Replacing McKay's formula with the Isaev--McKay \(\beta\)-model
-asymptotics~\cite{IM25}, and using the overlap bound for matching
-decompositions, bounds
-\(\EE[P_L^2]/(\EE P_L)^2\le\exp(O(L^3+1)/n)\) for \(L\le c_1\sqrt n\)
-(Proposition~\ref{thm:peel-second-moment-third}), and so peel flatness
-\(O(L/n)\) for every \(L\le n^{1/3}\) (Proposition~\ref{cor:peel-flat-third}).
-Writing \(\EE[Z_L^2]/(\EE Z_L)^2\) as a ratio of colouring counts, every term of
-the formal local expansion cancels, including the cumulant constant
-(Lemma~\ref{lem:cumulant-constant}). A multi-colour local limit theorem on
-\(K_n\) (Theorem~\ref{thm:mllt}) makes this rigorous, so
-\(\Var Z_L/(\EE Z_L)^2\to0\) whenever \(L\), \(D-L\) and \(n-D\) are all linear
-(Theorem~\ref{thm:factor-moment-conditional}).
-With Proposition~\ref{thm:long-step} this gives the long-step coupling
-\(\PP(G_d\subseteq G_{d+L})=1-o(1)\) for every \(L\ge1\) when \(d\) and
-\(n-d-L\) are linear (Proposition~\ref{cor:long-step-all}).
-A truncated cumulant expansion in coordinates rescaled by the factor density,
-with a signed evaluation of the bulk around every set of bad vertices in place of
-\(|F|\) outer bounds, proves the factor
-second moment for every \(n^{1/2}=o(L)\), and for \(L\ge C_0\sqrt n\) with a fixed large \(C_0\)
-(Theorems~\ref{thm:factor-moment-sparse} and~\ref{thm:factor-moment}), and the
-factor rate \(o(L^3/n^3)\) whenever \(n^{3/4}=o(L)\)
-(Proposition~\ref{thm:factor-rate}, Proposition~\ref{cor:factor-rate-sparse}).
-The mid-window rate is not established; an earlier claim that it fails was wrong
-(Proposition~\ref{prop:mid-window-residue}). Residual moment on the McKay scale
-is settled for matchings (Proposition~\ref{thm:residual-moment}).
-Conjectures~\ref{conj:Q},~\ref{conj:config-split},
-~\ref{conj:residual-moment-bim} (probably false as stated), and~\ref{conj:residual-factor-sharp}
-stay open.
-
-The attacks that stop at a signed \(O(L^3/n)\) or a disjoint-support
-comparison are recorded in~\cite{PlusOneV1} (not re-checked here).
-They are not retried.
-
-\section{Status, prior art, and what is not claimed}
+\section{Prior art and status}
 \label{sec:status}
-
-This section was added after an audit of the dependency structure (rounds r143--r148)
-and is the place to start. It overrides any stronger-sounding sentence elsewhere.
 
 \paragraph{Prior art.}
 \begin{itemize}
@@ -202,72 +83,103 @@ and is the place to start. It overrides any stronger-sounding sentence elsewhere
 with \(p_\pm\) within a \emph{fixed} factor \(1\pm\varepsilon\) of \(d/n\), for every \(d\ge C(\varepsilon)\log n\), and
 a corollary gives nesting \(G_{d_1}\subset G_{d_2}\) with \(d_2-d_1=\Omega(d_1)\) for every \(d_1=\omega(\log n)\).
 Other nesting results: \cite{Gao21} (\(d\to d+1\) for \(\omega(1)=d\le n^{1/3}\)) and the dense
-results of Gao--Isaev--McKay. The full nesting conjecture is open. (Taken from the introductions of those papers;
-we have not re-read their proofs for this audit.)
-\item \textbf{The long step at linear length is not new.}
-Proposition~\ref{cor:long-step-all} for linear \(L\), and Proposition~\ref{cor:long-step-linear}, are
-implied by the \(\Omega(d)\) nesting of~\cite{BIM25}. What this paper adds is
-\(L=o(n)\) at linear degrees (Proposition~\ref{thm:long-step}) and the factor-moment statements behind it.
-\item \textbf{The ordered-peel theorem through \(\sqrt n\)} (Outline~\ref{thm:peel-second-moment-sqrt},
-Proposition~\ref{cor:peel-flat-sqrt}) holds at linear degree only, rests on the
-Isaev--McKay containment lemma~\cite{IM25} with a threshold that was never made explicit, and gives
-no nesting range beyond Proposition~\ref{thm:long-step}. It is a second proof, and is stated as an outline.
-\item For sparse degrees the nesting results of this paper are the companion's \(G_d\subset G_{d+1}\) (conditional on~\cite[Theorem~6]{Gao20})
-and free-splitting increments for \(d+m=o(n^{1/3})\) (Proposition~\ref{thm:free-chernoff-recorded}); nothing here gives a regular
-Chernoff increment \(m\approx\sqrt{d\log n}\) at larger \(d\).
+results of Gao--Isaev--McKay. The full nesting conjecture is open. These statements are taken from
+the introductions of those papers; their proofs were not re-read for this paper.
+\item The long step at linear length is implied by the \(\Omega(d)\) nesting of~\cite{BIM25}
+(Corollary~\ref{cor:long-step-linear}). The contribution here is \(L=o(n)\) at linear degrees,
+which is conditional (Proposition~\ref{thm:long-step}).
+\item The ordered-peel theorem through \(\sqrt n\) (Outline~\ref{thm:peel-second-moment-sqrt},
+Corollary~\ref{cor:peel-flat-sqrt}) holds at linear degree only, rests on the
+Isaev--McKay containment lemma~\cite{IM25}, and is stated as an outline.
+\item For sparse degrees, the companion's \(G_d\subset G_{d+1}\) (recorded, Section~\ref{sec:tools})
+and free-splitting increments for \(d+m=o(n^{1/3})\) (recorded) are the only nesting results
+here. Nothing here gives a regular Chernoff increment \(m\approx\sqrt{d\log n}\) at larger \(d\).
 \end{itemize}
 
-\paragraph{Proved here (modulo cited published theorems, and, for the recorded items of Section~\ref{sec:companion-results}, the unchecked companion).}
-The factor second moment and the four-linear-margin deletion (Proposition~\ref{thm:long-step}, Corollaries~\ref{cor:long-step-linear}
-and~\ref{cor:long-step-all}), the near-complete and below-\(\sqrt n\) cases, the Dirac/Hamilton/matching couplings, and the
-negative results (items that block second-moment methods). The bounds on \(\kappa_3,\kappa_4\) of the overlap of two uniform
-decompositions are Proposition~\ref{prop:kappa34}; the two size-bias reductions used for config-split are
-Lemmas~\ref{lem:size-bias} and~\ref{lem:host-averaged-tv}.
-
-\paragraph{Proved conditional on \cite{IM25} Theorems~1.2 and~1.3 only (r200--r206).}
-Proposition~\ref{thm:matching-linear-rate} (matching variance \(O(1/n^2)\) at every linear degree),
-Proposition~\ref{cor:long-step-all-L} (the long step for every \(L=o(n)\), including the window \(L\asymp\sqrt n\)),
-and with them the long-step part of the spine (S1), are proved assuming those two theorems.
-\cite{IM25} is an unrefereed preprint; its constants \(n_0,\varepsilon_0,\hat c\) are existential, not explicit, so no numerical
-threshold \(n_{\mathrm{IM}}(c)\) is available; the error \(O(n^{-p})\) is uniform over the four hosts used in
-Lemma~\ref{lem:matching-cumulant}, because its constants depend on the host only through \((p,B,C,\sigma,\tau_Q,\varepsilon)\),
-which depend only on \(c\) (r205). The checks of the \(r=3,4\) cumulant terms (r204) are numerical evidence only, not part of the proof:
-they were run at \(T=0\), for \(r=3\) up to \(n=40\) and for \(r=4\) only up to \(n=16\).
-
-\paragraph{Outlined, not finished.}
-Outline~\ref{thm:peel-second-moment-sqrt} (and so Proposition~\ref{cor:peel-flat-sqrt}) and
-Outline~\ref{thm:kcycle-r68} (the \(k\)-cycle expectation).
+\paragraph{Status table.}
+The table is generated by \texttt{v2/scripts/r189\_status\_table.py} from the dependency
+ledger (\texttt{v2/scripts/r180\_ledger.py}) and the conditional classification
+(\texttt{v2/scripts/r189\_status.py}). A statement is conditional if its proof, through
+its dependencies, cites \cite{PlusOneV1} or \cite{IM25}, or depends on a recorded, conjectured
+or outlined statement. The counts are of statements (environments), not of pages.
+\input{status_table}
 
 \paragraph{Conjectures.}
 Conjecture~\ref{conj:Q} (Chernoff-scale sandwich with vanishing gap) is open. It follows from
-the process conjecture of~\cite[Conjecture~1.3]{BIM25} (Proposition~\ref{thm:process-to-Q}) or from a coupling with a binomial upper graph;
-\emph{Conjecture~\ref{conj:config-split} does not imply Conjecture~\ref{conj:Q}}: it outputs a \emph{regular} upper graph, Q needs a
-binomial one. The link, at a Chernoff-density binomial host, is the one-stage statement \((\mathrm{U}_D)\) of round r154: for
-\(X\sim G(n,p_+)\), \(p_+=(1+\varepsilon)D/n\), a uniform \(D\)-factor of \(X\) (on \(\{N_D(X)\ge1\}\)) has law within total variation \(o(1)\) of
-\(\mu_D\), with \(\PP(N_D(X)\ge1)\to1\). Together with the lower-half statement \((\mathrm{L}_d)\) (draw \(G\) uniformly from the \(d\)-regular graphs
-containing \(Y\sim G(n,p_-)\); its law is within \(o(1)\) of \(\mu_d\)) it gives Conjecture~\ref{conj:Q} at degree \(d\) by gluing maximal couplings.
-Host-averaged Conjecture~\ref{conj:config-split} at such a host is \((\mathrm{U}_D)\) plus \(\dTV(\mathcal L,\nu_D)\to0\), so it is never the weaker
-route. No published result gives \((\mathrm{U}_D)\) or \((\mathrm{L}_d)\) for any growing range of \(d\); \((\mathrm{L}_d)\) has a plausible but unproved
-route for \(d=o(n^{2/5}(\log n)^{-1/5})\) (\texttt{v2/notes/r154\_weak\_host.md}). Conjecture~\ref{conj:config-split} is believed true on average over hosts, but its
-per-host inputs fail (round r146), and its real content is the exact-degree host second moment, a complement-avoidance flatness, and a
-host-conditional concentration (names \((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) in round r140); none has a proof route.
-Conjecture~\ref{conj:residual-moment-bim} is probably false as stated (the Bernoulli residual is refuted, and evidence for the peel law is
-a few Monte Carlo runs at \(n\le16\)).
+the process conjecture of~\cite[Conjecture~1.3]{BIM25} (Proposition~\ref{thm:process-to-Q}).
+Conjecture~\ref{conj:config-split} does not imply Conjecture~\ref{conj:Q}: it outputs a
+\emph{regular} upper graph, while Conjecture~\ref{conj:Q} needs a binomial one.
+Conjecture~\ref{conj:residual-moment-bim} is probably false as stated.
 
 \paragraph{Unverified premise.}
-The vanishing-rate sandwich with exponent \(1/3\) of~\cite{PlusOneV1} is this project's own re-reading of the proof of~\cite{BIM25}; the source
-states no rate, and its key estimate (its Theorem~2.4) carries an error term we had to re-derive. Everything below that starts from the
-rate-\(1/3\) sandwich (config-split, the residual conjectures, Proposition~\ref{thm:selection-reduces}) depends on it. It has not been
-refereed and this paper does not re-derive it. The same holds for the rates \(1/9\) and \(1/5\): all three are unverified conjectures. A referee check found that the step bound ``\(C_0\le3\)'' of~\cite{PlusOneV1} is unproved, and that uniformity of~\cite{BIM25} in \(\varepsilon\) is not stated: its constants are chosen after \(\varepsilon\). A page-by-page reading of its proofs (notes r153, r155, r160; our extraction, not a claim of the source) finds that the \(\log^{-3}n\) floor on \(\lambda\) is stated but never used, and (note r164) that for \(d<n^{\sigma}\) the upper half needs \(\varepsilon^{9}d\ge K\log n\) (its bound B2, Section~3.5.5, with \(R=\lfloor\varepsilon dn/8\rfloor\)) and the lower half needs \(\varepsilon^{3}d\ge K\log n\) (its Lemma~10.2: Chernoff at relative error \(\eta\asymp\varepsilon\) with cutoff \(m\ge\eta dn\)), while for \(d\ge n^{\sigma}\) the dependence is through explicit polynomial terms; the square-root loss in its Lemma~7.1 limits the rate, not the uniformity.
-
-\paragraph{Correction (r164 audit).} Theorems that were stated at rate \(1/3\) with a proof that uses the sandwich (Proposition~\ref{thm:residual-moment} and its restatements, Proposition~\ref{thm:window}) now use \(\varepsilon_0=C_3(\log n/d)^{1/9}\), the only rate whose condition \(\varepsilon^9d\ge K\log n\) the source's upper half supports; the degree range \(\delta(d+\delta)^2=o(n)\) correspondingly shrinks from \(d=o(n^{3/8})\) to \(d=o(n^{9/26})\). Rate \(1/3\) remains an open conjecture and is used nowhere as a hypothesis.
+The sandwich rate \(1/3\) of~\cite{PlusOneV1} is a re-reading of the proof of~\cite{BIM25}
+by the authors; the source states no rate. The same holds for the rates \(1/9\) and \(1/5\).
+A referee check found the step bound ``\(C_0\le3\)'' of~\cite{PlusOneV1} unproved, and the
+uniformity of~\cite{BIM25} in \(\varepsilon\) is not stated. Results that start from a rate
+\(1/3\) sandwich are not claimed here. Theorems stated with a sandwich rate use
+\(\varepsilon_0=C_3(\log n/d)^{1/9}\), the only rate whose condition \(\varepsilon^9d\ge K\log n\)
+the source's upper half supports. The degree range correspondingly shrinks to \(d=o(n^{9/26})\).
 
 \paragraph{Retired.}
-The zero-free disc (\(Z_R\)) for the exponential generating function of the overlap, and bounds on \(\kappa_k\) for \(k\ge5\) (``gap~4''), feed no
-statement in this paper (Remark~\ref{rem:r2star-status}). They are not pursued.
-
+The zero-free disc of the overlap generating function and bounds on \(\kappa_k\) for \(k\ge5\)
+feed no statement in this paper (Remark~\ref{rem:r2star-status}). They are not pursued.
 
 \section{Tools: cited published results and recorded companion results}
+\label{sec:tools}
+
+Cited published results are quoted here where the statement is used in a proof. Recorded companion results are listed separately and are not used as premises.
+
+\subsection{Quoted inputs from the IM25 preprint}
+
+\emph{The input, quoted.} The statements below were read at source from the
+arXiv HTML of~\cite{IM25}, v1. \(G\) is a graph on \([n]\) with degrees
+\(g_j\). \(\boldsymbol d\) is a degree sequence with even sum.
+\(N(G,\boldsymbol d)\) is the number of spanning subgraphs of \(G\) with degrees
+\(\boldsymbol d\). The definitions are
+\(\lambda_{jk}=e^{\beta_j+\beta_k}/(1+e^{\beta_j+\beta_k})\),
+\(\delta_j=\sum_{k:jk\in G}\lambda_{jk}-d_j\),
+\(\lambda=\sum_jd_j/\sum_jg_j\), and \(\varLambda=\lambda(1-\lambda)\).
+\(Q(G)\) is the signless Laplacian, with least eigenvalue \(q(G)\), and
+\(h(G)\) is the Cheeger constant. Assumptions~1.1 of~\cite{IM25} read:
+``(a) \(d_j\leqslant g_j\); (b) \(|\beta_j-\beta_k|\leqslant C\);
+(c) \(\varLambda\geqslant Bn^{\sigma-1}\);
+(d) \(h(G)\geqslant\varLambda^{-1}\log^2n\) and \(q(G)\geqslant\tau_Qn\);
+(e) \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{1/2}n^{1/2-\sigma/2})\)
+and \(\lVert\boldsymbol\delta\rVert_1=O(n^{1+\varepsilon})\).''
+The constants implicit in \(O(\cdot)\) depend only on
+\((p,B,C,\sigma,\tau_Q,\varepsilon)\), and hold for \(n\ge n_0\) and
+\(0<\varepsilon\le\varepsilon_0\), with \(n_0,\varepsilon_0\) also depending only
+on \((p,B,C,\sigma,\tau_Q)\) (and \(\varepsilon\) for \(n_0\)). They are existential:
+\cite{IM25} gives no numerical values. So the error is uniform over all
+\((G,\boldsymbol d,\boldsymbol\beta)\) satisfying Assumptions~1.1 with the same
+constants, which is how it is used for the four hosts.
+Theorem~1.2 of~\cite{IM25} reads: under Assumptions~1.1, with
+\(\ell_0=2\lceil(1+p)/\sigma\rceil\) and \(r_0=\ell_0-2\), and with
+\[
+R_{\ell_0}(\boldsymbol\theta)=i\sum_j\delta_j\theta_j+\sum_{\ell=3}^{\ell_0}\sum_{jk\in G}c_\ell(\lambda_{jk})(\theta_j+\theta_k)^\ell,
+\]
+\[
+N(G,\boldsymbol d)=\frac{2M(G,\boldsymbol d)}{(2\pi\varLambda n)^{n/2}|A|^{1/2}}\exp\Bigl(\sum_{r=1}^{r_0}\frac1{r!}\kappa_r\bigl(R_{\ell_0}(\boldsymbol Y)\bigr)+O(n^{-p})\Bigr).
+\]
+Here \(M=\prod_{jk\in G}(1+e^{\beta_j+\beta_k})/e^{\sum_jd_j\beta_j}\) and
+\(\sum_{jk\in G}c_2(\lambda_{jk})(\theta_j+\theta_k)^2=-\frac12\varLambda n\,\boldsymbol\theta^{\mathsf T}A\boldsymbol\theta\).
+The \(c_\ell(\lambda)\) are the Taylor coefficients of
+\(\log(1+\lambda(e^{iz}-1))\), so that
+\(c_2=-\frac12\varLambda\), \(c_3=-\frac i6(1-2\lambda)\varLambda\), and
+\(c_4=\frac1{24}(1-6\varLambda)\varLambda\).
+\(\boldsymbol Y\) is Gaussian with density proportional to
+\(e^{-\frac12\varLambda n\,\boldsymbol y^{\mathsf T}A\boldsymbol y}\), and
+\(\kappa_r\) is the \(r\)-th cumulant.
+Theorem~1.3 of~\cite{IM25} reads: under (a), (c) and (d), with
+\(\beta_j=\frac12\log\frac\lambda{1-\lambda}+\gamma_j\) and
+\(\boldsymbol\gamma=\varLambda^{-1}Q(G)^{-1}(\boldsymbol d-\lambda\boldsymbol g)\),
+if \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty=O(\varLambda^{3/4}n^{3/4-\sigma/4})\)
+and \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2=O(\varLambda^{1/2}n^{1+\varepsilon/2})\),
+then \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty^2\)
+and \(\lVert\boldsymbol\delta\rVert_1=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2^2\).
+
+
+
 
 \subsection{Companion results}
 \label{sec:companion-results}
@@ -1276,53 +1188,6 @@ cumulants (Proposition~\ref{cor:matching-rate-reduction}), and proves that
 estimate (Lemma~\ref{lem:matching-cumulant}, r200). The reduction needs no further
 enumeration. All results here assume Theorems~1.2 and~1.3 of~\cite{IM25}, a
 2025 preprint whose proofs are not refereed here.
-
-\emph{The input, quoted.} The statements below were read at source from the
-arXiv HTML of~\cite{IM25}, v1. \(G\) is a graph on \([n]\) with degrees
-\(g_j\). \(\boldsymbol d\) is a degree sequence with even sum.
-\(N(G,\boldsymbol d)\) is the number of spanning subgraphs of \(G\) with degrees
-\(\boldsymbol d\). The definitions are
-\(\lambda_{jk}=e^{\beta_j+\beta_k}/(1+e^{\beta_j+\beta_k})\),
-\(\delta_j=\sum_{k:jk\in G}\lambda_{jk}-d_j\),
-\(\lambda=\sum_jd_j/\sum_jg_j\), and \(\varLambda=\lambda(1-\lambda)\).
-\(Q(G)\) is the signless Laplacian, with least eigenvalue \(q(G)\), and
-\(h(G)\) is the Cheeger constant. Assumptions~1.1 of~\cite{IM25} read:
-``(a) \(d_j\leqslant g_j\); (b) \(|\beta_j-\beta_k|\leqslant C\);
-(c) \(\varLambda\geqslant Bn^{\sigma-1}\);
-(d) \(h(G)\geqslant\varLambda^{-1}\log^2n\) and \(q(G)\geqslant\tau_Qn\);
-(e) \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{1/2}n^{1/2-\sigma/2})\)
-and \(\lVert\boldsymbol\delta\rVert_1=O(n^{1+\varepsilon})\).''
-The constants implicit in \(O(\cdot)\) depend only on
-\((p,B,C,\sigma,\tau_Q,\varepsilon)\), and hold for \(n\ge n_0\) and
-\(0<\varepsilon\le\varepsilon_0\), with \(n_0,\varepsilon_0\) also depending only
-on \((p,B,C,\sigma,\tau_Q)\) (and \(\varepsilon\) for \(n_0\)). They are existential:
-\cite{IM25} gives no numerical values. So the error is uniform over all
-\((G,\boldsymbol d,\boldsymbol\beta)\) satisfying Assumptions~1.1 with the same
-constants, which is how it is used for the four hosts.
-Theorem~1.2 of~\cite{IM25} reads: under Assumptions~1.1, with
-\(\ell_0=2\lceil(1+p)/\sigma\rceil\) and \(r_0=\ell_0-2\), and with
-\[
-R_{\ell_0}(\boldsymbol\theta)=i\sum_j\delta_j\theta_j+\sum_{\ell=3}^{\ell_0}\sum_{jk\in G}c_\ell(\lambda_{jk})(\theta_j+\theta_k)^\ell,
-\]
-\[
-N(G,\boldsymbol d)=\frac{2M(G,\boldsymbol d)}{(2\pi\varLambda n)^{n/2}|A|^{1/2}}\exp\Bigl(\sum_{r=1}^{r_0}\frac1{r!}\kappa_r\bigl(R_{\ell_0}(\boldsymbol Y)\bigr)+O(n^{-p})\Bigr).
-\]
-Here \(M=\prod_{jk\in G}(1+e^{\beta_j+\beta_k})/e^{\sum_jd_j\beta_j}\) and
-\(\sum_{jk\in G}c_2(\lambda_{jk})(\theta_j+\theta_k)^2=-\frac12\varLambda n\,\boldsymbol\theta^{\mathsf T}A\boldsymbol\theta\).
-The \(c_\ell(\lambda)\) are the Taylor coefficients of
-\(\log(1+\lambda(e^{iz}-1))\), so that
-\(c_2=-\frac12\varLambda\), \(c_3=-\frac i6(1-2\lambda)\varLambda\), and
-\(c_4=\frac1{24}(1-6\varLambda)\varLambda\).
-\(\boldsymbol Y\) is Gaussian with density proportional to
-\(e^{-\frac12\varLambda n\,\boldsymbol y^{\mathsf T}A\boldsymbol y}\), and
-\(\kappa_r\) is the \(r\)-th cumulant.
-Theorem~1.3 of~\cite{IM25} reads: under (a), (c) and (d), with
-\(\beta_j=\frac12\log\frac\lambda{1-\lambda}+\gamma_j\) and
-\(\boldsymbol\gamma=\varLambda^{-1}Q(G)^{-1}(\boldsymbol d-\lambda\boldsymbol g)\),
-if \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty=O(\varLambda^{3/4}n^{3/4-\sigma/4})\)
-and \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2=O(\varLambda^{1/2}n^{1+\varepsilon/2})\),
-then \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty^2\)
-and \(\lVert\boldsymbol\delta\rVert_1=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2^2\).
 
 Write \(u_e=e_j+e_k\) for \(e=jk\), and
 \(W=\sum_{e\in G}\varLambda(\lambda_e)u_eu_e^{\mathsf T}\). Then
