@@ -572,8 +572,9 @@ Conjecture~\ref{thm:matching-linear-rate}.
 Sequences with \(L/\sqrt n\) bounded away from \(0\) and \(\infty\) are not
 covered: Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
 \(O(n/L^2)\) of Theorem~\ref{thm:mllt-sparse} does not vanish there, and a
-chain cannot help because a length of order \(\sqrt n\) is not a bounded sum
-of lengths from the two covered ranges.
+bounded number of steps from the two covered ranges has total length
+\(o(\sqrt n)\) or \(\omega(\sqrt n)\), never \(\asymp\sqrt n\). An unbounded number of
+steps needs a rate for each step (Proposition~\ref{prop:chain-budget}).
 The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
@@ -597,7 +598,107 @@ the contractions in Lemma~\ref{lem:sparse-second-diff} are uniform.
 Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
 from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
 small constant.
+
+\emph{Round r194: what each route gives (notes \texttt{v2/notes/r194\_window.md}).}
+(a) Chaining sub-\(\sqrt n\) steps. Proposition~\ref{prop:chain-budget} is the exact
+budget: steps of length \(\ell\) close the window as soon as the relative variance
+\(v_\ell\) of the \(\ell\)-factor count is \(o(\ell^2/n)\) at the linear host degrees
+involved (Corollary~\ref{cor:window-criterion}); \(\ell=1\) is the matching condition
+above. Theorem~\ref{thm:linear-below-sqrt} gives only \(v_\ell=o(1)\). Its error terms
+include the determinant ratio \(O((k+\ell^2)/n)\), which is never expanded, and the
+box remainder, of order \(n^{-1/4}\), so the best rate its proof supports is
+\(v_\ell=O(\ell^2/n+n^{-1/4})\). That is exactly the borderline: \(\lceil L/\ell\rceil\)
+steps then cost \(\Theta(L/\sqrt n)\), which is bounded but not small. The identified
+logarithm \(\ell(a-1)(\ell(a-1)+a)/(2a^2n)\) is itself \(\Theta(\ell^2/n)\); if it were
+the true size of \(\log(1+v_\ell)\), no choice of \(\ell\) would work. Remarks~\ref{rem:no-l2n}
+and~\ref{rem:eight-factors} indicate that the term cancels, but that is not proved.
+(b) One step below \(\sqrt n\) plus one past \(C_0\sqrt n\) has length at least
+\(C_0\sqrt n\), so it adds nothing below \(C_0\sqrt n\).
+(c) Interpolating the two second-moment bounds. In Theorem~\ref{thm:mllt-sparse} the
+joint cumulants are \(O(n(na)^{r-(\ell_1+\cdots+\ell_r)/2})\), so the expansion runs in
+powers of \(1/(na)=1/L\) with terms \(n/L,\,n/L^2,\,n/L^3,\ldots\). The first is cancelled in
+the second difference (Lemma~\ref{lem:cumulant-constant}), and the \(a^{-2}\) part of the
+second also cancels (Lemma~\ref{lem:sparse-second-diff}). Formally, then, the relative
+variance is \(O(1/L+n/L^3)\) throughout \(n^{1/3}\ll L\), which contains the window. The
+obstruction is analytic, not algebraic. Any bound on \(\int|F|\) loses the factor
+\(e^{\Theta(1/a)}=e^{\Theta(n/L)}\) against \(\int F\), because
+\(\int|F|/|\int F|\approx e^{\frac12\operatorname{Var}X}\) with
+\(\operatorname{Var}X\asymp1/a\). Against that, a vertex with a factor angle of size
+\(\Theta(1)\) gains only \(e^{-\Theta(na)}=e^{-\Theta(L)}\). In the window both exponents
+are \(\asymp\sqrt n\), so the comparison depends on constants, which is where \(C_0\)
+comes from.
+Lemma~\ref{lem:factor-tilt} removes the size restriction on factor tilts: for any factor
+angle \(\xi_F\), the star of that vertex is \(\chi(\xi)^{n-1}\) (gain \(e^{-\Omega(L)}\)) times an
+\(O(a)\) analytic perturbation of the untilted star, whose total size on the box is
+\(O(a\,n\cdot n^{\varepsilon}(na)^{-1/2})=O(n^{\varepsilon}L^{1/2})=o(L)\). What is missing
+is a \emph{signed} evaluation of the bulk integral over the remaining vertices with
+\(y\) such tilted stars, \(|\int_{B_s^{n-y}}F_Y|\le e^{O(y)}G_{n-y}e^{c_m}\) uniformly for
+\(y\le C\log n/a\). That would require rerunning the cumulant expansion
+of~\cite[Theorem~2.6]{IM25} with non-identical edge functions, including the complex
+linear terms that the tilts put on the bulk vertices. With it, the far-vertex cost
+would be \(e^{O(1)}\) per vertex against a gain of \(e^{-\Omega(L)}\), and \(C_0\) would
+disappear. This is not done.
+\emph{A gap in the written proof of Theorem~\ref{thm:mllt-sparse} (found in r194, to be
+settled in r196).} The annulus step bounds the integral \(I(\xi)\) in which exactly one vertex
+lies outside \(B_s\). Configurations with two or more vertices outside \(B_s\) but with
+total Gaussian cost \(\sum_xn\|\tilde\Theta_x\|_D^2\) below \(C/a\) are covered neither by
+\(I(\xi)\) nor by the product bound, which loses \(e^{C/a}\). For \(a\to0\) this is a real
+omission. The natural repair is the same multi-vertex signed tilt lemma. Until it is
+supplied, Theorem~\ref{thm:mllt-sparse}, and hence the range \(\sqrt n=o(L)\) of
+Theorem~\ref{thm:long-step}, rests on that step.
 \end{remark}
+
+\begin{proposition}[Chained deletions with an explicit budget (r194)]
+\label{prop:chain-budget}
+Let \(n\) be even, let \(d\ge0\) and \(L=\ell_1+\cdots+\ell_k\) with integers \(\ell_i\ge1\), and
+put \(D_0=d\), \(D_i=D_{i-1}+\ell_i\), with \(D_kn\) even and \(D_k\le n-1\). For each \(i\) let
+\(Z_i^+\) be the number of \(\ell_i\)-factors of a uniform \(D_i\)-regular graph and
+\(Z_i^-\) that of a uniform \((n-1-D_{i-1})\)-regular graph, assume
+\(\EE Z_i^\pm>0\), and let \(v_i^\pm=\Var Z_i^\pm/(\EE Z_i^\pm)^2\). Then there is a
+coupling of \(G_d\sim\mu_d\) and \(G_{d+L}\sim\mu_{d+L}\) with
+\[
+\PP(G_d\not\subseteq G_{d+L})
+\le\frac12\sum_{i=1}^k\Bigl(\sqrt{v_i^+}+\sqrt{v_i^-}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(i\) and let \((G,H)\) be uniform on the set of pairs with \(G\) \(D_{i-1}\)-regular,
+\(H\) \(D_i\)-regular and \(G\subset H\); it is nonempty because \(\EE Z_i^+>0\). By the proof of
+Theorem~\ref{thm:long-from-flat},
+\(\dTV(\mathcal L(H),\mu_{D_i})=\frac12\EE|Z_i^+/\EE Z_i^+-1|\le\frac12\sqrt{v_i^+}\)
+(Cauchy--Schwarz), and \(\mathcal L(G)\) is \(\mu_{D_{i-1}}\) reweighted by the number
+of \(D_i\)-regular supergraphs, which has the law of \(Z_i^-\), so
+\(\dTV(\mathcal L(G),\mu_{D_{i-1}})\le\frac12\sqrt{v_i^-}\). Take maximal couplings
+\((G,Y)\) and \((H,Y')\) with \(Y\sim\mu_{D_{i-1}}\), \(Y'\sim\mu_{D_i}\), and glue them to
+\((G,H)\), conditionally independently given \((G,H)\). Then \(Y\subseteq Y'\) unless \(Y\ne G\)
+or \(Y'\ne H\), so the pair \((Y,Y')\) has exact uniform marginals and
+\(\PP(Y\not\subseteq Y')\le\frac12(\sqrt{v_i^+}+\sqrt{v_i^-})\).
+All spaces are finite. Glue the \(k\) pair laws along their common uniform marginals
+(take \(Y_0\sim\mu_{D_0}\) and draw each \(Y_i\) from the conditional law of the \(i\)-th
+pair given \(Y_{i-1}\)). This gives \((Y_0,\ldots,Y_k)\) with \(Y_i\sim\mu_{D_i}\) and each
+consecutive pair distributed as above. Containment is transitive, so
+\(\PP(Y_0\not\subseteq Y_k)\le\sum_i\PP(Y_{i-1}\not\subseteq Y_i)\).
+\end{proof}
+
+\begin{corollary}[A per-step rate closes the window]
+\label{cor:window-criterion}
+Fix \(c\in(0,1/4]\). Suppose that \(\ell=\ell(n)\ge1\) satisfies
+\(\max v_{\ell'}(D)=o(\ell^2/n)\), the maximum taken over \(\ell'\in[\ell,2\ell)\) and over
+host degrees \(D\) with \(D-\ell'\ge c(n-1)\) and \(n-1-D\ge c(n-1)\), where \(v_{\ell'}(D)\)
+is the relative variance of the \(\ell'\)-factor count of a uniform \(D\)-regular graph.
+Then the conclusion of Theorem~\ref{thm:long-step} holds for every \(L\) with
+\(\ell\le L=O(\sqrt n)\) and \(\min(d,n-d,d+L,n-d-L)\ge2c n\), with no condition on
+\(L/\sqrt n\). The case \(\ell=1\) is the matching condition \(v_1=o(1/n)\).
+\end{corollary}
+
+\begin{proof}
+Write \(L=q\ell+r\) with \(q\ge1\) and \(0\le r<\ell\). Use \(q-1\) steps of length \(\ell\) and
+one of length \(\ell+r\in[\ell,2\ell)\); \(n\) is even, so all parities hold. Every host
+degree \(D_i\) and \(n-1-D_{i-1}\) in Proposition~\ref{prop:chain-budget} lies in the range of
+the hypothesis for large \(n\), because \(L=o(n)\) and the margins are \(2cn\). The budget is
+\(q\cdot o(\ell/\sqrt n)=o(L/\sqrt n)=o(1)\).
+\end{proof}
 
 \section{Closed cases of the factor conjectures}
 \label{sec:factor-complementary}
@@ -3815,6 +3916,66 @@ Consequently, writing \(u_{jk}=y_{jk}+z_{jk}\),
 Expand \(\chi(y+z)=\sum_s\pi_m(s)e^{i\langle y+z,s\rangle}
 =\chi(z)\sum_s\pi_z(s)e^{i\langle y,s\rangle}=\chi(z)\,\chi_z(y)\).
 \end{proof}
+
+\begin{lemma}[A factor tilt of any size is an \(O(a)\) perturbation (r194)]
+\label{lem:factor-tilt}
+Let \(m\in\{2,3\}\), \(0<a<\lambda<1\) with \(\lambda-a\ge c\), \(1-\lambda\ge c\), and
+\(a\le1/60\). Write \(u=(u_G,u_F)\) in the coordinate order
+\((1_G,1_{F_1},\ldots,1_{F_{m-1}})\), let \(\rho=1/5\), and let
+\(\xi=(0,\xi_F)\) with \(\xi_F\in\mathbb R^{m-1}\) arbitrary. For complex
+\(y\in\mathbb C^m\) with \(|y|_\infty\le\rho\) there is an analytic \(\Psi_\xi\) with
+\[
+\chi(\xi+y)=\chi(\xi)\,\chi(y)\,e^{\Psi_\xi(y)},
+\qquad
+\Psi_\xi(0)=0,
+\qquad
+|\Psi_\xi(y)|\le\frac{33a\,|y|_\infty}{\rho},
+\]
+and for \(|y|_\infty\le\rho/2\) and every multi-index \(\alpha\),
+\(|\partial^\alpha\Psi_\xi(y)|\le33a\,\alpha!\,(2/\rho)^{|\alpha|}\). Moreover
+\(|\chi(\xi)|\le\exp\bigl(-\tfrac{2c^3}{\pi^2}\,a\sum_i\|\xi_{F_i}\|^2\bigr)\), with
+\(\|\cdot\|\) the distance to \(2\pi\mathbb Z\).
+No smallness of \(\xi_F\) is needed.
+\end{lemma}
+
+\begin{proof}
+Let \(\chi_0(z)=1-\lambda+\lambda e^{iz}\) be the characteristic function of \(1_G\).
+For \(s\in\{0,1\}^m\) and \(|\operatorname{Im}u|_\infty\le\rho\) one has
+\(|e^{i\langle u,s\rangle}|\le e^{m\rho}\). The factor indicators are \(0\) unless some
+factor holds, an event of probability at most \((m-1)a\), and on its complement
+\(e^{i\langle u,S\rangle}=e^{iu_GS_G}\). Hence
+\(|\chi(u)-\chi_0(u_G)|\le\delta:=2(m-1)e^{m\rho}a\le7.3a\le\frac18\).
+This applies to \(u=y\), to \(u=\xi+y\) (whose \(G\) coordinate is \(y_G\) and whose
+imaginary part is that of \(y\)), and to \(u=\xi\) (where \(\chi_0(0)=1\)).
+Also \(|\chi_0(y_G)-1|\le|y_G|e^{|y_G|}\le\frac14\), so \(|\chi_0(y_G)|\ge\frac34\).
+Write \(\chi(\xi+y)=\chi_0(y_G)(1+\eta_1)\), \(\chi(y)=\chi_0(y_G)(1+\eta_2)\),
+\(\chi(\xi)=1+\eta_3\); then \(|\eta_1|,|\eta_2|\le\frac43\delta\le\frac16\) and
+\(|\eta_3|\le\delta\). With the principal logarithm put
+\(\Psi_\xi(y)=\operatorname{Log}(1+\eta_1)-\operatorname{Log}(1+\eta_2)-\operatorname{Log}(1+\eta_3)\).
+It is analytic in \(y\), and exponentiating gives the factorisation.
+Since \(|\operatorname{Log}(1+\eta)|\le\frac65|\eta|\) for \(|\eta|\le\frac16\),
+\(|\Psi_\xi|\le\frac65(\frac83+1)\delta\le4.4\cdot7.3a<33a\).
+At \(y=0\), \(\eta_2=0\) and \(\eta_1=\eta_3\), so \(\Psi_\xi(0)=0\). For fixed \(y\ne0\) the
+function \(t\mapsto\Psi_\xi(t\rho y/|y|_\infty)\) is analytic on the unit disc, vanishes
+at \(0\) and is bounded by \(33a\); the Schwarz lemma at \(t=|y|_\infty/\rho\) gives the
+linear bound. The derivative bound is Cauchy's estimate on polydiscs of radius
+\(\rho/2\) centred in \(|y|_\infty\le\rho/2\).
+For the last claim,
+\(|\chi(\xi)|^2=1-\sum_{s,s'}\pi_m(s)\pi_m(s')(1-\cos\langle\xi,s-s'\rangle)\); keep the
+ordered pairs (``\(F_i\) only'', ``\(G\) only'') in both orders, whose probabilities are
+at least \(ac\) and \(c^2\) (for \(m=3\) they are \(a(\lambda-a)/\lambda\) and \((\lambda-a)^2/\lambda\)), and use
+\(1-\cos x\ge2\|x\|^2/\pi^2\). This gives
+\(|\chi(\xi)|^2\le1-\frac{4c^3a}{\pi^2}\sum_i\|\xi_{F_i}\|^2\le\exp\bigl(-\frac{4c^3a}{\pi^2}\sum_i\|\xi_{F_i}\|^2\bigr)\).
+(A floating-point spot check of the constants at random points:
+\texttt{v2/scripts/r194\_factor\_tilt\_check.py}; it is not part of the proof.)
+\end{proof}
+
+So at a vertex \(x\) whose factor angles are \(\xi_F\) and whose \(G\) angle lies with the
+other angles in a polydisc of radius \(\rho\), the star of \(x\) factorises as
+\(\chi(\xi)^{n-1}\) (decay \(e^{-\Omega(na\|\xi_F\|^2)}=e^{-\Omega(L\|\xi_F\|^2)}\)) times the
+star with factor angles set to \(0\), times \(\exp\sum_k\Psi_\xi(y_k)\), where
+\(|\sum_k\Psi_\xi(y_k)|\le165\,a\sum_k|y_k|_\infty\). How this would be used, and what is
+missing, is in Remark~\ref{rem:long-step-window}.
 
 \begin{theorem}[Multi-colour local limit past the square-root density]
 \label{thm:mllt-sparse}
