@@ -249,3 +249,5 @@ r196 (2026-12-04): PARTIAL. thm:mllt-sparse refereed: s=16 remainder, cumulant o
 - r210 (A2) via M1-M3: PARTIAL. r114/r178 range covers M2 only for regular residual with d<=n^{2/5}/polylog; missing non-regular residual M2, M3 inverse tail, M1 flatness (v2/notes/r210_a2.md)
 - r208 (2026-12-04): PARTIAL, no new math. (Z2) window n^{2/5}..o(n) unchanged; reachable ranges restated from r142 ((M) n^{1/2}, +(T) n^{4/7}, wall n^{2/3}); (M),(T) not proved; no source papers re-read. v2/notes/r208_z2_window.md
 - r211 (CV) window (2026-12-05): PARTIAL. Lemma B + Thm C nonempty iff eps > d^{-1/6} (polynomial slack only); Chernoff window not reached; missing C_k<=C^k and (LV)/(PI). v2/notes/r211_cv.md, scripts/r211_cv_window.py
+- r207 (2026-12-05): PARTIAL, no new route. Candidate mixture over k (r141) and Gaussian theta fail; omega not a product (r134); (G_Psi)/(Z_R) open, feed no theorem (r143). v2/notes/r207_zr.md
+- r209 (2026-12-05): (iii'_D) PARTIAL. Reduction to degree-sequence size-bias (H1: rv_s -> 0 for non-regular s) and complement factor concentration (H2) proved on paper; neither proved; no numerics run. v2/notes/r209_iii.md
