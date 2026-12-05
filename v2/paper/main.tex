@@ -322,21 +322,49 @@ the coefficients of degrees \(0,1,2\) vanishing identically. Since \(x\le\ell\),
 Take \(C_c=\tfrac23M_c\). Finally \(L^2=o(n)\) gives \(L/n\to0\), hence \(L\le\ell_0n\) for large \(n\).
 \end{proof}
 
-\begin{hypothesis}[Large-overlap tail]
-\label{hyp:linear-tail}
-In the setting of Proposition~\ref{thm:linear-below-sqrt} (respectively Proposition~\ref{thm:half-below-sqrt}),
-with \(\kappa\) the constant fixed there (respectively \(\kappa=2\)): the part of the average of the extension ratio
-\(N(F_1\cup F_2)N(\emptyset)/(N(F_1)N(F_2))\) over pairs with \(|F_1\cap F_2|>\kappa L^2\) tends to \(0\).
-\end{hypothesis}
+\begin{lemma}[Large-overlap tail]
+\label{lem:linear-tail}
+Let \(c\in(0,1/2]\), \(a=D/n\in[c,1-c]\), and \(1\ll L\), \(L^2=o(n)\), \(Ln\) even, and let \(\rho(F_1,F_2)=N(F_1\cup F_2)N(\emptyset)/(N(F_1)N(F_2))\) for \(L\)-regular graphs \(F_1,F_2\) on \([n]\).
+Assume the determinant input used in Propositions~\ref{thm:linear-below-sqrt} and~\ref{thm:half-below-sqrt} (from~\cite{PlusOneV1}): the logarithm of the determinant ratio is at most \(C_0(k+L^2)/n\) in absolute value, for every \(k=|F_1\cap F_2|\le Ln/2\).
+Put \(w=(2/c)e^{C_0}\) and \(\kappa_0=e^2w+2\).
+Then for every constant \(\kappa\ge\kappa_0\), with \(F_1,F_2\) independent and uniform,
+\[
+\EE\bigl[\rho(F_1,F_2)\,1_{\{|F_1\cap F_2|>\kappa L^2\}}\bigr]\le 3e^{C_0}e^{-L^2}+o(1)\to0 .
+\]
+Consequently the large-overlap tail of Propositions~\ref{thm:linear-below-sqrt} and~\ref{thm:half-below-sqrt} vanishes (take \(\kappa\ge\kappa_0\) there; this is permitted, since the expansion of Proposition~\ref{prop:origin-linear} holds for every fixed \(\kappa\)).
+\end{lemma}
 
-Why this is a hypothesis. The expansion of the extension ratio is derived only for intersections of size at most
-\(\kappa L^2\). For larger intersections the proof bounds the number of configurations (Gao's Theorem~6 and a
-Poisson tail), but no bound on the ratio itself is given, and the determinant ratio there is only
-\(O((k+L^2)/n)\) in the exponent, which is not \(o(1)\) for \(k\) of order \(Ln\). The series remainder is no longer
-part of the hypothesis: it is Lemma~\ref{lem:linear-series-remainder}. The Bernoulli identity below is applied to the series truncated at
-\(|A|\le\kappa L^2\), where it is exact; the complement is the tail.
+\begin{proof}
+Write \(s=Ln/2\), \(M=Ln\), \(k=|F_1\cap F_2|\).
 
-\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded} and Hypothesis~\ref{hyp:linear-tail}]
+\emph{Step 1: the ratio is at most \(e^{C_0}w^k\).}
+Write \(\log\rho=f(2s-k)+f(0)-2f(s)+\Delta\) with \(f\) as in Proposition~\ref{prop:origin-linear} and \(|\Delta|\le C_0(k+L^2)/n\).
+With \(N=E_0-e\), \(M_e=m_0-e\) one has \(f(e)=-M_e\log M_e-(N-M_e)\log(N-M_e)+N\log N\) and \(N-M_e\) is constant, so \(f'(e)=\log(M_e/N)\) and \(f''(e)=1/N-1/M_e<0\).
+For \(0\le e\le Ln\) and \(L\le cn/4\) (true for large \(n\)), \(M_e/N\ge(cn^2/2-Ln)/(n^2/2)\ge c/2\), so \(\log(c/2)\le f'\le0\).
+Concavity gives \(f(2s)+f(0)-2f(s)\le0\), and \(f(2s-k)-f(2s)\le k\log(2/c)\). Hence
+\(\log\rho\le k\log(2/c)+C_0(k+L^2)/n\le k\log w+C_0\), using \(L^2\le n\) and \(1/n\le1\).
+
+\emph{Step 2: overlap law.}
+Fix \(F_1\), a set \(A\subseteq F_1\) with \(|A|=j\le M/4\), and let \(F_2\) be uniform. Realise \(F_2\) as the configuration model (\(M\) points, \(L\) per vertex) conditioned on being simple; every simple graph has \((L!)^n\) pairings. By McKay--Wormald (Combinatorica 11 (1991)), \(p_s=\PP(\text{simple})=\exp(-(L^2-1)/4-L^3/(12n)+O(L^2/n))\ge e^{-L^2}\) for \(L^2=o(n)\), \(n\) large (cited, not re-derived).
+For each edge \(uv\in A\) choose a point in cell \(u\) and a point in cell \(v\) (at most \(L^2\) ways); a fixed set of \(j\) disjoint point pairs lies in a uniform pairing with probability \(1/\prod_{i=1}^j(M-2i+1)\le(2/M)^j\) since \(M-2i+1\ge M/2\) for \(j\le M/4\). So
+\(\PP(A\subseteq F_2)\le e^{L^2}(2L^2/M)^j=e^{L^2}(2L/n)^j.\)
+A union bound over the \(\binom sj\) such sets gives \(\PP(k=j)\le\PP(k\ge j)\le\binom sj(2L/n)^je^{L^2}\) for \(j\le j_0:=\lfloor s/2\rfloor\le M/4\).
+
+\emph{Step 3a: \(\kappa L^2<k\le j_0\).}
+\(\binom sk(2L/n)^k\le(es\cdot 2L/(nk))^k=(eL^2/k)^k\). With Step 1,
+\(\sum_{\kappa L^2<k\le j_0}\PP(k)\,e^{C_0}w^k\le e^{C_0}e^{L^2}\sum_{k>\kappa L^2}(ewL^2/k)^k.\)
+For \(k>\kappa L^2\), \(ewL^2/k<ew/\kappa\le ew/(e^2w+2)<1/e\), so the sum is at most \(\sum_{k>\kappa L^2}e^{-k}\le2e^{-\kappa L^2}\), and the whole is \(\le2e^{C_0}e^{(1-\kappa)L^2}\le2e^{C_0}e^{-L^2}\) as \(\kappa\ge2\).
+(For large \(n\), \(j_0>\kappa L^2\) because \(L=o(\sqrt n)\); otherwise this range is empty.)
+
+\emph{Step 3b: \(k>j_0\).}
+Since \(w\ge1\), \(\sum_{k>j_0}\PP(k)e^{C_0}w^k\le e^{C_0}w^s\PP(k\ge j_0)\le e^{C_0}w^s2^s(2L/n)^{j_0}e^{L^2}\).
+Now \(2L/n\le2n^{-1/2}\) for large \(n\), \(j_0\ge s/2-1\), and \(L^2\le s\) (as \(L\le n/2\)), so the logarithm is at most
+\(C_0+s(\log(2w)+1)-(s/2-1)\bigl(\tfrac12\log n-\log2\bigr)\le-\tfrac s8\log n\to-\infty\) for large \(n\).
+Adding Steps 3a and 3b gives the claim (with \(3e^{C_0}\) absorbing constants).
+\end{proof}
+
+
+\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}]
 \label{thm:linear-below-sqrt}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(L\to\infty\) satisfy \(Ln\) even, \(L\le D\), and
@@ -383,7 +411,7 @@ of~\cite{Gao20} bounds the conditional probability of the next edge by
 the phase factors are \(1+O(L/n)\). Also \(z\le 4/c\) for large \(n\), since
 \(\lambda^{-1}\le 2/c\) and \(c_k\to 0\).
 Write \(q_{\star}=(4L/n)\cdot(4/c)\) and \(\mu_{\star}=s q_{\star}=8L^2/c\).
-Take \(\kappa=32/c\), so the threshold \(T=\kappa L^2\) equals \(4\mu_{\star}\).
+Take \(\kappa=\max(32/c,\kappa_0)\) with \(\kappa_0\) from Lemma~\ref{lem:linear-tail}, so the threshold \(T=\kappa L^2\) is at least \(4\mu_{\star}\).
 The tail of the comparison series satisfies
 \[
 \sum_{k\ge T}\binom{s}{k}q_{\star}^{k}
@@ -396,8 +424,7 @@ The tail of the comparison series satisfies
 The inner sum equals \(1/(1-e/4)\). Since \(e^5<149<256\),
 \((e/4)^{4\mu_{\star}}=(e^4/256)^{\mu_{\star}}\le e^{-\mu_{\star}}\), and the
 product is \(\exp(-8L^2/c+O(1))\).
-This bounds the number of configurations of size above \(T\); the ratio average over those
-configurations is Hypothesis~\ref{hyp:linear-tail}.
+The ratio average over intersections of size above \(T\) is Lemma~\ref{lem:linear-tail}.
 The average of the extension ratio over intersections of size at most \(\kappa L^2\) is therefore
 \[
 \exp\Bigl(
@@ -419,7 +446,7 @@ Proposition~\ref{lem:stub-wedge} therefore gives
 =\exp\Bigl(\frac{m(m-1)}{Ln}-\frac{\mu}{L}+o(1)\Bigr),
 \]
 where \(m=s\alpha\). The truncation \(K\le\kappa L^2\) is exactly the truncation of the sum over \(A\) at
-\(|A|\le\kappa L^2\), so this is the truncated expectation; the rest is Hypothesis~\ref{hyp:linear-tail}.
+\(|A|\le\kappa L^2\), so this is the truncated expectation; the rest is Lemma~\ref{lem:linear-tail}.
 
 The series at \(n=\infty\), with \(a\) and \(L\) held fixed, of
 \[
@@ -448,7 +475,7 @@ and
 \]
 holds as an exact identity (\texttt{v2/scripts/r225\_g9\_identity.py}). Both \(L^2/n\) and \(L^4/n^2\) tend to \(0\) under
 \(L^2=o(n)\), uniformly for \(a\in[c,1-c]\).
-Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), given Hypothesis~\ref{hyp:linear-tail}.
+Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), by Lemma~\ref{lem:linear-tail}.
 \end{proof}
 
 The identified logarithm equals
@@ -3220,7 +3247,7 @@ is the content of Proposition~\ref{thm:matching-linear-rate} (proved by a differ
 route, from~\cite{IM25}).
 \end{remark}
 
-\begin{proposition}[Half-degree factor moment below the square root; (conditional on PlusOneV1 and Hypothesis~\ref{hyp:linear-tail})]
+\begin{proposition}[Half-degree factor moment below the square root; (conditional on PlusOneV1)]
 \label{thm:half-below-sqrt}
 Let \(n\) be even, let the host degree be \(n/2\), and let \(L\to\infty\)
 satisfy \(Ln\) even, \(L\le n/2\), and \(L^2=o(n)\).
@@ -3237,11 +3264,11 @@ coercive bound of~\cite{PlusOneV1} gives a quadratic form of size at least
 therefore costs \(\exp(-c n^{1/10})\) uniformly in the host, as in the
 half-degree matching argument of~\cite{PlusOneV1}. The operator norm of the
 host perturbation is at most \(4L/(n-2)\), so the logarithm of the
-determinant ratio is \(O((k+L^2)/n)\). On the window \(k\le 2L^2\) this is
+determinant ratio is \(O((k+L^2)/n)\). On the window \(k\le \kappa L^2\) this is
 \(o(1)\), because \(L^2=o(n)\) forces \(L^2/n\to 0\).
 
 Proposition~origin-leftover of~\cite{PlusOneV1} supplies the origin logarithm
-at degree \(n/2\). For an intersection of size \(k\le 2L^2\),
+at degree \(n/2\). For an intersection of size \(k\le \kappa L^2\),
 \[
 \begin{aligned}
 &f(2s-k)+f(0)-2f(s)\\
@@ -3257,20 +3284,20 @@ Thus the extension ratio equals
 \qquad
 z=2\exp\bigl((2L-1)/n\bigr),
 \]
-uniformly for intersections of size at most \(2L^2\), up to the negligible
+uniformly for intersections of size at most \(\kappa L^2\), up to the negligible
 integral outside the box.
 
 Let \(K\) be the number of edges shared by a fixed \(L\)-regular graph \(F_1\)
 and a uniform random \(L\)-regular graph, and write \(p=L/(n-1)\).
-For the number of configurations with \(K>2L^2\):
+For the number of configurations with \(K>\kappa L^2\):
 Theorem~6 of~\cite{Gao20} bounds each conditional probability by \(O(L/n)\)
 while fewer than \(Ln/4\) edges have been exposed, and by \(1\) afterwards, so
 \[
-\sum_{k>2L^2}\binom{s}{k}\Bigl(\frac{CL}{n}\Bigr)^k z^k
+\sum_{k>\kappa L^2}\binom{s}{k}\Bigl(\frac{CL}{n}\Bigr)^k z^k
 \le\exp\bigl(-\Omega(L^2)\bigr).
 \]
-This is not yet a bound on the ratio average over those configurations, which is Hypothesis~\ref{hyp:linear-tail}.
-The average of the extension ratio over \(K\le2L^2\) is therefore
+The ratio average over those intersections is Lemma~\ref{lem:linear-tail}.
+The average of the extension ratio over \(K\le\kappa L^2\) is therefore
 \[
 \exp\Bigl(-\frac{L^2}{2}-\frac{L^2(3L-1)}{2n}\Bigr)\,\EE[z^K]\,(1+o(1)).
 \]
@@ -3288,11 +3315,11 @@ probability \(\alpha\), and \(\Xi\) is the logarithm of
 For large \(n\), \(L/(3n)\le\alpha\le 2L/n\), and \(m\le L^2\).
 Proposition~\ref{lem:stub-wedge} therefore gives
 \[
-\EE_\alpha\bigl[\exp(\Xi)\,1_{K\le 2L^2}\bigr]
+\EE_\alpha\bigl[\exp(\Xi)\,1_{K\le \kappa L^2}\bigr]
 =\exp\Bigl(\frac{m(m-1)}{Ln}-\frac{\mu}{L}+o(1)\Bigr).
 \]
-The truncation \(K\le2L^2\) is exactly the truncation of the sum over \(A\) at \(|A|\le2L^2\), so this is the
-truncated expectation; the rest is Hypothesis~\ref{hyp:linear-tail}.
+The truncation \(K\le\kappa L^2\) is exactly the truncation of the sum over \(A\) at \(|A|\le\kappa L^2\), so this is the
+truncated expectation; the rest is Lemma~\ref{lem:linear-tail}.
 The series of
 \[
 \frac{Ln}{2}\log(1-p+pz)-\frac{L^2}{2}-\frac{L^2(3L-1)}{2n}
@@ -3306,7 +3333,7 @@ holds exactly (\texttt{v2/scripts/r225\_g9\_identity.py}), and it is the cancell
 origin-binomial contribution \(L^3/(4n)\) against the stub contribution
 \(-L(L^2-2L+2)/(4n)\). The remaining \(1/n\) term \(L(L-1)/(2n)\) and the
 \(L^4/n^2\) terms tend to \(0\) under \(L^2=o(n)\), the \(L^4/n^2\) part being Lemma~\ref{lem:linear-series-remainder}.
-Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), given Hypothesis~\ref{hyp:linear-tail}.
+Therefore \(\EE[Z^2]/(\EE Z)^2\to 1\), by Lemma~\ref{lem:linear-tail}.
 \end{proof}
 
 The range \(L^2=o(n)\) is every length \(o(\sqrt{n})\). It stops short of \(\sqrt{n}\).
@@ -7472,7 +7499,7 @@ Gluing maximal couplings of each marginal with its uniform law gives exact
 uniform marginals with \(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
 \end{proof}
 
-\begin{proposition}[Long step at every length; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt, hyp:linear-tail, thm:long-step, thm:plus-one-recorded)]
+\begin{proposition}[Long step at every length; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt, thm:long-step, thm:plus-one-recorded)]
 \label{cor:long-step-all}
 Fix \(c\in(0,1/4]\), let \(n\) be even, and let \(d\ge cn\), \(L\ge1\) and
 \(n-1-d-L\ge cn\).
@@ -10300,7 +10327,7 @@ The reformulation is the definition of Conjecture~residual-moment-BIM
 on that event, together with the blocked Bernoulli comparison.
 \end{proof}
 
-\begin{proposition}[Unconstrained residual moment; (conditional on IM25, PlusOneV1, thm:linear-below-sqrt, hyp:linear-tail)]
+\begin{proposition}[Unconstrained residual moment; (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)]
 \label{thm:residual-unconstrained}
 Let \(n\) be even and let \(\delta\) and \(m\) satisfy \(\min(\delta,n-\delta)=\Theta(n)\),
 \(n^{1/2}=o(m)=o(n)\), \(\min(m,\delta-m)=\omega(n^{1/3})\), and \(\delta n\), \(mn\) even.
@@ -10711,7 +10738,7 @@ has probability \(1-o(1)\) uniformly in \(G\) by
 concentration holds only around the random mean \(\EE[Y\mid G,\deg R]\).
 \end{proof}
 
-\begin{proposition}[Factor second moment past \(\sqrt{n}\); (conditional on IM25, PlusOneV1, thm:linear-below-sqrt, hyp:linear-tail)]
+\begin{proposition}[Factor second moment past \(\sqrt{n}\); (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)]
 \label{thm:factor-moment}
 Let \(n\) be even, let \(\min(D,n-D)=\Theta(n)\), and let \(L\) satisfy \(Ln\) even,
 \(L\le D\), \(n^{1/2}=o(L)=o(n)\), and \(\min(L,D-L)=\omega(n^{1/3})\).
