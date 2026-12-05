@@ -1,3 +1,12 @@
+# Plan: prove the two r181/r185 casualties, or replace them with new proved statements (r193-r196)
+
+User goal (2026-12-04): actually prove these if possible; if not, derive a new similar addition to the theorem with new math. Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". main.tex must build with 0 errors, 0 undefined refs. Never state as proved anything resting on a formal expansion, MC or "checked numerically".
+
+## Step 1 (r193): matching relvar at linear degree (W1). Derive the cubic and quartic Laplace/box terms of the saddle expansion for the perfect-matching count of a linear-degree host and prove relvar = O(1/n^2) (restoring thm:matching-linear-rate), or at least o(1/n), with controlled error. If the expansion cannot be closed, prove the strongest rigorous rate you can (e.g. via Isaev-McKay complex-martingale enumeration of perfect matchings in dense graphs, read at source) and state it as a new theorem. Output `v2/notes/r193_matching_W1.md`.
+## Step 2 (r194): close the long-step window L ~ sqrt n by new math independent of W1: e.g. chain many sub-sqrt-n steps (each from thm:deletion-below-sqrt) with an explicit error budget, or interpolate between thm:deletion-below-sqrt and thm:factor-moment-sparse. Prove a theorem covering sqrt n/omega <= L < C0 sqrt n, or state exactly what fails. Output `v2/notes/r194_window.md`.
+## Step 3 (r195): mid-window factor-rate constant. Recompute the r170 constant with disjoint edge pairs included (start from scripts/r185_wick_independent.py), determine its sign, and replace the retraction of thm:factor-rate-mid-fail with a correct, fully proved statement (or a proved weaker one). Purge or mark superseded every 287/216 quote in v2/notes (r165_audit.md, wolfram-checks.md). Output `v2/notes/r195_midfail_constant.md`.
+## Step 4 (r196): referee thm:mllt-sparse (r184 of the integration plan): the n^{-3/8} remainder, lem:sparse-second-diff, lem:avoid-overlap, the omega cap, and the two unchecked points of the W2 sketch in rem:long-step-window. Fix main.tex for those statements only. Output `v2/notes/r196_mllt_sparse.md`.
+
 # Plan: integrate into one cohesive proof (r180-r192)
 
 ## Where things stand (2026-12-04, after r179)
