@@ -578,6 +578,10 @@ The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
 Conjecture~\ref{thm:matching-linear-rate}.
+Theorem~\ref{thm:matching-rate-one-over-n} (r193) gives only \(O(1/n)\).
+Corollary~\ref{cor:matching-rate-reduction} reduces \(o(1/n)\), and the full
+conjecture, to the cumulant estimate of
+Hypothesis~\ref{hyp:matching-cumulant}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
 \emph{Upper part of the window (sketch, not a theorem).}
@@ -4676,7 +4680,7 @@ only at order \(1/n^2\). The fourth derivative of \(\eta\) is bounded on
 \([c/2,1-c/2]\), so the Lagrange remainder in
 Proposition~\ref{prop:origin-linear} is \(O_c((k^4+1)/n^2)\) on this longer
 range, not only for a bounded overlap. The coefficient of \(1/n\) at \(L=1\)
-reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~ef{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
+reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~\ref{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
 \[
 \log R_{\mathrm{ent}}(k)
 =
@@ -4695,7 +4699,7 @@ the three host densities and multiplied by \(n\), has constant term
 W(k)=\frac{4a^2 k-2a^2-2ak+1}{2a^2}.
 \]
 The series agrees with \(W(k)\); this is an exact rational-function expansion
-in \(\mathbb{Q}(a)[k]\) (script 	exttt{r181\_reduction.py}). The angular traces of Remark~\ref{rem:matching-trace-coefficient}
+in \(\mathbb{Q}(a)[k]\) (script \texttt{r181\_reduction.py}). The angular traces of Remark~\ref{rem:matching-trace-coefficient}
 contribute \((1/2-k)/n\).
 The logarithm of the ratio is therefore the main term plus \(c(k)/n\), where
 \[
@@ -4713,7 +4717,7 @@ and \((\lambda^{-1}-1)/2=(1-a)/(2a)+O(1/n)\).
 The same tilt has mean \(1/(2a)+O(1/n)\).
 Substituting that mean into \(c\) and adding \((1-a)/(2a)\) produces \(0\):
 indeed \(c(k)=(a-1)(2ak+a-1)/(2a^2)\), which at \(k=1/(2a)\) equals
-\(-(1-a)/(2a)\) (exact check in 	exttt{r181\_reduction.py}).
+\(-(1-a)/(2a)\) (exact check in \texttt{r181\_reduction.py}).
 This proof takes from~\cite{PlusOneV1} that the Gaussian integrals of the three hosts
 differ in the ratio only through the determinant, trace and radius terms listed above,
 so that no further host-dependent \(1/n\) term arises from the cubic and quartic
@@ -4722,6 +4726,409 @@ The average of the ratio over \(k\le\log n\) is therefore \(1+O_c(1/n^2)\).
 The tail \(k>\log n\) is negligible, as in the linear-band argument
 of~\cite{PlusOneV1}, because it is bounded by a constant multiple of
 \(\EE[\lambda^{-K}1_{K>\log n}]\).
+\end{remark}
+
+\subsection{The matching variance from the cumulant expansion (r193)}
+\label{sec:matching-rate-r193}
+
+This subsection replaces the saddle-point input of
+Remark~\ref{rem:matching-linear-rate-heuristic} by the enumeration theorem of
+Isaev and McKay~\cite{IM25}, whose error is \(O(n^{-p})\) for every fixed \(p\).
+It proves \(\Var Y/(\EE Y)^2=O(1/n)\)
+(Theorem~\ref{thm:matching-rate-one-over-n}). It also reduces
+Conjecture~\ref{thm:matching-linear-rate} to one estimate on explicit Gaussian
+cumulants, Hypothesis~\ref{hyp:matching-cumulant}
+(Corollary~\ref{cor:matching-rate-reduction}). The reduction needs no further
+enumeration. All results here assume Theorems~1.2 and~1.3 of~\cite{IM25}, a
+2025 preprint whose proofs are not refereed here.
+
+\emph{The input, quoted.} The statements below were read at source from the
+arXiv HTML of~\cite{IM25}, v1. \(G\) is a graph on \([n]\) with degrees
+\(g_j\). \(\boldsymbol d\) is a degree sequence with even sum.
+\(N(G,\boldsymbol d)\) is the number of spanning subgraphs of \(G\) with degrees
+\(\boldsymbol d\). The definitions are
+\(\lambda_{jk}=e^{\beta_j+\beta_k}/(1+e^{\beta_j+\beta_k})\),
+\(\delta_j=\sum_{k:jk\in G}\lambda_{jk}-d_j\),
+\(\lambda=\sum_jd_j/\sum_jg_j\), and \(\varLambda=\lambda(1-\lambda)\).
+\(Q(G)\) is the signless Laplacian, with least eigenvalue \(q(G)\), and
+\(h(G)\) is the Cheeger constant. Assumptions~1.1 of~\cite{IM25} read:
+``(a) \(d_j\leqslant g_j\); (b) \(|\beta_j-\beta_k|\leqslant C\);
+(c) \(\varLambda\geqslant Bn^{\sigma-1}\);
+(d) \(h(G)\geqslant\varLambda^{-1}\log^2n\) and \(q(G)\geqslant\tau_Qn\);
+(e) \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{1/2}n^{1/2-\sigma/2})\)
+and \(\lVert\boldsymbol\delta\rVert_1=O(n^{1+\varepsilon})\).''
+The constants implicit in \(O(\cdot)\) depend only on
+\((p,B,C,\sigma,\tau_Q,\varepsilon)\).
+Theorem~1.2 of~\cite{IM25} reads: under Assumptions~1.1, with
+\(\ell_0=2\lceil(1+p)/\sigma\rceil\) and \(r_0=\ell_0-2\), and with
+\[
+R_{\ell_0}(\boldsymbol\theta)=i\sum_j\delta_j\theta_j+\sum_{\ell=3}^{\ell_0}\sum_{jk\in G}c_\ell(\lambda_{jk})(\theta_j+\theta_k)^\ell,
+\]
+\[
+N(G,\boldsymbol d)=\frac{2M(G,\boldsymbol d)}{(2\pi\varLambda n)^{n/2}|A|^{1/2}}\exp\Bigl(\sum_{r=1}^{r_0}\frac1{r!}\kappa_r\bigl(R_{\ell_0}(\boldsymbol Y)\bigr)+O(n^{-p})\Bigr).
+\]
+Here \(M=\prod_{jk\in G}(1+e^{\beta_j+\beta_k})/e^{\sum_jd_j\beta_j}\) and
+\(\sum_{jk\in G}c_2(\lambda_{jk})(\theta_j+\theta_k)^2=-\frac12\varLambda n\,\boldsymbol\theta^{\mathsf T}A\boldsymbol\theta\).
+The \(c_\ell(\lambda)\) are the Taylor coefficients of
+\(\log(1+\lambda(e^{iz}-1))\), so that
+\(c_2=-\frac12\varLambda\), \(c_3=-\frac i6(1-2\lambda)\varLambda\), and
+\(c_4=\frac1{24}(1-6\varLambda)\varLambda\).
+\(\boldsymbol Y\) is Gaussian with density proportional to
+\(e^{-\frac12\varLambda n\,\boldsymbol y^{\mathsf T}A\boldsymbol y}\), and
+\(\kappa_r\) is the \(r\)-th cumulant.
+Theorem~1.3 of~\cite{IM25} reads: under (a), (c) and (d), with
+\(\beta_j=\frac12\log\frac\lambda{1-\lambda}+\gamma_j\) and
+\(\boldsymbol\gamma=\varLambda^{-1}Q(G)^{-1}(\boldsymbol d-\lambda\boldsymbol g)\),
+if \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty=O(\varLambda^{3/4}n^{3/4-\sigma/4})\)
+and \(\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2=O(\varLambda^{1/2}n^{1+\varepsilon/2})\),
+then \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_\infty^2\)
+and \(\lVert\boldsymbol\delta\rVert_1=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol d-\lambda\boldsymbol g\rVert_2^2\).
+
+Write \(u_e=e_j+e_k\) for \(e=jk\), and
+\(W=\sum_{e\in G}\varLambda(\lambda_e)u_eu_e^{\mathsf T}\). Then
+\(\varLambda nA=W\). The prefactor is therefore
+\((2\pi)^{n/2}|W|^{1/2}\), and \(\boldsymbol Y\) has covariance
+\(\Sigma=W^{-1}\).
+
+\emph{Setting.} Let \(n\) be even, \(\min(D,n-1-D)\ge cn\), and \(Dn\) even.
+Put \(\lambda_0=D/(n-1)\), \(z=1/\lambda_0\), and \(q=z-1=(1-\lambda_0)/\lambda_0\).
+For a graph \(X\) on \([n]\) with maximum degree at most \(2\), let \(x_j\) be
+its degrees, \(m=|X|\), and \(S_X=\mathrm{diag}(x)+A_X\) its signless
+Laplacian, so that \(0\preceq S_X\preceq 4I\).
+Let \(N(X)\) be the number of \(D\)-regular graphs on \([n]\) containing \(X\).
+Then \(N(X)=N(G_X,D\mathbf 1-x)\) with \(G_X=K_n-X\), via \(H\mapsto H\cup X\).
+Let \(F_1,F_2\) be independent uniform perfect matchings of \(K_n\). Put
+\(T=|F_1\cap F_2|\), let \(U=F_1\cup F_2\) as a simple graph, and let
+\(\mathcal S=F_1\cap F_2\) with vertex set \(V_{\mathcal S}\), \(|V_{\mathcal S}|=2T\).
+The graph \(U\) is the disjoint union of the \(T\) edges of \(\mathcal S\) and
+of even cycles of length at least \(4\).
+For a function \(\phi\) of the host write
+\(\Delta^2\phi=\phi(U)-\phi(F_1)-\phi(F_2)+\phi(\emptyset)\).
+By symmetry \(N(F_1)=N(F_2)\), and
+\begin{equation}\label{eq:r193-second-moment}
+\frac{\EE[Y^2]}{(\EE Y)^2}
+=\frac{\sum_{F_1,F_2}N(F_1\cup F_2)/N(\emptyset)}{\bigl(\sum_FN(F)/N(\emptyset)\bigr)^2}
+=\EE_{F_1,F_2}\exp\bigl(\Delta^2\log N\bigr).
+\end{equation}
+For the four hosts, \(\lambda_X=(nD-2m)/(n(n-1)-2m)\). This depends only on
+\(m\in\{0,n/2,n-T\}\), and \(|\lambda_X-\lambda_0|\le C/n\). Write \(b_X=\frac12\log\frac{\lambda_X}{1-\lambda_X}\),
+\(\varLambda_X=\lambda_X(1-\lambda_X)\), and \(v=x-\bar x\mathbf 1\) with
+\(\bar x=2m/n\). Here \(C\) denotes constants depending only on \(c\), and
+\(O(\cdot)\) is uniform over the pair \((F_1,F_2)\).
+
+\begin{lemma}[The four hosts satisfy the hypotheses]
+\label{lem:r193-hosts}
+For \(X\in\{\emptyset,F_1,F_2,U\}\), Assumptions~1.1 of~\cite{IM25} hold
+with \(\sigma=1\), with \(\boldsymbol\beta^X\) the vector of their Theorem~1.3,
+and with \(B,C,\tau_Q\) depending only on \(c\). Moreover
+\(\boldsymbol\beta^X=b_X\mathbf 1+\boldsymbol\eta^X\) with
+\(\boldsymbol\eta^X=-\lambda_X^{-1}Q(G_X)^{-1}v\), and:
+\begin{enumerate}
+\item[(i)] \(\boldsymbol\eta^X=0\) and \(\boldsymbol\delta=0\) for
+\(X\in\{\emptyset,F_1,F_2\}\), and for \(X=U\) when \(T=0\);
+\item[(ii)] for \(X=U\), \(|\eta_j|\le C/n\) on \(V_{\mathcal S}\) and \(|\eta_j|\le CT/n^2\) off it;
+\(\sum_jg_j\eta_j=0\); \(\lVert\boldsymbol\delta\rVert_\infty\le C/n\) and
+\(\lVert\boldsymbol\delta\rVert_1\le CT/n\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Here \(g_j=n-1-x_j\) and \(d_j=D-x_j\le g_j\). Also
+\(\varLambda_X\ge c/4\) for large \(n\).
+The Cheeger constant of \(K_n-X\) is at least \(n/2-2\). The signless
+Laplacian is \(Q(G_X)=(n-2)I+J-S_X\succeq(n-6)I\). So (a), (c) and (d) hold.
+By the definition of \(\lambda_X\), \(\sum_j(d_j-\lambda_Xg_j)=0\), and
+\(d_j-\lambda_Xg_j=D-\lambda_X(n-1)-(1-\lambda_X)x_j\). Hence
+\(\boldsymbol d-\lambda_X\boldsymbol g=-(1-\lambda_X)v\), and
+Theorem~1.3 gives \(\boldsymbol\eta^X=-\lambda_X^{-1}Q^{-1}v\).
+For \(\emptyset,F_1,F_2\), and for \(U\) with \(T=0\), \(x\) is constant, so
+\(v=0\), \(\boldsymbol\eta=0\), all \(\lambda_{jk}=\lambda_X\), and
+\(\delta_j=\lambda_Xg_j-d_j=0\).
+For \(U\): \(v_j=2T/n\) off \(V_{\mathcal S}\) and \(v_j=-1+2T/n\) on it, so
+\(\lVert v\rVert_\infty\le2\) and \(\lVert v\rVert_2^2=2T-4T^2/n\).
+Theorem~1.3 gives the bounds on \(\boldsymbol\delta\), and (e) follows.
+For (b) and (ii), put \(y=Q^{-1}v\). Since \(Q\mathbf 1=2\boldsymbol g\) and
+\(Q\) is symmetric, \(\boldsymbol g^{\mathsf T}y=\frac12\mathbf 1^{\mathsf T}v=0\),
+which is \(\sum_jg_j\eta_j=0\). Also
+\(((n-2)I-S_U)y=v-\varrho\mathbf 1\) with \(\varrho=\mathbf 1^{\mathsf T}y\).
+Pairing \(Qy=v\) with \(\mathbf 1\) gives
+\((2n-2)\varrho-2x^{\mathsf T}y=0\), so \(|\varrho|\le2\lVert y\rVert_1/(n-1)\).
+Since \(\lVert S_U\rVert_{\infty\to\infty}\le4\),
+\(\lVert y\rVert_\infty\le(2+|\varrho|)/(n-6)\le C/n\).
+A vertex \(j\notin V_{\mathcal S}\) has all its \(U\)-neighbours outside
+\(V_{\mathcal S}\). With \(M_0=\max_{j\notin V_{\mathcal S}}|y_j|\), the row
+\(j\) of \(((n-2)I-S_U)y=v-\varrho\mathbf1\) gives
+\((n-2)M_0\le 2T/n+|\varrho|+4M_0\).
+Also \(\lVert y\rVert_1\le 2T\cdot C/n+nM_0\), so
+\(|\varrho|\le CT/n^2+2M_0n/(n-1)\).
+Combining the two, \(M_0\le CT/n^2\) and \(|\varrho|\le CT/n^2\).
+Multiplying by \(\lambda_U^{-1}\le C\) gives (ii) and
+\(|\beta_j-\beta_k|\le C/n\).
+\end{proof}
+
+\begin{lemma}[Overlap law]
+\label{lem:r193-overlap}
+For fixed \(w\ge1\), \(\EE[w^T]\le e^{w-1}\), and
+\(\EE[z^T]=e^{q/2}\bigl(1+\frac q{2n}\bigr)+O(n^{-2})\).
+\end{lemma}
+
+\begin{proof}
+\(\EE\binom Tt=\binom{n/2}t\frac{(n-2t-1)!!}{(n-1)!!}
+=\frac1{2^tt!}\prod_{i<t}\Bigl(1+\frac1{n-2i-1}\Bigr)=:a_t\).
+Every factor is at most \(2\), so \(a_t\le1/t!\), and
+\(\EE[w^T]=\sum_t(w-1)^ta_t\le e^{w-1}\).
+For \(t\le n/4\),
+\(\sum_{i<t}(n-2i-1)^{-1}=t/n+O(t^2/n^2)\), so
+\(a_t=\frac{1}{2^tt!}(1+t/n+O(t^2e^{t/n}/n^2))\).
+Then
+\(\EE[z^T]=\sum_t\frac{(q/2)^t}{t!}(1+\frac tn)+O(n^{-2})=e^{q/2}(1+\frac q{2n})+O(n^{-2})\).
+The terms with \(t>n/4\) are at most \(\sum_{t>n/4}q^t/t!\), which is smaller
+than any power of \(n\).
+\end{proof}
+
+\begin{proposition}[Explicit part of the second difference]
+\label{prop:r193-explicit}
+Let \(\Psi_0(X)=\log M(G_X,D\mathbf 1-x;\boldsymbol\beta^X)-\frac12\log|W_X|\),
+with \(\boldsymbol\beta^X\) as in Lemma~\ref{lem:r193-hosts} and
+\(W_X=\sum_{e\in G_X}\varLambda(\lambda^X_e)u_eu_e^{\mathsf T}\). Then
+\[
+\Delta^2\Psi_0=T\log z-\frac q2-\frac q{2n}+O\Bigl(\frac{(1+T)^2}{n^2}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(\mathsf L(s)=\log(1+e^s)\), \(N_0=\binom n2\), and \(H\) the binary
+entropy.
+
+\emph{Step 1: \(\log M\).}
+For a host with \(\boldsymbol\eta=0\),
+\(\log M=|G|\mathsf L(2b_X)-b_X\sum_jd_j\). Since \(\sum_jd_j=2\lambda_X|G|\),
+this equals \(|G|H(\lambda_X)=f(m)\), where
+\(f(m)=(N_0-m)H(\lambda(m))\) and \(\lambda(m)=(\lambda_0N_0-m)/(N_0-m)\).
+For \(U\), Taylor's formula in \(s=\eta_j+\eta_k\), with
+\(\mathsf L'(2b)=\lambda\), \(\mathsf L''=\varLambda\), and
+\(\mathsf L'''=\varLambda(1-2\lambda)\), gives
+\[
+\log M=f(n-T)+(1-\lambda)v^{\mathsf T}\boldsymbol\eta+\frac\varLambda2\boldsymbol\eta^{\mathsf T}Q\boldsymbol\eta
++O\Bigl(\sum_{jk\in G}|\eta_j+\eta_k|^3\Bigr).
+\]
+Here \(\lambda=\lambda_U\), \(Q=Q(G_U)\), and the linear term uses
+\(\sum_k\lambda g_k\eta_k-\sum_kd_k\eta_k=(1-\lambda)v^{\mathsf T}\boldsymbol\eta\).
+By Lemma~\ref{lem:r193-hosts}(ii), the cubic sum is
+\(O(Tn\cdot n^{-3}+n^2T^3n^{-6})=O((1+T)/n^2)\).
+With \(\boldsymbol\eta=-\lambda^{-1}Q^{-1}v\), the first two terms equal
+\(-\frac{1-\lambda}{2\lambda}v^{\mathsf T}Q^{-1}v\).
+Write \(Q=K_0^{-1}-S_U\) with \(K_0=((n-2)I+J)^{-1}\). Then \(K_0v=v/(n-2)\),
+and the Neumann series gives
+\(v^{\mathsf T}Q^{-1}v=\frac{\lVert v\rVert^2}{n-2}+O(\lVert v\rVert^2/n^2)=\frac{2T}n+O(\frac{T+T^2}{n^2})\).
+Since \((1-\lambda_U)/\lambda_U=q+O(1/n)\),
+\[
+\log M_U=f(n-T)-\frac{qT}n+O\Bigl(\frac{(1+T)^2}{n^2}\Bigr),
+\qquad \Delta^2\log M=\Delta^2 f-\frac{qT}n+O\Bigl(\frac{(1+T)^2}{n^2}\Bigr),
+\]
+where \(\Delta^2f=f(n-T)-2f(n/2)+f(0)\).
+
+\emph{Step 2: \(\Delta^2 f\).}
+Since \(\lambda'(m)=-(1-\lambda)/(N_0-m)\), we get \(f'(m)=\log\lambda(m)\),
+\(f''(m)=-\frac{1-\lambda}{\lambda(N_0-m)}\), and
+\(f'''(m)=-\frac{1-\lambda^2}{\lambda^2(N_0-m)^2}\). Also
+\(f''''=O(N_0^{-3})\) on \(0\le m\le n\).
+Taylor's formula at \(0\) gives
+\[
+\Delta^2f=-T\log\lambda_0+\frac{f''(0)}2\Bigl(\frac{n^2}2-2nT+T^2\Bigr)+\frac{f'''(0)}6\Bigl(\frac34n^3-3n^2T+3nT^2-T^3\Bigr)+O(n^{-2}).
+\]
+Use \(n^2/(2N_0)=1+1/n+O(n^{-2})\), \(n^3/N_0^2=4/n+O(n^{-2})\),
+\((1-\lambda_0)/\lambda_0=q\), and \((1-\lambda_0^2)/\lambda_0^2=q(q+2)\). Then
+\[
+\Delta^2f=T\log z-\frac q2+\frac1n\Bigl(-\frac q2-\frac{q(q+2)}2+2qT\Bigr)+O\Bigl(\frac{(1+T)^2}{n^2}\Bigr).
+\]
+
+\emph{Step 3: \(\log|W|\).}
+For a host with \(\boldsymbol\eta=0\), \(W_X=\varLambda_XQ(G_X)\).
+For \(U\), \(W_U=\varLambda_UQ+E\) with
+\(E=\sum_{e\in G}w_e\varLambda_Uu_eu_e^{\mathsf T}\) and
+\(w_e=(1-2\lambda_U)(\eta_j+\eta_k)+O((\eta_j+\eta_k)^2)\).
+Put \(\mathcal H=\varLambda_U^{-1}Q^{-1/2}EQ^{-1/2}=\sum_ew_e\hat u_e\hat u_e^{\mathsf T}\), where
+\(\hat u_e=Q^{-1/2}u_e\) and \(\sum_{e\in G}\hat u_e\hat u_e^{\mathsf T}=I\).
+Split \(w\) into edges meeting \(V_{\mathcal S}\), of which there are at most
+\(2Tn\), with \(|w_e|\le C/n\), and the rest, with \(|w_e|\le CT/n^2\).
+The second part has norm at most \(CT/n^2\).
+The first part has squared Frobenius norm at most
+\(C n^{-2}\sum_{e,f}(\hat u_e^{\mathsf T}\hat u_f)^2\) over pairs of such edges.
+Here \(|\hat u_e^{\mathsf T}\hat u_f|=|u_e^{\mathsf T}Q^{-1}u_f|\) is
+\(O(1/n)\) when \(e\cap f\ne\emptyset\) and \(O(n^{-2})\) otherwise, because
+\(Q^{-1}=K_0+O(n^{-2})\) in norm. So the squared Frobenius norm is
+\(O(T/n^2)\).
+Hence \(\lVert\mathcal H\rVert\le1/2\), \(\operatorname{tr}\mathcal H^2=O((1+T)^2/n^2)\), and
+\(\log|I+\mathcal H|=\operatorname{tr}\mathcal H+O(\operatorname{tr}\mathcal H^2)\).
+Also \(\operatorname{tr}\mathcal H=\sum_ew_eu_e^{\mathsf T}Q^{-1}u_e\), and
+\(u_e^{\mathsf T}Q^{-1}u_e=\frac2{n-1}+O(n^{-2})\). Since \(\sum_e(\eta_j+\eta_k)=\sum_jg_j\eta_j=0\),
+\(\operatorname{tr}\mathcal H=O(n^{-2}\sum_e|w_e|+n^{-1}\sum_e(\eta_j+\eta_k)^2)=O((1+T)/n^2)\).
+Thus, for all four hosts,
+\(\log|W_X|=n\log\varLambda_X+\log|Q(G_X)|+O((1+T)^2/n^2)\).
+Next, \(Q(G_X)=K_0^{-1}(I-K_0S_X)\) and \(\lVert K_0S_X\rVert\le4/(n-2)\), so
+\(\log|Q(G_X)|=\log|K_0^{-1}|-\operatorname{tr}K_0S_X-\frac12\operatorname{tr}(K_0S_X)^2+O(n^{-2})\).
+From \(\operatorname{tr}S_X=2m\), \(\mathbf 1^{\mathsf T}S_X\mathbf 1=4m\),
+\(\lVert S_X\mathbf 1\rVert^2=4\sum_jx_j^2\), and
+\(\operatorname{tr}S_X^2=\sum_j(x_j^2+x_j)\), we get
+\(\operatorname{tr}K_0S_X=\frac{2m}{n-1}\) and
+\(\operatorname{tr}(K_0S_X)^2=\frac{\sum_jx_j^2+2m}{(n-2)^2}+O(n^{-2})\).
+The values of \(m\) and \(\sum_jx_j^2\) are \(n-T\) and \(4n-6T\) at \(U\),
+\(n/2\) and \(n\) at \(F_i\), and \(0\) and \(0\) at \(\emptyset\). So
+\(\Delta^2\log|Q|=\frac{2T}{n}-\frac1n+O(\frac{1+T}{n^2})\).
+Finally, \(\log\varLambda_X\) is a function of \(m\) with first derivative
+\(-\frac{1-2\lambda}{\lambda(N_0-m)}\), second derivative
+\(-\frac{1-2\lambda^2}{\lambda^2(N_0-m)^2}\), and third derivative \(O(N_0^{-3})\).
+Hence
+\(\Delta^2(n\log\varLambda_X)=\frac{2(q-1)T}n-\frac{q^2+2q-1}n+O(\frac{1+T}{n^2})\),
+using \((1-2\lambda_0)/\lambda_0=q-1\) and \((1-2\lambda_0^2)/\lambda_0^2=q^2+2q-1\).
+Together,
+\(-\frac12\Delta^2\log|W|=\frac1n\bigl(-qT+\frac{q^2+2q}2\bigr)+O(\frac{(1+T)^2}{n^2})\).
+
+\emph{Step 4.} Adding Steps 1--3: the coefficient of \(1/n\) is
+\(-\frac q2-\frac{q^2+2q}2+2qT-qT-qT+\frac{q^2+2q}2=-\frac q2\).
+\end{proof}
+
+\begin{lemma}[Covariance comparison]
+\label{lem:r193-cov}
+For \(X\in\{\emptyset,F_1,F_2,U\}\), let \(\Sigma_X=W_X^{-1}\) and
+\(\Sigma_\emptyset=(\varLambda_0(n-2))^{-1}(I-J/(2n-2))\). Then
+\(\lVert\Sigma_X\rVert\le C/n\) and \(\lVert\Sigma_X-\Sigma_\emptyset\rVert\le C/n^2\).
+Hence \(|(\Sigma_X)_{ii}|\le C/n\) and \(|(\Sigma_X)_{ij}|\le C/n^2\) for \(i\ne j\).
+With \(\Sigma_{ef}=u_e^{\mathsf T}\Sigma_Xu_f\) and \(s_e=\Sigma_{ee}\),
+\(|\Sigma_{ef}|\le C/n\) if \(e\cap f\ne\emptyset\), and \(|\Sigma_{ef}|\le C/n^2\) otherwise.
+Also \(\sum_{e,f\in G_X}\Sigma_{ef}^2=\operatorname{tr}((\Sigma_XQ(G_X))^2)\le Cn\).
+\end{lemma}
+
+\begin{proof}
+\(W_X\succeq(\min_e\varLambda^X_e)Q(G_X)\succeq(c/8)(n-6)I\).
+Write \(W_X-W_\emptyset=\sum_{e\in K_n}(\varLambda^X_e-\varLambda_0)u_eu_e^{\mathsf T}-\sum_{e\in X}\varLambda^X_eu_eu_e^{\mathsf T}\), with \(\varLambda^X_e\) defined by
+\(\boldsymbol\beta^X\) for all \(e\). By Lemma~\ref{lem:r193-hosts},
+\(|\varLambda^X_e-\varLambda_0|\le C/n\). Since \(\sum_{e\in K_n}u_eu_e^{\mathsf T}=Q(K_n)\)
+has norm \(2n-2\) and \(\lVert S_X\rVert\le4\),
+\(\lVert W_X-W_\emptyset\rVert\le C\). The resolvent identity gives the
+second bound. The entry bounds follow from the explicit \(\Sigma_\emptyset\).
+For the trace, \(\sum_{e,f}\Sigma_{ef}^2=\operatorname{tr}(\Sigma Q\Sigma Q)\), and
+\(\Sigma^{1/2}Q\Sigma^{1/2}\preceq(\min_e\varLambda_e)^{-1}I\).
+\end{proof}
+
+\begin{theorem}[Matching variance \(O(1/n)\) at linear degree]
+\label{thm:matching-rate-one-over-n}
+Assume Theorems~1.2 and~1.3 of~\cite{IM25}. Let \(n\) be even,
+\(\min(D,n-1-D)\ge cn\), and \(Dn\) even. Let \(Y\) be the number of
+perfect matchings of the uniform \(D\)-regular graph on \([n]\). Then
+\(\Var Y/(\EE Y)^2=O_c(1/n)\).
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~1.2 of~\cite{IM25} with \(p=1\), so that \(\ell_0=4\) and
+\(r_0=2\), to the four hosts (Lemma~\ref{lem:r193-hosts}). The factor \(2\)
+and \((2\pi)^{n/2}\) cancel in \(\Delta^2\), so
+\(\Delta^2\log N=\Delta^2\Psi_0+\Delta^2K_1+O(1/n)\) with
+\(K_1=\kappa_1(R_4(\boldsymbol Y))+\frac12\kappa_2(R_4(\boldsymbol Y))\).
+Let \(Z_e=u_e^{\mathsf T}\boldsymbol Y\), and write \(c_\ell(e)=c_\ell(\lambda^X_e)\). By parity,
+\[
+K_1=\sum_e3c_4(e)s_e^2+\frac12\Bigl(-\boldsymbol\delta^{\mathsf T}\Sigma\boldsymbol\delta+6i\sum_ec_3(e)s_eu_e^{\mathsf T}\Sigma\boldsymbol\delta
++\sum_{e,f}c_3(e)c_3(f)(9s_es_f\Sigma_{ef}+6\Sigma_{ef}^3)+\sum_{e,f}c_4(e)c_4(f)(72s_es_f\Sigma_{ef}^2+24\Sigma_{ef}^4)\Bigr).
+\]
+We show \(K_1(X)=K_1(\emptyset)+O(1/n)\), using Lemma~\ref{lem:r193-cov}
+throughout. The \(c_4c_4\) double sum is \(O(n^3n^{-4}+n^4n^{-6})=O(1/n)\) at
+every host.
+The \(\boldsymbol\delta\) terms vanish except at \(U\). There
+\(|\boldsymbol\delta^{\mathsf T}\Sigma\boldsymbol\delta|\le Cn^{-1}\lVert\boldsymbol\delta\rVert_\infty\lVert\boldsymbol\delta\rVert_1\le C/n\).
+Also, with \(\omega_j=\sum_{k}c_3(jk)s_{jk}=O(1)\), the cross term is
+\(6i\,\omega^{\mathsf T}\Sigma\boldsymbol\delta\), and
+\(|\omega^{\mathsf T}\Sigma\boldsymbol\delta|\le C\lVert\Sigma\boldsymbol\delta\rVert_1\le C(n^{-1}+n\cdot n^{-2})\lVert\boldsymbol\delta\rVert_1\le C/n\).
+In \(\sum_e3c_4s_e^2\): \(|s_e^X-s_e^\emptyset|\le2\lVert\Sigma_X-\Sigma_\emptyset\rVert\le C/n^2\),
+\(|c_4(\lambda^X_e)-c_4(\lambda_0)|\le C/n\), and \(s_e\le C/n\). So each
+of the \(O(n^2)\) terms changes by \(O(n^{-3})\), and the at most \(n\) edges of
+\(X\) contribute \(O(n^{-1})\).
+In the \(9s_es_f\Sigma_{ef}\) sum: it equals \(9\,\nu^{\mathsf T}\Sigma\nu\)
+with \(\nu=\sum_ec_3(e)s_eu_e\). Here \(|\nu_j|\le C\), and
+\(|\nu^X_j-\nu^\emptyset_j|\le C/n\). So the change is at most
+\(C(\lVert\nu^X-\nu^\emptyset\rVert\lVert\Sigma\rVert\lVert\nu\rVert+\lVert\nu\rVert^2\lVert\Sigma_X-\Sigma_\emptyset\rVert)=O(1/n)\).
+In the \(6\Sigma_{ef}^3\) sum: disjoint pairs contribute \(O(n^4n^{-6})\) at
+each host. For the \(O(n^3)\) intersecting pairs,
+\(|\Sigma_{ef}^3-\Sigma_{ef}'^3|\le Cn^{-2}\cdot n^{-2}\), and the coefficients
+change by a factor \(1+O(1/n)\). Pairs involving an edge of \(X\) number
+\(O(n^2)\) and contribute \(O(n^{-1})\).
+Hence \(|\Delta^2K_1|\le C/n\). By Proposition~\ref{prop:r193-explicit},
+\(\Delta^2\log N=T\log z-q/2+\varepsilon\) with
+\(|\varepsilon|\le C(1+T)^2/n\le C'(1+T)\), since \(T\le n/2\).
+By~\eqref{eq:r193-second-moment} and Lemma~\ref{lem:r193-overlap},
+\[
+\Bigl|\frac{\EE[Y^2]}{(\EE Y)^2}-1\Bigr|
+\le\bigl|e^{-q/2}\EE z^T-1\bigr|+e^{-q/2}\EE\bigl[z^T|\varepsilon|e^{|\varepsilon|}\bigr]
+\le\frac Cn+\frac Cn\EE\bigl[z^T(1+T)^2e^{C'(1+T)}\bigr]=O\Bigl(\frac1n\Bigr).
+\]
+The last expectation is bounded, by Lemma~\ref{lem:r193-overlap} with
+\(w=4ze^{C'}\).
+\end{proof}
+
+\begin{hypothesis}[Second difference of the cumulant term]
+\label{hyp:matching-cumulant}
+Let \(K(X)=\sum_{r=1}^{4}\frac1{r!}\kappa_r(R_6(\boldsymbol Y))\), computed at
+host \(G_X\) with \(\boldsymbol\beta^X\) of Lemma~\ref{lem:r193-hosts}. This is
+the cumulant term of Theorem~1.2 of~\cite{IM25} with \(p=2\). The hypothesis
+is that, for some fixed \(k\),
+\(|\Delta^2K|\le C(1+T)^k/n^2\) uniformly over the pair \((F_1,F_2)\).
+\end{hypothesis}
+
+\begin{corollary}[Reduction of Conjecture~\ref{thm:matching-linear-rate}]
+\label{cor:matching-rate-reduction}
+Assume Theorems~1.2 and~1.3 of~\cite{IM25}.
+\begin{enumerate}
+\item[(i)] Hypothesis~\ref{hyp:matching-cumulant} implies
+Conjecture~\ref{thm:matching-linear-rate}.
+\item[(ii)] If \(|\Delta^2K|\le\epsilon_n(1+T)^k/n\) with \(\epsilon_n\to0\),
+then \(\Var Y/(\EE Y)^2=o(1/n)\). This is the input~(W1) that closes the window
+of Remark~\ref{rem:long-step-window}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~1.2 of~\cite{IM25} with \(p=2\) and
+Proposition~\ref{prop:r193-explicit},
+\(\Delta^2\log N=T\log z-\frac q2-\frac q{2n}+\Delta^2K+\varepsilon'\) with
+\(|\varepsilon'|\le C(1+T)^2/n^2\).
+Under (i), \(e^{\Delta^2K+\varepsilon'}=1+O((1+T)^ke^{C(1+T)}/n^2)\), because
+\((1+T)^k/n^2\le C(1+T)\).
+So, by~\eqref{eq:r193-second-moment} and Lemma~\ref{lem:r193-overlap},
+\[
+\frac{\EE[Y^2]}{(\EE Y)^2}=e^{-q/2}e^{-q/(2n)}\,\EE[z^T]+O(n^{-2})
+=\Bigl(1-\frac q{2n}\Bigr)\Bigl(1+\frac q{2n}\Bigr)+O(n^{-2})=1+O(n^{-2}).
+\]
+Under (ii), the same computation has error \(O(\epsilon_n/n+n^{-2})\).
+\end{proof}
+
+\begin{remark}[What remains, and checks (r193)]
+\label{rem:r193-status}
+Hypothesis~\ref{hyp:matching-cumulant} concerns explicit Gaussian moments on
+four explicit matrices; no counting is left. Why it should hold: \(K\) is
+\(O(1)\). Its dependence on the host, through
+\(\Sigma_X=\Sigma_\emptyset+O(n^{-2})\) and \(\lambda^X_e=\lambda_0+O(1/n)\), is
+smooth in the global parameter \(m/N_0\), which gives second differences
+\(O(n^{-2})\). Locally it is linear in \(S_X\) at relative order \(1/n\), which
+gives \(\Delta^2\) proportional to \(S_{\mathcal S}\), of size \(O(T/n^2)\).
+Turning this into a proof needs the Neumann expansion
+\(\Sigma_X=a_XI+b_XJ+\varLambda_X^{-1}S_X/(n-2)^2+O(n^{-3})\) to be carried
+through each diagram of \(\kappa_1,\dots,\kappa_4\). The crude bound of
+Lemma~\ref{lem:r193-cov} does not suffice: for disjoint pairs, an error
+\(O(n^{-2})\) in \(\Sigma_{ef}\) is of the same order as \(\Sigma_{ef}\).
+Proposition~\ref{prop:r193-explicit} is the rigorous form of the coefficient
+\(c(k)\) of Remark~\ref{rem:matching-linear-rate-heuristic}. The explicit
+part alone already gives the cancellation at order \(1/n\), and that
+cancellation is exact (Step~4 and Lemma~\ref{lem:r193-overlap}).
+The script \texttt{v2/scripts/r193\_explore.py} is a numerical illustration,
+not part of any proof. It evaluates, at \(n\le60\), \(D/n\in\{0.3,0.5\}\)
+and \(T\in\{0,2,5\}\), three quantities: \(\Delta^2\Psi_0\); the two
+\(O(1)\) parts of \(K\), namely \(\kappa_1\) of the quartic term plus
+\(\frac12\kappa_2\) of the cubic term; and the two leading
+\(\boldsymbol\delta\)-terms. It finds
+\(n(\Delta^2\Psi_0-T\log z+q/2)\to-q/2\) at rate \(O(1/n)\) for each \(T\).
+\(n^2\) times the second difference of the \(O(1)\) parts of \(K\) stays
+between \(-12\) and \(9\), roughly linear in \(T\), and \(n^2\) times that of
+the \(\boldsymbol\delta\)-terms stays between \(-15\) and \(0\).
 \end{remark}
 
 \begin{lemma}[One matching deletion has total variation \(O(1/n)\); conditional on Conjecture~\ref{thm:matching-linear-rate}]
