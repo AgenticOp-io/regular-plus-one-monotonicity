@@ -5298,17 +5298,21 @@ For \(s_i>Ln/4\) use \(a_i\ge\PP(\text{avoid})\ge\exp(-\tfrac{i-1}2-CL^2/n)\ge q
 \(\PP(K_i\ge m)\le(eN'/(m(n-1)))^m\le(4e/n)^m\) for \(m\ge Ln/8\) and \(K_i\le n/2\),
 \(\EE[Z_i'\mid\text{past}]\ge a_i(1-e^{-n/2})\) when \(s_i\le Ln/4\) (for \(n\) large, using
 \(a_i\ge e^{-n}\), as \(L\le n^{1/2}\)), and the \(Z_i'\) vanish once \(s\) exceeds \(Ln/4\).
-Hence \(a_i'\ge \tfrac12 q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
-\((1-e^{-n/2})^L\) overall.
+Hence \(a_i'\ge (1-e^{-n/2})\,q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
+\((1-e^{-n/2})^L=1-o(1)\) overall. (An earlier draft wrote \(\tfrac12\) here, which
+would lose \(2^{-L}\); the factor \(1-e^{-n/2}\) is what the estimate gives.)
 
 \emph{Tilt.} Let \(dQ=\prod Z_i'/\prod a_i'\,dP\), a probability measure.
 Then \(\EE\prod Z_i'=\EE_Q\prod a_i'\ge\prod q_i\cdot e^{-O(L^2/n)}\cdot\EE_Qe^{-2c\sum_is_i}
 \ge\prod q_i\,e^{-O(L^2/n)}\exp(-2c\,\EE_Q\sum_is_i)\) by Jensen.
 Under \(Q\), \(\EE_Q[K_i\mid\text{past}]=\EE[K_iZ_i'|\cdot]/a_i'\) with
 \(\EE[K_iZ_i]\le\sum_{e\in U_2'}\PP(e\in M_i')\,x\,\EE[x^{K'}1_{\text{avoid}}]\)
-on the remaining \(n-2\) vertices, bounded above by the first part of the lemma
-by \(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)Ln/(2(n-1))+CL^2/n}\), whereas, by the one-step lower bound,
-\(a_i'\ge\frac12e^{-|U_1^{(i)}|/n+(x-1)(Ln/2-s_i)/(n-1)-CL^2/n}\); dividing gives
+on the remaining \(n-2\) vertices. Since \(K_i=|M_i'\cap U_2'|\) on the avoidance event,
+the upper bound of Lemma~\ref{lem:avoid-overlap} is applied with \(U_2'\) (not \(F_1\)), giving
+\(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)N'/(n-1)+CL^2/n}\), whereas, by the one-step lower bound,
+\(a_i'\ge c_1e^{-|U_1^{(i)}|/n+(x-1)N'/(n-1)-CL^2/n}\) (using \(N'=Ln/2-s_i\)); the factors
+\(e^{(x-1)N'/(n-1)}\) cancel (with \(F_1\) in the numerator one would
+lose \(e^{(x-1)s_i/(n-1)}\), up to \(e^{cL}\)). Dividing gives
 \(\EE_Q[K_i\mid\text{past}]\le C(x_0)L\) on \(\{s_i\le Ln/4\}\).
 So \(\EE_Q\sum_{i\le L}s_i\le CL^3\) and \(2c\,\EE_Q\sum s_i=O(L^3/n)\).
 Finally \(\prod_iq_i=\exp(-\tfrac12\binom L2+L^2(x-1)n/(2(n-1))-O(L^3/n))\).
@@ -5316,11 +5320,14 @@ Averaging over \(F_1\) with weight \(\PP(\mathcal D_1)\) and dividing by
 \(\PP(\mathcal D)^2\), the terms \(\pm\tfrac12\binom L2\) cancel as in the upper bound.
 This proves the lower bound.
 (Exact enumeration at \(n=6,8\), \(L\le2\), script
-\texttt{v2/scripts/r177\_overlap\_exact.py}, shows the error is two-sided and below
-\(L^3/n\) in size; this proof was not independently reviewed.)
+\texttt{v2/scripts/r177\_overlap\_exact.py}, is a consistency check only.
+The lower bound was re-read in round r221, which corrected the two slips above; the
+re-read is a single-author check, not an outside referee.
+Theorem~\ref{thm:peel-second-moment} uses only the first claim and the upper bound,
+not this lower bound, because the variance ratio is at least \(0\) trivially.)
 \end{proof}
 
-\begin{theorem}[Second moment of the peel count at polynomial length]
+\begin{theorem}[Second moment of the peel count at polynomial length; (depends on quoted McKay formulas, not yet read at source)]
 \label{thm:peel-second-moment}
 Fix \(c\in(0,1/2]\), and let \(b\) and \(\varepsilon\) be as in the proof of
 Theorem~\ref{thm:uniform-moments}.
@@ -5367,6 +5374,8 @@ With \(x=\lambda^{-1}e^{C_1L/n}\le4/c\),
 Lemma~\ref{lem:decomp-overlap} gives
 \(\EE[x^{T}]\le\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
 \((x-1)n/(2(n-1))-(\lambda^{-1}-1)/2=O(L/n)\).
+Only the first claim and the upper bound of Lemma~\ref{lem:decomp-overlap} are used here;
+the lower bound of that lemma is not needed, since the ratio is at least~\(1\) by Cauchy--Schwarz.
 The quadratic terms cancel up to \(O(L^3/n)\), and the ratio is
 at most \(\exp(O(L^3/n+n^{-b}))=1+O(L^3/n+n^{-b})\), because \(L^3/n\le n^{-1/2}\).
 \end{proof}
