@@ -181,14 +181,14 @@ and \(\lVert\boldsymbol\delta\rVert_1=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol 
 
 
 
-\subsection{Further cited inputs: source-check status (r224)}
+\subsection{Further cited inputs: source-check status}
 \label{sec:tools-status}
 
 ``Read'' means the statement was compared with a rendered page of the source in this audit
-(r179 or r224). Nothing marked ``not read'' is used as more than a quoted premise, and every
+. Nothing marked ``not read'' is used as more than a quoted premise, and every
 statement that depends on it carries that dependence.
 
-\emph{McKay~\cite{McK11}, arXiv:1002.3018v2 (read, r224).}
+\emph{McKay~\cite{McK11}, arXiv:1002.3018v2 (read).}
 Theorem~3: constants \(a,b>0\), \(a+b<\tfrac12\); there is \(\varepsilon=\varepsilon(a,b)>0\) such that, if
 \(d_j-d\) and \(x_j=O(n^{1/2+\varepsilon})\) uniformly in \(j\), \(|X|=O(n^{1+2\varepsilon})\), and
 \(\min\{d,n-d-1\}\ge n/(3a\log n)\) for large \(n\), then, as \(n\to\infty\),
@@ -202,20 +202,20 @@ constant; uniformity over all admissible \((d,X)\) with fixed \(a,b\) is the usu
 same diagonal argument as in Lemma~\ref{hyp:gao6}. \(\varepsilon(a,b)\) is existential and not computed in the paper.
 So thm:uniform-moments uses exactly a stated corollary; the remaining risk is only this uniformity reading.
 
-\emph{Gao~\cite{Gao20}, arXiv:2012.01492v3, Theorem~6 (read, r224).} Hypotheses: \(M(\boldsymbol d)\) even,
+\emph{Gao~\cite{Gao20}, arXiv:2012.01492v3, Theorem~6 (read).} Hypotheses: \(M(\boldsymbol d)\) even,
 \(\Delta^2=o(M)\), \(H_1,H_2\) edge-disjoint with \(\boldsymbol d^{H_1}\preceq\boldsymbol d\), \(\Delta(H_2)=O(\Delta)\),
 \(\widetilde M=\Omega(M)\), \(uv\notin H_1\cup H_2\). Conclusion as in Lemma~\ref{hyp:gao6} (with \(H_2=\emptyset\)), with relative error
 \(1+O(\Delta^5n/M^3)\) (untilded \(M\)); the \(O\)-constant is not made explicit in the source. Lemma~\ref{hyp:gao6} and
 Proposition~\ref{prop:seq-gao} therefore rest on this published theorem and on nothing else; the one reading used is the
 sequence form of the constant (Lemma~\ref{hyp:gao6}, proof).
 
-\emph{Isaev--McKay~\cite{IM25}.} Assumptions~1.1, Theorems~1.2--1.3 are quoted above (r205). Read at source in r179: Theorem~2.4,
+\emph{Isaev--McKay~\cite{IM25}.} Assumptions~1.1, Theorems~1.2--1.3 are quoted above. Read at source in r179: Theorem~2.4,
 Theorem~2.5 (the \(S_n\)-average of covariance differences is at most \(\mu\) for pairs sharing an index and \(\mu/n\) otherwise,
 coefficient \(\ell_1\)-differences at most \(\mu_\ell n^2C_\ell\); conclusion
 \(|\kappa_r(Y)-\kappa_r(\tilde Y)|=O(n^{r+1})\max C_{\ell_1}\cdots C_{\ell_r}(\mu+\sum\mu_j)\), \(r,\hat\ell=O(1)\)),
 Theorem~2.6 (quoted there from Isaev's earlier paper: \(\alpha\le1/100\), \(\sum_{t\ge u}\binom{t-1}{u-1}e^{3\alpha t/2}2^u\widehat\Delta_t(g)\le\alpha\)
 for all \(u\le s\) gives \(\mathbb Ee^{g}=(1+K)^n\exp(\sum_{r\le s}\kappa_r/r!)\), \(|K|\le e^{(100\alpha)^{s+1}}-1\)), and Lemma~2.7.
-Theorem~A.1 (r224): for a positive-definite symmetric \(M\) with least eigenvalue \(\mu_{\min}\) and a diagonal \(D_{\max}\) with entries in
+Theorem~A.1: for a positive-definite symmetric \(M\) with least eigenvalue \(\mu_{\min}\) and a diagonal \(D_{\max}\) with entries in
 \([d_{\min},d_{\max}]\) and \(\|M-D_{\max}\|\le rd_{\min}/n\), part~(a) gives
 \(\|M^{-1}\|_\infty\le(rd_{\max}+\mu_{\min})/(\mu_{\min}d_{\min})\); the paper proves it by citing Isaev--McKay's earlier lemma
 (their Lemma~4.9), and uses it in the proof of Theorem~1.3 exactly as the body does, to get
@@ -223,11 +223,11 @@ Theorem~A.1 (r224): for a positive-definite symmetric \(M\) with least eigenvalu
 reduction of main.tex's ``\(\|Q^{-1}\|_\infty=O(1/n)\)'' to it needs the diagonal-dominance parameters \(r,d_{\min},d_{\max},\mu_{\min}\) of \(Q(G)\),
 which are supplied by Assumption~1.1(d) as in the source's proof of Theorem~1.3.
 
-\emph{Ferber--Jain--Sudakov~\cite{FJS19}, Theorem~1.2 (read, r224).} A universal \(C>0\) such that for all large even \(n\) and
+\emph{Ferber--Jain--Sudakov~\cite{FJS19}, Theorem~1.2 (read).} A universal \(C>0\) such that for all large even \(n\) and
 \(d\ge(\tfrac12+n^{-1/C})n\), every \(d\)-regular graph on \(n\) vertices has at least \((1-n^{-1/C})\,(d/e^2)^{dn/2}\) distinct
 1-factorizations (the displayed lower bound is the source's; see Remark~\ref{rem:fjs-not-flat}).
 
-\emph{Hamiltonicity inputs (r179).} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
+\emph{Hamiltonicity inputs.} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
 were read; RW94 was \emph{not} read and is only a remark for constant \(D\) (redundant given CFR02).
 
 \emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality (Section on the colouring count,
@@ -456,7 +456,7 @@ The half-degree package of Proposition~\ref{thm:half-below-sqrt}, expanded in
 -\frac{L(8L^3-24L^2+15L-3)}{6n^2}.
 \]
 The second coefficient equals
-\(-4L^4/3+4L^3-5L^2/2+L/2\), which was checked.
+\(-4L^4/3+4L^3-5L^2/2+L/2\).
 Writing \(t=L^2/n\) and sending \(L\to\infty\), these two terms are
 \(t/2-(4/3)t^2+O(t^2/L)\).
 For \(t>3/8\) the quadratic is negative.
@@ -505,7 +505,7 @@ At each vertex, the next edge lies in the factor with probability
 \((L-1)/(D-1)\) if the previous edge does, and with probability \(L/(D-1)\)
 otherwise.
 The second eigenvalue of that two-state chain is
-\((L-1)/(D-1)-L/(D-1)=-1/(D-1)\), which was checked, and it does not depend
+\((L-1)/(D-1)-L/(D-1)=-1/(D-1)\), since \((L-1)-L=-1\), and it does not depend
 on \(L\).
 In the small subgraph conditioning heuristic, a cycle of length \(k\) then
 has effect \(\delta_k=(-1/(D-1))^k\) and mean \(\lambda_k=(D-1)^k/(2k)\).
@@ -518,7 +518,6 @@ The predicted logarithm of the second-moment ratio is
 x=\frac1{D-1},
 \]
 which is \(O(1/D^3)\) and does not depend on \(L\).
-The value at \(x=1/3\) was checked.
 At \(D=4,5,6\) the formula gives about \(0.0083\), \(0.0032\), and
 \(0.0016\). On the graphs of Remark~\ref{rem:eight-factors} the excesses are
 \(0.0036\) and \(0.0051\) for \(L=1,2\) at \(D=4\), about \(7\cdot 10^{-4}\) at
@@ -2343,7 +2342,7 @@ the number of perfect matchings of a uniform \(D\)-regular graph.
 Proposition~\ref{thm:matching-rate-one-over-n} (relative variance \(O(1/n)\) at every
 linear degree, proved from~\cite{IM25}), applied with host degree \(D\), supplies
 the bound. The band and distance rates of~\cite{PlusOneV1} are not used: their
-proofs are a formal expansion (r181). Under the assumptions of
+proofs are a formal expansion. Under the assumptions of
 Proposition~\ref{thm:matching-linear-rate} the bound improves to \(O(1/n^2)\).
 \end{proof}
 
@@ -2761,7 +2760,7 @@ positive real, and the phase error is absorbed in the \(O(n^{-1}a^{-2})\) after
 taking absolute values box by box (each box has the same
 \(|e^h|=e^{\operatorname{Re}h}\)). In fact the \(2^m\) box integrals are equal: shifting every angle of
 colour \(i\) by \(\pi\) adds \(2\pi\) to each \(u_{jk}\) and multiplies the target phase by
-\((-1)^{\sum_jd^{(i)}_j}=1\) (r201).
+\((-1)^{\sum_jd^{(i)}_j}=1\).
 \end{itemize}
 Hence
 \[
@@ -2835,7 +2834,7 @@ to the coordinates in \(V'\). Two claims.
 
 (c1) \emph{IM25 applies to \(g_S\) with \(2\alpha\) in place of \(\alpha\).} For \(k\in V'\) and
 \(j\in[n]\), \(\partial\tilde\Theta_j/\partial x_k=c_\ast(\delta_{jk}+\beta_-/n)\). By the fundamental
-theorem of calculus (r185, remark~1) \(D_V(g_S)\le(2n^\varepsilon)^{|V|}\sup|\partial_Vg_S|\). By the
+theorem of calculus \(D_V(g_S)\le(2n^\varepsilon)^{|V|}\sup|\partial_Vg_S|\). By the
 chain rule, a \(t\)-th partial of \(\tilde\Phi\) is a sum over pairs \(P\) containing all the vertices
 differentiated. With \(M_{t,P}\) the largest \(t\)-th partial of \(\tilde\varphi\) at \(\tilde u_P\), the
 count checked exactly in the script gives, for \(v_1\) at vertex \(k_1\),
@@ -3143,7 +3142,7 @@ combination \((\operatorname{tr}(C_U^2)-2\operatorname{tr}(C_M^2))/4\) equals
 \frac{2k^2-4kn^2+16kn-16k+n^3-5n^2+5n}{2(n^4-6n^3+13n^2-12n+4)}.
 \]
 Multiplied by \(n\), this tends to \(1/2\), so the second trace is
-\(1/(2n)+O((k+1)/n^2)\). The limit was checked.
+\(1/(2n)+O((k+1)/n^2)\). Indeed the leading terms of the numerator and denominator are \(n^3\) and \(2n^4\).
 
 The factorial moments of the intersection of two uniform perfect matchings do
 not depend on \(D\). For \(z\) bounded,
@@ -4085,7 +4084,7 @@ Assume therefore \(D<n/2\). Sample \(H\sim\mu_D\), and write \(Y\) for the numbe
 perfect matchings of \(H\).
 If \(\min(D,n-D)=\Theta(n)\), Proposition~\ref{thm:matching-rate-one-over-n} (which assumes Theorems~1.2 and~1.3 of~\cite{IM25}) supplies
 \(\Var Y/(\EE Y)^2=O(1/n)\). Chebyshev's inequality at relative height \(1/2\) yields
-\(\PP(Y=0)=O(1/n)\); the identity \((1/n)/(1/2)^2=4/n\) was checked.
+\(\PP(Y=0)=O(1/n)\); and \((1/n)/(1/2)^2=4/n\).
 If instead \(D=o(n)\), the sublinear nesting theorem of~\cite{PlusOneV1} supplies
 \[
 \frac{\Var Y}{(\EE Y)^2}
@@ -4458,7 +4457,7 @@ all large \(n\), such that both
 \(\PP(|Q-\kappa|\ge\alpha\kappa)\le\eta\).
 The same degree sum as in the proof of Proposition~\ref{thm:long-from-flat}
 converts the second of these into \(\EE|Q/\kappa-1|\le 2\alpha+2\eta\): the
-identity \(1-(1-\eta)(1-\alpha)=\alpha+\eta-\alpha\eta\) was checked, so the
+identity \(1-(1-\eta)(1-\alpha)=\alpha+\eta-\alpha\eta\) holds, since \((1-\eta)(1-\alpha)=1-\alpha-\eta+\alpha\eta\), so the
 graphs outside the concentration window hold at most the fraction
 \(\alpha+\eta\) of the total mass of \(Q\), and
 \[
@@ -4688,7 +4687,7 @@ Complementation turns \(K_j\) into the kernel that adds a uniform perfect
 matching of the complement to a graph of degree \(d_j=n-D+j-2\).
 The identity
 \((n-D+j-2)-(n/2-1)+(D-j+1-n/2)=0\)
-was checked, so \(d_j\le n/2-1\) exactly when \(D-j+1\ge n/2\).
+(expanding, the left side is \(0\)), so \(d_j\le n/2-1\) exactly when \(D-j+1\ge n/2\).
 Also \(d_j\ge n-D-1\ge cn-1\) and \(n-d_j\ge n/2+1\).
 Lemma~\ref{lem:matching-step-l1}, applied with \(c/2\) for large \(n\), gives
 \[
@@ -4775,7 +4774,7 @@ Then
 \]
 Sum over the continuations after step \(j\): the product sums to \(1\).
 Sum over the \(W(H_{j-1})\) choices of \(M_j\): the identity
-\(W(1/c-1/W)=W/c-1\) was checked, so
+\(W(1/c-1/W)=W/c-1\) (expanding the left side), so
 \[
 \sum_\tau\bigl|\rho_j(\tau)-\rho_{j-1}(\tau)\bigr|
 =
@@ -4793,7 +4792,7 @@ Cauchy--Schwarz gives
 \qquad
 \Bigl|\frac{c_j}{m}-1\Bigr|=\bigl|\EE[q\,\omega]\bigr|\le\sqrt{1+B}\,\sqrt{C_c}/n.
 \]
-The identity \(a/c-1=(m/c)(a/m-1)+(m/c-1)\) was checked.
+Indeed \((m/c)(a/m-1)+(m/c-1)=a/c-1\).
 Applied with \(a=W\) it gives
 \[
 \EE_{U_{j-1}}\Bigl|\frac{W}{c_j}-1\Bigr|
@@ -4881,7 +4880,7 @@ Cauchy--Schwarz over the \(Y(G)\) summands gives
 \]
 The expansion
 \((1+\eta)(1+\omega)^2=1+\eta+2\omega+2\eta\omega+\omega^2+\eta\omega^2\)
-was checked. Each term is bounded as follows.
+is the expansion of \((1+\eta)(1+\omega)^2\). Each term is bounded as follows.
 \begin{itemize}
 \item \(\EE_\pi[1+\eta]=\EE[y^2]=1+\EE[\eta^2]=1+O(1/n)\).
 \item \(\EE_\pi[\omega]=\EE[A\omega]=\EE[\alpha\omega]=O(1/n)\).
@@ -6000,7 +5999,7 @@ per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
 \(y\in[1/2,Y]\), which contains \(\lambda^{-1}(1+O(L/n))\) for \(\lambda\in[c,1-c]\), when \(n\) is even,
 \(n\ge n_0(Y)=\max(10^6,\,6\cdot10^4w^2,\,4000Y^3)\) and \(2\le L\le\sqrt n/(3w)\). The constants are polynomial
 in \(Y\) (\(8.8\cdot10^4\) at \(Y=3\), \(1.4\cdot10^7\) at \(Y=10\)). Every sequence \(L=o(\sqrt n)\) eventually lies in this
-range. The case \(L=1\) is covered by an exact factorial-moment computation (r101): \(T\) is then the overlap of two uniform
+range. The case \(L=1\) is covered by an exact factorial-moment computation: \(T\) is then the overlap of two uniform
 perfect matchings, \(\EE y^T=e^{(y-1)/2}(1+O_y(1/n))\), and the defect in (R\(2^*\)) is \(O(n^{-3})\) numerically.
 \emph{Not covered:} \(\lambda\to0\) or \(\lambda\to1\) with \(n\) (\(c\) and \(Y\) are fixed, and \(n_0\) depends on them).
 \emph{Status of the inputs.} (i) The comparison Lemma~\(\Psi\) for \(x\in(3,Y]\) is proved (r105,
@@ -6079,7 +6078,7 @@ Proposition~\ref{thm:peel-bounded-to-flat}.
 Outline~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref{lem:containment-ratio} does: the
 cumulant comparison there is the form of~\cite[Theorem~2.5]{IM25}. Its \(S_n\)-average is over relabellings of the
 indices of one fixed pair of covariance arrays, not over hosts, and the hypotheses are verified above from row-sum bounds
-that hold for every \(L\)-regular pair \((F_1,F_2)\); so the comparison is uniform in \((F_1,F_2)\) (r116). It also inherits the status of
+that hold for every \(L\)-regular pair \((F_1,F_2)\); so the comparison is uniform in \((F_1,F_2)\). It also inherits the status of
 (R\(2^*\)) in Remark~\ref{rem:r2star-status} (interval-arithmetic constants of r110, unrefereed hand steps of r88).
 The threshold \(n_{\mathrm{IM}}(c)\) is not explicit. The range is \(\lambda\in[c,1-c]\) and \(L\le\sqrt n/(3w)\); beyond \(\sqrt n\)
 the containment lemma does not apply.
@@ -6484,18 +6483,18 @@ Gamma-cumulant bound. Gap~2 (which three items remain open) is part of the \(D\)
 and Conjecture~residual-moment-BIM.
 
 \emph{Partial progress.}
-(r52, r55) The \(k\ge3\) cluster remainder in the KP expansion for \(t\le2/n\)
+ The \(k\ge3\) cluster remainder in the KP expansion for \(t\le2/n\)
 (where \(G\ge n/4\) and the Gamma MGF is entire) is bounded with explicit constants,
 \(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound on
 \(\Phi'\) and \(\Phi''\). The \(t>2/n\) tail and Gamma-cumulant linearisation are open.
 
-(r53, r56) The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
+ The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
 enumeration) is not proved. Both attack routes---differentiable Isaev--McKay and cluster
 expansion at short scale---reduce to the same 4th-cumulant gap: an error of order
 \(O(D^2/n^2)\) versus the needed \(O(D^3/n^2)\). Exact DP to \(n=40\) is consistent with
 both; that is not a proof.
 
-(r57) The tail \(t>2/n\) is now proved. Write $T:=\sum_{k\le(n-1)/2}M_k(|w|)q_kP_k$
+ The tail \(t>2/n\) is now proved. Write $T:=\sum_{k\le(n-1)/2}M_k(|w|)q_kP_k$
 with $P_k=\Pr(\Gamma(a-k)<n/4)$ and $a=(n+1)/2$. Then $T\le e^{\omega L-0.027n}+n e^{-0.2n}$.
 The relative tail $T/Z$ shrinks to $e^{-0.02n}$ for $\omega L\le n/1000$. Numerics
 from exact sums match for $n=100\text{--}800$. The Gamma-cumulant linearisation
@@ -6503,7 +6502,7 @@ $\Phi(q_1+\tau)=\Phi(q_1)+a\tau+R$ with $|R|\le(c_0nL^2/2)\tau^2$ is reduced
 but not closed: a 4th-order Taylor covers only $L=o(n^{5/12})$, and bounding
 all higher cumulants remains open.
 
-(r59b, r60) The window MGF $I(s)=\EE[e^{st};t\le2/n]$ is analytic (no divergence),
+ The window MGF $I(s)=\EE[e^{st};t\le2/n]$ is analytic (no divergence),
 and r59b proves it has no zeros on $|s|\le R=0.01(n+1)^2$ via a Borel--Carathéodory
 contour bound. r60 chains all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the r57
 tail, (B) Taylor linearisation from the Penrose bounds on $\Phi'',\Phi'''$, (C) cumulant
@@ -6526,12 +6525,12 @@ the r36 second-order formula (\(\Phi_1=\Phi'(0)\), \(\Phi_2=\Phi''(0)/2\), \(\ka
 The host has maximum degree \(\Lambda\) (\(\Lambda\le2L\) in the recursion) and \(\omega=\max(|x-1|,1)\).
 Gap~2 needs the per-factor error times the number \(L\) of factors to tend to \(0\).
 
-(r61) On \(C=(0,4/(3n+6)]\) the tilted law of \(t\) is \(n^3/8\)-strongly log-concave.
+ On \(C=(0,4/(3n+6)]\) the tilted law of \(t\) is \(n^3/8\)-strongly log-concave.
 With the Herbst concentration bound (quoted) this gives \(|\kappa_3|\le170\,n^{-9/2}\) uniformly in the tilt,
 so the Gamma-step error per factor is \(O(L^3n^{-3/2})\). Summed over the factors this is \(O(L^4n^{-3/2})\),
 which is \(o(1)\) only for \(L=o(n^{3/8})\). \emph{It does not suffice for gap~2.}
 
-(r63) The missing rate \(\kappa_3=O(n^{-5})\) is proved by an elementary lemma.
+ The missing rate \(\kappa_3=O(n^{-5})\) is proved by an elementary lemma.
 If \(p\propto e^{-V}\) on \([\alpha,\beta]\) with \(V''\ge k\) and \(|V'''|\le B\), integrate by parts against \(g=1,Y,Y^2,Y^3\) (\(Y=X-\mathrm{mode}\)).
 This gives \(|\kappa_3|\le4B/k^3\) plus explicit boundary and higher-order terms.
 On \(J=[3/(4n),5/(4n)]\) with tilt \(|s|\le n^2/100\) and \(n\ge10^4\), it yields \(|\kappa_3|\le4205\,n^{-5}\).
@@ -6584,7 +6583,7 @@ Assuming hypotheses (H) (error \(\le CkD^2/n^2\) over the \(k\) steps) and (H0) 
 a per-step error \(D^2/n^2\) suffices for the \(k\)-cycle statement when \(D=o(\sqrt n)\). This was conditional on (H),(H0) and checked by an exact DP.
 
 \emph{r67a, r67b.}
-r67a proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crude constants): choose the generic endpoint as the switching vertex so that exchangeability gives an exact degree-sum identity, and treat the closing step by the corrected two-switch identity. It was checked by enumeration (\(n=7,8\)) and exact DP (\(n\le32\)).
+r67a proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crude constants): choose the generic endpoint as the switching vertex so that exchangeability gives an exact degree-sum identity, and treat the closing step by the corrected two-switch identity. It is checked by enumeration (\(n=7,8\)) and exact DP (\(n\le32\)) in \texttt{v2/scripts/r67a\_brute.py} and \texttt{v2/scripts/r67a\_dp.py}.
 r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\le n/600\)) from the Euler identity \(d_uN(d)=\sum_v\sum_{j\ge1}(-1)^{j+1}N(d-je_u-je_v)\) plus the corrected two-switch identity, using only first-order inputs. Its constants are hand-computed, and the DP check stops at \(n\le32\), \(D\le6\).
 
 \emph{r67c, r68 (the \(k\)-cycle theorem).}
@@ -6655,7 +6654,7 @@ values \(\PP(uv\in G)=D/(n-1)\) and
 \begin{remark}[Growing degree and the peel: what is and is not proved]
 \label{rem:rounds-r32-r38}
 \emph{Proved.}
-(r32) The collision/Bonferroni bound S1 is proved, elementary and uniform in
+ The collision/Bonferroni bound S1 is proved, elementary and uniform in
 \(D\), with absolute constants. For a shape with degrees \(r_x\le D\) and a degree
 sequence \(d\le D\) with deficit \(B'=\sum_u(D-d_u)\), write
 \(\Pi(d)=\sum_{\varphi\text{ injective}}\prod_x(d_{\varphi(x)})_{r_x}\) and
@@ -6665,11 +6664,11 @@ term is \((d_u)_a(d_u)_b\le(D)_a(D)_b\), not \((d_u)_{a+b}\) as first written.
 This does not shrink the range \(D\le c(\log n)^{1/4}\) of the growing-\(D\) argument;
 the binding factor \(e^{O(D^4)}\) comes from the crude site weight \(2D^4\) in
 the factorial-moment weight bound E3, which S1 does not touch.
-(r37) For a nonnegative \(X\) with \(\EE X=1\), \(X\to1\) in probability if and
+ For a nonnegative \(X\) with \(\EE X=1\), \(X\to1\) in probability if and
 only if \(\dTV(P,P^*)\to0\), where \(\mathrm dP^*=X\,\mathrm dP\).
 
 \emph{Sketch only.}
-(r38) The smoothness step of the growing-\(D\) cycle lemma (\(C^1\) smoothness of
+ The smoothness step of the growing-\(D\) cycle lemma (\(C^1\) smoothness of
 the first-order term \(H_1\)) is replaced by a termwise Lipschitz comparison of
 the Bonferroni sum using S1. For the degree classes used (\(D\)-regular, or
 \(D-2\) on \(k\) vertices) this gives
@@ -6679,13 +6678,13 @@ alone (together with the side conditions G1, G3). E3 for growing \(D\) was
 re-read, not re-proved, and the termwise argument was only checked numerically on
 the defect-zero part. This is not an unconditional theorem and does not extend the
 range.
-(r35) The triangle input \(t_3=O(L^3/n^3)\) under the disjoint-matchings law
+ The triangle input \(t_3=O(L^3/n^3)\) under the disjoint-matchings law
 \(\nu_L\) follows from a switching bound
 \(\PP(uv\in M)\le1/(n-2-4L)\), which discharges the \(k=3\) term of (R\(2^*\))
 for \(L=o(n^{1/2})\) (constants not written). Likewise the \emph{unconditioned}
 independent-matchings version of (R\(2^*\)) follows from a monomer--dimer cluster
 expansion on \(L=o(n^{1/2})\), with the cluster constants not written.
-(r36) An exact one-factor identity (proved, elementary)
+ An exact one-factor identity (proved, elementary)
 \(\EE[x^{|M\cap F|}\mathbf 1\{M\cap U=\emptyset\}]=\sum_S\prod_{e\in S}w_e\,q_{|S|}\)
 leads to a second-order cluster expansion, checked numerically, in which the
 \(L^3/n\) term is an explicit deterministic coefficient. It matches the known
@@ -6694,7 +6693,7 @@ term remains. Correction (r43/r44): \(q_k=n^{-k}e^{\varphi(k)}\) with
 \(\varphi(k)=k^2/n+\psi(k)\), so the weight is \emph{not} product-form over edges
 (it carries a mean-field \(e^{k^2/n}\) factor) and plain Kotecky--Preiss does not
 apply to this sum as stated. This is a sketch.
-Numerics (r45) show the gap-3 backward map is contractive. r45's total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; the r46 recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. Round r48 computes the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). Round r50 tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Round r52 (sketch): the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). Round r55 makes the constants explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), using Penrose's tree bound (quoted, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Rounds r53 and r56 (lemma L1\('\) for arbitrary \(d\)): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
+Numerics show the gap-3 backward map is contractive. r45's total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; the r46 recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. Round r48 computes the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). Round r50 tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Round r52 (sketch): the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). Round r55 makes the constants explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), using Penrose's tree bound (quoted, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Rounds r53 and r56 (lemma L1\('\) for arbitrary \(d\)): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
 
 A zero-freeness test (r47, r49; numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
 
@@ -6707,8 +6706,8 @@ unless bootstrapped); a rigorous Kotecky--Preiss bound with signed weights; erro
 propagation through the backward recursion; and verification of \(\kappa_k\), \(k\ge3\),
 and of tail summability (only \(x=2\) was tested). Gap~4 (\(\kappa_k\), \(k\ge3\), via (T3) or the zero-free disc (Z\(_R\)))
 is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (r92c, by \(\sigma\)-relabelling; r128 gives a zero-free disc of radius about \(n/(1087L)\) for all \(L\) but only for the proxy \(f_{\mathrm{CM}}\), and (Z\(_R\)) for the true generating function is open and retired, Section~\ref{sec:status}), Lemma K as
-stated is false there, and the Ursell and S-gas routes were refuted (r91b, r102).
-(r34) The uniform-in-\(D\) local-variation lemma L1\('\) for arbitrary degree
+stated is false there, and the Ursell and S-gas routes were refuted.
+ The uniform-in-\(D\) local-variation lemma L1\('\) for arbitrary degree
 sequences and \(D\le n^c\) is open. Asymptotic-enumeration formulas control
 \(\ln P_d\) only to an absolute error \(D^3/n\), too coarse for a difference at
 distance \(1/n\); a differentiable-in-\(d\) version of the Isaev--McKay theorem and a
@@ -6720,7 +6719,7 @@ Kotecky--Preiss cluster expansion on \(D\le cn^{1/4}\) (with weaker error
 \label{rem:rounds-r40-r41}
 Both items are \emph{sketch level}; nothing here is upgraded to a theorem.
 
-(r40, sketch) The weight in the r30 factorial-moment bound E3 is recomputed with
+ The weight in the r30 factorial-moment bound E3 is recomputed with
 explicit \(D\). A fresh position is a loop, of mean \(\lambda_1=(D-1)/2\), or a double
 edge, of mean \(\lambda_2=(D-1)^2/4\); the fresh weight is exactly
 \(w=\lambda_1+\lambda_2=(D^2-1)/4\) (elementary, checked against exact means).
@@ -6737,7 +6736,7 @@ Numerics (\texttt{v2/scripts/r40\_E3\_check.py}) reproduce: exact fresh means, m
 ratios \(0.94\)--\(1.00\), and the range table (e.g.\ \(\ln n=2303\): \(D\le20\)).
 Notes: \texttt{v2/notes/r40\_E3.md}.
 
-(r41, sketch) The circularity in gap~1 of r36 is avoided by bounding each conditional
+ The circularity in gap~1 of r36 is avoided by bounding each conditional
 one-step overlap \(X_i=|M_i'\cap F|\) by iterated switching,
 \(\PP(S\subseteq M)\le(n-2s-2-4L)^{-s}\) (elementary modulo constants), which makes
 \(X_i\) sub-Poisson\((L/2)\) in mgf given any history. A tower-property mgf argument
@@ -6746,7 +6745,7 @@ deterministic \(e^{O(L)}\) per step. Only the one-step bound is proof-grade; the
 the tail, and the integration of \(m\) (needed because \(e^{-cL^2}\) alone is not enough when
 \(L^2\lesssim\log n\)) are sketched. Gaps 2--4 of r36 (signed KP constants, error
 propagation, \(\kappa_k\) for \(k\ge3\)) are not needed for (R\(2^*\)) (Remark~\ref{rem:r2star-status}).
-\emph{Correction (r95):} r41 \S2 and r36 \S3 identified \(\nu_L\) with the sequential model (\(M_1\) uniform, \(M_i\)
+\emph{Correction:} r41 \S2 and r36 \S3 identified \(\nu_L\) with the sequential model (\(M_1\) uniform, \(M_i\)
 uniform on the perfect matchings of \(K_n-U_i\)) and said the avoid-factors cancel exactly. That is false:
 \(\nu_L\) is the sequential law reweighted by \(\prod_j\zeta(U_j)\), \(\zeta(U)=\PP(\text{uniform matching avoids }U)\), and
 \(\zeta\) is not constant on \((j-1)\)-regular \(U\) (at \(n=8\), \(\zeta(C_8)\neq\zeta(2C_4)\)). r95's Lemma Link repairs this at cost
@@ -6847,7 +6846,7 @@ The step formula is
 The cycle brackets \(b_j\) sum to \(k(2D+k-4)\), which gives \(f_1\).
 The case \(D=3,4\) needs no separate proposition, since the chain can be oriented so that \(d_v\ge2\).
 
-\emph{Status.} The round-by-round log behind this outline (rounds r69--r86, with the exact-arithmetic scripts) is in 	exttt{v2/notes/r229\_history.md}. Lemma (M) as originally phrased (fourth cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
+\emph{Status.} The round-by-round log behind this outline (rounds r69--r86, with the exact-arithmetic scripts) is in \texttt{v2/notes/r229\_history.md}. Lemma (M) as originally phrased (fourth cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
 \end{remark}
 
 \subsection{Restatements that reduce nothing}
@@ -7036,7 +7035,7 @@ Let \(H\) be the complement of \(F\). Complementation is a bijection of
 \(\ell\)-regular graphs with \((n-1-\ell)\)-regular graphs, so \(H\) is contiguous
 to \(\mu_{n-1-\ell}\) (complementation preserves contiguity, not total variation as a
 claim here).
-The degree identity \(d+L=n-1-\ell\) was checked.
+The degree identity is \(d+L=n-1-\ell\).
 On the event that \(G\) and \(F\) are edge-disjoint one has \(G\subset H\), and that
 event holds with probability \(1\) in the free-split coupling.
 Since \((n-1-n^{1/3})/n^{1/2}=\sqrt n-n^{-1/2}-n^{-1/6}\to\infty\), so
@@ -7069,7 +7068,7 @@ complement in place of Dirac's theorem.
 \begin{proof}
 First assume \(1\le d\le n/2-1\). Sample \(G\sim\mu_d\). Write \(C\) for the
 complement of \(G\), so \(C\sim\mu_{n-1-d}\). The degree bound
-\(n-1-d\ge n/2\) was checked, so every such \(C\) has minimum degree at least
+\(n-1-d\ge n/2\) since \(d\le n/2-1\), so every such \(C\) has minimum degree at least
 \(n/2\). Dirac's theorem therefore supplies a Hamilton cycle in \(C\), and hence
 (since \(n\) is even) a perfect matching: the number \(Y\) of perfect matchings of
 \(C\) satisfies \(Y\ge 1\) pathwise.
@@ -7080,8 +7079,8 @@ perfect matchings.
 Set \(H\) for the complement of \(M\). Complementation is a bijection between
 perfect matchings and \((n-2)\)-regular graphs, so \(H\sim\mu_{n-2}\) exactly.
 Since \(M\subset C\) one has \(G\cap M=\emptyset\), hence \(G\subset H\) almost surely.
-The degree identities \(L=(n-2)-d\) and \(n-d-L=2\) were checked. The identity
-\((n-2)-(n/2-1)=n/2-1\) was checked, so \(L\ge n/2-1\). The identity
+The degree identities are \(L=(n-2)-d\) and \(n-d-L=n-d-(n-2-d)=2\). The identity
+\((n-2)-(n/2-1)=n/2-1\), so \(L\ge n/2-1\). The identity
 \((n/2-1)/n^{1/2}=\sqrt n/2-n^{-1/2}\to\infty\), so
 \(n^{1/2}=o(L)=o(n)\).
 
@@ -7090,7 +7089,7 @@ Now assume instead \(\min(d,n-d)=\Theta(n)\) and \(d\le n-3\), allowing
 \(C\sim\mu_{n-1-d}\) with \(\min(n-1-d,d)=\Theta(n)\). Let \(Y\) be the number of
 perfect matchings of \(C\). Proposition~\ref{thm:matching-rate-one-over-n} (which assumes Theorems~1.2 and~1.3 of~\cite{IM25}) supplies
 \(\Var Y/(\EE Y)^2=O(1/n)\). Chebyshev's inequality at relative height \(1/4\)
-yields \(\PP(Y=0)=O(1/n)=o(1)\); the identity \((1/n)/(1/4)^2=16/n\) was checked.
+yields \(\PP(Y=0)=O(1/n)=o(1)\); and \((1/n)/(1/4)^2=16/n\).
 On \(\{Y\ge 1\}\) let \(M\) be a uniform random perfect matching of \(C\); on the
 complementary event let \(M\) be an independent uniform perfect matching of
 \(K_n\). The same \(S_n\)-transitivity argument shows that \(M\sim\mu_1\) exactly, and
@@ -7650,7 +7649,7 @@ The series of
 \[
 \frac{L^2 n(n-1-L)}{2(n-1)^2}-\frac{(L-2)L^2}{2n}
 \]
-over \((\EE K)^2\) at \(n=\infty\) is \(2/L^2+O(n^{-1})\), which was checked.
+over \((\EE K)^2\) at \(n=\infty\) is \(2/L^2+O(n^{-1})\).
 \end{proof}
 
 \begin{proposition}[Off-host intersection; (conditional on PlusOneV1, via Proposition~\ref{prop:intersection-var})]
@@ -7749,7 +7748,6 @@ The contribution of every edge of \(G_0\) cancels exactly: the identity
 =
 1
 \]
-was checked.
 The off-host factor satisfies
 \[
 \log\bigl(1-\pi^2+\pi^2 p^{-1}\bigr)^{\binom{n}{2}-s}
@@ -7758,7 +7756,7 @@ The off-host factor satisfies
 =
 \Theta(Dn)
 \]
-at \(n=\infty\) with \(p=(1+\varepsilon)D/n\), which was checked.
+at \(n=\infty\) with \(p=(1+\varepsilon)D/n\).
 In particular the independence approximation already makes the relative
 variance of \(N\) diverge as \(\exp(\Theta(Dn))\), so Chebyshev about
 \(\EE[N]\) fails by an exponential margin in that model.
@@ -7809,7 +7807,7 @@ p^{-\EE\Delta}
 =
 \exp\bigl(\Theta(D^2\log(n/D))\bigr).
 \]
-The identity \(\EE\Delta\cdot\log(1/p)=\Theta(D^2\log(n/D))\) was checked at
+The identity \(\EE\Delta\cdot\log(1/p)=\Theta(D^2\log(n/D))\) at
 leading order.
 The relative second-moment ratio of Proposition~\ref{prop:host-count-second}
 is the \(p^{-K_{01}-K_{02}}\)-tilt of \(p^{-\Delta}\).
@@ -7883,7 +7881,7 @@ ratio for a pair of remaining degree \(L\) after a host of \(t\) edges is
 \]
 The identity
 \(L(n-1)/(Ln-2t)-1-2t/(Ln)\)
-has series \(-1/n+O(n^{-2})\) at \(n=\infty\), which was checked.
+has series \(-1/n+O(n^{-2})\) at \(n=\infty\), since to first order \((2t-L)/(Ln)-2t/(Ln)=-L/(Ln)=-1/n\).
 \end{proposition}
 
 \begin{proof}
@@ -7989,8 +7987,8 @@ satisfies
 n^5\Bigl(p\,q_{\mathrm{disj}}\cdot\frac4{n^2}-2p^2(q_{\mathrm{disj}}-p)\Bigr)
 -4L(L^2-5L+2)\to 0,
 \]
-which was checked. Multiplied by \(\binom{Ln/2}{3}\) it contributes a mass
-\(O(L^6/n^2)\). The identity \((L^6/n^2)/(L^3/n)=L^3/n\) was checked, so this
+Multiplied by \(\binom{Ln/2}{3}\) it contributes a mass
+\(O(L^6/n^2)\). Since \((L^6/n^2)/(L^3/n)=L^3/n\), this
 piece is \(o(L^3/n)\) throughout \(L=o(n^{1/3})\).
 
 The same expansion of \(q_3-p\) continues
@@ -8228,7 +8226,7 @@ For \(\alpha=1/\delta\), the difference
 -1+\frac1{2(\delta-1)}+\frac1{4(\delta-1)^2}
 \]
 has numerator identically zero after clearing the positive denominator
-\(4(\delta-2+1/\delta)^2\); the cancellation was checked.
+\(4(\delta-2+1/\delta)^2\).
 The two summands are the loop and double-edge contributions:
 \[
 \lambda_1\delta_1^2=\frac{\delta-1}{2}\cdot\frac1{(\delta-1)^2}=\frac1{2(\delta-1)},
@@ -8338,12 +8336,12 @@ At \(m=\kappa L^2\) the first summand equals
 \(\kappa L^2(\kappa L^2+1)/(2Ln)\).
 The identity
 \(L^2(L^2+1)/(2Ln)=L(L^2+1)/(2n)=L^3/(2n)+L/(2n)\)
-was checked, so both summands are \(O_{C,\kappa}(L^3/n)\).
+so both summands are \(O_{C,\kappa}(L^3/n)\).
 The quadratic error satisfies
 \(\sum\theta_\ell^2\le(\max|\theta_\ell|)\sum|\theta_\ell|=O(L^4/n^2)\),
 because \(\max|\theta_\ell|=O(L/n)\).
 The product is therefore \(\exp(O_{C,\kappa}(L^3/n))\).
-The identity \((L^4/n^2)/(L^3/n)=L/n\) was checked.
+Also \((L^4/n^2)/(L^3/n)=L/n\).
 \end{proof}
 
 \begin{proposition}[Sparse overlap mode exceeds the switching budget]
@@ -8445,7 +8443,7 @@ The remaining adjacency eigenvalues \(\mu_i\) satisfy
 \[
 \sum_{i\ge 2}(L+\mu_i)^2=(n-4)L^2+nL.
 \]
-The identity \((n-1)L^2-3L^2+nL-((n-4)L^2+nL)=0\) was checked.
+Indeed \((n-1)L^2-3L^2=(n-4)L^2\), so the left side is \(0\).
 Dividing by \((n-2)^2\) is the displayed formula for \(\operatorname{tr}(C^2)\).
 
 For a host that need not be regular, write \(\alpha=1/(n-2)\),
@@ -8460,7 +8458,7 @@ and using \(\operatorname{tr}((D_H+A_H)^2)=\Sigma_H+2e\) gives
 \alpha^2(\Sigma_H+2e)-8\alpha\beta\Sigma_H+16\beta^2 e^2,
 \]
 The identity of this contraction with
-the next display was checked, so the trace equals
+the next display, so the trace equals
 \[
 \frac1{(n-2)^2}
 \Bigl(
@@ -8474,7 +8472,6 @@ The union has \(Ln-k\) edges and degree-square sum \(4nL^2-8Lk+\Sigma\).
 The Gaussian integral contributes \(-\frac12\log\det(I-C)\).
 With \(\log\det(I-C)=-\sum_{j\ge 1}\operatorname{tr}(C^j)/j\), the degree-2 piece
 is \(\operatorname{tr}(C^2)/4\), as in the matching calculation of~\cite{PlusOneV1}.
-The limit of the scaled ratio was checked.
 
 The mean intersection of a fixed \(L\)-regular graph with a uniform random
 \(L\)-regular graph is \((Ln/2)\cdot L/(n-1)\), since each edge lies in
@@ -8485,7 +8482,6 @@ The identity
 =
 -\frac{L^2(2n-1)}{2n(n-1)^2}
 \]
-was checked.
 The right-hand side is \(-L^2/n^2+O(L^2/n^3)\).
 Proposition~\ref{thm:half-below-sqrt} identifies a logarithm of order \(L^2/n\)
 through the terms retained there.
@@ -8567,7 +8563,7 @@ and
 \]
 Adding \(\log(2D)\) is the claim.
 If \(D\ge n/4\) and \(\rho\le C\sqrt{n}\), the bound is at most
-\(\tfrac83\cdot C\sqrt{n}\cdot n/(n/4)^2=(128/3)C n^{-1/2}\), which was checked.
+\(\tfrac83\cdot C\sqrt{n}\cdot n/(n/4)^2=(128/3)C n^{-1/2}\).
 \end{proof}
 
 \begin{proposition}[Resolvent trace]
@@ -8627,7 +8623,7 @@ where the linear and quadratic sums are \(\sum_{i=2}^n\mu_i=-D\) and
 The displayed main term is \(n/D+(n-D)/D^2\).
 Adding \(1/(2D)\) is the claim.
 If \(D\ge n/4\) and \(\rho\le C\sqrt{n}\), the bound is at most
-\(16\cdot C\sqrt{n}\cdot n/(n/4)^3=1024\,C n^{-3/2}\), which was checked.
+\(16\cdot C\sqrt{n}\cdot n/(n/4)^3=1024\,C n^{-3/2}\).
 \end{proof}
 
 \begin{remark}[Not a factor-moment close]
@@ -8855,7 +8851,7 @@ with
 The identity \(\pi/p=n/((n-1)(1+\varepsilon))\) for \(p=(1+\varepsilon)D/n\)
 has difference \(0\).
 The series of \(1-\pi+\pi p^{-1}\) at \(n=\infty\) is
-\((2+\varepsilon)/(1+\varepsilon)\), which was checked.
+\((2+\varepsilon)/(1+\varepsilon)\), since \(\pi\to0\) and \(\pi/p\to1/(1+\varepsilon)\).
 For \(\varepsilon=o(1)\) one has \(\EE[p^{-K}]=\exp(\Theta(Dn))\).
 Thus the Jensen floor \(1/\EE[N\mid\text{containment}]\) is smaller than
 the target \(c_n\) by that exponential factor.
@@ -9480,7 +9476,7 @@ The absolute value of the Azuma exponent is then of order
 \frac{p^{Dn}\,\EE[p^{-K}]^2}{n^2}.
 \]
 The logarithm of that quantity is \(Dn\log p+\Theta(Dn)=Dn\log\bigl((2+\varepsilon)D/n\bigr)+O(\log n)\),
-which equals \(-\Theta(Dn\log(n/D))\) and was checked.
+which equals \(-\Theta(Dn\log(n/D))\), since \(Dn\log\bigl((2+\varepsilon)D/n\bigr)=-Dn\log(n/D)+Dn\log(2+\varepsilon)\).
 Hence
 \[
 \frac{p^{Dn}\,\EE[p^{-K}]^2}{n^2}
@@ -9531,7 +9527,7 @@ so
 \]
 while a vertex degree in \(G(n,p)\) has variance \((n-1)p(1-p)\).
 The ratio of these variances has series \(\varepsilon/(1+\varepsilon)+O(n^{-1})\) at
-\(n=\infty\), which was checked.
+\(n=\infty\).
 In particular the ratio tends to \(0\) if \(\varepsilon\to 0\), and tends to a
 constant strictly less than \(1\) if \(\varepsilon\) stays in a compact subset of
 \((0,\infty)\).
@@ -9552,7 +9548,6 @@ The marginal computation is
 \(D/(n-1)+(1-D/(n-1))q=p\) by definition of \(q\).
 Given \(H\), every \(D\)-factor is equally likely because each was produced
 with probability \(q^{e(H)-Dn/2}\) times the uniform draw of \(G\).
-The series of the variance ratio was checked.
 Two laws on \(\mathbb Z\) whose variances tend to different positive \emph{finite} limits
 stay at positive total variation (the diverging-variance case needs the local CLT noted in the statement); the
 product structure over vertices upgrades that to the graph laws.
@@ -9839,8 +9834,7 @@ The identity
 \;\longrightarrow\;
 \frac{1+\varepsilon}{2+\varepsilon}
 \]
-as \(n\to\infty\) with \(D\to\infty\) and \(D=o(n)\) was checked by exact
-rational arithmetic.
+as \(n\to\infty\) with \(D\to\infty\) and \(D=o(n)\).
 In particular that proxy equals
 \(\bigl((1+\varepsilon)/(2+\varepsilon)\bigr)^3\pi^3(1+o(1))\), which differs from
 \(\pi^3\) by a factor bounded away from \(1\) for each fixed \(\varepsilon>0\).
@@ -9890,8 +9884,7 @@ The target of Proposition~\ref{prop:target-cn} is
 \(1/(\lvert\Omega_D\rvert p^{Dn/2})\).
 Already the factor \((1+\varepsilon)^{Dn/2}\) in that scale is
 \(\exp\bigl((Dn/2)\log(1+\varepsilon)\bigr)\), and the identity
-\(\log\bigl((1+\varepsilon)D/n\bigr)+\log(n/D)=\log(1+\varepsilon)\)
-was checked.
+\(\log\bigl((1+\varepsilon)D/n\bigr)+\log(n/D)=\log(1+\varepsilon)\).
 Throughout \(\varepsilon=\omega((\log D)/D)\) this exponential tends to
 infinity faster than every polynomial in \(D\).
 In particular, at the rate-\(1/9\) value
@@ -9937,8 +9930,7 @@ The bulk scale of Proposition~\ref{prop:target-cn} contributes
 \((1+\varepsilon)^{Dn/2}\) alone.
 At \(\varepsilon=\Theta((\log n/D)^{1/9})\) one has
 \((Dn/2)\log(1+\varepsilon)=\Theta\bigl(n D^{8/9}(\log n)^{1/9}\bigr)\), which
-dominates \(D\log D\) throughout \(D=o(n)\); the comparison was checked by
-exact arithmetic on representative \((n,D)\).
+dominates \(D\log D\) throughout \(D=o(n)\); the comparison holds because \(nD^{-1/9}(\log n)^{1/9}/\log D\ge n^{8/9}(\log n)^{-8/9}\to\infty\) for \(D\le n\).
 A polynomial-depth switch exploration therefore cannot prove the upper bound
 on \(\EE[1/N\mid\text{containment}]\) at the target scale.
 \end{proposition}
@@ -10379,8 +10371,7 @@ item~(i) (Proposition~\ref{prop:overlap-mass}).
 At the BIM length \(m=\Theta\sqrt{d\log n}\) one has
 \(m/\sqrt\delta=\Theta\bigl(d^{1/18}(\log n)^{4/9}\bigr)\to\infty\).
 Conjecture~residual-factor-sharp asks for the rate
-\(O(m^2/\delta^3)\) on \(m=o(\delta^{3/2})\), which covers both the withdrawn
-range and the BIM length by Proposition~\ref{prop:residual-sharp-bim}.
+\(O(m^2/\delta^3)\) on \(m=o(\delta^{3/2})\), which covers both the range \(1<m=o(\sqrt\delta)\), which Proposition~\ref{prop:overlap-mass} does not reach, and the BIM length by Proposition~\ref{prop:residual-sharp-bim}.
 The fallback is a sparse-host analogue of Proposition~\ref{thm:factor-moment}
 (multi-colour LLT at density \(\lambda\to0\)).
 Remark~\ref{lem:sparse-package-residues} records the corrected package residues; the local-limit hypotheses of
@@ -10441,7 +10432,7 @@ Then \(\sum|\mathrm{law}_1-\mathrm{law}_3|=\EE_{\mathrm{Unif}\,\Omega_d^+}|1-N_m
 \end{proof}
 
 These two lemmas show that the config-split inputs need only \emph{second} moments of counts under null laws, never an inverse moment \(\EE[1/N]\) or a lower tail.
-They do not prove Conjecture~config-split: what remains is stated in Section~\ref{sec:status}. The identity of Lemma~\ref{lem:size-bias} was checked in
+They do not prove Conjecture~config-split: what remains is stated in Section~\ref{sec:status}. The identity of Lemma~\ref{lem:size-bias} is verified in
 exact arithmetic on all hosts at \(n\le7\) (\texttt{v2/scripts/r140\_inv\_moment.py}, \texttt{v2/notes/r140\_out.txt}); small \(n\) says nothing about the asymptotic regime.
 
 
@@ -10588,8 +10579,8 @@ The inputs are as follows (notes \texttt{r185\_midfail.md}, \texttt{r195\_midfai
 the values used before.
 \item A joint cumulant of \(\sum_Pf_1(u_P),\dots,\sum_Pf_r(u_P)\) is the sum over Wick pairings
 connected across the \(r\) groups. We sum over edge tuples by exact pattern enumeration in \(n\), with no
-list of tree shapes. This was checked against brute-force Gaussian moments at \(n=4,5\), with \(m=1,2,3\)
-colours (\texttt{r185\_wick\_selftest.py}).
+list of tree shapes. The self-test \texttt{v2/scripts/r185\_wick\_selftest.py} compares it with brute-force Gaussian moments at \(n=4,5\), with \(m=1,2,3\)
+colours.
 \item The same machinery reproduces the McKay--Wormald constant
 \(c_1=-\tfrac16-\tfrac1{12\lambda(1-\lambda)}\), gives \(c_3+c_1-2c_2=0\)
 (Lemma~\ref{lem:cumulant-constant}), and predicts the \(1/n\) correction to the exact numbers of
@@ -10622,7 +10613,7 @@ In particular the coupling exists throughout
 Assuming Theorems~1.2 and~1.3 of~\cite{IM25}, it exists for every \(L=o(n)\),
 with \(\PP(G_d\not\subseteq G_{d+L})=O(L/n)\) (Proposition~\ref{cor:long-step-all-L}).
 More precisely, if \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\) for a fixed \(c\in(0,1/4]\),
-then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Proposition~\ref{thm:mllt-sqrt} (r197).
+then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Proposition~\ref{thm:mllt-sqrt}.
 \end{proposition}
 
 \begin{proof}
@@ -10750,7 +10741,7 @@ bulk is an IM25 integral with \(S\) pinned, and the pinning and tilts change \(\
 \(o(1)(|S|+|x_S|^2)\). This closes the annulus gap found in r194 and r196, so
 Proposition~\ref{thm:mllt-sparse} and the range \(\sqrt n=o(L)\) of Proposition~\ref{thm:long-step} no
 longer rest on it.
-With Lemma~\ref{lem:sparse-second-diff} (r198) it also gives the range \(L\ge C_0\sqrt n\)
+With Lemma~\ref{lem:sparse-second-diff} it also gives the range \(L\ge C_0\sqrt n\)
 (Proposition~\ref{thm:mllt-sqrt}, Proposition~\ref{cor:factor-moment-sqrt}).
 It does \emph{not} remove \(C_0\), and it does not close the window. Three things are still needed.
 (1)~Step~6 covers bad vertices with \(|x_j|\le Y\asymp a^{-1/2}\), that is,
@@ -10762,7 +10753,7 @@ coefficients are \(O(a^{1/2})\) in rescaled coordinates, so in Lemma~\ref{lem:di
 give \(e^{O(y)}\), and the constant term must use \(|\chi(\xi)|^{n-y}\) exactly instead of a Taylor
 bound. That is plausible but not written.
 (2)~Below \(\sqrt n\) the weight \(-2\) cumulants are kept explicitly, as in
-Proposition~\ref{thm:mllt-sqrt}; their second difference cancels by Lemma~\ref{lem:sparse-second-diff} (r198), whose
+Proposition~\ref{thm:mllt-sqrt}; their second difference cancels by Lemma~\ref{lem:sparse-second-diff}, whose
 proof needs \(na^2\ge1\) only to absorb \(n^{-2}a^{-3}\). Below \(\sqrt n\) that term is the weight \(-3\)
 part, \(O(n/L^3)\), and its control is part of~(3).
 (3)~\(\varepsilon\) and \(s\) must be re-tuned near \(L=n^{1/3}\), where \(\alpha\asymp n^{3\varepsilon}L^{-1/2}\).
