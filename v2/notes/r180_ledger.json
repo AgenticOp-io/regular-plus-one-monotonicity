@@ -2,9 +2,9 @@
  "nodes": [
   {
    "label": "thm:plus-one-recorded",
-   "line": 275,
-   "env": "theorem",
-   "title": "v1.0, recorded",
+   "line": 188,
+   "env": "proposition",
+   "title": "v1.0, recorded; (conditional on thm:plus-one-recorded)",
    "has_proof": false,
    "refs_in_proof": [],
    "cites": [
@@ -18,9 +18,9 @@
   },
   {
    "label": "thm:third-step-recorded",
-   "line": 290,
-   "env": "theorem",
-   "title": "One deletion of length \\(o(n^{1/3})\\), recorded",
+   "line": 203,
+   "env": "proposition",
+   "title": "One deletion of length \\(o(n^{1/3})\\), recorded; (conditional on thm:third-step-recorded)",
    "has_proof": false,
    "refs_in_proof": [],
    "cites": [],
@@ -32,9 +32,9 @@
   },
   {
    "label": "thm:free-chernoff-recorded",
-   "line": 303,
-   "env": "theorem",
-   "title": "Chernoff increments by free splitting, recorded",
+   "line": 216,
+   "env": "proposition",
+   "title": "Chernoff increments by free splitting, recorded; (conditional on thm:free-chernoff-recorde",
    "has_proof": false,
    "refs_in_proof": [],
    "cites": [],
@@ -46,9 +46,9 @@
   },
   {
    "label": "thm:linear-below-sqrt",
-   "line": 317,
-   "env": "theorem",
-   "title": "Linear-host factor moment below the square root; conditional on Theorem~\\ref{thm:plus-one-",
+   "line": 230,
+   "env": "proposition",
+   "title": "Linear-host factor moment below the square root; conditional on Proposition~\\ref{thm:plus-",
    "has_proof": true,
    "refs_in_proof": [
     "lem:stub-wedge",
@@ -71,9 +71,9 @@
   },
   {
    "label": "thm:deletion-below-sqrt",
-   "line": 563,
-   "env": "theorem",
-   "title": "One deletion below the square root; conditional on Theorem~\\ref{thm:plus-one-recorded}",
+   "line": 476,
+   "env": "proposition",
+   "title": "One deletion below the square root; conditional on Proposition~\\ref{thm:plus-one-recorded}",
    "has_proof": true,
    "refs_in_proof": [
     "thm:linear-below-sqrt"
@@ -91,8 +91,8 @@
   },
   {
    "label": "thm:long-from-flat",
-   "line": 608,
-   "env": "theorem",
+   "line": 521,
+   "env": "proposition",
    "title": "Long step from in-probability flatness (conditional)",
    "has_proof": true,
    "refs_in_proof": [],
@@ -105,7 +105,7 @@
   },
   {
    "label": "lem:two-factor-identities",
-   "line": 691,
+   "line": 604,
    "env": "lemma",
    "title": "Exponential-order identities for two factors",
    "has_proof": true,
@@ -119,7 +119,7 @@
   },
   {
    "label": "hyp:mllt",
-   "line": 769,
+   "line": 682,
    "env": "hypothesis",
    "title": "Multi-colour local limit at linear densities",
    "has_proof": false,
@@ -135,7 +135,7 @@
   },
   {
    "label": "lem:cumulant-constant",
-   "line": 782,
+   "line": 695,
    "env": "lemma",
    "title": "The cumulant constant cancels",
    "has_proof": true,
@@ -149,7 +149,7 @@
   },
   {
    "label": "thm:factor-moment-conditional",
-   "line": 809,
+   "line": 722,
    "env": "theorem",
    "title": "Factor second moment at linear length",
    "has_proof": true,
@@ -173,7 +173,7 @@
   },
   {
    "label": "lem:mllt-far",
-   "line": 831,
+   "line": 744,
    "env": "lemma",
    "title": "Dominant points and the far region",
    "has_proof": true,
@@ -191,7 +191,7 @@
   },
   {
    "label": "lem:edge-cumulants",
-   "line": 908,
+   "line": 821,
    "env": "lemma",
    "title": "Cumulants of edge sums",
    "has_proof": true,
@@ -205,7 +205,7 @@
   },
   {
    "label": "lem:diagram-weights",
-   "line": 947,
+   "line": 860,
    "env": "lemma",
    "title": "Wick diagrams with vertex weights (r197)",
    "has_proof": true,
@@ -223,7 +223,7 @@
   },
   {
    "label": "lem:phi6-varw-delta",
-   "line": 993,
+   "line": 906,
    "env": "lemma",
    "title": "Sextic--quartic package at order \\(a^{-1}\\)",
    "has_proof": true,
@@ -243,7 +243,7 @@
   },
   {
    "label": "lem:a-minus-two-class",
-   "line": 1037,
+   "line": 950,
    "env": "lemma",
    "title": "Packages at the \\(a^{-2}\\) weight",
    "has_proof": true,
@@ -264,9 +264,9 @@
   },
   {
    "label": "thm:factor-moment-sparse",
-   "line": 1085,
-   "env": "theorem",
-   "title": "Factor second moment past \\(\\sqrt n\\)",
+   "line": 998,
+   "env": "proposition",
+   "title": "Factor second moment past \\(\\sqrt n\\); (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:cumulant-constant",
@@ -286,7 +286,7 @@
   },
   {
    "label": "lem:mismatch-shift",
-   "line": 1104,
+   "line": 1017,
    "env": "lemma",
    "title": "Shifted radii for a matching union",
    "has_proof": true,
@@ -300,8 +300,8 @@
   },
   {
    "label": "thm:matching-linear-rate",
-   "line": 1170,
-   "env": "theorem",
+   "line": 1083,
+   "env": "proposition",
    "title": "Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\\cite{IM25} ",
    "has_proof": true,
    "refs_in_proof": [
@@ -323,7 +323,7 @@
   },
   {
    "label": "lem:r193-hosts",
-   "line": 1359,
+   "line": 1225,
    "env": "lemma",
    "title": "The four hosts satisfy the hypotheses",
    "has_proof": true,
@@ -339,7 +339,7 @@
   },
   {
    "label": "lem:r193-overlap",
-   "line": 1409,
+   "line": 1275,
    "env": "lemma",
    "title": "Overlap law",
    "has_proof": true,
@@ -353,7 +353,7 @@
   },
   {
    "label": "prop:r193-explicit",
-   "line": 1429,
+   "line": 1295,
    "env": "proposition",
    "title": "Explicit part of the second difference",
    "has_proof": true,
@@ -371,7 +371,7 @@
   },
   {
    "label": "lem:r193-cov",
-   "line": 1532,
+   "line": 1398,
    "env": "lemma",
    "title": "Covariance comparison",
    "has_proof": true,
@@ -389,9 +389,9 @@
   },
   {
    "label": "thm:matching-rate-one-over-n",
-   "line": 1555,
-   "env": "theorem",
-   "title": "Matching variance \\(O(1/n)\\) at linear degree",
+   "line": 1421,
+   "env": "proposition",
+   "title": "Matching variance \\(O(1/n)\\) at linear degree; (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "eq:r193-second-moment",
@@ -416,7 +416,7 @@
   },
   {
    "label": "lem:matching-cumulant",
-   "line": 1608,
+   "line": 1474,
    "env": "lemma",
    "title": "Second difference of the cumulant term (r200)",
    "has_proof": true,
@@ -439,9 +439,9 @@
   },
   {
    "label": "cor:matching-rate-reduction",
-   "line": 1770,
-   "env": "corollary",
-   "title": "Reduction of Theorem~\\ref{thm:matching-linear-rate} to the cumulant estimate",
+   "line": 1636,
+   "env": "proposition",
+   "title": "Reduction of Proposition~\\ref{thm:matching-linear-rate} to the cumulant estimate; (conditi",
    "has_proof": true,
    "refs_in_proof": [
     "eq:r193-second-moment",
@@ -462,9 +462,9 @@
   },
   {
    "label": "lem:matching-step-l1",
-   "line": 1838,
+   "line": 1704,
    "env": "lemma",
-   "title": "One matching deletion has total variation \\(O(1/n)\\); conditional on Theorem~\\ref{thm:matc",
+   "title": "One matching deletion has total variation \\(O(1/n)\\); conditional on Proposition~\\ref{thm:",
    "has_proof": true,
    "refs_in_proof": [
     "thm:matching-linear-rate"
@@ -482,7 +482,7 @@
   },
   {
    "label": "lem:wedge-tail",
-   "line": 1888,
+   "line": 1754,
    "env": "lemma",
    "title": "Janson lower tail for wedges",
    "has_proof": true,
@@ -496,7 +496,7 @@
   },
   {
    "label": "lem:contain-short",
-   "line": 1945,
+   "line": 1811,
    "env": "lemma",
    "title": "Containment of a short subgraph",
    "has_proof": true,
@@ -514,7 +514,7 @@
   },
   {
    "label": "lem:stub-wedge",
-   "line": 2002,
+   "line": 1868,
    "env": "lemma",
    "title": "Stub and wedges up to the square root",
    "has_proof": true,
@@ -536,7 +536,7 @@
   },
   {
    "label": "prop:origin-linear",
-   "line": 2217,
+   "line": 2083,
    "env": "proposition",
    "title": "Origin leftover at linear density",
    "has_proof": true,
@@ -550,7 +550,7 @@
   },
   {
    "label": "prop:factor-complement-bijection",
-   "line": 2274,
+   "line": 2140,
    "env": "proposition",
    "title": "Complementary factor counts agree",
    "has_proof": true,
@@ -564,9 +564,9 @@
   },
   {
    "label": "thm:factor-complementary",
-   "line": 2288,
-   "env": "theorem",
-   "title": "Factor second moment for near-complete factors",
+   "line": 2154,
+   "env": "proposition",
+   "title": "Factor second moment for near-complete factors; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:factor-complement-bijection"
@@ -584,9 +584,9 @@
   },
   {
    "label": "thm:factor-rate-complementary",
-   "line": 2309,
-   "env": "theorem",
-   "title": "Factor rate for near-complete factors",
+   "line": 2175,
+   "env": "proposition",
+   "title": "Factor rate for near-complete factors; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:factor-complement-bijection",
@@ -611,9 +611,9 @@
   },
   {
    "label": "thm:factor-dense-host",
-   "line": 2331,
-   "env": "theorem",
-   "title": "Factor second moment for near-complete hosts",
+   "line": 2197,
+   "env": "proposition",
+   "title": "Factor second moment for near-complete hosts; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:factor-complement-bijection"
@@ -632,9 +632,9 @@
   },
   {
    "label": "thm:factor-rate-dense-host",
-   "line": 2377,
-   "env": "theorem",
-   "title": "Factor rate for near-complete hosts",
+   "line": 2243,
+   "env": "proposition",
+   "title": "Factor rate for near-complete hosts; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:factor-dense-host"
@@ -650,7 +650,7 @@
   },
   {
    "label": "thm:mllt",
-   "line": 2400,
+   "line": 2266,
    "env": "theorem",
    "title": "Multi-colour local limit at linear densities",
    "has_proof": true,
@@ -670,9 +670,9 @@
   },
   {
    "label": "thm:mllt-sparse",
-   "line": 2536,
-   "env": "theorem",
-   "title": "Multi-colour local limit past the square-root density",
+   "line": 2402,
+   "env": "proposition",
+   "title": "Multi-colour local limit past the square-root density; (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:diagram-weights",
@@ -702,7 +702,7 @@
   },
   {
    "label": "lem:sparse-second-diff",
-   "line": 2913,
+   "line": 2779,
    "env": "lemma",
    "title": "Second difference kills \\(a^{-2}\\)",
    "has_proof": true,
@@ -729,9 +729,9 @@
   },
   {
    "label": "thm:mllt-sqrt",
-   "line": 2970,
-   "env": "theorem",
-   "title": "Local limit at the square-root scale (r197)",
+   "line": 2836,
+   "env": "proposition",
+   "title": "Local limit at the square-root scale (r197); (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:mllt-sparse"
@@ -747,9 +747,9 @@
   },
   {
    "label": "cor:factor-moment-sqrt",
-   "line": 3009,
-   "env": "corollary",
-   "title": "Factor second moment for \\(L\\ge C_0\\sqrt n\\) (r197)",
+   "line": 2875,
+   "env": "proposition",
+   "title": "Factor second moment for \\(L\\ge C_0\\sqrt n\\) (r197); (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:sparse-second-diff",
@@ -771,7 +771,7 @@
   },
   {
    "label": "cor:factor-rate-linear",
-   "line": 3026,
+   "line": 2892,
    "env": "corollary",
    "title": "Factor rate at linear length",
    "has_proof": true,
@@ -789,9 +789,9 @@
   },
   {
    "label": "cor:factor-rate-sparse",
-   "line": 3037,
-   "env": "corollary",
-   "title": "Factor rate past \\(n^{3/4}\\)",
+   "line": 2903,
+   "env": "proposition",
+   "title": "Factor rate past \\(n^{3/4}\\); (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:sparse-second-diff",
@@ -809,9 +809,9 @@
   },
   {
    "label": "thm:half-below-sqrt",
-   "line": 3164,
-   "env": "theorem",
-   "title": "Half-degree factor moment below the square root",
+   "line": 3030,
+   "env": "proposition",
+   "title": "Half-degree factor moment below the square root; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:stub-wedge"
@@ -832,7 +832,7 @@
   },
   {
    "label": "lem:factor-one-dim",
-   "line": 3274,
+   "line": 3140,
    "env": "lemma",
    "title": "Exact one-dimensional second moment",
    "has_proof": true,
@@ -846,7 +846,7 @@
   },
   {
    "label": "lem:factor-rate",
-   "line": 3325,
+   "line": 3191,
    "env": "lemma",
    "title": "The overlap rate dominates the pairing gain",
    "has_proof": true,
@@ -862,7 +862,7 @@
   },
   {
    "label": "prop:overlap-not-weight",
-   "line": 3376,
+   "line": 3242,
    "env": "proposition",
    "title": "The overlap sum does not fix the McKay weight",
    "has_proof": true,
@@ -882,7 +882,7 @@
   },
   {
    "label": "lem:four-pairings",
-   "line": 3475,
+   "line": 3341,
    "env": "lemma",
    "title": "Second moment through four pairings",
    "has_proof": true,
@@ -900,7 +900,7 @@
   },
   {
    "label": "lem:mckay-exponent",
-   "line": 3511,
+   "line": 3377,
    "env": "lemma",
    "title": "The McKay exponent at the typical overlap",
    "has_proof": true,
@@ -922,7 +922,7 @@
   },
   {
    "label": "thm:growing-degree-factor",
-   "line": 3558,
+   "line": 3424,
    "env": "theorem",
    "title": "Growing degree: \\(L\\)-factors concentrate, \\(L\\)-free",
    "has_proof": true,
@@ -949,7 +949,7 @@
   },
   {
    "label": "hyp:gao6",
-   "line": 3725,
+   "line": 3591,
    "env": "lemma",
    "title": "Sequence form of {\\cite[Theorem~6]{Gao20}}",
    "has_proof": true,
@@ -965,7 +965,7 @@
   },
   {
    "label": "lem:seq-smooth",
-   "line": 3754,
+   "line": 3620,
    "env": "lemma",
    "title": "Covariances of edge-indicator functions",
    "has_proof": true,
@@ -979,7 +979,7 @@
   },
   {
    "label": "prop:seq-gao",
-   "line": 3780,
+   "line": 3646,
    "env": "proposition",
    "title": "Subgraph probabilities to relative error \\(D^2|H|/n^2\\)",
    "has_proof": true,
@@ -1001,7 +1001,7 @@
   },
   {
    "label": "thm:growing-degree-gao",
-   "line": 3876,
+   "line": 3742,
    "env": "theorem",
    "title": "Growing degree past \\(n^{1/3}\\)",
    "has_proof": true,
@@ -1030,7 +1030,7 @@
   },
   {
    "label": "thm:long-matching-into-dirac",
-   "line": 4025,
+   "line": 3891,
    "env": "theorem",
    "title": "Long nesting from a matching into every Dirac host",
    "has_proof": true,
@@ -1044,9 +1044,9 @@
   },
   {
    "label": "thm:long-matching-growing",
-   "line": 4054,
-   "env": "theorem",
-   "title": "Long nesting of a matching into every growing degree",
+   "line": 3920,
+   "env": "proposition",
+   "title": "Long nesting of a matching into every growing degree; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:long-matching-into-dirac",
@@ -1068,7 +1068,7 @@
   },
   {
    "label": "thm:long-hamilton-dirac",
-   "line": 4092,
+   "line": 3958,
    "env": "theorem",
    "title": "Hamilton cycle inside every Dirac host",
    "has_proof": true,
@@ -1082,7 +1082,7 @@
   },
   {
    "label": "thm:long-hamilton-wide",
-   "line": 4112,
+   "line": 3978,
    "env": "theorem",
    "title": "Hamilton cycle in every degree at least \\(3\\)",
    "has_proof": true,
@@ -1104,9 +1104,9 @@
   },
   {
    "label": "thm:long-matching-at-least-three",
-   "line": 4147,
-   "env": "theorem",
-   "title": "Matching inside every degree at least \\(3\\)",
+   "line": 4013,
+   "env": "proposition",
+   "title": "Matching inside every degree at least \\(3\\); (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:long-hamilton-wide",
@@ -1126,9 +1126,9 @@
   },
   {
    "label": "thm:unconditional-matching-gap-all",
-   "line": 4191,
-   "env": "theorem",
-   "title": "Nesting into \\(\\mu_{n-2}\\) for every degree \\(d\\le n-4\\)",
+   "line": 4057,
+   "env": "proposition",
+   "title": "Nesting into \\(\\mu_{n-2}\\) for every degree \\(d\\le n-4\\); (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:long-matching-at-least-three",
@@ -1150,8 +1150,8 @@
   },
   {
    "label": "thm:long-exact-upper",
-   "line": 4244,
-   "env": "theorem",
+   "line": 4110,
+   "env": "proposition",
    "title": "Long step with an exact upper graph (conditional)",
    "has_proof": true,
    "refs_in_proof": [],
@@ -1164,8 +1164,8 @@
   },
   {
    "label": "thm:long-from-peel",
-   "line": 4367,
-   "env": "theorem",
+   "line": 4233,
+   "env": "proposition",
    "title": "Long step from an ordered matching peel (conditional)",
    "has_proof": true,
    "refs_in_proof": [
@@ -1184,7 +1184,7 @@
   },
   {
    "label": "prop:peel-budget",
-   "line": 4513,
+   "line": 4379,
    "env": "proposition",
    "title": "Matching peels add through every \\(o(n)\\) length",
    "has_proof": true,
@@ -1204,7 +1204,7 @@
   },
   {
    "label": "prop:aligned-peel",
-   "line": 4566,
+   "line": 4432,
    "env": "proposition",
    "title": "Aligned peel recurrence stops at the square root",
    "has_proof": true,
@@ -1218,7 +1218,7 @@
   },
   {
    "label": "prop:aligned-peel-square",
-   "line": 4603,
+   "line": 4469,
    "env": "proposition",
    "title": "Formal peel bound with the linear matching variance",
    "has_proof": true,
@@ -1232,8 +1232,8 @@
   },
   {
    "label": "thm:successive-peel",
-   "line": 4653,
-   "env": "theorem",
+   "line": 4519,
+   "env": "proposition",
    "title": "Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\\cite{IM25}",
    "has_proof": true,
    "refs_in_proof": [
@@ -1252,8 +1252,8 @@
   },
   {
    "label": "thm:peel-bounded-to-flat",
-   "line": 4704,
-   "env": "theorem",
+   "line": 4570,
+   "env": "proposition",
    "title": "Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\\cite{IM25}",
    "has_proof": true,
    "refs_in_proof": [
@@ -1274,9 +1274,9 @@
   },
   {
    "label": "thm:two-peel-variance",
-   "line": 4815,
-   "env": "theorem",
-   "title": "Two-matching peel variance",
+   "line": 4681,
+   "env": "proposition",
+   "title": "Two-matching peel variance; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [],
    "cites": [
@@ -1290,9 +1290,9 @@
   },
   {
    "label": "cor:three-peel-flat",
-   "line": 4899,
-   "env": "corollary",
-   "title": "Three-matching peel flatness",
+   "line": 4765,
+   "env": "proposition",
+   "title": "Three-matching peel flatness; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:matching-linear-rate",
@@ -1312,7 +1312,7 @@
   },
   {
    "label": "lem:fixed-moments",
-   "line": 4926,
+   "line": 4792,
    "env": "lemma",
    "title": "Fixed moments of the matching count",
    "has_proof": true,
@@ -1328,8 +1328,8 @@
   },
   {
    "label": "thm:peel-moments",
-   "line": 4966,
-   "env": "theorem",
+   "line": 4832,
+   "env": "proposition",
    "title": "Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\\cite{IM25}",
    "has_proof": true,
    "refs_in_proof": [
@@ -1352,9 +1352,9 @@
   },
   {
    "label": "cor:fixed-peel-flat",
-   "line": 5023,
-   "env": "corollary",
-   "title": "Fixed-length peel flatness",
+   "line": 4889,
+   "env": "proposition",
+   "title": "Fixed-length peel flatness; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:peel-bounded-to-flat",
@@ -1372,7 +1372,7 @@
   },
   {
    "label": "lem:overlap-one",
-   "line": 5077,
+   "line": 4943,
    "env": "lemma",
    "title": "Overlap with one matching",
    "has_proof": true,
@@ -1386,7 +1386,7 @@
   },
   {
    "label": "thm:uniform-moments",
-   "line": 5123,
+   "line": 4989,
    "env": "theorem",
    "title": "Moments of the matching count, uniform in the order",
    "has_proof": true,
@@ -1405,9 +1405,9 @@
   },
   {
    "label": "thm:log-peel-flat",
-   "line": 5197,
-   "env": "theorem",
-   "title": "Peel flatness at logarithmic length",
+   "line": 5063,
+   "env": "proposition",
+   "title": "Peel flatness at logarithmic length; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:peel-bounded-to-flat",
@@ -1427,7 +1427,7 @@
   },
   {
    "label": "lem:avoid-overlap",
-   "line": 5259,
+   "line": 5125,
    "env": "lemma",
    "title": "One matching with a forbidden graph",
    "has_proof": true,
@@ -1447,7 +1447,7 @@
   },
   {
    "label": "lem:decomp-overlap",
-   "line": 5363,
+   "line": 5229,
    "env": "lemma",
    "title": "Overlap of two matching decompositions",
    "has_proof": true,
@@ -1467,7 +1467,7 @@
   },
   {
    "label": "thm:peel-second-moment",
-   "line": 5453,
+   "line": 5319,
    "env": "theorem",
    "title": "Second moment of the peel count at polynomial length",
    "has_proof": true,
@@ -1488,9 +1488,9 @@
   },
   {
    "label": "cor:poly-peel-flat",
-   "line": 5504,
-   "env": "corollary",
-   "title": "Peel flatness at polynomial length",
+   "line": 5370,
+   "env": "proposition",
+   "title": "Peel flatness at polynomial length; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:peel-bounded-to-flat",
@@ -1508,7 +1508,7 @@
   },
   {
    "label": "prop:im-containment",
-   "line": 5537,
+   "line": 5403,
    "env": "proposition",
    "title": "Containment probabilities past \\(n^{1/3}\\)",
    "has_proof": true,
@@ -1524,7 +1524,7 @@
   },
   {
    "label": "lem:containment-ratio",
-   "line": 5618,
+   "line": 5484,
    "env": "lemma",
    "title": "Containment ratio to cubic order",
    "has_proof": true,
@@ -1544,9 +1544,9 @@
   },
   {
    "label": "thm:peel-second-moment-third",
-   "line": 5788,
-   "env": "theorem",
-   "title": "Peel second moment up to \\(n^{1/3}\\)",
+   "line": 5654,
+   "env": "proposition",
+   "title": "Peel second moment up to \\(n^{1/3}\\); (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "lem:containment-ratio",
@@ -1566,9 +1566,9 @@
   },
   {
    "label": "cor:peel-flat-third",
-   "line": 5833,
-   "env": "corollary",
-   "title": "Peel flatness up to \\(n^{1/3}\\)",
+   "line": 5699,
+   "env": "proposition",
+   "title": "Peel flatness up to \\(n^{1/3}\\); (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:peel-bounded-to-flat",
@@ -1586,7 +1586,7 @@
   },
   {
    "label": "prop:peel-cubic-gap",
-   "line": 5860,
+   "line": 5726,
    "env": "proposition",
    "title": "Peel gap is an averaged cubic",
    "has_proof": true,
@@ -1608,7 +1608,7 @@
   },
   {
    "label": "prop:peel-cubic-cancels",
-   "line": 5891,
+   "line": 5757,
    "env": "proposition",
    "title": "The cubic order cancels",
    "has_proof": true,
@@ -1629,7 +1629,7 @@
   },
   {
    "label": "thm:peel-second-moment-sqrt",
-   "line": 5997,
+   "line": 5863,
    "env": "outline",
    "title": "Peel second moment through \\(L\\le c'\\sqrt n\\); deferred",
    "has_proof": true,
@@ -1652,8 +1652,8 @@
   },
   {
    "label": "cor:peel-flat-sqrt",
-   "line": 6036,
-   "env": "corollary",
+   "line": 5902,
+   "env": "proposition",
    "title": "Ordered peel flatness through \\(c'\\sqrt n\\); conditional on Outline~\\ref{thm:peel-second-m",
    "has_proof": true,
    "refs_in_proof": [
@@ -1674,7 +1674,7 @@
   },
   {
    "label": "prop:peel-first-not-free",
-   "line": 6095,
+   "line": 5961,
    "env": "proposition",
    "title": "Sandwich posterior is not \\(d\\)-factor uniformity",
    "has_proof": true,
@@ -1691,7 +1691,7 @@
   },
   {
    "label": "prop:residual-nearly-regular-matching",
-   "line": 6117,
+   "line": 5983,
    "env": "proposition",
    "title": "Nearly regular unconstrained matching moment --- conditional, r217",
    "has_proof": true,
@@ -1714,7 +1714,7 @@
   },
   {
    "label": "lem:residual-window-means",
-   "line": 6159,
+   "line": 6025,
    "env": "lemma",
    "title": "Constrained matching means are \\emph{not} flat across the window",
    "has_proof": true,
@@ -1733,7 +1733,7 @@
   },
   {
    "label": "thm:residual-matching-mean",
-   "line": 6211,
+   "line": 6077,
    "env": "theorem",
    "title": "Bernoulli residual matching mean",
    "has_proof": true,
@@ -1747,9 +1747,9 @@
   },
   {
    "label": "cor:residual-first-moment",
-   "line": 6230,
-   "env": "corollary",
-   "title": "Residual first-moment flatness from free matching flatness",
+   "line": 6096,
+   "env": "proposition",
+   "title": "Residual first-moment flatness from free matching flatness; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:residual-matching-mean"
@@ -1767,7 +1767,7 @@
   },
   {
    "label": "prop:overlap-mass",
-   "line": 6260,
+   "line": 6126,
    "env": "proposition",
    "title": "Uniform overlap does not carry the second moment",
    "has_proof": true,
@@ -1783,9 +1783,9 @@
   },
   {
    "label": "thm:residual-factor-fixed",
-   "line": 6289,
-   "env": "theorem",
-   "title": "Unconstrained matching moment at sublinear degree",
+   "line": 6155,
+   "env": "proposition",
+   "title": "Unconstrained matching moment at sublinear degree; (conditional on PlusOneV1, conj:residua",
    "has_proof": true,
    "refs_in_proof": [
     "conj:residual-factor-sharp",
@@ -1806,7 +1806,7 @@
   },
   {
    "label": "prop:residual-to-peel-weight",
-   "line": 6309,
+   "line": 6175,
    "env": "proposition",
    "title": "Residual moment implies asymptotic second peel-weight flatness --- conditional, r217",
    "has_proof": true,
@@ -1830,7 +1830,7 @@
   },
   {
    "label": "lem:peel-from-factor",
-   "line": 6356,
+   "line": 6222,
    "env": "lemma",
    "title": "Ordered-peel moment from factor moment",
    "has_proof": true,
@@ -1844,7 +1844,7 @@
   },
   {
    "label": "prop:peel-transfer-threshold",
-   "line": 6412,
+   "line": 6278,
    "env": "proposition",
    "title": "Peel transfer threshold from factor moment",
    "has_proof": true,
@@ -1862,7 +1862,7 @@
   },
   {
    "label": "prop:cycle-first-order",
-   "line": 6564,
+   "line": 6430,
    "env": "proposition",
    "title": "First-order cycle counts, fixed degree",
    "has_proof": true,
@@ -1880,7 +1880,7 @@
   },
   {
    "label": "cor:residual-matching-window",
-   "line": 6777,
+   "line": 6643,
    "env": "corollary",
    "title": "Degree-window mixture \\emph{fails}",
    "has_proof": true,
@@ -1898,7 +1898,7 @@
   },
   {
    "label": "thm:kcycle-r68",
-   "line": 6800,
+   "line": 6666,
    "env": "outline",
    "title": "\\(k\\)-cycle expectation; r67c; deferred, not refereed externally",
    "has_proof": false,
@@ -1912,7 +1912,7 @@
   },
   {
    "label": "prop:kappa34",
-   "line": 6858,
+   "line": 6724,
    "env": "proposition",
    "title": "\\(\\kappa_3\\) and \\(\\kappa_4\\) of the overlap",
    "has_proof": true,
@@ -1928,9 +1928,9 @@
   },
   {
    "label": "thm:factor-sublinear-colength-one",
-   "line": 6898,
-   "env": "theorem",
-   "title": "Factor second moment for co-length one on sublinear hosts",
+   "line": 6764,
+   "env": "proposition",
+   "title": "Factor second moment for co-length one on sublinear hosts; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:factor-complement-bijection"
@@ -1949,9 +1949,9 @@
   },
   {
    "label": "thm:long-sparse-near-complete",
-   "line": 6925,
-   "env": "theorem",
-   "title": "Long deletion from sparse to near-complete",
+   "line": 6791,
+   "env": "proposition",
+   "title": "Long deletion from sparse to near-complete; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [],
    "cites": [
@@ -1967,9 +1967,9 @@
   },
   {
    "label": "thm:long-matching-gap",
-   "line": 6979,
-   "env": "theorem",
-   "title": "Long deletion leaving a matching gap",
+   "line": 6845,
+   "env": "proposition",
+   "title": "Long deletion leaving a matching gap; (conditional on IM25)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:matching-rate-one-over-n"
@@ -1987,8 +1987,8 @@
   },
   {
    "label": "thm:process-to-Q",
-   "line": 7034,
-   "env": "theorem",
+   "line": 6900,
+   "env": "proposition",
    "title": "Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\\cite{BIM25",
    "has_proof": true,
    "refs_in_proof": [],
@@ -2004,8 +2004,8 @@
   },
   {
    "label": "thm:window",
-   "line": 7060,
-   "env": "theorem",
+   "line": 6926,
+   "env": "proposition",
    "title": "Final-window reduction (conditional; the hypothesis restates the conclusion)",
    "has_proof": true,
    "refs_in_proof": [],
@@ -2020,8 +2020,8 @@
   },
   {
    "label": "thm:long-from-moment",
-   "line": 7092,
-   "env": "theorem",
+   "line": 6958,
+   "env": "proposition",
    "title": "Long step from the factor moment (conditional form)",
    "has_proof": true,
    "refs_in_proof": [],
@@ -2036,9 +2036,9 @@
   },
   {
    "label": "lem:deletion-density",
-   "line": 7124,
+   "line": 6990,
    "env": "lemma",
-   "title": "Size-biased deletion density; the \\(O(1/n^2)\\) bounds are conditional on Theorem~\\ref{thm:",
+   "title": "Size-biased deletion density; the \\(O(1/n^2)\\) bounds are conditional on Proposition~\\ref{",
    "has_proof": true,
    "refs_in_proof": [
     "thm:matching-linear-rate"
@@ -2056,7 +2056,7 @@
   },
   {
    "label": "lem:size-bias-shift",
-   "line": 7156,
+   "line": 7022,
    "env": "lemma",
    "title": "One deletion shifts a statistic by \\(O(1/n)\\)",
    "has_proof": true,
@@ -2074,9 +2074,9 @@
   },
   {
    "label": "cor:long-step-linear",
-   "line": 7182,
-   "env": "corollary",
-   "title": "Long step at linear length",
+   "line": 7048,
+   "env": "proposition",
+   "title": "Long step at linear length; (conditional)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:factor-moment-conditional",
@@ -2094,9 +2094,9 @@
   },
   {
    "label": "cor:long-step-all",
-   "line": 7205,
-   "env": "corollary",
-   "title": "Long step at every length",
+   "line": 7071,
+   "env": "proposition",
+   "title": "Long step at every length; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:l",
    "has_proof": true,
    "refs_in_proof": [
     "cor:long-step-linear",
@@ -2105,9 +2105,9 @@
    "cites": [
     "IM25"
    ],
-   "own_status": "proved",
+   "own_status": "recorded-v1",
    "effective_status": "recorded-v1",
-   "downgraded_by": "thm:long-step",
+   "downgraded_by": null,
    "flags": [],
    "deps": [
     "cor:long-step-linear",
@@ -2116,7 +2116,7 @@
   },
   {
    "label": "cor:factor-moment-diagonal",
-   "line": 7236,
+   "line": 7102,
    "env": "corollary",
    "title": "Slowly vanishing densities",
    "has_proof": true,
@@ -2135,7 +2135,7 @@
   },
   {
    "label": "lem:mllt-tilt",
-   "line": 7265,
+   "line": 7131,
    "env": "lemma",
    "title": "Complex tilt of a pair law",
    "has_proof": true,
@@ -2149,7 +2149,7 @@
   },
   {
    "label": "lem:factor-tilt",
-   "line": 7285,
+   "line": 7151,
    "env": "lemma",
    "title": "A factor tilt of any size is an \\(O(a)\\) perturbation (r194)",
    "has_proof": true,
@@ -2165,7 +2165,7 @@
   },
   {
    "label": "lem:precision-lead",
-   "line": 7345,
+   "line": 7211,
    "env": "lemma",
    "title": "Precision matrix at small factor density",
    "has_proof": true,
@@ -2183,7 +2183,7 @@
   },
   {
    "label": "lem:c35-delta",
-   "line": 7377,
+   "line": 7243,
    "env": "lemma",
    "title": "Degree-eight cross term at order \\(a^{-1}\\)",
    "has_proof": true,
@@ -2199,7 +2199,7 @@
   },
   {
    "label": "lem:k3xxw-delta",
-   "line": 7401,
+   "line": 7267,
    "env": "lemma",
    "title": "Triple package at order \\(a^{-1}\\)",
    "has_proof": true,
@@ -2217,7 +2217,7 @@
   },
   {
    "label": "lem:k4-delta",
-   "line": 7421,
+   "line": 7287,
    "env": "lemma",
    "title": "Quartic package at order \\(a^{-1}\\)",
    "has_proof": true,
@@ -2235,7 +2235,7 @@
   },
   {
    "label": "prop:mllt-vanishing-margin",
-   "line": 7459,
+   "line": 7325,
    "env": "proposition",
    "title": "Linear margins are sharp for the sparse MLLT weights",
    "has_proof": true,
@@ -2255,8 +2255,8 @@
   },
   {
    "label": "thm:selection-reduces",
-   "line": 7500,
-   "env": "theorem",
+   "line": 7366,
+   "env": "proposition",
    "title": "Selection reduction for the container (conditional on item (iii))",
    "has_proof": true,
    "refs_in_proof": [],
@@ -2271,7 +2271,7 @@
   },
   {
    "label": "prop:intersection-var",
-   "line": 7571,
+   "line": 7437,
    "env": "proposition",
    "title": "Intersection of a fixed factor with \\(G(n,L)\\)",
    "has_proof": true,
@@ -2287,7 +2287,7 @@
   },
   {
    "label": "prop:off-host",
-   "line": 7602,
+   "line": 7468,
    "env": "proposition",
    "title": "Off-host intersection",
    "has_proof": true,
@@ -2301,7 +2301,7 @@
   },
   {
    "label": "prop:host-count-second",
-   "line": 7631,
+   "line": 7497,
    "env": "proposition",
    "title": "Second moment of the binomial-host subgraph count",
    "has_proof": true,
@@ -2317,7 +2317,7 @@
   },
   {
    "label": "prop:indep-rv-closed",
-   "line": 7674,
+   "line": 7540,
    "env": "proposition",
    "title": "Independence approximation of the relative second moment",
    "has_proof": true,
@@ -2331,7 +2331,7 @@
   },
   {
    "label": "prop:untilted-tilt",
-   "line": 7737,
+   "line": 7603,
    "env": "proposition",
    "title": "Untilted pairwise factor is exponentially large",
    "has_proof": true,
@@ -2349,7 +2349,7 @@
   },
   {
    "label": "prop:tilt-gap",
-   "line": 7765,
+   "line": 7631,
    "env": "proposition",
    "title": "The remaining Chebyshev gap is a tilt comparison",
    "has_proof": true,
@@ -2369,7 +2369,7 @@
   },
   {
    "label": "prop:unsigned-shift",
-   "line": 7813,
+   "line": 7679,
    "env": "proposition",
    "title": "Unsigned stub-total shift",
    "has_proof": true,
@@ -2383,7 +2383,7 @@
   },
   {
    "label": "prop:signed-matching-host",
-   "line": 7836,
+   "line": 7702,
    "env": "proposition",
    "title": "Signed Gao term after a matching host; computer-assisted",
    "has_proof": true,
@@ -2400,7 +2400,7 @@
   },
   {
    "label": "prop:triple-mass-order",
-   "line": 7911,
+   "line": 7777,
    "env": "proposition",
    "title": "Principal three-matching mass; computer-assisted",
    "has_proof": true,
@@ -2417,7 +2417,7 @@
   },
   {
    "label": "lem:factor-config",
-   "line": 8009,
+   "line": 7875,
    "env": "lemma",
    "title": "Configuration second moment is \\(L\\)-free",
    "has_proof": true,
@@ -2437,7 +2437,7 @@
   },
   {
    "label": "thm:fixed-degree-factor",
-   "line": 8044,
+   "line": 7910,
    "env": "theorem",
    "title": "Fixed-degree \\(L\\)-factors have the matching excess",
    "has_proof": true,
@@ -2460,7 +2460,7 @@
   },
   {
    "label": "prop:mode-phi",
-   "line": 8134,
+   "line": 8000,
    "env": "proposition",
    "title": "Matching exponent at overlap \\(1/\\delta\\)",
    "has_proof": true,
@@ -2476,7 +2476,7 @@
   },
   {
    "label": "thm:sharp-rate-short",
-   "line": 8180,
+   "line": 8046,
    "env": "proposition",
    "title": "Sharp unconstrained \\(m\\)-factor rate on \\(\\delta=o(n^{1/6})\\), conditional on the error b",
    "has_proof": true,
@@ -2501,7 +2501,7 @@
   },
   {
    "label": "prop:switching-accumulation",
-   "line": 8243,
+   "line": 8109,
    "env": "proposition",
    "title": "Switching errors accumulate as \\(L^3/n\\)",
    "has_proof": true,
@@ -2515,7 +2515,7 @@
   },
   {
    "label": "prop:switching-sparse-mode",
-   "line": 8288,
+   "line": 8154,
    "env": "proposition",
    "title": "Sparse overlap mode exceeds the switching budget",
    "has_proof": true,
@@ -2529,7 +2529,7 @@
   },
   {
    "label": "prop:host-trace",
-   "line": 8335,
+   "line": 8201,
    "env": "proposition",
    "title": "Host traces do not cancel the square-root logarithm",
    "has_proof": true,
@@ -2549,7 +2549,7 @@
   },
   {
    "label": "prop:spectral-det",
-   "line": 8449,
+   "line": 8315,
    "env": "proposition",
    "title": "Signless-Laplacian determinant",
    "has_proof": true,
@@ -2563,7 +2563,7 @@
   },
   {
    "label": "prop:resolvent-trace",
-   "line": 8512,
+   "line": 8378,
    "env": "proposition",
    "title": "Resolvent trace",
    "has_proof": true,
@@ -2581,7 +2581,7 @@
   },
   {
    "label": "prop:entropy-ceiling",
-   "line": 8598,
+   "line": 8464,
    "env": "proposition",
    "title": "Entropy ceiling",
    "has_proof": true,
@@ -2595,7 +2595,7 @@
   },
   {
    "label": "lem:small-set-expand",
-   "line": 8649,
+   "line": 8515,
    "env": "lemma",
    "title": "Small sets expand",
    "has_proof": true,
@@ -2609,7 +2609,7 @@
   },
   {
    "label": "prop:six-det-mass",
-   "line": 8667,
+   "line": 8533,
    "env": "proposition",
    "title": "Six vertices, singular hosts",
    "has_proof": true,
@@ -2623,7 +2623,7 @@
   },
   {
    "label": "prop:target-cn",
-   "line": 8770,
+   "line": 8636,
    "env": "proposition",
    "title": "The only possible inverse-count constant",
    "has_proof": true,
@@ -2643,7 +2643,7 @@
   },
   {
    "label": "prop:host-degree-marginal",
-   "line": 8822,
+   "line": 8688,
    "env": "proposition",
    "title": "Host degrees given containment",
    "has_proof": true,
@@ -2657,7 +2657,7 @@
   },
   {
    "label": "prop:host-switches",
-   "line": 8847,
+   "line": 8713,
    "env": "proposition",
    "title": "Available switches in the complement",
    "has_proof": true,
@@ -2671,7 +2671,7 @@
   },
   {
    "label": "prop:sn-orbit",
-   "line": 8888,
+   "line": 8754,
    "env": "proposition",
    "title": "\\(S_n\\) reduces the inverse count to isomorphism type",
    "has_proof": true,
@@ -2685,7 +2685,7 @@
   },
   {
    "label": "cor:iii-one-orbit",
-   "line": 8911,
+   "line": 8777,
    "env": "corollary",
    "title": "Item (iii) on a single orbit",
    "has_proof": true,
@@ -2703,7 +2703,7 @@
   },
   {
    "label": "prop:switch-not-flat-a",
-   "line": 8985,
+   "line": 8851,
    "env": "proposition",
    "title": "Switch connectivity does not flatten the inverse count",
    "has_proof": true,
@@ -2721,7 +2721,7 @@
   },
   {
    "label": "prop:near-disjoint-miss",
-   "line": 9028,
+   "line": 8894,
    "env": "proposition",
    "title": "Near-disjoint factors miss the bulk scale",
    "has_proof": true,
@@ -2737,7 +2737,7 @@
   },
   {
    "label": "prop:iii-as-tail",
-   "line": 9097,
+   "line": 8963,
    "env": "proposition",
    "title": "Item (iii) is a lower-tail bound on \\(N\\)",
    "has_proof": true,
@@ -2755,7 +2755,7 @@
   },
   {
    "label": "prop:integral-a",
-   "line": 9153,
+   "line": 9019,
    "env": "proposition",
    "title": "Integral representation of the inverse count",
    "has_proof": true,
@@ -2769,7 +2769,7 @@
   },
   {
    "label": "prop:iii-weighted-tail",
-   "line": 9185,
+   "line": 9051,
    "env": "proposition",
    "title": "Weighted lower-tail criterion for item (iii)",
    "has_proof": true,
@@ -2787,7 +2787,7 @@
   },
   {
    "label": "prop:iii-two-sided",
-   "line": 9229,
+   "line": 9095,
    "env": "proposition",
    "title": "Two-sided Stieltjes criterion for item (iii)",
    "has_proof": true,
@@ -2805,7 +2805,7 @@
   },
   {
    "label": "prop:packing-miss",
-   "line": 9316,
+   "line": 9182,
    "env": "proposition",
    "title": "Edge-disjoint packing misses the bulk",
    "has_proof": true,
@@ -2819,7 +2819,7 @@
   },
   {
    "label": "prop:indep-indicators-kill",
-   "line": 9338,
+   "line": 9204,
    "env": "proposition",
    "title": "Independent containment indicators would kill item (iii)",
    "has_proof": true,
@@ -2837,7 +2837,7 @@
   },
   {
    "label": "prop:azuma-miss",
-   "line": 9391,
+   "line": 9257,
    "env": "proposition",
    "title": "Edge-exposure Azuma misses the bulk lower tail",
    "has_proof": true,
@@ -2857,7 +2857,7 @@
   },
   {
    "label": "prop:sprinkle-posterior-gap",
-   "line": 9447,
+   "line": 9313,
    "env": "proposition",
    "title": "Regular-plus-sprinkle host is singular to \\(G(n,p)\\)",
    "has_proof": true,
@@ -2873,7 +2873,7 @@
   },
   {
    "label": "prop:nu-sn",
-   "line": 9495,
+   "line": 9361,
    "env": "proposition",
    "title": "Selection law is \\(S_n\\)-invariant",
    "has_proof": true,
@@ -2887,7 +2887,7 @@
   },
   {
    "label": "prop:nu-rn",
-   "line": 9526,
+   "line": 9392,
    "env": "proposition",
    "title": "Radon--Nikodym of selection versus uniform",
    "has_proof": true,
@@ -2907,7 +2907,7 @@
   },
   {
    "label": "prop:iii-averaged",
-   "line": 9565,
+   "line": 9431,
    "env": "proposition",
    "title": "Averaged item (iii) is equivalent to total variation",
    "has_proof": true,
@@ -2929,7 +2929,7 @@
   },
   {
    "label": "thm:tv-planting",
-   "line": 9616,
+   "line": 9482,
    "env": "theorem",
    "title": "Degree-conditioned planting bound for (iii\\('\\))",
    "has_proof": true,
@@ -2945,7 +2945,7 @@
   },
   {
    "label": "thm:tv-regular-host",
-   "line": 9649,
+   "line": 9515,
    "env": "theorem",
    "title": "Regular hosts satisfy (iii\\('\\))",
    "has_proof": true,
@@ -2968,9 +2968,9 @@
   },
   {
    "label": "cor:subgraph-bias",
-   "line": 9688,
-   "env": "corollary",
-   "title": "Subgraph densities track inverse-count oscillation",
+   "line": 9554,
+   "env": "proposition",
+   "title": "Subgraph densities track inverse-count oscillation; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:nu-rn",
@@ -2988,7 +2988,7 @@
   },
   {
    "label": "prop:triangle-proxy",
-   "line": 9727,
+   "line": 9593,
    "env": "proposition",
    "title": "Triangle first moments do not identify \\(\\nu_D\\)",
    "has_proof": true,
@@ -3006,7 +3006,7 @@
   },
   {
    "label": "prop:switch-not-bulk",
-   "line": 9811,
+   "line": 9677,
    "env": "proposition",
    "title": "Switch lower bound misses the bulk scale",
    "has_proof": true,
@@ -3026,7 +3026,7 @@
   },
   {
    "label": "prop:switch-iterated",
-   "line": 9854,
+   "line": 9720,
    "env": "proposition",
    "title": "Iterated switches still miss the bulk",
    "has_proof": true,
@@ -3046,7 +3046,7 @@
   },
   {
    "label": "prop:nm-not-flat",
-   "line": 9901,
+   "line": 9767,
    "env": "proposition",
    "title": "Residual matching count depends on the peeled factor",
    "has_proof": true,
@@ -3060,7 +3060,7 @@
   },
   {
    "label": "prop:free-not-residual",
-   "line": 9921,
+   "line": 9787,
    "env": "proposition",
    "title": "Free complement flatness is not residual flatness",
    "has_proof": true,
@@ -3076,7 +3076,7 @@
   },
   {
    "label": "prop:zd-not-flat",
-   "line": 9942,
+   "line": 9808,
    "env": "proposition",
    "title": "\\(d\\)-factor counts are not constant on \\(\\Omega_D\\)",
    "has_proof": true,
@@ -3094,7 +3094,7 @@
   },
   {
    "label": "prop:residual-nearly-reg",
-   "line": 9993,
+   "line": 9859,
    "env": "proposition",
    "title": "Residual moment lives on a nearly regular degree sequence",
    "has_proof": true,
@@ -3114,9 +3114,9 @@
   },
   {
    "label": "thm:residual-unconstrained",
-   "line": 10022,
-   "env": "theorem",
-   "title": "Unconstrained residual moment",
+   "line": 9888,
+   "env": "proposition",
+   "title": "Unconstrained residual moment; (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)",
    "has_proof": true,
    "refs_in_proof": [
     "thm:factor-moment"
@@ -3132,7 +3132,7 @@
   },
   {
    "label": "prop:residual-sublinear",
-   "line": 10054,
+   "line": 9920,
    "env": "proposition",
    "title": "Residual scale is sublinear",
    "has_proof": true,
@@ -3148,9 +3148,9 @@
   },
   {
    "label": "cor:residual-matching-proxy",
-   "line": 10066,
-   "env": "corollary",
-   "title": "Residual matching moment: unconstrained regular case",
+   "line": 9932,
+   "env": "proposition",
+   "title": "Residual matching moment: unconstrained regular case; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:residual-sublinear"
@@ -3168,7 +3168,7 @@
   },
   {
    "label": "prop:residual-not-tv",
-   "line": 10093,
+   "line": 9959,
    "env": "proposition",
    "title": "Literal TV with \\(\\mu_\\delta\\) is unavailable",
    "has_proof": true,
@@ -3184,7 +3184,7 @@
   },
   {
    "label": "thm:bern-degree-uniform",
-   "line": 10114,
+   "line": 9980,
    "env": "theorem",
    "title": "Bernoulli degree conditioning is constrained uniform",
    "has_proof": true,
@@ -3198,9 +3198,9 @@
   },
   {
    "label": "thm:residual-matching-constrained",
-   "line": 10154,
-   "env": "theorem",
-   "title": "Constrained residual matching moment",
+   "line": 10020,
+   "env": "proposition",
+   "title": "Constrained residual matching moment; (conditional on PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [],
    "cites": [
@@ -3215,7 +3215,7 @@
   },
   {
    "label": "prop:residual-degree-conditioned",
-   "line": 10218,
+   "line": 10084,
    "env": "proposition",
    "title": "Degree-conditioned Bernoulli residual is the \\(m=1\\) target",
    "has_proof": true,
@@ -3241,9 +3241,9 @@
   },
   {
    "label": "thm:residual-moment-m1",
-   "line": 10255,
-   "env": "corollary",
-   "title": "Residual matching moment: exact degree only",
+   "line": 10121,
+   "env": "proposition",
+   "title": "Residual matching moment: exact degree only; (conditional on PlusOneV1, conj:residual-fact",
    "has_proof": true,
    "refs_in_proof": [
     "cor:residual-matching-window",
@@ -3269,7 +3269,7 @@
   },
   {
    "label": "prop:residual-sharp-bim",
-   "line": 10284,
+   "line": 10150,
    "env": "proposition",
    "title": "BIM unconstrained under sharp leftover",
    "has_proof": true,
@@ -3289,7 +3289,7 @@
   },
   {
    "label": "prop:residual-two-gaps",
-   "line": 10310,
+   "line": 10176,
    "env": "proposition",
    "title": "General \\(m\\): two remaining estimates",
    "has_proof": true,
@@ -3318,7 +3318,7 @@
   },
   {
    "label": "lem:size-bias",
-   "line": 10362,
+   "line": 10228,
    "env": "lemma",
    "title": "Size bias",
    "has_proof": true,
@@ -3332,7 +3332,7 @@
   },
   {
    "label": "lem:host-averaged-tv",
-   "line": 10377,
+   "line": 10243,
    "env": "lemma",
    "title": "Host-averaged total variation without inverse moments",
    "has_proof": true,
@@ -3346,7 +3346,7 @@
   },
   {
    "label": "conj:Q",
-   "line": 10409,
+   "line": 10282,
    "env": "conjecture",
    "title": "Quantitative sandwich",
    "has_proof": false,
@@ -3360,7 +3360,7 @@
   },
   {
    "label": "conj:config-split",
-   "line": 10417,
+   "line": 10290,
    "env": "conjecture",
    "title": "Host-restricted splitting, canonical peel",
    "has_proof": false,
@@ -3374,9 +3374,9 @@
   },
   {
    "label": "thm:residual-moment",
-   "line": 10470,
-   "env": "theorem",
-   "title": "Residual matching moment at exact degree, McKay scale",
+   "line": 10343,
+   "env": "proposition",
+   "title": "Residual matching moment at exact degree, McKay scale; (conditional on PlusOneV1, conj:res",
    "has_proof": false,
    "refs_in_proof": [],
    "cites": [
@@ -3397,7 +3397,7 @@
   },
   {
    "label": "conj:residual-moment-bim",
-   "line": 10499,
+   "line": 10372,
    "env": "conjecture",
    "title": "Residual moment at BIM length",
    "has_proof": false,
@@ -3413,9 +3413,9 @@
   },
   {
    "label": "thm:factor-moment",
-   "line": 10523,
-   "env": "theorem",
-   "title": "Factor second moment past \\(\\sqrt{n}\\)",
+   "line": 10396,
+   "env": "proposition",
+   "title": "Factor second moment past \\(\\sqrt{n}\\); (conditional on IM25, PlusOneV1, thm:linear-below-",
    "has_proof": true,
    "refs_in_proof": [
     "thm:factor-complementary",
@@ -3441,9 +3441,9 @@
   },
   {
    "label": "thm:factor-rate",
-   "line": 10545,
-   "env": "theorem",
-   "title": "Factor rate",
+   "line": 10418,
+   "env": "proposition",
+   "title": "Factor rate; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
    "refs_in_proof": [
     "cor:factor-rate-linear",
@@ -3465,9 +3465,9 @@
   },
   {
    "label": "prop:mid-window-residue",
-   "line": 10570,
-   "env": "theorem",
-   "title": "Weight \\(-2\\) cancellation: the \\(287/216\\) residue is replaced by \\(0\\)",
+   "line": 10443,
+   "env": "proposition",
+   "title": "Weight \\(-2\\) cancellation: the \\(287/216\\) residue is replaced by \\(0\\); (conditional on ",
    "has_proof": true,
    "refs_in_proof": [
     "lem:a-minus-two-class",
@@ -3494,9 +3494,9 @@
   },
   {
    "label": "thm:long-step",
-   "line": 10637,
-   "env": "theorem",
-   "title": "One deletion of a long factor; conditional on Theorem~\\ref{thm:plus-one-recorded}",
+   "line": 10510,
+   "env": "proposition",
+   "title": "One deletion of a long factor; conditional on Proposition~\\ref{thm:plus-one-recorded}",
    "has_proof": true,
    "refs_in_proof": [
     "cor:factor-moment-sqrt",
@@ -3525,7 +3525,7 @@
   },
   {
    "label": "prop:chain-budget",
-   "line": 10800,
+   "line": 10673,
    "env": "proposition",
    "title": "Chained deletions with an explicit budget (r194)",
    "has_proof": true,
@@ -3543,9 +3543,9 @@
   },
   {
    "label": "cor:window-criterion",
-   "line": 10833,
-   "env": "corollary",
-   "title": "A per-step rate closes the window",
+   "line": 10706,
+   "env": "proposition",
+   "title": "A per-step rate closes the window; (conditional)",
    "has_proof": true,
    "refs_in_proof": [
     "prop:chain-budget"
@@ -3561,8 +3561,8 @@
   },
   {
    "label": "cor:long-step-all-L",
-   "line": 10852,
-   "env": "corollary",
+   "line": 10725,
+   "env": "proposition",
    "title": "Every \\(L=o(n)\\) by matching steps; assumes Theorems~1.2 and~1.3 of~\\cite{IM25} (r200)",
    "has_proof": true,
    "refs_in_proof": [
@@ -3583,7 +3583,7 @@
   },
   {
    "label": "conj:residual-factor-sharp",
-   "line": 10873,
+   "line": 10746,
    "env": "conjecture",
    "title": "Sharp unconstrained \\(m\\)-factor rate",
    "has_proof": false,
