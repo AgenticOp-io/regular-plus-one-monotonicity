@@ -1,7 +1,7 @@
 # r219: numerical steps in S1-S6 proofs
 
 Status: **PARTIAL**. The two named lemmas are downgraded and propagated; the build is clean. The final confirmation
-(no unconditional Theorem/Lemma in S1-S6 with a numerical step) is **not met**: 23 proofs still contain flagged wording.
+(no unconditional Theorem/Lemma in S1-S6 with a numerical step) is **not met**: 21 proofs still contain flagged wording.
 
 ## 1. lem:contain-short (S1, S2): downgraded
 
@@ -32,7 +32,7 @@ Status: **PARTIAL**. The two named lemmas are downgraded and propagated; the bui
 - Newly conditional through these two hypotheses (effective status): lem:stub-wedge (now a conditional proposition, with
   its statement referring to hyp:contain-expansion), cor:residual-matching-window (already a conditional proposition in
   the text), and the two hypotheses. Downstream of those, the ledger also downgrades cor:long-step-all-L,
-  prop:peel-budget, prop:chain-budget, thm:matching-linear-rate, thm:peel-moments and others (23 in total); the r189
+  prop:peel-budget, prop:chain-budget, thm:matching-linear-rate, thm:peel-moments and others (see the ledger for the current count); the r189
   classifier (`python -I v2/scripts/r189_status.py`) reports 6 changed classifications versus the previous run.
 - `r189_status.py` now treats own status `conditional` (hypotheses) as conditional and as an input.
 - Status table regenerated from the ledger: `v2/paper/status_table.tex`. Differences from before: S1 and S5/S6 counts
@@ -45,14 +45,13 @@ Status: **PARTIAL**. The two named lemmas are downgraded and propagated; the bui
 
 Scan: proofs of unconditional (effective proved / cited-published / recorded-v1) theorem-like nodes in S1-S6, from the
 statement line to the first `\end{proof}`, for: numeric, grid, Monte Carlo, MC, checked, four digits. The scan is
-`/tmp` only (not committed). Result: **23 nodes**.
+`/tmp` only (not committed). Result: **21 nodes** (after merging origin/master, which included r218; r218 removed thm:growing-degree-gao and thm:growing-degree-factor from the list).
 
 Numerical-evidence wording (should be downgraded or reproved; not done this round):
 - `lem:cumulant-constant` (S1, S2): "It vanishes at all 49 points of the grid" (a finite grid check).
 - `prop:peel-cubic-cancels` (S5): "the bound on the remainder is also checked in floating point at n=400".
 - `lem:avoid-overlap` (S5): "The displayed bounds were checked by exhaustive enumeration, script ...".
-- `thm:growing-degree-gao` (S3): "The identity was checked by exhaustive enumeration".
-- `lem:factor-one-dim` (S6): "checked against an exhaustive count of all pairings for [small sizes]".
+- `lem:factor-one-dim` (S6): "checked against an exhaustive count of all pairings".
 
 Algebra or symbolic wording (needs the identity written out, or the word changed):
 - `lem:edge-cumulants` (S2), `lem:mismatch-shift` (S1), `lem:two-factor-identities` (S1, S2, 3 hits),

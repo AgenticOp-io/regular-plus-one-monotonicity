@@ -11,10 +11,16 @@ With a 4th argument, conditional theorem/corollary environments are renamed to
 `Corollary~\\ref{X}` for such X become `Proposition~\\ref{X}`.
 """
 import json
+import os
 import re
 import sys
 
-src, ledger, out = sys.argv[1], sys.argv[2], sys.argv[3]
+_NOTES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "notes")
+_TEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "paper", "main.tex")
+# defaults: paper/main.tex, notes/r180_ledger.json, notes/r189_status.json (run from repo root)
+src = sys.argv[1] if len(sys.argv) > 1 else _TEX
+ledger = sys.argv[2] if len(sys.argv) > 2 else os.path.join(_NOTES, "r180_ledger.json")
+out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(_NOTES, "r189_status.json")
 apply_to = sys.argv[4] if len(sys.argv) > 4 else None
 D = json.load(open(ledger, encoding="utf8"))
 nodes = {n["label"]: n for n in D["nodes"]}

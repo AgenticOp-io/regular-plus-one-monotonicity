@@ -9,9 +9,12 @@ and the conditional classification from r189_status.py.
 import json
 import sys
 
-led = json.load(open(sys.argv[1], encoding="utf8"))
-st = json.load(open(sys.argv[2], encoding="utf8"))
-out = sys.argv[3]
+import os
+_V2 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# defaults: notes/r180_ledger.json, notes/r189_status.json, paper/status_table.tex
+led = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(_V2, "notes", "r180_ledger.json"), encoding="utf8"))
+st = json.load(open(sys.argv[2] if len(sys.argv) > 2 else os.path.join(_V2, "notes", "r189_status.json"), encoding="utf8"))
+out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(_V2, "paper", "status_table.tex")
 nodes = {n["label"]: n for n in led["nodes"]}
 order = ["S1", "S2", "S3", "S4", "S5", "S6"]
 

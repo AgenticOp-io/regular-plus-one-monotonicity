@@ -19,6 +19,8 @@ Part R (host uniform h-regular, n=8): the regular-host model of Theorem 4.  Prin
 
 Usage:  python r2_worker1_tv.py          # both parts, ~1-2 min
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I drops the script dir
 import numpy as np
 from worker1_config_split import all_edges, enum_regular, trace_invariants
 

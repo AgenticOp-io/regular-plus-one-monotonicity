@@ -31,6 +31,7 @@
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "thm:half-below-sqrt",
    "thm:linear-below-sqrt"
   ]
@@ -43,6 +44,7 @@
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "thm:deletion-below-sqrt",
    "thm:half-below-sqrt",
    "thm:linear-below-sqrt"
@@ -227,12 +229,13 @@
   ]
  },
  "lem:stub-wedge": {
-  "env": "lemma",
+  "env": "proposition",
   "line": 1874,
   "conditional": true,
   "inputs": [
    "hyp:contain-expansion",
-   "lem:contain-short"
+   "lem:contain-short",
+   "lem:stub-wedge"
   ]
  },
  "prop:origin-linear": {
@@ -363,6 +366,7 @@
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "thm:half-below-sqrt"
   ]
  },
@@ -396,45 +400,60 @@
   "conditional": false,
   "inputs": []
  },
- "thm:growing-degree-factor": {
-  "env": "theorem",
+ "hyp:d2phi": {
+  "env": "hypothesis",
   "line": 3430,
-  "conditional": false,
-  "inputs": []
+  "conditional": true,
+  "inputs": [
+   "hyp:d2phi"
+  ]
+ },
+ "thm:growing-degree-factor": {
+  "env": "proposition",
+  "line": 3435,
+  "conditional": true,
+  "inputs": [
+   "hyp:d2phi",
+   "thm:growing-degree-factor"
+  ]
  },
  "hyp:gao6": {
   "env": "lemma",
-  "line": 3597,
+  "line": 3602,
   "conditional": false,
   "inputs": []
  },
  "lem:seq-smooth": {
   "env": "lemma",
-  "line": 3626,
+  "line": 3631,
   "conditional": false,
   "inputs": []
  },
  "prop:seq-gao": {
   "env": "proposition",
-  "line": 3652,
+  "line": 3657,
   "conditional": false,
   "inputs": []
  },
  "thm:growing-degree-gao": {
-  "env": "theorem",
-  "line": 3748,
-  "conditional": false,
-  "inputs": []
+  "env": "proposition",
+  "line": 3753,
+  "conditional": true,
+  "inputs": [
+   "hyp:d2phi",
+   "thm:growing-degree-factor",
+   "thm:growing-degree-gao"
+  ]
  },
  "thm:long-matching-into-dirac": {
   "env": "theorem",
-  "line": 3897,
+  "line": 3900,
   "conditional": false,
   "inputs": []
  },
  "thm:long-matching-growing": {
   "env": "proposition",
-  "line": 3926,
+  "line": 3929,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -445,19 +464,19 @@
  },
  "thm:long-hamilton-dirac": {
   "env": "theorem",
-  "line": 3964,
+  "line": 3967,
   "conditional": false,
   "inputs": []
  },
  "thm:long-hamilton-wide": {
   "env": "theorem",
-  "line": 3984,
+  "line": 3987,
   "conditional": false,
   "inputs": []
  },
  "thm:long-matching-at-least-three": {
   "env": "proposition",
-  "line": 4019,
+  "line": 4022,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -469,7 +488,7 @@
  },
  "thm:unconditional-matching-gap-all": {
   "env": "proposition",
-  "line": 4063,
+  "line": 4066,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -482,7 +501,7 @@
  },
  "thm:long-exact-upper": {
   "env": "proposition",
-  "line": 4116,
+  "line": 4119,
   "conditional": true,
   "inputs": [
    "thm:long-exact-upper"
@@ -490,7 +509,7 @@
  },
  "thm:long-from-peel": {
   "env": "proposition",
-  "line": 4239,
+  "line": 4242,
   "conditional": true,
   "inputs": [
    "thm:long-exact-upper",
@@ -500,7 +519,7 @@
  },
  "prop:peel-budget": {
   "env": "proposition",
-  "line": 4385,
+  "line": 4388,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -512,19 +531,19 @@
  },
  "prop:aligned-peel": {
   "env": "proposition",
-  "line": 4438,
+  "line": 4441,
   "conditional": false,
   "inputs": []
  },
  "prop:aligned-peel-square": {
   "env": "proposition",
-  "line": 4475,
+  "line": 4478,
   "conditional": false,
   "inputs": []
  },
  "thm:successive-peel": {
   "env": "proposition",
-  "line": 4525,
+  "line": 4528,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -535,7 +554,7 @@
  },
  "thm:peel-bounded-to-flat": {
   "env": "proposition",
-  "line": 4576,
+  "line": 4579,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -546,7 +565,7 @@
  },
  "thm:two-peel-variance": {
   "env": "proposition",
-  "line": 4687,
+  "line": 4690,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -555,7 +574,7 @@
  },
  "cor:three-peel-flat": {
   "env": "proposition",
-  "line": 4771,
+  "line": 4774,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -568,7 +587,7 @@
  },
  "lem:fixed-moments": {
   "env": "lemma",
-  "line": 4798,
+  "line": 4801,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -576,7 +595,7 @@
  },
  "thm:peel-moments": {
   "env": "proposition",
-  "line": 4838,
+  "line": 4841,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -587,7 +606,7 @@
  },
  "cor:fixed-peel-flat": {
   "env": "proposition",
-  "line": 4895,
+  "line": 4898,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -600,19 +619,19 @@
  },
  "lem:overlap-one": {
   "env": "lemma",
-  "line": 4949,
+  "line": 4952,
   "conditional": false,
   "inputs": []
  },
  "thm:uniform-moments": {
   "env": "theorem",
-  "line": 4995,
+  "line": 4998,
   "conditional": false,
   "inputs": []
  },
  "thm:log-peel-flat": {
   "env": "proposition",
-  "line": 5069,
+  "line": 5072,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -625,25 +644,25 @@
  },
  "lem:avoid-overlap": {
   "env": "lemma",
-  "line": 5131,
+  "line": 5134,
   "conditional": false,
   "inputs": []
  },
  "lem:decomp-overlap": {
   "env": "lemma",
-  "line": 5235,
+  "line": 5238,
   "conditional": false,
   "inputs": []
  },
  "thm:peel-second-moment": {
   "env": "theorem",
-  "line": 5325,
+  "line": 5328,
   "conditional": false,
   "inputs": []
  },
  "cor:poly-peel-flat": {
   "env": "proposition",
-  "line": 5376,
+  "line": 5379,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -655,7 +674,7 @@
  },
  "prop:im-containment": {
   "env": "proposition",
-  "line": 5409,
+  "line": 5412,
   "conditional": true,
   "inputs": [
    "IM25"
@@ -663,7 +682,7 @@
  },
  "lem:containment-ratio": {
   "env": "lemma",
-  "line": 5490,
+  "line": 5493,
   "conditional": true,
   "inputs": [
    "IM25"
@@ -671,7 +690,7 @@
  },
  "thm:peel-second-moment-third": {
   "env": "proposition",
-  "line": 5660,
+  "line": 5663,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -680,7 +699,7 @@
  },
  "cor:peel-flat-third": {
   "env": "proposition",
-  "line": 5705,
+  "line": 5708,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -693,7 +712,7 @@
  },
  "prop:peel-cubic-gap": {
   "env": "proposition",
-  "line": 5732,
+  "line": 5735,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -702,7 +721,7 @@
  },
  "prop:peel-cubic-cancels": {
   "env": "proposition",
-  "line": 5763,
+  "line": 5766,
   "conditional": true,
   "inputs": [
    "IM25"
@@ -710,7 +729,7 @@
  },
  "thm:peel-second-moment-sqrt": {
   "env": "outline",
-  "line": 5869,
+  "line": 5872,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -719,7 +738,7 @@
  },
  "cor:peel-flat-sqrt": {
   "env": "proposition",
-  "line": 5908,
+  "line": 5911,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -734,7 +753,7 @@
  },
  "prop:peel-first-not-free": {
   "env": "proposition",
-  "line": 5967,
+  "line": 5970,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -742,7 +761,7 @@
  },
  "prop:residual-nearly-regular-matching": {
   "env": "proposition",
-  "line": 5989,
+  "line": 5992,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -754,7 +773,7 @@
  },
  "hyp:residual-prefactor": {
   "env": "hypothesis",
-  "line": 6031,
+  "line": 6034,
   "conditional": true,
   "inputs": [
    "hyp:residual-prefactor"
@@ -762,7 +781,7 @@
  },
  "lem:residual-window-means": {
   "env": "proposition",
-  "line": 6038,
+  "line": 6041,
   "conditional": true,
   "inputs": [
    "hyp:residual-prefactor",
@@ -771,13 +790,13 @@
  },
  "thm:residual-matching-mean": {
   "env": "theorem",
-  "line": 6088,
+  "line": 6091,
   "conditional": false,
   "inputs": []
  },
  "cor:residual-first-moment": {
   "env": "proposition",
-  "line": 6107,
+  "line": 6110,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -786,13 +805,13 @@
  },
  "prop:overlap-mass": {
   "env": "proposition",
-  "line": 6137,
+  "line": 6140,
   "conditional": false,
   "inputs": []
  },
  "thm:residual-factor-fixed": {
   "env": "proposition",
-  "line": 6166,
+  "line": 6169,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -801,7 +820,7 @@
  },
  "prop:residual-to-peel-weight": {
   "env": "proposition",
-  "line": 6186,
+  "line": 6189,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -815,25 +834,25 @@
  },
  "lem:peel-from-factor": {
   "env": "lemma",
-  "line": 6233,
+  "line": 6236,
   "conditional": false,
   "inputs": []
  },
  "prop:peel-transfer-threshold": {
   "env": "proposition",
-  "line": 6289,
+  "line": 6292,
   "conditional": false,
   "inputs": []
  },
  "prop:cycle-first-order": {
   "env": "proposition",
-  "line": 6441,
+  "line": 6444,
   "conditional": false,
   "inputs": []
  },
  "cor:residual-matching-window": {
   "env": "proposition",
-  "line": 6654,
+  "line": 6657,
   "conditional": true,
   "inputs": [
    "cor:residual-matching-window",
@@ -843,7 +862,7 @@
  },
  "thm:kcycle-r68": {
   "env": "outline",
-  "line": 6677,
+  "line": 6680,
   "conditional": true,
   "inputs": [
    "thm:kcycle-r68"
@@ -851,13 +870,13 @@
  },
  "prop:kappa34": {
   "env": "proposition",
-  "line": 6735,
+  "line": 6738,
   "conditional": false,
   "inputs": []
  },
  "thm:factor-sublinear-colength-one": {
   "env": "proposition",
-  "line": 6775,
+  "line": 6778,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -866,7 +885,7 @@
  },
  "thm:long-sparse-near-complete": {
   "env": "proposition",
-  "line": 6802,
+  "line": 6805,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -875,7 +894,7 @@
  },
  "thm:long-matching-gap": {
   "env": "proposition",
-  "line": 6856,
+  "line": 6859,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -885,7 +904,7 @@
  },
  "thm:process-to-Q": {
   "env": "proposition",
-  "line": 6911,
+  "line": 6914,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -894,7 +913,7 @@
  },
  "thm:window": {
   "env": "proposition",
-  "line": 6937,
+  "line": 6940,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -903,7 +922,7 @@
  },
  "thm:long-from-moment": {
   "env": "proposition",
-  "line": 6969,
+  "line": 6972,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -912,7 +931,7 @@
  },
  "lem:deletion-density": {
   "env": "lemma",
-  "line": 7001,
+  "line": 7004,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -923,7 +942,7 @@
  },
  "lem:size-bias-shift": {
   "env": "lemma",
-  "line": 7033,
+  "line": 7036,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -934,7 +953,7 @@
  },
  "cor:long-step-linear": {
   "env": "proposition",
-  "line": 7059,
+  "line": 7062,
   "conditional": true,
   "inputs": [
    "cor:long-step-linear",
@@ -943,7 +962,7 @@
  },
  "cor:long-step-all": {
   "env": "proposition",
-  "line": 7082,
+  "line": 7085,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -954,6 +973,7 @@
    "cor:matching-rate-reduction",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "prop:mid-window-residue",
    "thm:deletion-below-sqrt",
    "thm:factor-moment-sparse",
@@ -968,49 +988,49 @@
  },
  "cor:factor-moment-diagonal": {
   "env": "corollary",
-  "line": 7113,
+  "line": 7116,
   "conditional": false,
   "inputs": []
  },
  "lem:mllt-tilt": {
   "env": "lemma",
-  "line": 7142,
+  "line": 7145,
   "conditional": false,
   "inputs": []
  },
  "lem:factor-tilt": {
   "env": "lemma",
-  "line": 7162,
+  "line": 7165,
   "conditional": false,
   "inputs": []
  },
  "lem:precision-lead": {
   "env": "lemma",
-  "line": 7222,
+  "line": 7225,
   "conditional": false,
   "inputs": []
  },
  "lem:c35-delta": {
   "env": "lemma",
-  "line": 7254,
+  "line": 7257,
   "conditional": false,
   "inputs": []
  },
  "lem:k3xxw-delta": {
   "env": "lemma",
-  "line": 7278,
+  "line": 7281,
   "conditional": false,
   "inputs": []
  },
  "lem:k4-delta": {
   "env": "lemma",
-  "line": 7298,
+  "line": 7301,
   "conditional": false,
   "inputs": []
  },
  "prop:mllt-vanishing-margin": {
   "env": "proposition",
-  "line": 7336,
+  "line": 7339,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -1020,7 +1040,7 @@
  },
  "thm:selection-reduces": {
   "env": "proposition",
-  "line": 7377,
+  "line": 7380,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1029,7 +1049,7 @@
  },
  "prop:intersection-var": {
   "env": "proposition",
-  "line": 7448,
+  "line": 7451,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1037,13 +1057,13 @@
  },
  "prop:off-host": {
   "env": "proposition",
-  "line": 7479,
+  "line": 7482,
   "conditional": false,
   "inputs": []
  },
  "prop:host-count-second": {
   "env": "proposition",
-  "line": 7508,
+  "line": 7511,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1051,19 +1071,19 @@
  },
  "prop:indep-rv-closed": {
   "env": "proposition",
-  "line": 7551,
+  "line": 7554,
   "conditional": false,
   "inputs": []
  },
  "prop:untilted-tilt": {
   "env": "proposition",
-  "line": 7614,
+  "line": 7617,
   "conditional": false,
   "inputs": []
  },
  "prop:tilt-gap": {
   "env": "proposition",
-  "line": 7642,
+  "line": 7645,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1071,13 +1091,13 @@
  },
  "prop:unsigned-shift": {
   "env": "proposition",
-  "line": 7690,
+  "line": 7693,
   "conditional": false,
   "inputs": []
  },
  "prop:signed-matching-host": {
   "env": "proposition",
-  "line": 7713,
+  "line": 7716,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1085,7 +1105,7 @@
  },
  "prop:triple-mass-order": {
   "env": "proposition",
-  "line": 7788,
+  "line": 7791,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1093,86 +1113,89 @@
  },
  "lem:factor-config": {
   "env": "lemma",
-  "line": 7886,
+  "line": 7889,
   "conditional": false,
   "inputs": []
  },
  "thm:fixed-degree-factor": {
   "env": "theorem",
-  "line": 7921,
+  "line": 7924,
   "conditional": false,
   "inputs": []
  },
  "prop:mode-phi": {
   "env": "proposition",
-  "line": 8011,
+  "line": 8014,
   "conditional": false,
   "inputs": []
  },
  "thm:sharp-rate-short": {
   "env": "proposition",
-  "line": 8057,
+  "line": 8060,
   "conditional": true,
   "inputs": [
+   "hyp:d2phi",
+   "thm:growing-degree-factor",
    "thm:sharp-rate-short"
   ]
  },
  "prop:switching-accumulation": {
   "env": "proposition",
-  "line": 8120,
+  "line": 8123,
   "conditional": false,
   "inputs": []
  },
  "prop:switching-sparse-mode": {
   "env": "proposition",
-  "line": 8165,
+  "line": 8168,
   "conditional": false,
   "inputs": []
  },
  "prop:host-trace": {
   "env": "proposition",
-  "line": 8212,
+  "line": 8215,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "thm:half-below-sqrt"
   ]
  },
  "prop:spectral-det": {
   "env": "proposition",
-  "line": 8326,
+  "line": 8329,
   "conditional": false,
   "inputs": []
  },
  "prop:resolvent-trace": {
   "env": "proposition",
-  "line": 8389,
+  "line": 8392,
   "conditional": false,
   "inputs": []
  },
  "prop:entropy-ceiling": {
   "env": "proposition",
-  "line": 8475,
+  "line": 8478,
   "conditional": false,
   "inputs": []
  },
  "lem:small-set-expand": {
   "env": "lemma",
-  "line": 8526,
+  "line": 8529,
   "conditional": false,
   "inputs": []
  },
  "prop:six-det-mass": {
   "env": "proposition",
-  "line": 8544,
+  "line": 8547,
   "conditional": false,
   "inputs": []
  },
  "prop:target-cn": {
   "env": "proposition",
-  "line": 8647,
+  "line": 8650,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1181,37 +1204,37 @@
  },
  "prop:host-degree-marginal": {
   "env": "proposition",
-  "line": 8699,
+  "line": 8702,
   "conditional": false,
   "inputs": []
  },
  "prop:host-switches": {
   "env": "proposition",
-  "line": 8724,
+  "line": 8727,
   "conditional": false,
   "inputs": []
  },
  "prop:sn-orbit": {
   "env": "proposition",
-  "line": 8765,
+  "line": 8768,
   "conditional": false,
   "inputs": []
  },
  "cor:iii-one-orbit": {
   "env": "corollary",
-  "line": 8788,
+  "line": 8791,
   "conditional": false,
   "inputs": []
  },
  "prop:switch-not-flat-a": {
   "env": "proposition",
-  "line": 8862,
+  "line": 8865,
   "conditional": false,
   "inputs": []
  },
  "prop:near-disjoint-miss": {
   "env": "proposition",
-  "line": 8905,
+  "line": 8908,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1219,37 +1242,37 @@
  },
  "prop:iii-as-tail": {
   "env": "proposition",
-  "line": 8974,
+  "line": 8977,
   "conditional": false,
   "inputs": []
  },
  "prop:integral-a": {
   "env": "proposition",
-  "line": 9030,
+  "line": 9033,
   "conditional": false,
   "inputs": []
  },
  "prop:iii-weighted-tail": {
   "env": "proposition",
-  "line": 9062,
+  "line": 9065,
   "conditional": false,
   "inputs": []
  },
  "prop:iii-two-sided": {
   "env": "proposition",
-  "line": 9106,
+  "line": 9109,
   "conditional": false,
   "inputs": []
  },
  "prop:packing-miss": {
   "env": "proposition",
-  "line": 9193,
+  "line": 9196,
   "conditional": false,
   "inputs": []
  },
  "prop:indep-indicators-kill": {
   "env": "proposition",
-  "line": 9215,
+  "line": 9218,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1257,7 +1280,7 @@
  },
  "prop:azuma-miss": {
   "env": "proposition",
-  "line": 9268,
+  "line": 9271,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1266,7 +1289,7 @@
  },
  "prop:sprinkle-posterior-gap": {
   "env": "proposition",
-  "line": 9324,
+  "line": 9327,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1274,13 +1297,13 @@
  },
  "prop:nu-sn": {
   "env": "proposition",
-  "line": 9372,
+  "line": 9375,
   "conditional": false,
   "inputs": []
  },
  "prop:nu-rn": {
   "env": "proposition",
-  "line": 9403,
+  "line": 9406,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1289,7 +1312,7 @@
  },
  "prop:iii-averaged": {
   "env": "proposition",
-  "line": 9442,
+  "line": 9445,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1298,19 +1321,22 @@
  },
  "thm:tv-planting": {
   "env": "theorem",
-  "line": 9493,
+  "line": 9496,
   "conditional": false,
   "inputs": []
  },
  "thm:tv-regular-host": {
   "env": "theorem",
-  "line": 9526,
-  "conditional": false,
-  "inputs": []
+  "line": 9529,
+  "conditional": true,
+  "inputs": [
+   "hyp:d2phi",
+   "thm:growing-degree-factor"
+  ]
  },
  "cor:subgraph-bias": {
   "env": "proposition",
-  "line": 9565,
+  "line": 9568,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1320,7 +1346,7 @@
  },
  "prop:triangle-proxy": {
   "env": "proposition",
-  "line": 9604,
+  "line": 9607,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1329,7 +1355,7 @@
  },
  "prop:switch-not-bulk": {
   "env": "proposition",
-  "line": 9688,
+  "line": 9691,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1338,7 +1364,7 @@
  },
  "prop:switch-iterated": {
   "env": "proposition",
-  "line": 9731,
+  "line": 9734,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1347,13 +1373,13 @@
  },
  "prop:nm-not-flat": {
   "env": "proposition",
-  "line": 9778,
+  "line": 9781,
   "conditional": false,
   "inputs": []
  },
  "prop:free-not-residual": {
   "env": "proposition",
-  "line": 9798,
+  "line": 9801,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1361,7 +1387,7 @@
  },
  "prop:zd-not-flat": {
   "env": "proposition",
-  "line": 9819,
+  "line": 9822,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1369,7 +1395,7 @@
  },
  "prop:residual-nearly-reg": {
   "env": "proposition",
-  "line": 9870,
+  "line": 9873,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1377,13 +1403,14 @@
  },
  "thm:residual-unconstrained": {
   "env": "proposition",
-  "line": 9899,
+  "line": 9902,
   "conditional": true,
   "inputs": [
    "IM25",
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "prop:mid-window-residue",
    "thm:factor-complementary",
    "thm:factor-dense-host",
@@ -1398,7 +1425,7 @@
  },
  "prop:residual-sublinear": {
   "env": "proposition",
-  "line": 9931,
+  "line": 9934,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1406,7 +1433,7 @@
  },
  "cor:residual-matching-proxy": {
   "env": "proposition",
-  "line": 9943,
+  "line": 9946,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1415,7 +1442,7 @@
  },
  "prop:residual-not-tv": {
   "env": "proposition",
-  "line": 9970,
+  "line": 9973,
   "conditional": true,
   "inputs": [
    "PlusOneV1"
@@ -1423,13 +1450,13 @@
  },
  "thm:bern-degree-uniform": {
   "env": "theorem",
-  "line": 9991,
+  "line": 9994,
   "conditional": false,
   "inputs": []
  },
  "thm:residual-matching-constrained": {
   "env": "proposition",
-  "line": 10031,
+  "line": 10034,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1438,7 +1465,7 @@
  },
  "prop:residual-degree-conditioned": {
   "env": "proposition",
-  "line": 10095,
+  "line": 10098,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
@@ -1450,13 +1477,15 @@
  },
  "thm:residual-moment-m1": {
   "env": "proposition",
-  "line": 10132,
+  "line": 10135,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
    "cor:residual-matching-window",
+   "hyp:d2phi",
    "hyp:residual-prefactor",
    "lem:residual-window-means",
+   "thm:growing-degree-factor",
    "thm:residual-matching-constrained",
    "thm:residual-moment",
    "thm:residual-moment-m1"
@@ -1464,25 +1493,28 @@
  },
  "prop:residual-sharp-bim": {
   "env": "proposition",
-  "line": 10161,
+  "line": 10164,
   "conditional": false,
   "inputs": []
  },
  "prop:residual-two-gaps": {
   "env": "proposition",
-  "line": 10187,
+  "line": 10190,
   "conditional": true,
   "inputs": [
    "IM25",
    "PlusOneV1",
    "hyp:contain-expansion",
+   "hyp:d2phi",
    "lem:contain-short",
+   "lem:stub-wedge",
    "prop:mid-window-residue",
    "thm:factor-complementary",
    "thm:factor-dense-host",
    "thm:factor-moment",
    "thm:factor-moment-sparse",
    "thm:factor-sublinear-colength-one",
+   "thm:growing-degree-factor",
    "thm:half-below-sqrt",
    "thm:linear-below-sqrt",
    "thm:mllt-sparse",
@@ -1492,37 +1524,40 @@
  },
  "lem:size-bias": {
   "env": "lemma",
-  "line": 10239,
+  "line": 10242,
   "conditional": false,
   "inputs": []
  },
  "lem:host-averaged-tv": {
   "env": "lemma",
-  "line": 10254,
+  "line": 10257,
   "conditional": false,
   "inputs": []
  },
  "thm:residual-moment": {
   "env": "proposition",
-  "line": 10291,
+  "line": 10294,
   "conditional": true,
   "inputs": [
    "PlusOneV1",
    "cor:residual-matching-window",
+   "hyp:d2phi",
    "hyp:residual-prefactor",
    "lem:residual-window-means",
+   "thm:growing-degree-factor",
    "thm:residual-moment"
   ]
  },
  "thm:factor-moment": {
   "env": "proposition",
-  "line": 10320,
+  "line": 10323,
   "conditional": true,
   "inputs": [
    "IM25",
    "PlusOneV1",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "prop:mid-window-residue",
    "thm:factor-complementary",
    "thm:factor-dense-host",
@@ -1536,7 +1571,7 @@
  },
  "thm:factor-rate": {
   "env": "proposition",
-  "line": 10342,
+  "line": 10345,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -1556,7 +1591,7 @@
  },
  "prop:mid-window-residue": {
   "env": "proposition",
-  "line": 10367,
+  "line": 10370,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -1565,7 +1600,7 @@
  },
  "thm:long-step": {
   "env": "proposition",
-  "line": 10434,
+  "line": 10437,
   "conditional": true,
   "inputs": [
    "IM25",
@@ -1574,6 +1609,7 @@
    "cor:matching-rate-reduction",
    "hyp:contain-expansion",
    "lem:contain-short",
+   "lem:stub-wedge",
    "prop:mid-window-residue",
    "thm:deletion-below-sqrt",
    "thm:factor-moment-sparse",
@@ -1588,7 +1624,7 @@
  },
  "prop:chain-budget": {
   "env": "proposition",
-  "line": 10597,
+  "line": 10600,
   "conditional": true,
   "inputs": [
    "thm:long-from-flat"
@@ -1596,7 +1632,7 @@
  },
  "cor:window-criterion": {
   "env": "proposition",
-  "line": 10630,
+  "line": 10633,
   "conditional": true,
   "inputs": [
    "cor:window-criterion",
@@ -1605,7 +1641,7 @@
  },
  "cor:long-step-all-L": {
   "env": "proposition",
-  "line": 10649,
+  "line": 10652,
   "conditional": true,
   "inputs": [
    "IM25",
