@@ -5219,7 +5219,12 @@ arXiv HTML of~\cite{IM25}, v1. \(G\) is a graph on \([n]\) with degrees
 (e) \(\lVert\boldsymbol\delta\rVert_\infty=O(\varLambda^{1/2}n^{1/2-\sigma/2})\)
 and \(\lVert\boldsymbol\delta\rVert_1=O(n^{1+\varepsilon})\).''
 The constants implicit in \(O(\cdot)\) depend only on
-\((p,B,C,\sigma,\tau_Q,\varepsilon)\).
+\((p,B,C,\sigma,\tau_Q,\varepsilon)\), and hold for \(n\ge n_0\) and
+\(0<\varepsilon\le\varepsilon_0\), with \(n_0,\varepsilon_0\) also depending only
+on \((p,B,C,\sigma,\tau_Q)\) (and \(\varepsilon\) for \(n_0\)). They are existential:
+\cite{IM25} gives no numerical values. So the error is uniform over all
+\((G,\boldsymbol d,\boldsymbol\beta)\) satisfying Assumptions~1.1 with the same
+constants, which is how it is used for the four hosts.
 Theorem~1.2 of~\cite{IM25} reads: under Assumptions~1.1, with
 \(\ell_0=2\lceil(1+p)/\sigma\rceil\) and \(r_0=\ell_0-2\), and with
 \[
