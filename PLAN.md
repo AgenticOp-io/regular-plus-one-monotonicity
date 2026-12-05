@@ -10,6 +10,8 @@ User goal (2026-12-04): actually prove these if possible; if not, derive a new s
 ## Step 5 (r197): signed tilted-bulk lemma (A). r194 and r196 both found thm:mllt-sparse's annulus step does not handle >=2 bad vertices, and crude absolute values lose e^{C/a}. Prove IM25 Thm 2.6 with tilted stars and complex linear terms for a bad set S (tilted joint cumulants of Phi_ell and R terms, union over S), using lem:factor-tilt (r194). This repairs thm:mllt-sparse and, per r194, would remove C0 and close the window down to L >> n^{1/3}. Output `v2/notes/r197_tilted_bulk.md`.
 ## Step 6 (r198): a^{-2} cancellation (B). Decide whether r195's exact identity (weight -2 second difference of the five packages vanishes in Q(a,lambda)) proves lem:sparse-second-diff, including the O(1) entries of Sigma^{-1} r196 flagged and the three-factor-edge kappa_6 diagrams; if so rewrite the lemma's proof on it, else state exactly what is missing. Output `v2/notes/r198_second_diff.md`.
 
+## Step 7 (r199): independent check of r195/r198. Re-derive from main.tex alone (not reading r195_midfail_symbolic.py) the n^{-1} coefficient d_m = -m/4 of the weight -2 packages and the vanishing second difference, with a separate exact implementation; compare. Output `v2/notes/r199_second_diff_check.md`.
+
 # Plan: integrate into one cohesive proof (r180-r192)
 
 ## Where things stand (2026-12-04, after r179)
