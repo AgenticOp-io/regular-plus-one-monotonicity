@@ -836,7 +836,7 @@ cubic term.
 \begin{hypothesis}[Multi-colour local limit at linear densities]
 \label{hyp:mllt}
 Fix \(c\in(0,1/4]\). Uniformly for \(n\) even, \(m\in\{1,2,3\}\), and
-\(1-\lambda\ge c\) with \(Dn\) and \(Ln\) even; for \(m=2,3\) also \(a\ge c\) and \(\lambda-a\ge c\)
+\(1-\lambda\ge c\) with \(Dn\) and \(Ln\) even (and \(\lambda\ge c\) when \(m=1\); for \(m=2,3\) this follows from the next condition); for \(m=2,3\) also \(a\ge c\) and \(\lambda-a\ge c\)
 (for \(m=1\) there is no \(a\), and \(\pi_1\) depends on \(\lambda\) only),
 \[
 N_m=\frac{2^m\exp\bigl(\binom n2H(\pi_m)\bigr)}
@@ -2500,6 +2500,11 @@ Write \(\Sigma=\Sigma_m\), \(\rho=n^{-1/2+\varepsilon}\) with
 \(\varepsilon=1/20\), \(r=p_0/(3m^{3/2})\), and
 \(G_1(n)=(2\pi/(n-2))^{m/2}\det(\Sigma)^{-1/2}\).
 Then \(G_1(n)^n=I_m\,e^{-c_m}2^{-m}\bigl((2n-2)/(n-2)\bigr)^{m/2}\le CI_m\).
+Indeed \(\det Q_n=(n-2)^{n-1}(2n-2)\) (eigenvalues \(n-2\) with multiplicity \(n-1\), and \(2n-2\)), so
+\(I_me^{-c_m}2^{-m}=(2\pi)^{mn/2}\det(\Sigma)^{-n/2}(n-2)^{-m(n-1)/2}(2n-2)^{-m/2}\), and dividing
+\(G_1(n)^n=(2\pi)^{mn/2}\det(\Sigma)^{-n/2}(n-2)^{-mn/2}\) by it gives \(\bigl((2n-2)/(n-2)\bigr)^{-m/2}\)
+inverted, as stated; \(c_m\) is bounded in terms of \(c\) because its denominators are products of
+\(a,\lambda-a,1-\lambda,\lambda\), each at least \(c\) (here \(D=(n-1)\lambda\), \(L=(n-1)a\), so that \(\boldsymbol d^{(i)}=(n-1)\mu_i\)).
 
 \emph{Step 1: local bounds.}
 For all \(u\in\mathbb R^m\), \(\cos x\le1-x^2/2+x^4/24\) and
@@ -2563,6 +2568,7 @@ Bound the pairs inside \(Y\), and the pairs from \(Y\) to exceptional vertices,
 by \(1\). Integrate \(\Theta_x\) over a volume \((2\pi)^m\). Apply Step 2 to the
 \(n'=n-|Y|\) remaining vertices; the splitting holds on \(K_{n'}\).
 The result is at most \((C n^{m/2}e^{-c_rn})^{|Y|}G_1(n)^n\).
+The conversion from \(G_1(n')^{n'}\) to \(G_1(n)^n\) costs \(((n-2)/(n'-2))^{mn'/2}\le e^{m|Y|}\), the loss \(e^{c_r(E+1)}\) in the number of non-exceptional \(k\) is a power of \(n\), and there are at most \(n^{|Y|}\) choices of \(Y\); all are absorbed in the displayed constant.
 Summing over \(Y\) with \(1\le|Y|\le E\) gives
 \(\sum_{y\ge1}(Cn^{m/2+1}e^{-c_rn})^y\,G_1(n)^n=o(I_m)\).
 
@@ -2590,9 +2596,10 @@ Lemma~\ref{lem:edge-cumulants}, \(\operatorname{Var}X\to\frac1{36}(6T_3+18T_1)\)
 pairs sharing a vertex give \(6T_3+36T_1\), disjoint pairs give \(-18T_1\), and
 equal pairs give \(O(1/n)\); these limits come from the exact count. With \(\gamma=2/(n-1)\) (equal), \((n-3)/((n-1)(n-2))\) (shared vertex) and \(-2/((n-1)(n-2))\) (disjoint), the covariance of \(\kappa^{(3)}(u_P)\) and \(\kappa^{(3)}(u_{P'})\) is \(6\gamma_{PP'}^3T_3+9\gamma_{PP}^2\gamma_{PP'}T_1\) (all-cross pairings, and one cross link with one self link in each factor). Multiplying by the \(\binom n2\), \(n(n-1)(n-2)\), \(\binom n2\binom{n-2}2\) ordered pairs of each type and letting \(n\to\infty\) gives the three limits; \texttt{v2/scripts/r225\_g7\_cm.py} does this exactly, for \(m=1,2,3\), and checks the three \(\gamma\) values from \(Q_n^{-1}\).
 For \(r\ge3\), \(\kappa_r(X)=O(n^{1-r/2})\to0\) by
-Lemma~\ref{lem:edge-cumulants} with \(\ell=3\). By the method of moments,
-\(X\) is asymptotically normal, so
+Lemma~\ref{lem:edge-cumulants} with \(\ell=3\) (the pairing count there is uniform in \(r\) and \(\ell\)). So all cumulants of \(X\) converge to those of \(N(0,\sigma^2)\), \(\sigma^2=\lim\operatorname{Var}X\); hence all moments converge, the normal law is determined by its moments, and \(X\Rightarrow N(0,\sigma^2)\), so
 \(\EE e^{iX}\to\exp(-\frac{T_3}{12}-\frac{T_1}4)\).
+Joint behaviour of \(X\) and \(W\) is not needed: with \(\EE|e^W-e^{\EE W}|1_B\to0\) and \(\PP(B^c)\to0\) we get
+\(\EE[e^{iX+W}1_B]=e^{\EE W}\EE e^{iX}+o(1)\), and the main term has modulus bounded below.
 \end{itemize}
 Therefore \(\int_BF=G\exp(\frac14K_4-\frac1{12}T_3-\frac14T_1+o(1))=Ge^{c_m+o(1)}\).
 The same holds at each of the \(2^m\) shifted boxes, by invariance.
