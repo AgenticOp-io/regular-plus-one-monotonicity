@@ -102,6 +102,7 @@ for n in nodes:
     elif env == "hypothesis": st = "conditional"
     elif re.search("obs|refut|false|counterex", lab + " " + title, re.I): st = "obstruction"
     elif re.search("recorded", title, re.I): st = "recorded-v1"
+    elif re.search("conditional", title, re.I): st = "conditional"
     elif n["proof"]: st = "proved"
     elif n["cites"]: st = "cited-published"
     else: st = "conditional"

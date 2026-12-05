@@ -31,9 +31,9 @@ def closure(lbl, stack=()):
     if n is None or lbl in stack:
         return (frozenset(), False)
     ext = set(c for c in n["cites"] if c in EXT)
-    if n["own_status"] in BAD:
+    if n["own_status"] in BAD | {"conditional"}:
         ext.add(lbl)
-    cond = bool(ext) or n["effective_status"] in BAD
+    cond = bool(ext) or n["effective_status"] in BAD | {"conditional"}
     if re.search(r"conditional|assumes", n["title"], re.I):
         cond = True
     for dep in n["deps"]:
