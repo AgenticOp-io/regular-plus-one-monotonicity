@@ -9939,8 +9939,10 @@ Immediate from the cited support-disjoint proposition and
 Lemma~residual-sharp of~\cite{PlusOneV1}.
 \end{proof}
 
-\begin{proposition}[Nearly regular unconstrained matching moment]
+\begin{proposition}[Nearly regular unconstrained matching moment --- conditional, r217]
 \label{prop:residual-nearly-regular-matching}
+% r217: downgraded. Only constant g is proved (Theorem thm:residual-matching-constrained);
+% the uniform O(eps_n) error for non-constant g in the window is not derived.
 Assume~\cite[Theorem~6]{Gao20} for graphical degree sequences \(g\) with
 maximum degree \(\Delta(g)=o(n^{1/2})\). Let \(\delta\to\infty\) satisfy
 \(\delta=o(n^{1/2})\), and let \(g=(g_v)\) be a degree sequence with
@@ -9970,8 +9972,13 @@ of~\cite{PlusOneV1} returns
 1+O\Bigl(\frac1\delta+\frac{\delta^2}{n}+\varepsilon_n\Bigr)
 \to1.
 \]
-(The \(\varepsilon_n\) error tracks the relative shift of the McKay/Gao principal
-term between \(g\) and the constant sequence \(\delta\).)
+The \(\varepsilon_n\) error term is \emph{not} established. The earlier remark that it
+``tracks the relative shift of the principal term'' is unsupported: that shift is
+exp(\(\Theta(n\log(n/\delta))\)) in the mean (Lemma~\ref{lem:residual-window-means}),
+and a first-order sensitivity estimate of the second-moment ratio suggests an
+exponent movement of order \(n\varepsilon_n/\delta\), not \(\varepsilon_n\) (estimate
+only, not verified). So the displayed bound is conditional on an unproved uniform
+error bound (hypothesis (H\(_\varepsilon\))); it is proved only for constant \(g\).
 \end{proof}
 
 \begin{theorem}[Bernoulli degree conditioning is constrained uniform]
@@ -10200,8 +10207,8 @@ the exact residual degree sequence \(\deg R=g\) (not merely the window \(\mathca
 {\bigl(\EE[Y(R)\mid G,\,\deg R=g\bigr]\bigr)^2}
 \to0
 \]
-uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) and in the peeled
-\(d\)-factor \(G\), by Theorem~\ref{thm:residual-matching-constrained} for constant \(g\); for nonconstant \(g\) in the window it is conditional on the assumed extension in Proposition~\ref{prop:residual-nearly-regular-matching}, which is not proved here.
+uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) (uniformity over the window is conditional, r217) and in the peeled
+\(d\)-factor \(G\): proved for constant \(g\) by Theorem~\ref{thm:residual-matching-constrained}; for nonconstant \(g\) in the window it is conditional on Proposition~\ref{prop:residual-nearly-regular-matching}, which is downgraded and not proved here.
 The window-conditioned form, i.e.\ the same ratio conditioned only on \(\mathcal E_\delta\),
 \emph{fails}: it diverges by Corollary~\ref{cor:residual-matching-window}.
 \end{corollary}
@@ -10444,8 +10451,9 @@ Propositions~bernoulli-moment, free-not-residual, and hybrid-singular
 of~\cite{PlusOneV1}.
 \end{proof}
 
-\begin{proposition}[Residual moment implies asymptotic second peel-weight flatness]
+\begin{proposition}[Residual moment implies asymptotic second peel-weight flatness --- conditional, r217]
 \label{prop:residual-to-peel-weight}
+% r217: its m=1 input is prop:residual-nearly-regular-matching (conditional); constant-g case only.
 In the matching-peel setting of~\cite{PlusOneV1}, write
 \(N_m(R_G)\) for the number of \(m\)-factors of the residual
 \(R_G=G^*_0\setminus G\). Suppose that on the residual event there is a
@@ -10484,9 +10492,8 @@ Chebyshev's inequality at relative height \(\varepsilon_n\to 0\) slowly enough t
 \(N_m(R_G)=(1+o(1))\EE[N_m(R_G)\mid G]\) in probability.
 The first-moment hypothesis replaces the conditional mean by
 \((1+o(1))\nu_n\), uniformly in \(G\).
-At \(m=1\), Theorem~\ref{thm:residual-factor-fixed} and
-Proposition~\ref{prop:residual-nearly-regular-matching} settle unconstrained
-(nearly) regular matching moments, and
+At \(m=1\), Theorem~\ref{thm:residual-factor-fixed} settles unconstrained
+regular matching moments; the nearly regular case (Proposition~\ref{prop:residual-nearly-regular-matching}) is conditional after r217, and
 Corollary~\ref{cor:residual-first-moment} supplies the Bernoulli first
 moment; the host-restricted residual second moment remains.
 \end{proof}
