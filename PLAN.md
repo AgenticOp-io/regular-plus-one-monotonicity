@@ -1,4 +1,17 @@
-# Plan: the five open inputs and a full read of main.tex (r207-r215)
+# Plan: close r192's gaps (r221-r228) -- PROPOSED by the manager chat 2026-12-05, not started; awaiting user approval
+
+User rule (2026-12-04, same as below): `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial" or "refuted"/"downgraded". Build main.tex and program.tex in a clean temp copy of v2/paper (an old untracked main.aux shadows in-place builds): 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". Gap ids G1-G31 are from `v2/notes/r192_referee.md`.
+
+## Step 1 (r221): G1 lem:decomp-overlap lower bound; thm:peel-second-moment status. Output `v2/notes/r221.md`.
+## Step 2 (r222): G2 + G11 symbolic package identities (c35, k3xxw, k4), 50-class table, lem:sparse-second-diff label. Output `v2/notes/r222.md`.
+## Step 3 (r223): G3 thm:fixed-degree-factor, G4 thm:tv-regular-host. Output `v2/notes/r223.md`.
+## Step 4 (r224): G5, G6, G28 source checks of cited theorems (McK11, IM25, Gao20, others) into Tools. Output `v2/notes/r224.md`.
+## Step 5 (r225): G7, G8, G9, G10 (S1/S2 proof gaps). Output `v2/notes/r225.md`.
+## Step 6 (r226): G12, G13, G14, G26, G27 (propositions with unproved expansions: prove or relabel). Output `v2/notes/r226.md`.
+## Step 7 (r227): G15, G16, G25, G29, G30, G31 (conditional labels and program.tex wording). Output `v2/notes/r227.md`.
+## Step 8 (r228): G17-G24 (status table, attributions, duplicate labels, remarks) plus LOW G32-G45. Output `v2/notes/r228.md`.
+
+# Plan: the five open inputs and a full read of main.tex (r207-r215) -- DONE (r207/r208/r209/r210/r211 partial; reads r212-r215 landed; see STATUS.md)
 
 User ask (2026-12-04): attack every remaining open item and read all of main.tex. Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". main.tex must build with 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion or "checked numerically". Retired routes stay retired (KP on slot graph r134, Rouche r103, S-gas/(Lam) r102/r106, Ursell r91b, stable polynomials r119). Read STATUS.md and the named notes first; do not repeat a route already tried.
 
@@ -40,7 +53,7 @@ User goal (2026-12-04): actually prove these if possible; if not, derive a new s
 
 ## Step 10 (r202) [DONE]: independent referee of r200: lem (ex-hyp) matching-cumulant, the interpolation + counting lemma (esp. vertex-disjoint pairs, covariance entry bounds along the whole path), the upgrade of thm:matching-linear-rate, and the window closure of thm:long-step via prop:chain-budget. Output `v2/notes/r202_matching_cumulant_check.md`.
 
-# Plan: integrate into one cohesive proof (r180-r192)
+# Plan: integrate into one cohesive proof (r180-r192) -- DONE (ledger, referees, skeleton, program.tex, rerun r191+r218-r220, whole-paper referee r192; gaps -> r221-r228)
 
 ## Where things stand (2026-12-04, after r179)
 `v2/paper/main.tex` is ~10.2k lines and 123 pages. It is a record of every round, not one argument. It mixes proved theorems, results recorded from v1, conditional reductions, outlines, about 60 obstruction propositions and "merged from round rN" sections. No cohesive proof of Conjecture Q exists, and none is near: (U_k) has no counting tool (r176), (L_d) is stuck at F2/M3 (r175) and G1/G2 (r173, r174), and config-split is retired as a route to Q (r154). So the integration target is **a paper whose every theorem is proved or rests only on published results read at source**. The open program goes into a separate document.
