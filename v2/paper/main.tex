@@ -356,7 +356,7 @@ its error control.
 \label{rem:eight-factors}
 On all \(19355\) four-regular graphs on eight vertices, the relative
 variance of the number of \(L\)-factors is \(2363/657366\) for \(L=1\) and
-\(89344/17363889\) for \(L=2\). Both reductions were checked. At \(L=2\) the
+\(89344/17363889\) for \(L=2\). Both reductions are direct algebra. At \(L=2\) the
 identified logarithm equals \(1/8\), and
 \[
 8\cdot\frac{89344}{17363889}
@@ -630,14 +630,11 @@ Explicitly, \(\det\Sigma_2=a(1-\lambda)(\lambda-a)\) and
 Lagrange multipliers for the constraints give
 \(\pi_{11}\pi_{00}=\pi_{10}\pi_{01}\): given an edge of \(G\), membership in
 \(F_1\) and in \(F_2\) are independent with probability \(a/\lambda\) each.
-The chain rule for entropy then gives the first identity, which was also
-checked.
+The chain rule for entropy gives the first identity: the five-state entropy is \(H(\lambda)+\lambda\bigl(H_b(a/\lambda)\bigr)\cdot 2\), with \(H_b(p)=h(p)+h(1-p)\), and \(\lambda H_b(a/\lambda)=h(a)+h(\lambda-a)-h(\lambda)\) by expanding the logarithms, which is the identity.
 For \(\Sigma_3\), the variances are \(a(1-a)\) and \(\lambda(1-\lambda)\), the
 covariance of the two factor indicators is \(a^2/\lambda-a^2\), and each
 factor indicator has covariance \(a(1-\lambda)\) with \(1_G\).
-The two determinants were computed by exact rational arithmetic on a grid
-larger than their degrees, which proves them; their product identity was
-checked.
+Both determinant formulas are polynomial identities in \((a,\lambda)\), verified symbolically (\texttt{v2/scripts/r220b\_checks.py}). The product identity then follows: \(\det\Sigma_3\cdot\det\Sigma_1=a^2(1-\lambda)^2(\lambda-a)^2=(\det\Sigma_2)^2\).
 \end{proof}
 
 \begin{remark}[Heuristic: no term of order \(L^2/n\) survives]
@@ -838,8 +835,7 @@ any positive definite \(m\times m\) matrix.
 Since \(Q_n^{-1}=\frac1{n-2}\bigl(I-\frac{J}{2n-2}\bigr)\),
 \(\operatorname{Cov}(u_P,u_{P'})=\gamma(P,P')\Sigma_m^{-1}\), with
 \(\gamma=\frac2{n-1}\) if \(P=P'\), \(\gamma=\frac{n-3}{(n-1)(n-2)}\) if \(P,P'\)
-share one vertex, and \(\gamma=-\frac2{(n-1)(n-2)}\) if they are disjoint; these
-were checked. So every entry is \(O(1/n)\), and \(O(1/n^2)\) for disjoint pairs.
+share one vertex, and \(\gamma=-\frac2{(n-1)(n-2)}\) if they are disjoint; each is read off the displayed formula for \(Q_n^{-1}\) (cross-check of these values not separately scripted). So every entry is \(O(1/n)\), and \(O(1/n^2)\) for disjoint pairs.
 By multilinearity, \(\kappa_r\) is a sum over \((P_1,\ldots,P_r)\) of joint cumulants
 of products of Gaussian coordinates. Each joint cumulant is the sum, over
 Wick pairings of the \(r\ell\) factors that connect all \(r\) groups, of
@@ -1031,8 +1027,7 @@ have mismatch \(O((k+1)/n)\), so
 \(\|\delta\|^2=2k(1-a)^2+O((k^2+1)/n)\). The sum of the mismatches is zero.
 The Hessian of the edge factors on the complete graph is
 \(w\bigl((n-2)I+J\bigr)\). On the hyperplane its inverse contributes
-\(\|\delta\|^2/(2w(n-2))\). Replacing \(n-2\) by \(n\), and using the checked
-limit
+\(\|\delta\|^2/(2w(n-2))\). Replacing \(n-2\) by \(n\), and using the limit \(k(1-a)^2/w\to\gamma k\), which holds since \(w\to a(1-a)\) and \((1-a)^2/(a(1-a))=\gamma\)
 \[
 \lim_{n\to\infty}
 \Bigl(
@@ -2371,7 +2366,7 @@ So \(\EE|e^W-e^{\EE W}|1_B\to0\) by Cauchy--Schwarz.
 \item \(\EE X=0\). By the covariances in the proof of
 Lemma~\ref{lem:edge-cumulants}, \(\operatorname{Var}X\to\frac1{36}(6T_3+18T_1)\):
 pairs sharing a vertex give \(6T_3+36T_1\), disjoint pairs give \(-18T_1\), and
-equal pairs give \(O(1/n)\); these limits were checked.
+equal pairs give \(O(1/n)\); these limits are read off the covariance values of Lemma~\ref{lem:edge-cumulants} by counting pairs of each type.
 For \(r\ge3\), \(\kappa_r(X)=O(n^{1-r/2})\to0\) by
 Lemma~\ref{lem:edge-cumulants} with \(\ell=3\). By the method of moments,
 \(X\) is asymptotically normal, so
@@ -3175,7 +3170,7 @@ The number of choices of classes at a cell with overlap \(a\) is
 \]
 and the same argument with one factor gives
 \(\EE Z=\binom{D}{L}^nM(Ln)M((D-L)n)/M(Dn)\).
-The identity was checked against an exhaustive count of all pairings for
+Cross-check, not part of the proof: an exhaustive count of all pairings agrees for
 \((n,D,L)\in\{(4,3,1),(4,3,2),(6,2,1),(2,4,1),(2,4,2),(4,2,1)\}\).
 \end{proof}
 
@@ -3912,8 +3907,7 @@ matchings of \(H\) satisfies \(Y\ge 1\) pathwise.
 Let \(M\) be a uniform random perfect matching of \(H\). The law of \(H\) is
 \(S_n\)-invariant and \(S_n\) acts transitively on perfect matchings, so \(M\) is
 exactly uniform. On the same event \(M\subset H\) almost surely.
-The identity \(L=D-1\ge n/2-1\) was checked, and
-\(\lim_{n\to\infty}(n/2-1)/n^{1/2}=\infty\) was checked.
+The identity \(L=D-1\ge n/2-1\) and the limit \(\lim_{n\to\infty}(n/2-1)/n^{1/2}=\infty\) are direct arithmetic.
 \end{proof}
 
 \begin{remark}[Relation to Proposition~\ref{thm:long-matching-gap}]
@@ -3980,8 +3974,7 @@ least \(1\). Let \(C\) be a uniform random Hamilton cycle of \(H\). The law of \
 is \(S_n\)-invariant. Any two Hamilton cycles on the labelled vertex set \([n]\)
 differ by a permutation of the vertices, so \(S_n\) acts transitively on their edge
 sets. Hence \(C\) is exactly uniform among Hamilton cycles, and \(C\subset H\) almost
-surely. The identity \((n/2)-2=(n-4)/2\) was checked, so \(D-2\ge n/2-2\). The
-identity \(\lim_{n\to\infty}(n/2-2)/n^{1/2}=\infty\) was checked.
+surely. Since \((n/2)-2=(n-4)/2\), \(D-2\ge n/2-2\). The limit \(\lim_{n\to\infty}(n/2-2)/n^{1/2}=\infty\) is direct arithmetic.
 \end{proof}
 
 \begin{theorem}[Hamilton cycle in every degree at least \(3\)]
@@ -4005,7 +3998,7 @@ Hamiltonian with probability \(1-o(1)\); this covers constant \(D\) as well
 Otherwise \(D>c_0n\), so \(D>\sqrt n\log n\) for large \(n\), and \(D<n/2\) forces
 \(D\le n-4\) for every \(n\ge 8\); then \cite[Theorem~2.4]{KSVW01} (for
 \(\sqrt n\log n<d\le n-4\), a.a.s.\ \(d\)-connected and Hamiltonian) applies.
-(Both statements were checked against the papers, note r179.)
+(Both statements are transcribed from the cited papers; the transcription was compared with them in note r179.)
 So \(\PP(H\text{ is Hamiltonian})\to1\) uniformly over \(3\le D<n/2\): any sequence of degrees splits into subsequences lying in one of the two cases.
 
 On that event let \(C\) be a uniform random Hamilton cycle of \(H\); on the
@@ -4015,7 +4008,7 @@ The law of \(H\) is \(S_n\)-invariant, the event that \(H\) is Hamiltonian is
 the proof of Theorem~\ref{thm:long-hamilton-dirac}.
 The mixture keeps both marginals exact, and the failure probability is \(o(1)\).
 If \(\sqrt{n}\log n<D\), then \(D-2>\sqrt{n}\log n-2\), and the identity
-\(\lim_{n\to\infty}(\sqrt{n}\log n-2)/n^{1/2}=\infty\) was checked, so
+\(\lim_{n\to\infty}(\sqrt{n}\log n-2)/n^{1/2}=\infty\), so
 \(n^{1/2}=o(D-2)\).
 \end{proof}
 
@@ -4461,7 +4454,7 @@ If \(\varepsilon_j\le C j^2/n\), then
 \]
 and squaring gives \(\varepsilon_{j+1}\le C(j+1)^2/n\).
 The identity
-\((j/\sqrt{n}+1/\sqrt{n})^2=(j+1)^2/n\) was checked.
+\((j/\sqrt{n}+1/\sqrt{n})^2=(j+1)^2/n\) by direct expansion.
 \end{proof}
 
 Lemma~\ref{lem:deletion-density} is the source of the square root in that
@@ -5029,7 +5022,7 @@ At the values \(|X|=rn/2\), \(X_2=r^2n\), \(X_3=r^3n\), \(H=r^3n/2\) of an
 \(-(1-\lambda)r(r-2)/(4\lambda)+O(r^3/n)\).
 Subtracting \(rF(M)\) leaves
 \(-\binom r2(\lambda^{-1}-1)/2+O(r^3/n)\).
-Both reductions were checked.
+Both reductions are direct algebra.
 Moving from these values to those of \(U\), each term of \(F\) changes as
 follows.
 \begin{itemize}
@@ -5038,7 +5031,7 @@ follows.
 \(2(1-\lambda)rT/(\lambda n)\).
 \item \(X_3\ge r^3n-6r^2T\), so the \(X_3\) term changes by at most
 \(O(r^2T/n^2)\).
-\item \(|X|^2-(rn/2)^2=-rnT+T^2\), as checked, and \(T\le rn/2\), so the
+\item \(|X|^2-(rn/2)^2=-rnT+T^2\) (expansion of \(|X|=rn/2-T\)), and \(T\le rn/2\), so the
 \(|X|^2\) term changes by at most \(-(1-\lambda)rT/(\lambda n)+O(rT/n)\).
 \item \(H\ge r^2|U|-r\sum_jx_jt_j\ge r^3n/2-3r^2T\), so the \(H\) term changes
 by at most \(O(r^2T/n^2)\).
@@ -5201,7 +5194,7 @@ using \(2\ell/N=4/n\) and \(1-t\ge e^{-2t}\) for \(t\le1/2\).
 (The exact count \(\ell^k\prod_{i<k}\frac{n-2i}2/k!\) used in an earlier
 version holds only for \(\ell=1\): for \(k=2\), \(n=4\), \(\ell=2\) the true
 value is \(2\), not \(4\).
-The displayed bounds were checked by exhaustive enumeration, script
+The displayed bounds are derived above; exhaustive enumeration at small \(n\) agrees (cross-check only), script
 \texttt{v2/scripts/check\_mk\_count.py}.)
 Since \(S\subseteq U_2\) is disjoint from \(U_1\), the event
 \(S\subseteq M\) is compatible with \(M\cap U_1=\emptyset\), and
@@ -5257,7 +5250,7 @@ On the event that the first \(i-1\) are disjoint, their union has
 The first part of Lemma~\ref{lem:avoid-overlap} gives conditional
 probability \(\exp(-(i-1)/2+O(L^2/n))\) that \(M_i\) avoids it.
 Multiplying over \(i\le L\) gives the first claim, since
-\(\sum_{i\le L}(i-1)/2=\binom L2/2\), as checked.
+\(\sum_{i\le L}(i-1)/2=\binom L2/2\) by summation.
 
 For the second claim, take \(2L\) independent uniform perfect matchings
 \(M_1,\ldots,M_L,M_1',\ldots,M_L'\), and let \(\mathcal D_1,\mathcal D_2\) be
@@ -5361,7 +5354,7 @@ The computation in the proof of Theorem~\ref{thm:uniform-moments}, with
 at a \(2L\)-regular graph plus \(C_1LT/n\).
 At a \(2L\)-regular graph, subtracting \(2F_L\) leaves
 \(-(1-\lambda)L^2/(2\lambda)+O(L^3/n)=-L^2(\lambda^{-1}-1)/2+O(L^3/n)\),
-since \(2L(2L-2)-2L(L-2)=2L^2\); both reductions were checked.
+since \(2L(2L-2)-2L(L-2)=2L^2\); both reductions are direct algebra.
 With \(x=\lambda^{-1}e^{C_1L/n}\le4/c\),
 \[
 \frac{\EE[P_L^2]}{(\EE P_L)^2}
@@ -5443,7 +5436,7 @@ The signless Laplacian satisfies \(Q(G)=Q(K_n)-Q(X)\).
 The least eigenvalue of \(Q(K_n)=(n-2)I+J\) is \(n-2\), and
 \(0\preceq Q(X)\preceq 2n^{1/2}I\), so \(q(G)\ge n-2-2n^{1/2}\ge\tau_Qn\).
 \item[(Theorem~1.3)] Since \(\sum_j(d^X_j-\lambda g_j)=0\), the deviation is
-\(d^X_j-\lambda g_j=-(1-\lambda)(x_j-\bar x)\), as checked, with \(\bar x\) the mean
+\(d^X_j-\lambda g_j=-(1-\lambda)(x_j-\bar x)\), by direct algebra, with \(\bar x\) the mean
 degree of \(X\).
 Hence \(\|\boldsymbol d^X-\lambda\boldsymbol g\|_\infty\le n^{1/2}=O(n^{5/8})
 =O(\varLambda^{3/4}n^{3/4-\sigma/4})\) and
@@ -5557,19 +5550,18 @@ Each third derivative is a sum over pairs of bounded functions of
 \log M=(N_0-|X|)H(\lambda_X)-\tfrac12\varLambda^{-1}\boldsymbol v^{\mathsf T}Q^{-1}\boldsymbol v
 +O\Bigl(\sum_{jk}|\gamma_j+\gamma_k|^3\Bigr),
 \]
-where \(H\) is the binary entropy; the value at \(b_X\mathbf 1\) was checked.
+where \(H\) is the binary entropy; the value at \(b_X\mathbf 1\) is a direct substitution.
 The quadratic term is nonpositive and vanishes unless \(X=U\), and the
 remainder is \(O(n^2(L/n)^3)=O(L^3/n)\).
 Let \(\psi(e)=(N_0-e)H(\lambda(e))\).
-Then \(\psi'(e)=\log\lambda(e)\), as checked, and
-\(\psi''(e)=-(1-\lambda(e))/(\lambda(e)(N_0-e))\), also checked, with
+Then \(\psi'(e)=\log\lambda(e)\): since \(\lambda(e)-1=(Dn/2-N_0)/(N_0-e)\), the derivative is \(-H(\lambda)+(\lambda-1)\log\frac{1-\lambda}{\lambda}=\log\lambda\). Differentiating \(\log\lambda(e)\) with \(\lambda'(e)=(\lambda-1)/(N_0-e)\) gives \(\psi''(e)=-(1-\lambda(e))/(\lambda(e)(N_0-e))\) (both symbolic, \texttt{v2/scripts/r220b\_checks.py}), with
 \(\psi'''=O(n^{-4})\) on \([0,2s]\).
 Since \(|U|=2s-T\) and \(T\le s\),
 \[
 \psi(2s-T)-2\psi(s)+\psi(0)
 =-T\log\lambda(2s)+O\Bigl(\frac{T^2}{n^2}\Bigr)+s^2\psi''(0)+O\Bigl(\frac{s^3}{n^4}\Bigr).
 \]
-Here \(s^2/N_0=L^2n/(2(n-1))\), as checked, so
+Here \(s^2/N_0=L^2n/(2(n-1))\) by direct substitution, so
 \(s^2\psi''(0)=-L^2(\lambda^{-1}-1)/2+O(L^2/n)\).
 Also \(-\log\lambda(2s)=\log(1/\lambda)+O(L/n)\) and \(T^2/n^2\le LT/n\).
 The quadratic \(-\tfrac12\varLambda^{-1}\boldsymbol v^{\mathsf T}Q^{-1}\boldsymbol v\)
@@ -6159,8 +6151,7 @@ At overlap \(0\) the principal-term logarithm, divided by \(n\), is
 \[
 \frac{d-2}{2}\log\frac{d-2}{d}-(d-1)\log\frac{d-1}{d}+\log(d-1)-\log d
 \]
-with \(d=\delta\). Its expansion at infinity is \(-1/(2d)+O(d^{-3})\), as
-checked, so the logarithm itself is \(-n/(2\delta)+O(n/\delta^3)\) up to the
+with \(d=\delta\). Its expansion at infinity is \(-1/(2d)+O(d^{-3})\) (Taylor expansion, symbolic check in \texttt{v2/scripts/r220b\_checks.py}), so the logarithm itself is \(-n/(2\delta)+O(n/\delta^3)\) up to the
 \(O(1)\) contribution of \(\phi(d,0)\) and the constant factors in
 \(\rho_1\). The location of the second-moment sum is
 \cite[Lemma~18]{Gao21}.
@@ -6441,7 +6432,12 @@ r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\
 
 \section{Side results (S6)}
 
-\begin{proposition}[First-order cycle counts, fixed degree]
+\begin{hypothesis}[First-order cycle coefficient]
+\label{hyp:cycle-first-order}
+For fixed \(D\ge3\) and \(k\ge3\), the expansion of \(\EE C_k\) in Proposition~\ref{prop:cycle-first-order} holds with the displayed coefficient \(f_1(k)\). This is not derived in this paper: the proof sketch below supports it, and the constants were cross-checked by exact enumeration at \(D=3,4,5\).
+\end{hypothesis}
+
+\begin{proposition}[First-order cycle counts, fixed degree (conditional on hyp:cycle-first-order)]
 \label{prop:cycle-first-order}
 Fix \(D\ge3\) and \(k\ge3\), and let \(C_k\) be the number of \(k\)-cycles in a
 uniform simple \(D\)-regular graph on \([n]\). Then
@@ -6473,8 +6469,7 @@ prefactor \(n^{(k)}(D(D-1))^k/(2k\prod_{i<k}(nD-2i-1))\) contributes
 \(-k(k-1)/2+k^2/D\). The identity for \(u_{C_4}\) is the exact reduction of
 every \(\le4\)-edge host probability to \((n,D,\EE C_3,\EE C_4)\). The full
 argument is in \texttt{v2/notes/r25\_lemma\_L1.md} and
-\texttt{v2/notes/r23a\_exact\_hosts.md}. The constants are checked symbolically,
-and against exact enumeration at \(D=3,4,5\), by
+\texttt{v2/notes/r23a\_exact\_hosts.md}. The constants are not derived in full here; they were cross-checked against exact enumeration at \(D=3,4,5\), script
 \texttt{v2/scripts/r25\_cycle\_f1.py}. The leading term and an \(O(1/n)\) error
 are in~\cite{MWW04}, eq.~(2.2). We did not find the coefficient \(f_1(k)\)
 stated anywhere.
