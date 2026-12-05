@@ -58,7 +58,7 @@ with failure probability \(o(1)\), inside every degree at least \(3\)
 inside every Dirac host (Theorem~\ref{thm:long-matching-into-dirac}).
 \item \textbf{Conditional.} Concentration of \(L\)-factors in growing degree:
 for \(D^3=o(n)\) (Proposition~\ref{thm:growing-degree-factor}) and past \(n^{1/3}\), through
-\cite[Theorem~6]{Gao20} (Proposition~\ref{thm:growing-degree-gao}), both conditional on Hypothesis~\ref{hyp:d2phi} (\(L^2|\partial_{\bar a}^2\Phi_0|\le4D\), numerical).
+\cite[Theorem~6]{Gao20} (Proposition~\ref{thm:growing-degree-gao}), the second conditional only on the cited \cite[Theorem~6]{Gao20}.
 \item \textbf{Unconditional.} The multi-colour local limit theorem at linear densities
 (Theorem~\ref{thm:mllt}) and the moments of the matching count, uniform in the order
 (Theorem~\ref{thm:uniform-moments}). The second moment of the peel count at polynomial length
@@ -3568,12 +3568,25 @@ checks the \(L=1\) specialisation against~\cite[eq.~(8)]{Gao21} and
 \(\phi(D,1)=1/4\).
 \end{proof}
 
-\begin{hypothesis}[Second-derivative bound, growing degree]
-\label{hyp:d2phi}
-For \(1\le L\le D/2\), \(L^2\lvert\partial_{\bar a}^2\Phi_0\rvert\le 4D\), with \(\Phi_0\) the tilted pairing functional of the growing-degree argument below. Checked numerically to four digits for \(D\le1000\) (\texttt{v2/scripts/r216\_d2.py}); no closed-form proof.
-\end{hypothesis}
+\begin{lemma}[Second-derivative bound, growing degree]
+\label{lem:d2phi}
+For \(D\ge3\) and \(1\le L\le D/2\), \(L^2\lvert\partial_{\bar a}^2\Phi_0\rvert<4D\), with \(\Phi_0\) the tilted pairing functional of the growing-degree argument below.
+\end{lemma}
 
-\begin{proposition}[Conditional on Hypothesis~\ref{hyp:d2phi}: growing degree, \(L\)-factors concentrate, \(L\)-free]
+\begin{proof}
+The functional \(\Phi\) is the rational function of \(\bar a\) defined in \texttt{v2/scripts/r3\_worker3\_ell.py} (four McKay exponents, with \(\mathbb E a^2\) affine in \(\bar a\)). Symbolic differentiation gives, exactly,
+\[
+\partial_{\bar a}^2\Phi_0=\frac{D^4N(D,L)}{2L^4(D-2)^2(D-1)^2(D-L)^4},
+\]
+\(N(D,L)=2D^5(L-1)^2-4D^4L^3+8D^4L^2-5D^4+2D^3L^4-8D^3L^3-8D^3L^2+24D^3L+4D^2L^4+16D^2L^3-56D^2L^2-8DL^4+64DL^3-32L^4\)
+(the \(\bar a=q\) value; this identity is checked by \texttt{v2/scripts/r234\_d2\_proof.py}). Since \(D\ge3\), all denominators are positive, and the claim is equivalent to
+\[
+D^3\lvert N\rvert<R:=8L^2(D-2)^2(D-1)^2(D-L)^4,\qquad\text{i.e.}\qquad R-D^3N>0\ \text{and}\ R+D^3N>0 .
+\]
+Put \(u=L-1\) and \(v=D-2L\). On the domain \(1\le L\le D/2\) these satisfy \(u,v\ge0\), and \(L=1+u\), \(D=2+2u+v\), \(D-L=1+u+v\). Expanding in \(u,v\) (exact integer arithmetic), \(R-D^3N\) and \(R+D^3N\) are polynomials with strictly positive coefficients (58 and 60 monomials), and both contain the monomials \(32u^2\) and \(8v^2\), with no constant or linear term. Hence both are at least \(32u^2+8v^2\), which is positive unless \(u=v=0\), i.e.\ \(D=2\), excluded. This gives the strict inequality. \qed
+\end{proof}
+
+\begin{proposition}[Growing degree, \(L\)-factors concentrate, \(L\)-free]
 \label{thm:growing-degree-factor}
 Let \(D\to\infty\) with \(D^3=o(n)\), and let \(1\le L\le D-1\) satisfy, with
 \(L^*=\min(L,D-L)\), \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\) and
@@ -3676,9 +3689,9 @@ exactly (\texttt{v2/scripts/r3\_worker3\_ell.py}) at \(K=nq/2\)
 \[
 n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2}.
 \]
-Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (the earlier sampled grid missed it). The argument uses instead Hypothesis~\ref{hyp:d2phi}, \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
+Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (the earlier sampled grid missed it). The argument uses Lemma~\ref{lem:d2phi}, \(L^2|\partial_{\bar a}^2\Phi_0|<4D\) for \(1\le L\le D/2\), which gives \(n^2|\partial_K^2\Phi_0|<16D/L^2\).
 the \(-\lambda(g)^2\) slope \(\approx-(D-2L)/n\) being cancelled by the other three exponents.  So
-\(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and, conditionally on the bound stated above, \(\partial_K^2\Phi_0=O(D/(L^2n^2))\) uniformly on \(W\) (the bare form \(O(n^{-2})\) is false for fixed \(L\ge2\)). Hence, with \(\xi=K-nq/2\), \(|\xi|\le\omega\sigma_K\) on \(W\), \(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert\le |\ell|\,\omega\sigma_K+\tfrac12\sup_W|\partial_K^2\Phi_0|\,\omega^2\sigma_K^2 =O\bigl(\omega/(L\sqrt{nD})+\omega^2/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) (no use of \(D^3=o(n)\) here). Therefore
+\(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and, by Lemma~\ref{lem:d2phi}, \(\partial_K^2\Phi_0=O(D/(L^2n^2))\) uniformly on \(W\) (the bare form \(O(n^{-2})\) is false for fixed \(L\ge2\)). Hence, with \(\xi=K-nq/2\), \(|\xi|\le\omega\sigma_K\) on \(W\), \(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert\le |\ell|\,\omega\sigma_K+\tfrac12\sup_W|\partial_K^2\Phi_0|\,\omega^2\sigma_K^2 =O\bigl(\omega/(L\sqrt{nD})+\omega^2/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) (no use of \(D^3=o(n)\) here). Therefore
 \(\EE_Q[e^{\Phi_0(K)}\mathbf 1_W]=e^{\Phi_0(nq/2)}\,Q(W)\,(1+o(1))\).  No local limit theorem beyond the centre is used:
 \(Q(W)\to1\) is the statement that the terms outside \(W\) are negligible, which is the Chernoff bound of the next paragraph
 (there \(x_{\mathrm e}/p=O(D^{3/2}/(L\sqrt n))\to0\) is exactly \(D^3=o(L^2n)\), implied by \(D^3=o(n)\)); the inside sum is
@@ -3719,7 +3732,7 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 
 \begin{remark}[What the growing-degree proposition does and does not close]
 \label{rem:growing-degree-scope}
-Proposition~\ref{thm:growing-degree-factor} (conditional on Hypothesis~\ref{hyp:d2phi}) gives the conclusion of
+Proposition~\ref{thm:growing-degree-factor} gives the conclusion of
 Conjecture~residual-factor-sharp in the stated range, with the
 \(L\)-free shape of Outline~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
@@ -3891,7 +3904,7 @@ Step~4 was also compared with Gao's \(A,B\) enumerated literally over all states
 graphs; the discrepancy is \(0.6\)--\(3.9\,e/n^2\), inside the bound (same script, section~2).
 \end{proof}
 
-\begin{proposition}[Conditional on Hypothesis~\ref{hyp:d2phi}: growing degree past \(n^{1/3}\)]
+\begin{proposition}[Growing degree past \(n^{1/3}\)]
 \label{thm:growing-degree-gao}
 Let \(D\to\infty\) with \(D=o(n)\) and \(1\le L\le D-1\), and put
 \(L^*=\min(L,D-L)\). Suppose \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\), and
@@ -9704,7 +9717,7 @@ exactly over all hosts at \(n\in\{6,7\}\)
 (true total variation \(0.003\)--\(0.016\), bound \(0.66\)--\(0.77\), mostly from (B)).
 \end{proof}
 
-\begin{proposition}[Regular hosts satisfy (iii\('\)); conditional on Hypothesis~\ref{hyp:d2phi} and McK85 Theorem~4.6\cite{McK85}]
+\begin{proposition}[Regular hosts satisfy (iii\('\)); conditional on McK85 Theorem~4.6\cite{McK85}]
 \label{thm:tv-regular-host}
 Assume~\cite[Theorem~4.6]{McK85} (as quoted in~\cite{Gao21}; not re-read in~\cite{McK85}). Replace the host by a uniform \(h\)-regular graph,
 and let \(\nu^{\mathrm{reg}}\) be the law of a uniform \(D\)-factor of it. Under
