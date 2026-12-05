@@ -451,7 +451,7 @@ At \(D=4,5,6\) the formula gives about \(0.0083\), \(0.0032\), and
 The counts are of the predicted order, nearly the same for the two lengths
 at \(D=4\), and far below \(L(L-1)/(2n)\).
 At fixed \(D\) the prediction is a theorem
-(Theorem~\ref{thm:fixed-degree-factor} below).
+(Outline~\ref{thm:fixed-degree-factor} below).
 The method rests on a configuration-model second moment, and at linear degree
 that model has a loop with probability \(1-o(1)\), so the second-moment input
 is the open statement itself.
@@ -2778,7 +2778,7 @@ With (a) and (b), \(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\var
 Adding the pieces gives \(\int F=2^mGe^{c_m+O(n^{-1}a^{-2})}\).
 \end{proof}
 
-\begin{lemma}[Second difference kills \(a^{-2}\)]
+\begin{lemma}[Second difference kills \(a^{-2}\); conditional on IM25 through Proposition~\ref{thm:mllt-sparse}]
 \label{lem:sparse-second-diff}
 Under the hypotheses of Proposition~\ref{thm:mllt-sparse},
 \[
@@ -2815,7 +2815,7 @@ summed, so all entries of \(\Sigma_m^{-1}\) enter (host--host and host--factor i
 cumulants of \(\pi_m\) (the one-colour factor \(\kappa_6\) included). And \(W_M(n)=\sum_{(P_1,\dots,P_r)}\prod\gamma\) is a
 rational function of \(n\) alone, independent of \((a,\lambda)\).
 Rescaling gives \(|c_M|\le Ca^{w}\). By exact enumeration of edge patterns, \(n^{-w-1}W_M(n)\) has a finite limit
-\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}). Being a rational function,
+\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}; the classes, pairing counts and limits \(w_M\) are tabulated in \texttt{v2/notes/r222\_classes.txt}, produced by \texttt{v2/scripts/r222\_package\_identities.py}). Being a rational function,
 it then equals \(w_M+O(1/n)\). Hence a package of weight \(w\) equals
 \(n^{w+1}\sum_Mc_Mw_M+O(n^{w}a^{w})\).
 
@@ -3575,7 +3575,7 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 \label{rem:growing-degree-scope}
 Proposition~\ref{thm:growing-degree-factor} (conditional on Hypothesis~\ref{hyp:d2phi}) gives the conclusion of
 Conjecture~residual-factor-sharp in the stated range, with the
-\(L\)-free shape of Theorem~\ref{thm:fixed-degree-factor} in place of
+\(L\)-free shape of Outline~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
 window and concentration errors are only shown to be \(o(1)\).
 It settles item~(i) of Proposition~\ref{prop:residual-two-gaps} for exactly
@@ -7272,11 +7272,18 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-Exact rational arithmetic, \texttt{v2/scripts/r185\_wick\_independent.py}: at \(\lambda=\tfrac12\) the
-quantity \(6a(1-2a)\Delta d\) is checked at eight values of \(a\) against the displayed quadratic.
-The residue values at the other \(\lambda\) are read from the fitted degree-two numerator of
-\(a(\lambda-a)\Delta d\), checked at a sixth point. These are verified, not proved, for general
-\((a,\lambda)\).
+The package is the finite sum over Wick classes \(M\) of the \(\{5,3\}\) multiset (see the class table in
+\texttt{v2/notes/r222\_classes.txt}) of (number of pairings)\(\times w_M\times\)(colour contraction of the
+cumulant tensors of \(\pi_m\) with \(\Sigma_m^{-1}\)), as in the proof of Lemma~\ref{lem:sparse-second-diff}.
+\texttt{v2/scripts/r222\_package\_identities.py} evaluates it in the exact field \(\mathbb Q(a,\lambda)\) (no sampling) and asserts
+\[
+\Delta d^{(3,5)}=\frac{90a^2\lambda^2-61a^2\lambda-20a^2-90a\lambda^3+61a\lambda^2+20a\lambda+11\lambda^3-11\lambda^2}
+{6a\lambda^2(a-\lambda)}
+\]
+as an identity of rational functions. Setting \(\lambda=\tfrac12\) gives the displayed quadratic over \(6a(1-2a)\); the
+residue \(\lim_{a\to0}a\,\Delta d\) is \(\tfrac{11}6\cdot\tfrac{1-\lambda}\lambda\) identically in \(\lambda\), and \(d_1^{(3,5)}\)
+vanishes at \(\lambda=\tfrac12\). This is an exact computer-algebra identity (a finite rational computation), not a
+hand derivation.
 \end{proof}
 
 \begin{lemma}[Triple package at order \(a^{-1}\)]
@@ -7296,7 +7303,13 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-As for Lemma~\ref{lem:c35-delta}.
+As for Lemma~\ref{lem:c35-delta}, with the multiset \(\{4,3,3\}\). The script asserts, in \(\mathbb Q(a,\lambda)\),
+\[
+\Delta d^{(3,3,4)}=-\frac{327a^2\lambda^2-230a^2\lambda-67a^2-327a\lambda^3+230a\lambda^2+67a\lambda+52\lambda^3-52\lambda^2}
+{12a\lambda^2(a-\lambda)},
+\]
+whose value at \(\lambda=\tfrac12\) is the displayed quotient and whose residue is \(-\tfrac{13}3\cdot\tfrac{1-\lambda}\lambda\)
+for all \(\lambda\).
 \end{proof}
 
 \begin{lemma}[Quartic package at order \(a^{-1}\)]
@@ -7314,7 +7327,12 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-As for Lemma~\ref{lem:c35-delta}.
+As for Lemma~\ref{lem:c35-delta}, with the multiset \(\{3,3,3,3\}\). The script asserts, in \(\mathbb Q(a,\lambda)\),
+\[
+\Delta d^{(4)}=\frac{85a^2\lambda^2-58a^2\lambda-19a^2-85a\lambda^3+58a\lambda^2+19a\lambda+16\lambda^3-16\lambda^2}
+{8a\lambda^2(a-\lambda)},
+\]
+whose value at \(\lambda=\tfrac12\) is the displayed quotient and whose residue is \(2\cdot\tfrac{1-\lambda}\lambda\) for all \(\lambda\).
 \end{proof}
 
 \begin{remark}[Mid-window residue]
@@ -7923,7 +7941,7 @@ The exact sum at \(n=4000\) agrees with the limit to within \(1.2/n\) for
 \(D\in\{3,4,6,10\}\) and every \(L\).
 \end{proof}
 
-\begin{theorem}[Fixed-degree \(L\)-factors have the matching excess]
+\begin{outline}[Fixed-degree \(L\)-factors have the matching excess; conditional on joint factorial-moment factorization and the simple-graph planting step]
 \label{thm:fixed-degree-factor}
 Fix \(D\ge3\) and \(1\le L\le D-1\), and let \(n\to\infty\) along \(Dn,Ln\) even.
 Let \(Z\) be the number of \(L\)-factors of a uniform \(D\)-regular graph on
@@ -7939,9 +7957,9 @@ and \(Z/\EE Z\to\prod_{k\ge3}(1+\delta_k)^{X_k}e^{-\lambda_k\delta_k}\) in
 distribution, with \(X_k\) independent \(\mathrm{Po}(\lambda_k)\),
 \(\lambda_k=(D-1)^k/(2k)\) and \(\delta_k=(-x)^k\). The limit does not depend
 on \(L\) and equals the perfect-matching limit \(L=1\).
-\end{theorem}
+\end{outline}
 
-\begin{proof}
+\begin{proof}[Sketch]
 Let \(X_k\) count \(k\)-cycles of the pairing (\(k=1\) loops, \(k=2\) double
 pairs); jointly \(X_k\to\mathrm{Po}(\lambda_k)\) independently
 \cite[§2]{Wormald99}. For a fixed \(k\)-cycle, sum over which of its pairs lie
@@ -7955,8 +7973,7 @@ Q=\begin{pmatrix}L-1&\sqrt{L(D-L)}\\ \sqrt{L(D-L)}&D-L-1\end{pmatrix},
 \]
 whose eigenvalues are \(D-1\) and \(-1\). Hence
 \(\EE[Z X_k]/\EE Z\to\lambda_k(1+\delta_k)\). Tuples of cycles sharing a cell
-lose a factor \(n\), so the joint factorial moments factor, which was also
-checked numerically for \(k=3,4,5\). Since
+lose a factor \(n\), so the joint factorial moments factor; this is asserted here, not proved (a numerical check for \(k=3,4,5\) is supplementary only). Since
 \(\sum_{k\ge1}\lambda_k\delta_k^2=-\tfrac12\log(1-x)\) and
 \(e^{-\frac12\log(1-x)}=\sqrt{(D-1)/(D-2)}\), Lemma~\ref{lem:factor-config} is
 the second-moment hypothesis of small subgraph conditioning
@@ -7966,7 +7983,7 @@ simple graph.
 
 For the variance on the simple graph, plant a pair \((F_1,F_2)\) at the
 Laplace mode of Lemma~\ref{lem:factor-config}. The four classes then have the
-product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\), so
+product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\) (asserted, not proved), so
 the cycle transfer matrix is \(Q\otimes Q/(D-1)\), with eigenvalues
 \(D-1,-1,-1,x\). Hence \(\EE[Z^2X_k]/\EE[Z^2]\to\lambda_k(1+\delta_k)^2\), with
 factorial moments factoring as before, and
@@ -7983,7 +8000,7 @@ The series is \(x^3/6+x^4/8+O(x^5)\).
 
 \begin{remark}[What the fixed-degree theorem says about the sharp rate]
 \label{rem:fixed-degree-sharp}
-Theorem~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
+Outline~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
 as it must be: complements of \(L\)-factors are \((D-L)\)-factors, and
 \(L=D-1\) counts perfect matchings. The rate
 \(m^2/\delta^3\) of Conjecture~residual-factor-sharp is therefore not
@@ -9533,7 +9550,7 @@ exactly over all hosts at \(n\in\{6,7\}\)
 (true total variation \(0.003\)--\(0.016\), bound \(0.66\)--\(0.77\), mostly from (B)).
 \end{proof}
 
-\begin{theorem}[Regular hosts satisfy (iii\('\))]
+\begin{proposition}[Regular hosts satisfy (iii\('\)); conditional on Hypothesis~\ref{hyp:d2phi} and McK85 Theorem~4.6\cite{McK85}]
 \label{thm:tv-regular-host}
 Assume~\cite[Theorem~4.6]{McK85} (as quoted in~\cite{Gao21}; not re-read in~\cite{McK85}). Replace the host by a uniform \(h\)-regular graph,
 and let \(\nu^{\mathrm{reg}}\) be the law of a uniform \(D\)-factor of it. Under
@@ -9543,7 +9560,7 @@ factor degree \(D\), so \(h\to\infty\), \(h^3=o(n)\), \(\min(D,h-D)\le(\tfrac12-
 \dTV(\nu^{\mathrm{reg}},\mu_D)\le\Bigl(\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))-1\Bigr)^{1/2}
 +O\Bigl(\frac{h^3}n\Bigr)\to0,\qquad x=\frac1{h-1}.
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 The kernel bound in the proof of Theorem~\ref{thm:tv-planting}, with \(P\) the
@@ -10435,7 +10452,8 @@ only the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) value of Lemma~\ref{lem:phi6-
 \end{enumerate}
 The inputs of Proposition~\ref{thm:mllt-sparse} from \cite[Theorem~2.6 and Lemma~2.7]{IM25} were checked
 against the source (notes \texttt{r185\_midfail.md}); they are not the problem.
-The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is proved;
+The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is an exact computer-algebra identity in \(\mathbb Q(a,\lambda)\) (finite rational computation,
+per-package formulas asserted by \texttt{r222\_package\_identities.py}); it is not a hand derivation, and it is only as sound as the Wick-class enumeration and edge-limit inputs listed above;
 the order-\(1/n\) error control that turns it into a variance rate is that of Lemma~\ref{lem:a-minus-two-class}
 and has not been re-refereed.
 \end{proof}
