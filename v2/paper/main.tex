@@ -452,7 +452,7 @@ At \(D=4,5,6\) the formula gives about \(0.0083\), \(0.0032\), and
 The counts are of the predicted order, nearly the same for the two lengths
 at \(D=4\), and far below \(L(L-1)/(2n)\).
 At fixed \(D\) the prediction is a theorem
-(Theorem~\ref{thm:fixed-degree-factor} below).
+(Outline~\ref{thm:fixed-degree-factor} below).
 The method rests on a configuration-model second moment, and at linear degree
 that model has a loop with probability \(1-o(1)\), so the second-moment input
 is the open statement itself.
@@ -3577,7 +3577,7 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 \label{rem:growing-degree-scope}
 Proposition~\ref{thm:growing-degree-factor} (conditional on Hypothesis~\ref{hyp:d2phi}) gives the conclusion of
 Conjecture~residual-factor-sharp in the stated range, with the
-\(L\)-free shape of Theorem~\ref{thm:fixed-degree-factor} in place of
+\(L\)-free shape of Outline~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
 window and concentration errors are only shown to be \(o(1)\).
 It settles item~(i) of Proposition~\ref{prop:residual-two-gaps} for exactly
@@ -7944,7 +7944,7 @@ The exact sum at \(n=4000\) agrees with the limit to within \(1.2/n\) for
 \(D\in\{3,4,6,10\}\) and every \(L\).
 \end{proof}
 
-\begin{theorem}[Fixed-degree \(L\)-factors have the matching excess]
+\begin{outline}[Fixed-degree \(L\)-factors have the matching excess; conditional on joint factorial-moment factorization and the simple-graph planting step]
 \label{thm:fixed-degree-factor}
 Fix \(D\ge3\) and \(1\le L\le D-1\), and let \(n\to\infty\) along \(Dn,Ln\) even.
 Let \(Z\) be the number of \(L\)-factors of a uniform \(D\)-regular graph on
@@ -7960,9 +7960,9 @@ and \(Z/\EE Z\to\prod_{k\ge3}(1+\delta_k)^{X_k}e^{-\lambda_k\delta_k}\) in
 distribution, with \(X_k\) independent \(\mathrm{Po}(\lambda_k)\),
 \(\lambda_k=(D-1)^k/(2k)\) and \(\delta_k=(-x)^k\). The limit does not depend
 on \(L\) and equals the perfect-matching limit \(L=1\).
-\end{theorem}
+\end{outline}
 
-\begin{proof}
+\begin{proof}[Sketch]
 Let \(X_k\) count \(k\)-cycles of the pairing (\(k=1\) loops, \(k=2\) double
 pairs); jointly \(X_k\to\mathrm{Po}(\lambda_k)\) independently
 \cite[§2]{Wormald99}. For a fixed \(k\)-cycle, sum over which of its pairs lie
@@ -7976,8 +7976,7 @@ Q=\begin{pmatrix}L-1&\sqrt{L(D-L)}\\ \sqrt{L(D-L)}&D-L-1\end{pmatrix},
 \]
 whose eigenvalues are \(D-1\) and \(-1\). Hence
 \(\EE[Z X_k]/\EE Z\to\lambda_k(1+\delta_k)\). Tuples of cycles sharing a cell
-lose a factor \(n\), so the joint factorial moments factor, which was also
-checked numerically for \(k=3,4,5\). Since
+lose a factor \(n\), so the joint factorial moments factor; this is asserted here, not proved (a numerical check for \(k=3,4,5\) is supplementary only). Since
 \(\sum_{k\ge1}\lambda_k\delta_k^2=-\tfrac12\log(1-x)\) and
 \(e^{-\frac12\log(1-x)}=\sqrt{(D-1)/(D-2)}\), Lemma~\ref{lem:factor-config} is
 the second-moment hypothesis of small subgraph conditioning
@@ -7987,7 +7986,7 @@ simple graph.
 
 For the variance on the simple graph, plant a pair \((F_1,F_2)\) at the
 Laplace mode of Lemma~\ref{lem:factor-config}. The four classes then have the
-product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\), so
+product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\) (asserted, not proved), so
 the cycle transfer matrix is \(Q\otimes Q/(D-1)\), with eigenvalues
 \(D-1,-1,-1,x\). Hence \(\EE[Z^2X_k]/\EE[Z^2]\to\lambda_k(1+\delta_k)^2\), with
 factorial moments factoring as before, and
@@ -8004,7 +8003,7 @@ The series is \(x^3/6+x^4/8+O(x^5)\).
 
 \begin{remark}[What the fixed-degree theorem says about the sharp rate]
 \label{rem:fixed-degree-sharp}
-Theorem~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
+Outline~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
 as it must be: complements of \(L\)-factors are \((D-L)\)-factors, and
 \(L=D-1\) counts perfect matchings. The rate
 \(m^2/\delta^3\) of Conjecture~residual-factor-sharp is therefore not
@@ -9554,7 +9553,7 @@ exactly over all hosts at \(n\in\{6,7\}\)
 (true total variation \(0.003\)--\(0.016\), bound \(0.66\)--\(0.77\), mostly from (B)).
 \end{proof}
 
-\begin{theorem}[Regular hosts satisfy (iii\('\))]
+\begin{proposition}[Regular hosts satisfy (iii\('\)); conditional on Hypothesis~\ref{hyp:d2phi} and McK85 Theorem~4.6\cite{McK85}]
 \label{thm:tv-regular-host}
 Assume~\cite[Theorem~4.6]{McK85} (as quoted in~\cite{Gao21}; not re-read in~\cite{McK85}). Replace the host by a uniform \(h\)-regular graph,
 and let \(\nu^{\mathrm{reg}}\) be the law of a uniform \(D\)-factor of it. Under
@@ -9564,7 +9563,7 @@ factor degree \(D\), so \(h\to\infty\), \(h^3=o(n)\), \(\min(D,h-D)\le(\tfrac12-
 \dTV(\nu^{\mathrm{reg}},\mu_D)\le\Bigl(\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))-1\Bigr)^{1/2}
 +O\Bigl(\frac{h^3}n\Bigr)\to0,\qquad x=\frac1{h-1}.
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 The kernel bound in the proof of Theorem~\ref{thm:tv-planting}, with \(P\) the
