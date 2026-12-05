@@ -4,8 +4,10 @@
 proof, with a new `lem:diagram-weights`. The gap flag and the "annulus step incomplete" tag are
 removed. `thm:mllt-sparse` → `thm:factor-moment-sparse` → `thm:long-step` (range √n = o(L) = o(n)) no
 longer rest on the annulus.
-**The window is not closed.** C0 is not removed, and L ≫ n^{1/3} is not proved (§4).
-Gap (B) (`lem:sparse-second-diff`) belongs to r198 and is untouched.
+**New, after merging r198** (which proved `lem:sparse-second-diff`, gap (B)): `thm:mllt-sqrt` and
+`cor:factor-moment-sqrt` give Var Z_L/(EZ_L)² → 0 for L ≥ C0(c)√n. `thm:long-step` now holds for
+L ≥ C0√n (statement and proof extended), which completes the old "upper part of the window" sketch.
+**The window √n/ω ≤ L < C0√n is not closed.** C0 is not removed, and L ≫ n^{1/3} is not proved (§4).
 
 Script: `v2/scripts/r197_tilted_bulk_checks.py` (`python -I`, asserts, exact). It checks three things:
 (1) the whitening identities, the pinned and full covariances, and their exact difference
@@ -63,19 +65,29 @@ exponent arithmetic.
 | vertices between ρ_s/2 and ρ_s (dyadic) | not needed: the regions are exact boxes in x |
 | ρ_s < β case split (Case II) | subsumed by (a) |
 
-## 4. Window and C0 (asked by r194): NOT closed
+## 4. Window and C0 (asked by r194)
 
-Step 6 itself works for a ≥ C0 n^{-1/2}: its ω-uses are Y/√(na) and a^{-1/2}β, both O(K/C0). So r194's
-"point (i)" of the W2 sketch is settled. It does **not** remove C0, and it does not reach L ≫ n^{1/3}.
-Three things are missing:
+**L ≥ C0√n: proved** (`thm:mllt-sqrt`, `cor:factor-moment-sqrt`, `thm:long-step` extended). Run the proof of
+`thm:mllt-sparse` with ω replaced by a constant C0, and keep Re h_m instead of expanding it. The places
+where ω was used are:
+- Step 5: α, q and a^{-1/2}τ are ≤ C n^{-1/4+3ε} C0^{-1/2}.
+- Step 6: script item 4 shows the only bounds that do not vanish by a power of n are Y²/(na) = K²/C0²
+  and Y/√(na) = K/C0. K = K(c) is fixed in Step 6(a) independently of C0, so C0 ≥ C(c)K works.
+- Far vertices: c₄C0² > 2(C+C').
+
+The triangle inequality, with N_m > 0, gives N_m = 2^m G e^{Re h_m}(1+o(1)). Then
+`lem:sparse-second-diff` (r198) gives ΔRe h = O(1/(na)): its proof uses only Step 5 and na² ≥ 1.
+
+**Not closed: √n/ω ≤ L < C0√n, and n^{1/3} ≪ L ≪ √n.** C0 is not removed. Three things are missing:
 
 1. **Far vertices** (outside R) are still bounded in absolute value: a gain of e^{-c₄L/2} against e^{C/a}.
    The route is to add the lem:factor-tilt tilts (and G angles up to the polydisc) as further
    E-groups in (c2). Their linear coefficients are O(a^{1/2}) rescaled, so the root weight is y(na)^{1/2},
    which pairs with the (na)^{-1/2} of R₃ to give O(y). Δ̂₁ is O(n^{ε−1/2} a^{-1/2} log n). The degree-0
    term must use |χ(ξ)|^{n−y} exactly, not a Taylor bound. This is plausible and not written.
-2. **Below √n**, the error O(n/L²) of the theorem does not vanish, so the weight −2 cumulants must
-   be kept explicitly and their second difference cancelled. That is `lem:sparse-second-diff`, gap (B), r198.
+2. **Below √n**, Step 6's region U leaves R, because Y²/(na) ≍ K²/(na²) is no longer small. So the bad
+   vertices between the (na)^{-1/2} scale and the polydisc also need the extended E-groups of item 1.
+   The weight −3 terms (n/L³) must be bounded with explicit constants.
 3. **ε and s** must be re-tuned near L = n^{1/3} (α ≍ n^{3ε}L^{-1/2}).
 
 So √n/ω ≤ L < C0√n and n^{1/3} ≪ L ≪ √n stay open. `thm:long-step` and its statement are unchanged.
@@ -87,9 +99,12 @@ So √n/ω ≤ L < C0√n and n^{1/3} ≪ L ≪ √n stay open. `thm:long-step` 
   and the new Step 6. Step 5's B_s ⊆ T(S) sentence and its closing line are replaced.
 - `rem:long-step-window`: point (i) settled; new r197 paragraph covering what is closed and items 1–3 above.
 - `rem:mllt-status` and the introduction now describe the signed bad-set step instead of the "signed annulus".
+- After merging r198/r199: new `thm:mllt-sqrt` and `cor:factor-moment-sqrt` (after `thm:factor-moment-sparse`).
+  The statement and proof of `thm:long-step` are extended to L ≥ C0(c)√n. `rem:long-step-window` is updated:
+  the sketch is now completed, and the window is √n/ω ≤ L < C0√n. Script item 4 records the ω-dependent bounds.
+- Build after the merge: 129 pages, 0 errors, 0 undefined references.
 
 ## 6. Next
 
-- r198 (B) decides whether the W2 sketch closes L ≥ C0√n.
 - The far-vertex E-groups via lem:factor-tilt (§4, item 1) are a short round on the same diagram lemma.
   Together with (B) and a re-tuning they would give the window down to n^{1/3}.

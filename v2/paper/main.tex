@@ -170,7 +170,7 @@ With Theorem~\ref{thm:long-step} this gives the long-step coupling
 A truncated cumulant expansion in coordinates rescaled by the factor density,
 with a signed evaluation of the bulk around every set of bad vertices in place of
 \(|F|\) outer bounds, proves the factor
-second moment for every \(n^{1/2}=o(L)\)
+second moment for every \(n^{1/2}=o(L)\), and for \(L\ge C_0\sqrt n\) with a fixed large \(C_0\)
 (Theorems~\ref{thm:factor-moment-sparse} and~\ref{thm:factor-moment}), and the
 factor rate \(o(L^3/n^3)\) whenever \(n^{3/4}=o(L)\)
 (Theorem~\ref{thm:factor-rate}, Corollary~\ref{cor:factor-rate-sparse}).
@@ -537,6 +537,8 @@ There is a coupling of a uniform \(d\)-regular graph and a uniform
 provided \(L^2=o(n)\) or \(n^{1/2}=o(L)\).
 In particular the coupling exists throughout
 \(n^{1/2}=o(L)=o(n)\).
+More precisely, if \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\) for a fixed \(c\in(0,1/4]\),
+then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Theorem~\ref{thm:mllt-sqrt} (r197).
 \end{theorem}
 
 \begin{proof}
@@ -553,9 +555,10 @@ uniform law with containment failing with probability \(o(1)\); composing
 a pair \(G\subset H\) with each marginal within total variation \(o(1)\) of
 uniform.
 
-\emph{\(n^{1/2}=o(L)=o(n)\).} Fix \(c>0\) with \(d\ge c(n-1)\) and
+\emph{\(n^{1/2}=o(L)=o(n)\), or \(L\ge C_0(c)\sqrt n\).} Fix \(c\in(0,1/4]\) with \(d\ge c(n-1)\) and
 \(n-1-d-L\ge c(n-1)\) for large \(n\).
-Theorem~\ref{thm:factor-moment-sparse} applies to the \(L\)-factor count at
+Theorem~\ref{thm:factor-moment-sparse} (or, when only \(L\ge C_0(c)\sqrt n\) is known,
+Corollary~\ref{cor:factor-moment-sqrt}) applies to the \(L\)-factor count at
 host degree \(d+L\), where \(D-L=d\) and \(n-1-D=n-1-d-L\), and at host degree
 \(n-1-d\), where \(D-L=n-1-d-L\) and \(n-1-D=d\). Both relative variances tend
 to \(0\), so by Chebyshev's inequality both normalised counts tend to \(1\) in
@@ -572,8 +575,10 @@ uniform law to the pair. The resulting uniform graphs satisfy
 An earlier version claimed every \(L=o(n)\), by a chain of \(L\) matching
 deletions and the matching variance \(O(1/n^2)\), which is now
 Conjecture~\ref{thm:matching-linear-rate}.
-Sequences with \(L/\sqrt n\) bounded away from \(0\) and \(\infty\) are not
-covered: Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
+Sequences with \(L/\sqrt n\) bounded away from \(0\) and below the constant \(C_0(c)\) of
+Theorem~\ref{thm:mllt-sqrt} are not
+covered (the range \(L\ge C_0\sqrt n\) is Corollary~\ref{cor:factor-moment-sqrt}, r197):
+Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
 \(O(n/L^2)\) of Theorem~\ref{thm:mllt-sparse} does not vanish there, and a
 bounded number of steps from the two covered ranges has total length
 \(o(\sqrt n)\) or \(\omega(\sqrt n)\), never \(\asymp\sqrt n\). An unbounded number of
@@ -584,7 +589,7 @@ over \(L=O(\sqrt n)\) steps; this is weaker than
 Conjecture~\ref{thm:matching-linear-rate}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
-\emph{Upper part of the window (sketch, not a theorem).}
+\emph{Upper part of the window (sketch, now a theorem: see the end of this paragraph).}
 The proof of Theorem~\ref{thm:mllt-sparse} uses \(\omega\to\infty\) in three
 places: the tilt \(|\xi|_\infty\le K/\omega\) must lie in the polydisc of radius
 \(1/(8m)\); the far-vertex sum needs \(c_4an/2>C/a\); and the cumulants of
@@ -600,11 +605,12 @@ Two points were unchecked (r196 now reports on them).
 r197 replaced it by Step~6 of that proof. Step~6 uses \(\omega\to\infty\) only through
 \(Y/\sqrt{na}\to0\) and \(a^{-1/2}\beta\to0\), and both are \(O(K/C_0)\) at \(a=C_0n^{-1/2}\). So
 it holds for \(a\ge C_0n^{-1/2}\) with \(C_0\) large in terms of \(c,m\), and point~(i) is settled.
-(ii)~The uniformity of the \(O(1)\) parts of the contractions in
-Lemma~\ref{lem:sparse-second-diff} is not established: the proof of that lemma has a gap
-(the \(a^{-2}\) cancellation is supported by an exact check at points only).
-The sketch is therefore not completed.
-Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
+(ii)~The \(a^{-2}\) cancellation is now proved (r198). Lemma~\ref{lem:sparse-second-diff}
+rests on the exact identity \(d_m=-m/4\) of Theorem~\ref{prop:mid-window-residue}, with remainders
+bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
+With both points settled, the sketch is completed in Theorem~\ref{thm:mllt-sqrt} and
+Corollary~\ref{cor:factor-moment-sqrt} (r197), which give \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
+The range \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
 from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
 small constant.
 
@@ -627,8 +633,7 @@ and~\ref{rem:eight-factors} indicate that the term cancels, but that is not prov
 joint cumulants are \(O(n(na)^{r-(\ell_1+\cdots+\ell_r)/2})\), so the expansion runs in
 powers of \(1/(na)=1/L\) with terms \(n/L,\,n/L^2,\,n/L^3,\ldots\). The first is cancelled in
 the second difference (Lemma~\ref{lem:cumulant-constant}), and the \(a^{-2}\) part of the
-second also cancels (Lemma~\ref{lem:sparse-second-diff}, whose structural proof r196 flags; the
-exact computation of r195 supports it). Formally, then, the relative
+second also cancels (Lemma~\ref{lem:sparse-second-diff}, proved in r198 from the exact identity of r195). Formally, then, the relative
 variance is \(O(1/L+n/L^3)\) throughout \(n^{1/3}\ll L\), which contains the window. The
 obstruction is analytic, not algebraic. Any bound on \(\int|F|\) loses the factor
 \(e^{\Theta(1/a)}=e^{\Theta(n/L)}\) against \(\int F\), because
@@ -649,17 +654,21 @@ bulk is an IM25 integral with \(S\) pinned, and the pinning and tilts change \(\
 \(o(1)(|S|+|x_S|^2)\). This closes the annulus gap found in r194 and r196, so
 Theorem~\ref{thm:mllt-sparse} and the range \(\sqrt n=o(L)\) of Theorem~\ref{thm:long-step} no
 longer rest on it.
+With Lemma~\ref{lem:sparse-second-diff} (r198) it also gives the range \(L\ge C_0\sqrt n\)
+(Theorem~\ref{thm:mllt-sqrt}, Corollary~\ref{cor:factor-moment-sqrt}).
 It does \emph{not} remove \(C_0\), and it does not close the window. Three things are still needed.
 (1)~Step~6 covers bad vertices with \(|x_j|\le Y\asymp a^{-1/2}\), that is,
-\(\|\tilde\Theta_j\|\lesssim(na)^{-1/2}\). Vertices outside \(R\) (far vertices) are still bounded in absolute value,
+\(\|\tilde\Theta_j\|\lesssim(na)^{-1/2}\). This lies inside \(R\) only when \(na^2\) is large (\(Y^2/(na)\asymp K^2/(na^2)\)).
+Vertices outside \(R\) (far vertices) are still bounded in absolute value,
 which needs \(c_4an/2>C/a\). Extending Step~6 to them means adding the tilts of
 Lemma~\ref{lem:factor-tilt} (and \(G\) angles up to the polydisc) as further groups. Their linear
 coefficients are \(O(a^{1/2})\) in rescaled coordinates, so in Lemma~\ref{lem:diagram-weights} they
 give \(e^{O(y)}\), and the constant term must use \(|\chi(\xi)|^{n-y}\) exactly instead of a Taylor
 bound. That is plausible but not written.
-(2)~Below \(\sqrt n\) the error \(O(n^{-1}a^{-2})=O(n/L^2)\) does not vanish, so the weight \(-2\)
-cumulants must be kept explicitly. Their second difference must then be cancelled
-(Lemma~\ref{lem:sparse-second-diff}, gap~(B), round r198).
+(2)~Below \(\sqrt n\) the weight \(-2\) cumulants are kept explicitly, as in
+Theorem~\ref{thm:mllt-sqrt}; their second difference cancels by Lemma~\ref{lem:sparse-second-diff} (r198), whose
+proof needs \(na^2\ge1\) only to absorb \(n^{-2}a^{-3}\). Below \(\sqrt n\) that term is the weight \(-3\)
+part, \(O(n/L^3)\), and its control is part of~(3).
 (3)~\(\varepsilon\) and \(s\) must be re-tuned near \(L=n^{1/3}\), where \(\alpha\asymp n^{3\varepsilon}L^{-1/2}\).
 Until (1)--(3) are done, \(\sqrt n/\omega\le L<C_0\sqrt n\) and \(n^{1/3}\ll L\ll\sqrt n\) stay open.
 \end{remark}
@@ -4464,14 +4473,49 @@ that theorem (with the same \(s=16\)).
 \end{lemma}
 
 \begin{proof}
-By the cumulant analysis in Theorem~\ref{thm:mllt-sparse},
-\(\operatorname{Re}h_m=c_m+e_m\) with \(e_m=O(n^{-1}a^{-2})\) coming from even
-total degree at least \(6\) in the edge variables (the mean of
-\(\Phi_6\), the variance of \(W\), \(\kappa_4(X)\), and the other joint
-cumulants of total degree \(2r+4\) with \(r\le s\)).
-Lemma~\ref{lem:cumulant-constant} gives \(c_3+c_1-2c_2=0\), so
-\(\Delta\operatorname{Re}h=\Delta e\).
+\emph{(r198: this replaces the structural argument flagged by r196, which is kept below for the record.)}
+Only the box expansion (Step~5) of Theorem~\ref{thm:mllt-sparse} is used, not its annulus step.
+Constants depend on \(c\) only. In Step~5, \(h_m\) differs by
+\(O(n^{-12}+e^{-n^{2\varepsilon}/5})\) from \(\sum_{r\le s}\kappa_r(\Phi')/r!\), where
+\(\Phi'=\sum_{3\le\ell\le\ell_0}\Phi_\ell\) and \(\boldsymbol\Theta\) is the exact Gaussian with covariance
+\(\Sigma_m^{-1}\otimes Q_n^{-1}\). By multilinearity this is a finite sum, over multisets
+\(\{\ell_1,\dots,\ell_r\}\), of
+\(\frac{\#\text{orderings}}{r!}\prod_i\frac{i^{\ell_i}}{\ell_i!}\,\kappa(\Phi_{\ell_1},\dots,\Phi_{\ell_r})\),
+with \(\ell_i\ge3\), so \(w:=r-\sum\ell_i/2\le-r/2<0\). Multisets with \(\sum\ell_i\) odd are purely imaginary.
+By Lemma~\ref{lem:edge-cumulants} in the rescaled coordinates (coefficients \(Ca^{1-\ell/2}\),
+\(\|\tilde\Sigma^{-1}\|\le c^{-3}\)), a multiset of weight \(w\) contributes \(O(n(na)^w)\). The terms with \(w\le-3\)
+total \(O(n^{-2}a^{-3})\). That leaves weight \(-1\): \(\{4\},\{3,3\}\); and weight \(-2\): the five packages
+of Lemma~\ref{lem:a-minus-two-class}.
 
+\emph{Exact form of a package.} By Isserlis, the joint cumulant is the sum over Wick pairings of the
+\(\sum\ell_i\) slots that connect the \(r\) groups. Since \(\operatorname{Cov}(u_P,u_{P'})=\gamma(|P\cap P'|)\Sigma_m^{-1}\)
+and the cumulant tensors \(\kappa^{(\ell)}\) of \(\pi_m\) are symmetric, a pairing contributes
+\(c_M(a,\lambda)\,W_M(n)\). It depends only on the multigraph \(M\) of pair counts between groups. Here
+\(c_M\) is the full colour contraction of the tensors \(\kappa^{(\ell_i)}\) against \(\Sigma_m^{-1}\): every colour index is
+summed, so all entries of \(\Sigma_m^{-1}\) enter (host--host and host--factor included), and so do all joint
+cumulants of \(\pi_m\) (the one-colour factor \(\kappa_6\) included). And \(W_M(n)=\sum_{(P_1,\dots,P_r)}\prod\gamma\) is a
+rational function of \(n\) alone, independent of \((a,\lambda)\).
+Rescaling gives \(|c_M|\le Ca^{w}\). By exact enumeration of edge patterns, \(n^{-w-1}W_M(n)\) has a finite limit
+\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}). Being a rational function,
+it then equals \(w_M+O(1/n)\). Hence a package of weight \(w\) equals
+\(n^{w+1}\sum_Mc_Mw_M+O(n^{w}a^{w})\).
+
+\emph{Weight \(-1\).} The limit part is the \(c_m\) of Lemma~\ref{lem:cumulant-constant} (equality in
+\(\mathbb Q(a,\lambda)\), asserted by the script), and \(c_3+c_1-2c_2=0\). The remainders are \(O(n^{-1}a^{-1})\).
+
+\emph{Weight \(-2\).} The limit part is \(n^{-1}d_m(a,\lambda)\), with \(d_m\) as in
+Theorem~\ref{prop:mid-window-residue}. That theorem (script \texttt{r195\_midfail\_symbolic.py}, rerun by the r198 script)
+gives \(d_m=-m/4\) identically in \(\mathbb Q(a,\lambda)\). It is computed with exactly the \(c_M\) above: full
+\(\Sigma_m^{-1}\) and full tensors. So \(\Delta d=0\). The r198 script also checks that zeroing the host row and column of
+\(\Sigma_2^{-1}\) changes \(d_2\), so the \(O(1)\) entries flagged by r196 really are part of the identity.
+The remainders are \(O(n^{-2}a^{-2})\).
+
+Collecting, \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1}+n^{-2}a^{-2}+n^{-2}a^{-3})=O(n^{-1}a^{-1})\), because
+\(na\ge na^2\ge\omega(n)^2\ge1\).
+(The weight \(-2\) part does not even need the second difference: each \(d_m\) is constant.)
+\end{proof}
+
+\begin{proof}[Superseded structural argument (r196 found a gap; kept for the record)]
 Each such contribution is \(n^{-1}\) times a fixed rational contraction of
 cumulant tensors of \(\pi_m\) against \(\Sigma_m^{-1}\) (Lemma~\ref{lem:edge-cumulants}).
 Write the contraction as \(\alpha_m(\lambda)a^{-2}+\beta_m(\lambda)a^{-1}+O(1)\)
@@ -4750,6 +4794,62 @@ Laplacian terms cancel exactly, and \(c_3+c_1-2c_2=0\) by
 Lemma~\ref{lem:cumulant-constant}. Hence
 \(\EE[Z_L^2]/(\EE Z_L)^2=e^{O(n^{-1}a^{-2})}=e^{O(\omega(n)^{-2})}\to1\).
 The hypothesis \(D-L\ge c(n-1)\) is exactly \(\lambda-a\ge c\).
+\end{proof}
+
+\begin{theorem}[Local limit at the square-root scale (r197)]
+\label{thm:mllt-sqrt}
+Fix \(c\in(0,1/4]\). There is \(C_0=C_0(c)\) such that, uniformly for \(n\) even,
+\(m\in\{1,2,3\}\), \(a\ge C_0n^{-1/2}\), \(\lambda-a\ge c\), \(1-\lambda\ge c\), with \(Dn\) and \(Ln\) even,
+\[
+N_m=\frac{2^m\exp\bigl(\binom n2H(\pi_m)\bigr)}
+{(2\pi)^{mn/2}\det(\Sigma_m)^{n/2}\det(Q_n)^{m/2}}
+\exp\bigl(\operatorname{Re}h_m+o(1)\bigr),
+\]
+where \(h_m\) is the truncated cumulant sum of Step~5 of the proof of
+Theorem~\ref{thm:mllt-sparse} (\(s=16\), \(\ell_0=220\)), and
+\(\operatorname{Re}h_m=c_m+O(n^{-1}a^{-2})\).
+\end{theorem}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:mllt-sparse} with \(\omega(n)\) replaced by the constant
+\(C_0\), and do not expand \(\operatorname{Re}h_m\). The places where \(\omega\to\infty\) was used are:
+(i) Step~5. There \(a^{-1/2}\tau\), \(q\) and \(\alpha\) are at most \(Cn^{-1/4+3\varepsilon}C_0^{-1/2}\to0\), so
+\(T(\boldsymbol S)\subseteq R\) and \(n\alpha^{17}=O(n^{-9/8})\) still hold. The cumulant bound
+\(\operatorname{Re}h_m-c_m=O(n^{-1}a^{-2})=O(C_0^{-2})\) holds for every \(a\), but it is no longer
+\(o(1)\); this is why \(\operatorname{Re}h_m\) is kept.
+(ii) Step~6. \(a^{-1/2}\beta\) and \(Y/\sqrt{na}\) are at most \(CK(C_0^{-2}+n^{2\varepsilon-1/2})^{1/2}\). These are
+the only monomials of the bookkeeping that do not tend to \(0\) by a power of \(n\) (script
+\texttt{r197\_tilted\_bulk\_checks.py}, item~4). So \(U\subseteq R\), the polydisc condition and \(\delta_n\le1/12\)
+hold once \(C_0\ge C(c)K\). Here \(K=K(c)\) is fixed in Step~6(a) independently of \(C_0\). The
+other estimates of Step~6 tend to \(0\) by powers of \(n\).
+(iii) The far region and the far vertices. \(|c_m|\le C'\sqrt n/C_0\), so the far region is still
+\(e^{-n}I_m\). The far-vertex sum is at most
+\(\sum_{y\ge1}(Cn^{m/2+1}e^{-c_4C_0\sqrt n/2})^ye^{C\sqrt n/C_0}G_1(n)^n\), which is
+\(o(Ge^{c_m})\) once \(c_4C_0^2>2(C+C')\).
+Steps~5 and~6 then give \(|\int_{T(\boldsymbol S)}F|=Ge^{\operatorname{Re}h_m}(1+o(1))\) and
+\(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}=o(Ge^{\operatorname{Re}h_m})\), since
+\(\operatorname{Re}h_m-c_m=O(1)\). The \(2^m\) shifted copies of \(T(\boldsymbol S)\) carry the same integral, by
+invariance, and the remaining regions are \(o(Ge^{\operatorname{Re}h_m})\). Since \(N_m\) is a positive integer,
+the triangle inequality gives \(\int F=2^mGe^{\operatorname{Re}h_m}(1+o(1))\) for the (real, positive)
+Fourier integral. With the normalisation that turns \(\int F=2^mGe^{c_m+O(n^{-1}a^{-2})}\) into the formula of
+Theorem~\ref{thm:mllt-sparse}, this is the claim.
+\end{proof}
+
+\begin{corollary}[Factor second moment for \(L\ge C_0\sqrt n\) (r197)]
+\label{cor:factor-moment-sqrt}
+Fix \(c\in(0,1/4]\) and let \(C_0=C_0(c)\) be as in Theorem~\ref{thm:mllt-sqrt}. Let \(n\) be even and let
+\(D\), \(L\) satisfy \(L\ge C_0\sqrt n\), \(D-L\ge c(n-1)\) and \(n-1-D\ge c(n-1)\), with \(Dn\) and \(Ln\) even.
+Then \(\Var Z_L/(\EE Z_L)^2\to0\), uniformly.
+\end{corollary}
+
+\begin{proof}
+If \(L\ge c(n-1)/2\), apply Theorem~\ref{thm:factor-moment-conditional}. Otherwise
+\(a=L/(n-1)\ge C_0n^{-1/2}\). As in Theorem~\ref{thm:factor-moment-sparse}, the parity, entropy, covariance
+and Laplacian terms cancel exactly. So Theorem~\ref{thm:mllt-sqrt} gives
+\(\EE[Z_L^2]/(\EE Z_L)^2=\exp(\Delta\operatorname{Re}h+o(1))\), with
+\(\Delta\operatorname{Re}h=\operatorname{Re}h_3+\operatorname{Re}h_1-2\operatorname{Re}h_2\).
+The proof of Lemma~\ref{lem:sparse-second-diff} uses only Step~5 and \(na\ge na^2\ge1\). Here
+\(na^2\ge C_0^2\ge1\), so it gives \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1})=O(n^{-1/2})\).
 \end{proof}
 
 \begin{corollary}[Factor rate at linear length]

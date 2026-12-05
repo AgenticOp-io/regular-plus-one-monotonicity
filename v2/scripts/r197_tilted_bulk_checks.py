@@ -113,4 +113,27 @@ assert Fr(1, 2) - 2 * eps < Fr(1, 2)
 # (vi) Step 5 numbers unchanged: s = 16, n alpha^{17} = n^{-9/8} at a = n^{-1/2}
 assert 1 + 17 * (alpha[0] - alpha[1] / 2) == Fr(-9, 8)
 print("3. exponent bookkeeping: ok")
+
+# ---------- 4. which bounds need omega -> infinity (thm:mllt-sqrt) ----------
+# At a = C0 n^{-1/2} a monomial n^p a^q with q < 0 is n^{p-q/2} C0^q: it -> 0 by a power of n iff p - q/2 < 0,
+# and is only O(C0^q) iff p - q/2 == 0. List the latter for every o(1) claim above.
+def omega_only(monos):
+    return sorted({(p, q) for p, q in monos if q < 0 and p - q / 2 == 0})
+claims = {
+    "alpha": [alpha],
+    "U in R: Y^2/(na)": mul(Y2, [(Fr(-1), Fr(-1))]),
+    "Dhat_1 extra / alpha": mul(t1, neg_alpha), "Dhat_2 extra / alpha": mul(t2, neg_alpha),
+    "(na)^{-1/2}": [(Fr(-1, 2), Fr(-1, 2))],
+    "E_0: Y/sqrt(na)": mul(Yh, [(Fr(-1, 2), Fr(-1, 2))]),
+    "E_1 non-root": mul([(Fr(-3, 2), Fr(-1, 2))], ymax, Y2),
+    "d-slot": mul([(Fr(-1), Fr(0))], ymax, Yh),
+    "F_0": mul([(Fr(-3, 2), Fr(-1, 2))], ymax, Yh),
+    "D_0": mul([(Fr(-5, 2), Fr(-1, 2))], ymax, ymax, Y2),
+    "d vs tau": mul([(Fr(-1) - eps, Fr(0))], ymax, Yh),
+}
+dep = {k: omega_only(v) for k, v in claims.items() if omega_only(v)}
+assert set(dep) == {"U in R: Y^2/(na)", "E_0: Y/sqrt(na)"}, dep
+assert dep["U in R: Y^2/(na)"] == [(Fr(-1), Fr(-2))]          # K^2/(n a^2) = K^2/C0^2
+assert dep["E_0: Y/sqrt(na)"] == [(Fr(-1, 2), Fr(-1))]          # K/(n^{1/2} a) = K/C0
+print("4. omega-dependent bounds:", {k: [(str(p), str(q)) for p, q in v] for k, v in dep.items()})
 print("all r197 checks passed")
