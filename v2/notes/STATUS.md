@@ -301,3 +301,4 @@ r234 (2026-12-05): PROVED. hyp:d2phi is now lem:d2phi (D>=3, 1<=L<=D/2, strict):
 
 r235 (2026-12-05): PROVED. kappa_[2](T) = -(L^3-L^2)/n + R, |R| <= 228 L^4/n^2 (n>=6), from exact S_n-invariant pair counting; now lem:peel-kappa2 in main.tex; prop:peel-cubic-cancels now conditional on (R2*) only. v2/notes/r235.md
 r238 (2026-12-05): PARTIAL. Penrose67 bibitem added and cited at all 8 use sites (grep count, not nine); build 0 err 0 undef. Source check: Fernandez-Procacci math-ph/0605041 restricts the tree identity to hard-core interactions; the paper's weighted Phi' / Phi'' uses are not covered by any checked source, not fixed. Penrose 1967 itself unread. v2/notes/r238.md
+r231 (2026-12-05): PARTIAL. (S) reduced to a remainder bound: formal 1/n expansion of the displayed series gives the claimed 1/n term with L-degree k+2 at order x^k (formal, not proved); (T) not attempted, open. main.tex unchanged. v2/notes/r231.md, v2/scripts/r231_s_expansion.py
