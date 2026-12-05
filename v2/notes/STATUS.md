@@ -8,7 +8,7 @@ Bar is 2.0. v1.0 is sent.
   \(n^{1/2}=o(L)=o(n)\) and \(\min(L,D-L)=\omega(n^{1/3})\).
 - **factor-rate** (Theorem factor-rate / former Conjecture factor-rate):
   complementary, dense-host, linear length, and \(n^{3/4}=o(L)\).
-- **factor-rate-mid** (Theorem factor-rate-mid-fail): residue
+- **factor-rate-mid** (SUPERSEDED r195: residue is 0, see r195_midfail_constant.md; old claim): residue
   \(287(1-\lambda)/(216\lambda\,na)\).
 - **long-step** (Theorem long-step / long-step-all).
 - **unconstrained residual** (Theorem residual-unconstrained).
@@ -229,3 +229,4 @@ r178 (2026-12-04): thm:growing-degree-gao now unconditional (Gao20 Thm 6 read at
 - r185 (2026-12-04): REFUTED. IM25 Thm 2.6/Lem 2.7 specialised form checked at source and holds (printed Lem 2.7 has f->R typo, complex case by FTC). Independent exact Wick re-derivation (r185_wick_independent.py; selftest vs brute force; exact counts n<=24): the printed C35/k3/k4 values are wrong (old scripts omit disjoint-edge links); weight -2 second difference sums to 0, not 287(1-l)/(216 l). thm:factor-rate-mid-fail replaced by prop:mid-window-residue (retraction); dependents fixed. Delta_2=0 verified at points only. notes/r185_midfail.md
 - r181b (2026-12-04, parallel check): arithmetic of the reduction exact; thm:matching-linear-rate PARTIAL (L=1 reduction, W(k), traces, final cancellation proved exactly in scripts/r181_reduction.py; missing: no further host-dependent 1/n Laplace term is imported from V1, not re-derived; no published citation found); origin-linear, mismatch-shift, matching-step-l1 sound (notes/r181b_reduction_check.md; agrees with r181: Laplace 1/n terms not derived)
 - r181: thm:matching-linear-rate GAP -> now a conjecture (notes/r181_matching_rate.md, scripts/r181_matching_relvar_mc.py). The "proof" is a formal 1/n expansion on a saddle argument whose error is only o(1) (box remainder n^{-1/4}; cubic/quartic box terms never expanded in the host). MC n<=20 consistent with O(1/n^2), not a test. thm:long-step RE-PROVED without it: L const (+1 thm), L^2=o(n) (deletion-below-sqrt), sqrt n=o(L)=o(n) (factor-moment-sparse + long-from-flat). OPEN window L ~ sqrt n: needs matching relvar o(1/n) or factor relvar ->0 there (mllt-sparse at a>=C0 n^{-1/2} + sparse-second-diff). lem:matching-step-l1, lem:deletion-density and the peel statements citing them are now conditional.
+- r195 (2026-12-04): PARTIAL. Delta_2(a,lam) == 0 identically in Q(a,lam) (d_m = -m/4; residues 1/2, 11/6, -13/3, 2 sum 0), proved by exact field computation (scripts/r195_midfail_symbolic.py); 287/216 purged/marked superseded. Rate O(1/n + n/L^3) conditional on lem:a-minus-two-class error control. notes/r195_midfail_constant.md
