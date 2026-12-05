@@ -133,9 +133,12 @@ Theorem~\ref{thm:deletion-below-sqrt}, above it by the factor moment of
 Theorem~\ref{thm:factor-moment-sparse}
 (Remark~\ref{rem:long-step-window}). That the matching count has relative
 variance \(O(1/n^2)\) at every linear degree is
-Conjecture~\ref{thm:matching-linear-rate}; one deletion of a perfect matching
-would then have total variation \(O(1/n)\)
-(Lemma~\ref{lem:matching-step-l1}), and the window would close. Peeling \(L\) successive uniform perfect matchings from a uniform graph
+Theorem~\ref{thm:matching-linear-rate} (r200, assuming Theorems~1.2 and~1.3
+of~\cite{IM25}); one deletion of a perfect matching
+then has total variation \(O(1/n)\)
+(Lemma~\ref{lem:matching-step-l1}), and under the same assumption the window closes:
+a chain of \(L\) matching deletions gives the coupling for every \(L=o(n)\)
+(Corollary~\ref{cor:long-step-all-L}). Peeling \(L\) successive uniform perfect matchings from a uniform graph
 above half degree keeps containment sure and the lower law within \(O(L/n)\)
 of uniform (Theorem~\ref{thm:successive-peel}), and bounded second moments of
 shorter peel counts give \(L^1\) flatness of the ordered peel count
@@ -537,6 +540,8 @@ There is a coupling of a uniform \(d\)-regular graph and a uniform
 provided \(L^2=o(n)\) or \(n^{1/2}=o(L)\).
 In particular the coupling exists throughout
 \(n^{1/2}=o(L)=o(n)\).
+Assuming Theorems~1.2 and~1.3 of~\cite{IM25}, it exists for every \(L=o(n)\),
+with \(\PP(G_d\not\subseteq G_{d+L})=O(L/n)\) (Corollary~\ref{cor:long-step-all-L}, r200).
 More precisely, if \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\) for a fixed \(c\in(0,1/4]\),
 then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Theorem~\ref{thm:mllt-sqrt} (r197).
 \end{theorem}
@@ -570,11 +575,15 @@ uniform law to the pair. The resulting uniform graphs satisfy
 \(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
 \end{proof}
 
-\begin{remark}[The window \(L\asymp\sqrt n\) (r181)]
+\begin{remark}[The window \(L\asymp\sqrt n\) (r181; closed under~\cite{IM25} in r200)]
 \label{rem:long-step-window}
+\emph{r200.} Lemma~\ref{lem:matching-cumulant} proves the cumulant estimate, so
+Theorem~\ref{thm:matching-linear-rate} holds assuming Theorems~1.2 and~1.3
+of~\cite{IM25}, and Corollary~\ref{cor:long-step-all-L} closes the window under
+that assumption. What follows describes the window without that assumption.
 An earlier version claimed every \(L=o(n)\), by a chain of \(L\) matching
 deletions and the matching variance \(O(1/n^2)\), which is now
-Conjecture~\ref{thm:matching-linear-rate}.
+Theorem~\ref{thm:matching-linear-rate}.
 Sequences with \(L/\sqrt n\) bounded away from \(0\) and below the constant \(C_0(c)\) of
 Theorem~\ref{thm:mllt-sqrt} are not
 covered (the range \(L\ge C_0\sqrt n\) is Corollary~\ref{cor:factor-moment-sqrt}, r197):
@@ -586,11 +595,11 @@ steps needs a rate for each step (Proposition~\ref{prop:chain-budget}).
 The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
-Conjecture~\ref{thm:matching-linear-rate}.
+Theorem~\ref{thm:matching-linear-rate}.
 Theorem~\ref{thm:matching-rate-one-over-n} (r193) gives only \(O(1/n)\).
 Corollary~\ref{cor:matching-rate-reduction} reduces \(o(1/n)\), and the full
 conjecture, to the cumulant estimate of
-Hypothesis~\ref{hyp:matching-cumulant}.
+Lemma~\ref{lem:matching-cumulant}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
 \emph{Upper part of the window (sketch, now a theorem: see the end of this paragraph).}
@@ -727,6 +736,27 @@ one of length \(\ell+r\in[\ell,2\ell)\); \(n\) is even, so all parities hold. Ev
 degree \(D_i\) and \(n-1-D_{i-1}\) in Proposition~\ref{prop:chain-budget} lies in the range of
 the hypothesis for large \(n\), because \(L=o(n)\) and the margins are \(2cn\). The budget is
 \(q\cdot o(\ell/\sqrt n)=o(L/\sqrt n)=o(1)\).
+\end{proof}
+
+\begin{corollary}[Every \(L=o(n)\) by matching steps; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200)]
+\label{cor:long-step-all-L}
+Assume Theorems~1.2 and~1.3 of~\cite{IM25}. Fix \(c\in(0,1/4]\). Let \(n\) be even,
+\(L\ge1\), \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\). There is a coupling of a uniform
+\(d\)-regular and a uniform \((d+L)\)-regular graph with
+\(\PP(G_d\not\subseteq G_{d+L})\le C_cL/n\). In particular the conclusion of
+Theorem~\ref{thm:long-step} holds for every \(L=o(n)\) with four linear margins,
+including the window \(L\asymp\sqrt n\).
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:chain-budget} with \(k=L\) and all \(\ell_i=1\), so
+\(D_i=d+i\). \(Z_i^+\) counts perfect matchings of a uniform \(D_i\)-regular graph with
+\(D_i\in[d+1,d+L]\), and \(Z_i^-\) those of a uniform \((n-1-D_{i-1})\)-regular graph with
+\(n-1-D_{i-1}\in[n-d-L,n-1-d]\). All these degrees \(D'\) satisfy
+\(\min(D',n-D')\ge c(n-1)\ge cn/2\). \(\EE Z_i^\pm>0\): \(K_n\) has a
+\(1\)-factorization, and the union of any \(D'\) of its factors is \(D'\)-regular and
+contains a perfect matching. Theorem~\ref{thm:matching-linear-rate} (with \(c/2\))
+gives \(v_i^\pm\le C_c/n^2\), so the budget is at most \(L\sqrt{C_c}/n\).
 \end{proof}
 
 \section{Closed cases of the factor conjectures}
@@ -1656,7 +1686,7 @@ bound does not imply the increment bound; the recurrence is unproved.
 The sum of \(L\) such increments is \(O(L/n)\), which tends to \(0\) throughout
 the range of Theorem~\ref{conj:long-step}.
 
-\begin{lemma}[Size-biased deletion density; the \(O(1/n^2)\) bounds are conditional on Conjecture~\ref{thm:matching-linear-rate}]
+\begin{lemma}[Size-biased deletion density; the \(O(1/n^2)\) bounds are conditional on Theorem~\ref{thm:matching-linear-rate}]
 \label{lem:deletion-density}
 Let \(n\) be even and let \(D\) satisfy \(\min(D,n-D)=\Theta(n)\).
 Let \((H,M)\) be a uniform random pair consisting of a \(D\)-regular graph and a
@@ -1682,7 +1712,7 @@ the number of such pairs is \(W(g)\).
 The complement of a \((D-1)\)-regular graph has degree \(n-D\).
 Thus \(W\) has the law of the perfect-matching count in the uniform
 \((n-D)\)-regular graph.
-Conjecture~\ref{thm:matching-linear-rate} supplies the second-moment bound, and
+Theorem~\ref{thm:matching-linear-rate} supplies the second-moment bound, and
 Lemma~band-fourth of~\cite{PlusOneV1} supplies the fourth-moment bound.
 Both apply because \(\min(D,n-D)=\Theta(n)\) keeps the degree \(n-D\) inside
 the linear band.
@@ -1920,7 +1950,7 @@ Sum over the \(W(H_{j-1})\) choices of \(M_j\): the identity
 \]
 
 Write \(m=\EE W\) under \(\mu_{D-j+1}\) and \(\omega=W/m-1\).
-Conjecture~\ref{thm:matching-linear-rate} applies at degree \(D-j+1\in[n/2,(1-c)n]\)
+Theorem~\ref{thm:matching-linear-rate} applies at degree \(D-j+1\in[n/2,(1-c)n]\)
 and gives \(\EE[\omega^2]\le C_c/n^2\).
 Write \(q=Q/\EE Q\), so \(\EE[q^2]\le 1+B\), by the hypothesis at
 \(j-1\) when \(j\ge 2\) and trivially when \(j=1\).
@@ -1956,7 +1986,7 @@ The sum of the absolute differences of the projections is
 \end{proof}
 
 For \(L=2\) the hypothesis is the matching variance at degree \(e_1=n-D\),
-which Conjecture~\ref{thm:matching-linear-rate} supplies.
+which Theorem~\ref{thm:matching-linear-rate} supplies.
 Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) unconditionally above half degree.
 For \(L\ge 3\) the hypothesis asks for bounded, not vanishing, relative
 second moments of shorter peel counts on the complementary degrees.
@@ -2059,7 +2089,7 @@ Under the hypotheses of Theorem~\ref{thm:successive-peel} with \(L=3\),
 Theorem~\ref{thm:peel-bounded-to-flat} with \(L=3\) needs the bound at
 \(j=1\) and \(j=2\).
 At \(j=1\) the count is the perfect-matching count at degree \(e_1=n-D\), and
-Conjecture~\ref{thm:matching-linear-rate} gives relative second moment
+Theorem~\ref{thm:matching-linear-rate} gives relative second moment
 \(1+O_c(1/n^2)\).
 At \(j=2\) the degree is \(e_2=n-D+1\).
 The hypotheses \(D\le(1-c)n\) and \(D-2\ge n/2\) give
@@ -2165,7 +2195,7 @@ The third is bounded by the induction hypothesis for \(j-1\), order \(4q\),
 and degree \(e-1\), whose condition
 \(\min\bigl((e-1)-(j-1)+1,\,n-(e-1)\bigr)\ge cn\) holds.
 For the denominator, \(\EE[Ap]=1+\EE[(A-1)(p-1)]\), and Cauchy--Schwarz with
-Conjecture~\ref{thm:matching-linear-rate} at degree \(n-e\) gives
+Theorem~\ref{thm:matching-linear-rate} at degree \(n-e\) gives
 \(|\EE[(A-1)(p-1)]|\le O_c(1/n)\,\EE[p^2]^{1/2}\), which is at most \(1/2\)
 for large \(n\) by the induction hypothesis.
 For the finitely many smaller \(n\) the ratio is finite.
@@ -4989,7 +5019,8 @@ Gaussian factor is not an additional term in the ratio.
 Those two packages leave a nonzero multiple of \(1/n\). The width by itself
 is the incompatible package. The adjustment of the vertex radii contributes
 the further term \(-\gamma k/n\), and with that term the width cancels, which
-is Conjecture~\ref{thm:matching-linear-rate}.
+is the content of Theorem~\ref{thm:matching-linear-rate} (proved by a different
+route, from~\cite{IM25}, in r200).
 \end{remark}
 
 \begin{lemma}[Shifted radii for a matching union]
@@ -5058,7 +5089,7 @@ the \(2k\)-set, so \(\|\Delta\|_F=O(\sqrt{k})\), and
 \(\|H^{-1}\|=O(1/n)\). The product is \(O(k/n^2)\).
 \end{proof}
 
-\begin{conjecture}[Matching variance throughout the linear band]
+\begin{theorem}[Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200)]
 \label{thm:matching-linear-rate}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
@@ -5066,9 +5097,15 @@ with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
 \[
 \frac{\Var Y}{(\EE Y)^2}=O_c\Bigl(\frac1{n^2}\Bigr).
 \]
-\end{conjecture}
+\end{theorem}
 
-\begin{remark}[Heuristic derivation of Conjecture~\ref{thm:matching-linear-rate}; not a proof (r181)]
+\begin{proof}
+Corollary~\ref{cor:matching-rate-reduction}(i) with Lemma~\ref{lem:matching-cumulant}
+(Section~\ref{sec:matching-rate-r193}). This was a conjecture from r181 to r193;
+the only unrefereed input is the quoted pair of theorems of~\cite{IM25}.
+\end{proof}
+
+\begin{remark}[Heuristic derivation of Theorem~\ref{thm:matching-linear-rate}; not a proof (r181)]
 \label{rem:matching-linear-rate-heuristic}
 The computation below was formerly presented as a proof. It is a formal
 expansion and has a gap. The extension counts \(N(H)\) are evaluated by the
@@ -5082,10 +5119,12 @@ in~\cite{PlusOneV1} controls it beyond \(o(1)\). The same applies to the rate
 \(O(1/n)\) and the half-degree rate \(O(1/n^2)\) of~\cite{PlusOneV1}.
 At that precision the argument can give at most \(\Var Y/(\EE Y)^2=o(1)\),
 which is Theorem~band of~\cite{PlusOneV1} (not refereed here).
-Every statement whose proof cites this conjecture is conditional on it:
-Lemmas~\ref{lem:matching-step-l1} and~\ref{lem:deletion-density}, and the
-peel statements that use them.
-Theorem~\ref{thm:long-step} no longer depends on it.
+The statement is now proved (r200), assuming Theorems~1.2 and~1.3 of~\cite{IM25}:
+Corollary~\ref{cor:matching-rate-reduction} and Lemma~\ref{lem:matching-cumulant}.
+Every statement whose proof cites Theorem~\ref{thm:matching-linear-rate}
+(Lemmas~\ref{lem:matching-step-l1} and~\ref{lem:deletion-density}, and the
+peel statements that use them) is conditional on those two theorems of~\cite{IM25} only.
+Theorem~\ref{thm:long-step} does not depend on it; Corollary~\ref{cor:long-step-all-L} does.
 Monte Carlo values for \(n\le20\) (\texttt{v2/scripts/r181\_matching\_relvar\_mc.py})
 are consistent with \(O(1/n^2)\) and do not test it sharply.
 
@@ -5155,9 +5194,9 @@ Remark~\ref{rem:matching-linear-rate-heuristic} by the enumeration theorem of
 Isaev and McKay~\cite{IM25}, whose error is \(O(n^{-p})\) for every fixed \(p\).
 It proves \(\Var Y/(\EE Y)^2=O(1/n)\)
 (Theorem~\ref{thm:matching-rate-one-over-n}). It also reduces
-Conjecture~\ref{thm:matching-linear-rate} to one estimate on explicit Gaussian
-cumulants, Hypothesis~\ref{hyp:matching-cumulant}
-(Corollary~\ref{cor:matching-rate-reduction}). The reduction needs no further
+Theorem~\ref{thm:matching-linear-rate} to one estimate on explicit Gaussian
+cumulants (Corollary~\ref{cor:matching-rate-reduction}), and proves that
+estimate (Lemma~\ref{lem:matching-cumulant}, r200). The reduction needs no further
 enumeration. All results here assume Theorems~1.2 and~1.3 of~\cite{IM25}, a
 2025 preprint whose proofs are not refereed here.
 
@@ -5484,21 +5523,178 @@ The last expectation is bounded, by Lemma~\ref{lem:r193-overlap} with
 \(w=4ze^{C'}\).
 \end{proof}
 
-\begin{hypothesis}[Second difference of the cumulant term]
+\begin{lemma}[Second difference of the cumulant term (r200)]
+\label{lem:matching-cumulant}
 \label{hyp:matching-cumulant}
+Assume Theorem~1.3 of~\cite{IM25} (it enters only through
+Lemma~\ref{lem:r193-hosts}).
 Let \(K(X)=\sum_{r=1}^{4}\frac1{r!}\kappa_r(R_6(\boldsymbol Y))\), computed at
 host \(G_X\) with \(\boldsymbol\beta^X\) of Lemma~\ref{lem:r193-hosts}. This is
-the cumulant term of Theorem~1.2 of~\cite{IM25} with \(p=2\). The hypothesis
-is that, for some fixed \(k\),
-\(|\Delta^2K|\le C(1+T)^k/n^2\) uniformly over the pair \((F_1,F_2)\).
-\end{hypothesis}
+the cumulant term of Theorem~1.2 of~\cite{IM25} with \(p=2\). Then
+\(|\Delta^2K|\le C(1+T)/n^2\) uniformly over the pair \((F_1,F_2)\).
+(This was stated as a hypothesis, with \((1+T)^k\), in r193.)
+\end{lemma}
 
-\begin{corollary}[Reduction of Conjecture~\ref{thm:matching-linear-rate}]
+\begin{proof}
+The idea is to interpolate the host weights and to bound \emph{mixed edge
+derivatives} of each Wick diagram, using only the crude entry bounds of
+Lemma~\ref{lem:r193-cov}. Comparing whole hosts directly fails
+(Remark~\ref{rem:r193-status}); differentiating twice marks two edges \(e,f\), and
+a counting argument along a spanning tree shows the mixed derivative is
+\(O(n^{-3})\) if \(e\cap f\ne\emptyset\) and \(O(n^{-4})\) otherwise. There are
+\(O(n)\) and \(O(n^2)\) such pairs in \(F_1\times F_2\).
+For \(n<n_0(c)\) there are finitely many configurations and all \(W_X\succ0\),
+so we take \(n\ge n_0\) throughout. Write \(I_c=[c/2,1-c/2]\) and
+\(\varLambda_0=\lambda_0(1-\lambda_0)\).
+
+\emph{Step 0: the Wick functional.} For \(\boldsymbol a\in\mathbb R^{E(K_n)}\),
+\(\boldsymbol\lambda\in I_c^{E(K_n)}\) and \(\boldsymbol\delta\in\mathbb R^n\) put
+\(W=\sum_e a_e\varLambda(\lambda_e)u_eu_e^{\mathsf T}\) and, when \(W\) is invertible,
+\(\Sigma=W^{-1}\). Let \(\mathcal K(\boldsymbol a,\boldsymbol\lambda,\boldsymbol\delta)\) be
+the expression obtained from \(\sum_{r\le4}\frac1{r!}\kappa_r(R)\), where
+\(R(\boldsymbol\theta)=i\boldsymbol\delta^{\mathsf T}\boldsymbol\theta+\sum_{\ell=3}^6\sum_ea_ec_\ell(\lambda_e)(\theta_j+\theta_k)^\ell\),
+by expanding \(\kappa_r\) multilinearly and evaluating each joint cumulant of
+products of the linear forms \(Z_e=u_e^{\mathsf T}\boldsymbol Y\) and \(Y_j\) by the
+Leonov--Shiryaev formula with covariance \(\Sigma\): the sum over pairings of
+all legs that connect the \(r\) factors (pairings inside a factor allowed).
+Thus \(\mathcal K\) is a polynomial in \(\boldsymbol a\), \(c_\ell(\lambda_e)\),
+\(\boldsymbol\delta\) and the entries of \(\Sigma\), and it is smooth wherever \(W\) is
+invertible. With \(\boldsymbol a^X=\mathbf 1-\mathbf 1_X\), \(\lambda^X_e\) defined by
+\(\boldsymbol\beta^X\), and \(\boldsymbol\delta^X\), we have
+\(K(X)=\mathcal K(\boldsymbol a^X,\boldsymbol\lambda^X,\boldsymbol\delta^X)\), because the
+edges of \(X\) carry weight \(0\) in both \(W\) and \(R\), and \(W_X\succ0\).
+Write \(\mathcal K=\sum_\Gamma\mathcal K_\Gamma\) over the finitely many diagram
+types \(\Gamma\): \(r\le4\) factors, \(s\) of them \(\boldsymbol\delta\)-factors (one
+leg, summed over a vertex) and \(r-s\) edge factors of degrees
+\(\ell_a\in\{3,\dots,6\}\) (summed over \(E(K_n)\)), and a connected pairing with
+\(L=(s+\sum\ell_a)/2\) links. Put \(\chi(\Gamma)=r-L\). For \(s=0\),
+\(\chi\le-1\): if \(r=1\) then \(\ell\ge4\) (odd \(\ell\) admits no pairing), and if
+\(r\ge2\) then \(\chi\le r-3r/2\).
+
+\emph{Standing class.} Call \((\boldsymbol a,\boldsymbol\lambda)\) admissible if
+\(|a_e|\le1\), \(\lambda_e\in I_c\), and
+\(\sum_k|a_{jk}\varLambda(\lambda_{jk})-\varLambda_0|\le C_1\) for every \(j\).
+Every datum used below is admissible with \(C_1=C(c)\): the weights differ from
+\(1\) only on edges of \(F_1\cup F_2\) (at most two at each vertex), and
+\(|\lambda_e-\lambda_0|\le C/n\) by Lemma~\ref{lem:r193-hosts}.
+
+\emph{Claim A (entries).} If \((\boldsymbol a,\boldsymbol\lambda)\) is admissible then \(W\)
+is invertible, \(|\Sigma_{xx}|\le C/n\) and \(|\Sigma_{xy}|\le C/n^2\) for \(x\ne y\).
+Hence, with \(\Sigma_{gh}=u_g^{\mathsf T}\Sigma u_h\), \(\Sigma_{xh}=e_x^{\mathsf T}\Sigma u_h\),
+\(|\Sigma_{gh}|\le C_2n^{-1-[g\cap h=\emptyset]}\), \(|\Sigma_{xh}|\le C_2n^{-1-[x\notin h]}\) and
+\(|\Sigma_{xy}|\le C_2n^{-1-[x\ne y]}\).
+Indeed \(W=\varLambda_0Q_n+E\) with \(Q_n=(n-2)I+J\) and
+\(E=\sum_e(a_e\varLambda(\lambda_e)-\varLambda_0)u_eu_e^{\mathsf T}\), whose row sums
+satisfy \(\lVert E\rVert_\infty\le2C_1\). Since
+\(Q_n^{-1}=\frac1{n-2}(I-\frac J{2n-2})\), \(\lVert(\varLambda_0Q_n)^{-1}\rVert_\infty\le\frac2{\varLambda_0(n-2)}\),
+so for \(n\ge n_0\), \(\lVert E(\varLambda_0Q_n)^{-1}\rVert_\infty\le\frac12\),
+\(W\) is invertible and \(\lVert\Sigma\rVert_\infty\le\frac4{\varLambda_0(n-2)}\). As
+\(W\) is symmetric, every entry of \(\Sigma\) is at most \(\lVert\Sigma\rVert_\infty\).
+Then \(\Sigma-(\varLambda_0Q_n)^{-1}=-(\varLambda_0Q_n)^{-1}E\,\Sigma\), whose
+\((x,y)\) entry is at most \(\lVert(\varLambda_0Q_n)^{-1}E\rVert_\infty\max_b|\Sigma_{by}|=O(n^{-2})\),
+and \((\varLambda_0Q_n)^{-1}\) has diagonal \(O(1/n)\) and off-diagonal \(O(n^{-2})\).
+
+\emph{Claim B (counting).} Let \(\Gamma'\) be a connected multigraph (loops allowed)
+with node set \(N\) and link set \(\mathcal L\), \(\chi'=|N|-|\mathcal L|\). Its nodes
+range over \(E(K_n)\), except the nodes of a set \(M\subset N\), which are fixed
+to given edges. Let \(S\) be the sum over the free nodes of
+\(\prod_{\text{links }vw}|\Sigma_{g_vg_w}|\). Under the bounds of Claim~A,
+\(S\le Cn^{\chi'+1}\) if \(M=\emptyset\), \(S\le Cn^{\chi'-1}\) if \(|M|=1\), and
+\(S\le Cn^{\chi'-2-[e\cap f=\emptyset]}\) if the two nodes of \(M\) are fixed to
+\(e\) and \(f\) (\(e=f\) allowed).
+Proof: choose a spanning tree containing, when \(|M|=2\), the tree path between
+the marked nodes. Bound each of the \(|\mathcal L|-|N|+1\) non-tree links by
+\(C_2/n\). Then sum out free leaves one at a time; each costs at most
+\(\sup_g\sum_h|\Sigma_{gh}|\le C_2(2n\cdot n^{-1}+n^2\cdot n^{-2})\le3C_2\).
+If \(M=\emptyset\) the last node (the root) costs \(|E(K_n)|\le n^2\); if
+\(|M|=1\) root the tree at the marked node. If \(|M|=2\), what remains is a path
+\(e=p_0,p_1,\dots,p_k=f\); summing \(p_1,p_2,\dots\) in turn, the partial sums
+\(A_i(q)=\sum_{p}A_{i-1}(p)|\Sigma_{pq}|\), \(A_1(q)=|\Sigma_{eq}|\), satisfy
+\(A_i(q)\le C^in^{-1-[e\cap q=\emptyset]}\) by induction (split \(p\) by whether it
+meets \(e\), \(q\), both or neither: at most \(4\), \(2n\), \(2n\), \(n^2\) choices when
+\(e\cap q=\emptyset\); at most \(2n\) meeting \(e\) and \(n^2\) others when \(e\cap q\ne\emptyset\)).
+Collecting powers gives the three bounds.
+The same proof, with nodes of a \(\boldsymbol\delta\)-type ranging over vertices
+\(x\) with weight \(|\delta_x|\), gives: a type with \(s\ge1\) is at most
+\(C\lVert\boldsymbol\delta\rVert_1\lVert\boldsymbol\delta\rVert_\infty^{s-1}n^{-(L-r+1)}\)
+(root at a \(\boldsymbol\delta\)-node; a \(\boldsymbol\delta\)-leaf costs
+\(\lVert\boldsymbol\delta\rVert_\infty\sup\sum_y|\Sigma_{\cdot y}|\le C\lVert\boldsymbol\delta\rVert_\infty\), an edge leaf hanging
+from a vertex costs \(\sup_x\sum_h|\Sigma_{xh}|\le C\)).
+
+\emph{Claim C (derivatives).} For admissible data with \(\boldsymbol\delta=0\), all
+\(e,f\in E(K_n)\) and \(\xi,\zeta\in\{a,\lambda\}\):
+\(|\mathcal K|\le C\);
+\(|\partial_{\xi_e}\mathcal K|\le Cn^{-2}\);
+\(|\partial_{\xi_e}\partial_{\zeta_f}\mathcal K|\le Cn^{-3-[e\cap f=\emptyset]}\) if \(e\ne f\), and
+\(\le Cn^{-2}\) if \(e=f\).
+Proof: \(\partial_{a_e}\) acts on a factor \(a_gc_\ell(\lambda_g)\) by fixing
+\(g=e\), and on \(\Sigma\) by \(\partial_{a_e}\Sigma=-\varLambda(\lambda_e)\Sigma u_eu_e^{\mathsf T}\Sigma\),
+which inserts a node fixed at \(e\) into one link. \(\partial_{\lambda_e}\) does the
+same with \(c'_\ell\) and \(a_e\varLambda'\). Each term is a diagram as in
+Claim~B with bounded coefficients (\(c_\ell,c_\ell',c_\ell'',\varLambda',\varLambda''\) are bounded on
+\(I_c\)), and fixing or inserting leaves \(|N|-|\mathcal L|=\chi(\Gamma)\le-1\)
+unchanged. Two derivatives give either two marked nodes, or (only for
+\(e=f\) and a derivative in \(\lambda\) hitting the same coefficient) one marked
+node with bound \(Cn^{\chi-1}\le Cn^{-2}\). Claim~B gives the bounds.
+
+\emph{Step 1: the host \(U\) made regular.} Let \(\lambda_U\) be the scalar of the
+Setting. Then
+\(|K(U)-\mathcal K(\boldsymbol a^U,\lambda_U\mathbf 1,0)|\le CT/n^2\).
+For \(T=0\) the two agree. In general, first drop \(\boldsymbol\delta^U\): the types
+with \(s\ge1\) have \(r\ge2\) (\(\kappa_1\) of \(i\boldsymbol\delta^{\mathsf T}\boldsymbol Y\) vanishes)
+and, by Claim~B with \(\lVert\boldsymbol\delta\rVert_1\le CT/n\) and
+\(\lVert\boldsymbol\delta\rVert_\infty\le C/n\) (Lemma~\ref{lem:r193-hosts}), are at most
+\(CTn^{r-s-L-1}\le CTn^{-r/2-1}\le CTn^{-2}\), since \(2L\ge3(r-s)+s\). Then
+move \(\boldsymbol\lambda\) linearly from \(\boldsymbol\lambda^U\) to \(\lambda_U\mathbf 1\) (admissible
+throughout). Since the logistic function is \(\frac14\)-Lipschitz,
+\(|\lambda^U_{jk}-\lambda_U|\le\frac14|\eta_j+\eta_k|\), and by Claim~C the change is at
+most \(Cn^{-2}\sum_{jk}|\eta_j+\eta_k|\le Cn^{-1}\lVert\boldsymbol\eta\rVert_1\le CT/n^2\),
+by Lemma~\ref{lem:r193-hosts}(ii).
+
+\emph{Step 2: a common \(\lambda\).} For each \(X\) put
+\(\psi_X(\mu)=\mathcal K(\boldsymbol a^X,\mu\mathbf 1,0)\). By Step~1,
+\(\Delta^2K=\Delta^2[\psi_X(\lambda_X)]+O(T/n^2)\). By Claim~C,
+\(|\psi_X'|\le\sum_e Cn^{-2}\le C\) and
+\(|\psi_X''|\le C(n^2\cdot n^{-2}+n^3\cdot n^{-3}+n^4\cdot n^{-4})\le C\) on \(I_c\).
+Moreover \(\boldsymbol a^U-\boldsymbol a^{F_1}=-\mathbf 1_{F_2\setminus F_1}\), so moving the weights
+of the edges of \(F_2\setminus F_1\) gives
+\(|\psi'_U(\lambda_0)-\psi'_{F_1}(\lambda_0)|\le\sum_{f\in F_2}\sum_e|\partial_{a_f}\partial_{\lambda_e}\mathcal K|
+\le\frac n2C(n^{-2}+2n\cdot n^{-3}+n^2\cdot n^{-4})\le C/n\), and likewise for \(F_2\).
+With \(|\lambda_X-\lambda_0|\le C/n\) and
+\(\lambda_U-2\lambda_{F_1}+\lambda_0=-(1-\lambda_0)\bigl(\frac{n-T}{N_0-n+T}-\frac{n}{N_0-n/2}\bigr)=O((1+T)/n^2)\),
+Taylor's formula gives
+\[
+\Delta^2[\psi_X(\lambda_X)]-\Delta^2[\psi_X(\lambda_0)]
+=\psi_U'(\lambda_U-2\lambda_{F_1}+\lambda_0)+\sum_{i=1,2}(\psi_U'-\psi_{F_i}')(\lambda_{F_i}-\lambda_0)+O(n^{-2})
+=O\Bigl(\frac{1+T}{n^2}\Bigr),
+\]
+with all \(\psi'\) at \(\lambda_0\).
+
+\emph{Step 3: the box.} Let \(\kappa(\boldsymbol a)=\mathcal K(\boldsymbol a,\lambda_0\mathbf 1,0)\) and
+\(\boldsymbol a(s,t)=\mathbf 1-s\mathbf 1_{F_1}-t\mathbf 1_{F_2}\), \(s,t\in[0,1]\); these are
+admissible (\(a_e=-1\) on \(\mathcal S\) at \(s=t=1\)). Since
+\(\boldsymbol a^U=\boldsymbol a(1,1)+\mathbf 1_{\mathcal S}\), Claim~C gives
+\(|\kappa(\boldsymbol a^U)-\kappa(\boldsymbol a(1,1))|\le CT/n^2\), and
+\[
+\kappa(\boldsymbol a(1,1))-\kappa(\boldsymbol a^{F_1})-\kappa(\boldsymbol a^{F_2})+\kappa(\boldsymbol a^\emptyset)
+=\int_0^1\!\!\int_0^1\sum_{e\in F_1}\sum_{f\in F_2}\partial_{a_e}\partial_{a_f}\kappa(\boldsymbol a(s,t))\,ds\,dt.
+\]
+In \(F_1\times F_2\) there are \(T\) pairs with \(e=f\), at most \(n\) with
+\(|e\cap f|=1\) (one per vertex), and at most \(n^2/4\) disjoint pairs. By Claim~C
+the integrand is at most \(C(Tn^{-2}+n\cdot n^{-3}+n^2n^{-4})\). So
+\(\Delta^2[\psi_X(\lambda_0)]=O((1+T)/n^2)\), and with Steps~1--2,
+\(\Delta^2K=O((1+T)/n^2)\).
+\end{proof}
+
+\begin{corollary}[Reduction of Theorem~\ref{thm:matching-linear-rate} to the cumulant estimate]
 \label{cor:matching-rate-reduction}
 Assume Theorems~1.2 and~1.3 of~\cite{IM25}.
 \begin{enumerate}
-\item[(i)] Hypothesis~\ref{hyp:matching-cumulant} implies
-Conjecture~\ref{thm:matching-linear-rate}.
+\item[(i)] If \(|\Delta^2K|\le C(1+T)^k/n^2\) for a fixed \(k\), then
+\(\Var Y/(\EE Y)^2=O(n^{-2})\). By Lemma~\ref{lem:matching-cumulant} this holds
+with \(k=1\), which proves Theorem~\ref{thm:matching-linear-rate}
+(apply it with \(c/2\) in place of \(c\), since \(\min(D,n-D)\ge cn\) gives
+\(\min(D,n-1-D)\ge cn/2\) for large \(n\)).
 \item[(ii)] If \(|\Delta^2K|\le\epsilon_n(1+T)^k/n\) with \(\epsilon_n\to0\),
 then \(\Var Y/(\EE Y)^2=o(1/n)\). This is the input~(W1) that closes the window
 of Remark~\ref{rem:long-step-window}.
@@ -5520,9 +5716,17 @@ So, by~\eqref{eq:r193-second-moment} and Lemma~\ref{lem:r193-overlap},
 Under (ii), the same computation has error \(O(\epsilon_n/n+n^{-2})\).
 \end{proof}
 
-\begin{remark}[What remains, and checks (r193)]
+\begin{remark}[History and checks (r193, r200)]
 \label{rem:r193-status}
-Hypothesis~\ref{hyp:matching-cumulant} concerns explicit Gaussian moments on
+r200 proved Lemma~\ref{lem:matching-cumulant}; the paragraph below is the r193
+heuristic and the reason the direct comparison fails, kept for the record.
+The r200 proof avoids the structured Neumann expansion entirely: it bounds mixed
+edge derivatives, where the crude entry bounds suffice.
+The script \texttt{v2/scripts/r200\_matching\_cumulant.py} (illustration only)
+checks the constants of Claims~A--B and that the mixed second difference of
+the weight-\(0\) part in two edge weights, scaled by \(n^3\) (adjacent edges) and
+\(n^4\) (disjoint edges), stays bounded for \(n\le32\).
+r193 wrote: the cumulant estimate concerns explicit Gaussian moments on
 four explicit matrices; no counting is left. Why it should hold: \(K\) is
 \(O(1)\). Its dependence on the host, through
 \(\Sigma_X=\Sigma_\emptyset+O(n^{-2})\) and \(\lambda^X_e=\lambda_0+O(1/n)\), is
@@ -5550,7 +5754,7 @@ between \(-12\) and \(9\), roughly linear in \(T\), and \(n^2\) times that of
 the \(\boldsymbol\delta\)-terms stays between \(-15\) and \(0\).
 \end{remark}
 
-\begin{lemma}[One matching deletion has total variation \(O(1/n)\); conditional on Conjecture~\ref{thm:matching-linear-rate}]
+\begin{lemma}[One matching deletion has total variation \(O(1/n)\); conditional on Theorem~\ref{thm:matching-linear-rate}]
 \label{lem:matching-step-l1}
 Let \(n\) be even and let \(\min(d,n-d)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(dn\) even and \(d\le n/2-1\).
@@ -5568,7 +5772,7 @@ At degrees \(d\ge n/2\) the same bound holds after complementation.
 \begin{proof}
 Let \(Z\) be the number of perfect matchings in the complement of a uniform
 \(d\)-regular graph, and let \(Y\) be the number in a uniform \((d+1)\)-regular
-graph. Conjecture~\ref{thm:matching-linear-rate} gives relative variance
+graph. Theorem~\ref{thm:matching-linear-rate} gives relative variance
 \(O_c(1/n^2)\) for both, since the complement has degree \(n-1-d\).
 Write \(\mathcal T_d\) and \(\mathcal T_{d+1}\) for the two sets of graphs, and
 write \(B\) for the bipartite graph of containments that differ by a perfect
@@ -10854,9 +11058,11 @@ The formal cubic \(L^3/(4n)\) is not the relative variance.
 The deletion follows from flatness of both factor counts, by
 Theorem~\ref{thm:long-from-flat}; that flatness is
 Theorem~\ref{thm:factor-moment-sparse} on \(L=\omega(\sqrt{n})\).
-The matching chain (Conjecture~\ref{thm:matching-linear-rate} and
-Lemma~\ref{lem:matching-step-l1}) is not proved, and the window
-\(L\asymp\sqrt n\) is open (Remark~\ref{rem:long-step-window}).
+The matching chain (Theorem~\ref{thm:matching-linear-rate} and
+Lemma~\ref{lem:matching-step-l1}) is proved assuming Theorems~1.2 and~1.3
+of~\cite{IM25} (r200), and then closes the window \(L\asymp\sqrt n\)
+(Corollary~\ref{cor:long-step-all-L}); without that assumption the window is open
+(Remark~\ref{rem:long-step-window}).
 On the range \(L^2=o(n)\) the factor variance is
 Theorem~\ref{thm:linear-below-sqrt}, and the resulting deletion is
 Theorem~\ref{thm:deletion-below-sqrt}.
