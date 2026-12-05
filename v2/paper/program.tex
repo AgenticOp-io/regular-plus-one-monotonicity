@@ -85,9 +85,9 @@ equals \(\mu_D\) when \(S_n\) is transitive on \(\Omega_D\). Every peel law
 lives on \(\{F:Z_d(F)\ge1\}\), so its distance to \(\mu_D\) is at least
 \(\mu_D(Z_d=0)\) for any coupling. At fixed \((d,m)=(1,1)\) that bound tends to
 \(1\) (odd cycles), so \(d\to\infty\) cannot be dropped. The conjecture is not known to follow from any set of
-per-host inputs. The earlier three-input list was replaced in round r140 by
+per-host inputs. The earlier three-input list was replaced by
 \((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) (Section~\ref{M-sec:status}),
-and round r146 gives numerical evidence that the per-host inputs fail, so any
+and numerical evidence shows that the per-host inputs fail, so any
 proof must average over hosts.
 Exact enumeration at \(n=6\) and Monte Carlo at \(n=8,10\) with bounded
 \(d,m\) show no decay in \(n\); most of the distance is the \(Z_d\)-tilt,
@@ -426,7 +426,7 @@ statement of~\cite[Conjecture~1.3]{BIM25}; that statement is open.
 variation, where \((U_k)\) is the upper half (uniform \(k\)-factor of \(G(n,(1+\varepsilon)k/n)\) close to \(\mu_k\))
 and \((L_d)\) the lower half. Config-split is not needed for this reduction. The GIM lower rate is \(1/3\), and only
 \((L_d)\) for \(d\ll n^{2/5}\) is worth a further round (\texttt{v2/notes/r154\_weak\_host.md}). The upper half
-\((U_k)\) is false for \(k=o(\log n)\) (r172--r179, \texttt{v2/notes/r176\_Uk.md}).
+\((U_k)\) is false for \(k=o(\log n)\) (\texttt{v2/notes/r176\_Uk.md}).
 
 \subsection{The (L\_d) program}
 
@@ -443,10 +443,10 @@ Each open input is named with its status. The inputs are independent of one anot
 \item \textbf{G3.} The McKay \(\lambda\)/\(\mu_Y\) factors. Open.
 \item \textbf{(CV) window.} The Chernoff window
   \(\log n/\log d\lesssim k\lesssim 2\log n/\log\log n\) for the long-cycle count. Proved for \(k=3\) (Gao, Thm 9).
-  Lemma~B and Theorem~C of r211 are nonempty only for \(\varepsilon>d^{-1/6}\) (polynomial slack only), so the
+  Lemma~B and Theorem~C of the (CV) window note are nonempty only for \(\varepsilon>d^{-1/6}\) (polynomial slack only), so the
   Chernoff window is not reached. Missing: \(C_k\le C^k\), and (LV) with (PI) or (QL)
   (\texttt{v2/notes/r211\_cv.md}).
-\item \textbf{M1.} Flatness of the host-averaged McKay main term in \(L^1(\mu_d)\) (estimate (F) of r161),
+\item \textbf{M1.} Flatness of the host-averaged McKay main term in \(L^1(\mu_d)\) (estimate (F)),
   with the non-Gaussian \(g_i!\) factors and cycle-count moments up to length \(\log n/\log\log n\). Open.
 \end{itemize}
 
@@ -455,20 +455,20 @@ Each open input is named with its status. The inputs are independent of one anot
 Conjecture~\ref{conj:config-split} (above) asks for \(\dTV(\mathcal L_{d,m},\mu_D)\to0\) for the canonical peel. What is
 known: the averaged form \(\dTV(\nu_D,\mu_D)\to0\) is item (iii) at degree \(D\), and the
 small-subgraph-conditioning bound on the cycle effects is what remains. Per-host inputs \((A2)\), \((N1)\) and the
-\(T\)-term fail numerically (r146, \texttt{v2/notes/r146\_config\_split\_truth.md}), so any proof must average over
+\(T\)-term fail numerically (\texttt{v2/notes/r146\_config\_split\_truth.md}), so any proof must average over
 hosts; the consequence for \(\mu_d\) additionally needs item (iii\('\)). The exact \(n=6\) and Monte Carlo \(n=8,10\)
 evidence shows no decay in \(n\), but those sizes do not test \(d\to\infty\).
 
-\subsection{Open inputs from rounds r207--r217}
+\subsection{Open inputs}
 
 \begin{itemize}
 \item \((Z_R)\) and \((G_\Psi)\). The zero-free disc of \(f_{CM}\) for all \(L\) is proved
   (\(\sim n/(1087L)\)), but \((Z_R)\le(G_\Psi)\) is open. These feed no theorem of this paper.
-\item The \((Z2)\) window \(n^{2/5}\ldots o(n)\). Unchanged; the reachable ranges are those of r142
+\item The \((Z2)\) window \(n^{2/5}\ldots o(n)\). Unchanged; the reachable ranges are those of the (M)/(T) analysis
   (\((M)\) gives \(n^{1/2}\), with \((T)\) \(n^{4/7}\), wall \(n^{2/3}\)); \((M)\) and \((T)\) are not proved.
 \item \((\mathrm{iii}'_D)\). Reduced to \((H1)\): \(\mathrm{rv}_s\to0\) for non-regular degree sequences \(s\),
   and \((H2)\): complement factor concentration. Neither is proved; no numerics were run.
-\item \((A2)\) via \((M1)\)--\((M3)\). The range of r114 and r178 covers \((M2)\) only for regular residuals with
+\item \((A2)\) via \((M1)\)--\((M3)\). The range of the residual computations covers \((M2)\) only for regular residuals with
   \(d\le n^{2/5}/\mathrm{polylog}\). Missing: \((M2)\) for non-regular residuals, \((M3)\) the inverse tail, \((M1)\) flatness.
 \item \((CV)\) window. See above.
 \item \(L^2|d^2\Phi|\le 4D\). The bound \(n^2d_K^2\Phi_0=O(1)\) is false (it grows like \(D\) for fixed \(L\ge2\)),
@@ -478,25 +478,25 @@ evidence shows no decay in \(n\), but those sizes do not test \(d\to\infty\).
 \item Residual-window downgrade. The \(O(\varepsilon_n)\) error of Proposition~\ref{M-prop:residual-nearly-regular-matching}
   is unsupported, since the window lemma shows the mean moves by \(\exp(\Theta(n\log(n/\delta)))\). The statement is
   conditional; the constant \(g\) case is proved.
-\item Per-step expansion of the edge probabilities (r219), \texttt{hyp:contain-expansion}. The \(1/n\) coefficient of the log-containment ratio and its \(O(Q(A)/n+L^4/n^2)\) remainder are not derived from~\cite{Gao20} Theorem~6 here, so the containment and stub-and-wedge propositions are conditional on it. The earlier numerical check is not a proof.
-\item Matching-sum prefactor in the residual window (r219), \texttt{hyp:residual-prefactor}. The sum over matchings is assumed to be a common factor bounded away from \(0\) and \(\infty\); the Stirling step for the prefactor is proved.
-\item First-order cycle coefficient (r220b), \texttt{hyp:cycle-first-order}. The \(1/n\) coefficient \(f_1(k)\) of \(\EE C_k\) is displayed but not derived; the constants were cross-checked by exact enumeration at \(D=3,4,5\). Proposition~
+\item Per-step expansion of the edge probabilities \texttt{hyp:contain-expansion}. The \(1/n\) coefficient of the log-containment ratio and its \(O(Q(A)/n+L^4/n^2)\) remainder are not derived from~\cite{Gao20} Theorem~6 here, so the containment and stub-and-wedge propositions are conditional on it. The earlier numerical check is not a proof.
+\item Matching-sum prefactor in the residual window \texttt{hyp:residual-prefactor}. The sum over matchings is assumed to be a common factor bounded away from \(0\) and \(\infty\); the Stirling step for the prefactor is proved.
+\item First-order cycle coefficient \texttt{hyp:cycle-first-order}. The \(1/n\) coefficient \(f_1(k)\) of \(\EE C_k\) is displayed but not derived; the constants were cross-checked by exact enumeration at \(D=3,4,5\). Proposition~
 \ref{M-prop:cycle-first-order} is conditional on it.
-\item Second factorial cumulant of the overlap (r220a), \texttt{hyp:peel-kappa2}. The closed form \(\kappa_2=-L^3/n+L^2/n+O(L^4/n^2)\) under \(\nu_L\otimes\nu_L\) is asserted, not derived; enumeration at four small \((n,L)\) is not a proof. The cubic-order cancellation proposition is conditional on it.
+\item Second factorial cumulant of the overlap \texttt{hyp:peel-kappa2}. The closed form \(\kappa_2=-L^3/n+L^2/n+O(L^4/n^2)\) under \(\nu_L\otimes\nu_L\) is asserted, not derived; enumeration at four small \((n,L)\) is not a proof. The cubic-order cancellation proposition is conditional on it.
 \end{itemize}
 
 \subsection{Retired routes and their refutations}
 
 \begin{itemize}
-\item KP on the slot graph \(\Gamma\) (r134, \texttt{v2/notes/r134\_gpsi.md}): \(\omega(S)\) is not a product
+\item KP on the slot graph \(\Gamma\) (\texttt{v2/notes/r134\_gpsi.md}): \(\omega(S)\) is not a product
   over components (mean-field coupling, defect \(0.5\)--\(1.4\) at small \(n\)), so KP cannot work without a mean-field mixture.
-\item Rouch\'e argument for the zero-free disc (r103, \texttt{v2/notes/r103\_zr.md}): the ratio grows with \(L\), so at
+\item Rouch\'e argument for the zero-free disc (\texttt{v2/notes/r103\_zr.md}): the ratio grows with \(L\), so at
   best it gives \(n/L^2\).
-\item S-gas and \((\mathrm{Lam})\) (r102, r106, \texttt{v2/notes/r102\_lam.md}): \(\mathrm{sd}(R)/c^2\sim\sqrt n\) at \(L=2\);
+\item S-gas and \((\mathrm{Lam})\) (\texttt{v2/notes/r102\_lam.md}): \(\mathrm{sd}(R)/c^2\sim\sqrt n\) at \(L=2\);
   the S-gas route reduces to factorial-moment ratios and is retired.
-\item Ursell route (r91b, \texttt{v2/notes/STATUS.md}): termwise tilted switching cannot give (T3); adjacent pairs
+\item Ursell route (\texttt{v2/notes/STATUS.md}): termwise tilted switching cannot give (T3); adjacent pairs
   break it.
-\item Stable polynomials (r119, \texttt{v2/notes/r119\_zr\_stable.md}): \(P(w)\) in edge variables is not real stable
+\item Stable polynomials (\texttt{v2/notes/r119\_zr\_stable.md}): \(P(w)\) in edge variables is not real stable
   (its support violates matroid exchange); Heilmann--Lieb covers only the vertex part, and Asano/GWS need stability of \(P\).
   None of the four tools gives a zero-free disc of radius \(\asymp n/L\).
 \end{itemize}

@@ -209,7 +209,7 @@ So thm:uniform-moments uses exactly a stated corollary; the remaining risk is on
 Proposition~\ref{prop:seq-gao} therefore rest on this published theorem and on nothing else; the one reading used is the
 sequence form of the constant (Lemma~\ref{hyp:gao6}, proof).
 
-\emph{Isaev--McKay~\cite{IM25}.} Assumptions~1.1, Theorems~1.2--1.3 are quoted above. Read at source in r179: Theorem~2.4,
+\emph{Isaev--McKay~\cite{IM25}.} Assumptions~1.1, Theorems~1.2--1.3 are quoted above. Read at source: Theorem~2.4,
 Theorem~2.5 (the \(S_n\)-average of covariance differences is at most \(\mu\) for pairs sharing an index and \(\mu/n\) otherwise,
 coefficient \(\ell_1\)-differences at most \(\mu_\ell n^2C_\ell\); conclusion
 \(|\kappa_r(Y)-\kappa_r(\tilde Y)|=O(n^{r+1})\max C_{\ell_1}\cdots C_{\ell_r}(\mu+\sum\mu_j)\), \(r,\hat\ell=O(1)\)),
@@ -230,8 +230,7 @@ which are supplied by Assumption~1.1(d) as in the source's proof of Theorem~1.3.
 \emph{Hamiltonicity inputs.} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
 were read; RW94 was \emph{not} read and is only a remark for constant \(D\) (redundant given CFR02).
 
-\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality (Section on the colouring count,
-r55--r63); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
+\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality (Section on the colouring count); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
 \cite[Theorem~2.19]{Wormald99}, applied to a pairing of an arbitrary point set by the ``proof applies verbatim'' argument);
 Hoeffding~\cite{Hoeffding63} (classical, cited only for the standard inequality). The statements that rest on them keep that dependence:
 the Penrose input is a quoted standard input, and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
@@ -252,7 +251,7 @@ Recorded from the companion; not proved here and not re-checked in this audit.
 The sandwich rates \(1/9\), \(1/5\), and process-optimal \(1/3\) (unverified conjectures there), the hybrid
 container, and the matching peel also live in that paper.
 
-\emph{Status (r188, \texttt{v2/notes/r188\_v1\_recorded.md}).} Not sound-verified here: the companion's proof is the case split of its Theorems sublinear, dense and middle, which rests on Gao20 Theorem 6 in a uniform sequence form (a reading, not the stated source), on an unrefereed Laplace-window lemma, and on Gao21 Theorem 19 (not read). Nothing is imported. Results that use this theorem are conditional on it.
+\emph{Status (\texttt{v2/notes/r188\_v1\_recorded.md}).} Not sound-verified here: the companion's proof is the case split of its Theorems sublinear, dense and middle, which rests on Gao20 Theorem 6 in a uniform sequence form (a reading, not the stated source), on an unrefereed Laplace-window lemma, and on Gao21 Theorem 19 (not read). Nothing is imported. Results that use this theorem are conditional on it.
 
 \begin{proposition}[One deletion of length \(o(n^{1/3})\), recorded; (conditional on thm:third-step-recorded)]
 \label{thm:third-step-recorded}
@@ -1037,7 +1036,7 @@ It has a simple pole at \(a=0\) with residue \((1-\lambda)/(2\lambda)\), and at
 The remainder is bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
 This value, including the two-edge diagrams with \(\gamma_{\mathrm{eq}},\gamma_{\mathrm{share}}\) and the
 disjoint link (which does not contribute at this order for \(\operatorname{Var}W\)), was re-derived
-independently in r185 (\texttt{v2/scripts/r185\_wick\_independent.py}, exact rational arithmetic at nine points
+independently (\texttt{v2/scripts/r185\_wick\_independent.py}, exact rational arithmetic at nine points
 \((a,\lambda)\)) and agrees exactly.
 \end{proof}
 
@@ -2273,7 +2272,7 @@ Clearing the denominator \(2a^2\) produces the numerator
 -L^2(a-1)(aL+L+a-1)+2a(2L-1)(a-1)k.
 \end{align*}
 The numerator is a polynomial in \(a,L,k\) and the expansion of that
-polynomial is verified in \(\mathbb{Q}[a,L,k]\) (the r183 referee note).
+polynomial is verified in \(\mathbb{Q}[a,L,k]\) (the referee note on this identity).
 The coefficient of \(1/n\) is therefore
 \[
 \frac{L^2(a-1)(La+L+a-1)}{2a^2}-\frac{(2L-1)(a-1)k}{a}.
@@ -2772,7 +2771,7 @@ The same holds at each of the \(2^m\) shifted copies, with phases that sum to a
 positive real.
 Step~6 shows \(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\).
 
-\emph{Step 6: the rest of \(R\) (r197; replaces the former annulus step).}
+\emph{Step 6: the rest of \(R\) (replaces the former annulus step).}
 Let \(\boldsymbol x=T^{-1}\tilde{\boldsymbol\Theta}\), with blocks \(x_j\in\mathbb R^m\), so that
 \(T(\boldsymbol S)=\{|\boldsymbol x|_\infty\le n^\varepsilon\}\) and
 \(\tilde{\boldsymbol\Theta}^{\mathsf T}\tilde A\tilde{\boldsymbol\Theta}=|\boldsymbol x|^2\). By
@@ -2973,10 +2972,10 @@ it then equals \(w_M+O(1/n)\). Hence a package of weight \(w\) equals
 \(\mathbb Q(a,\lambda)\), asserted by the script), and \(c_3+c_1-2c_2=0\). The remainders are \(O(n^{-1}a^{-1})\).
 
 \emph{Weight \(-2\).} The limit part is \(n^{-1}d_m(a,\lambda)\), with \(d_m\) as in
-Proposition~\ref{prop:mid-window-residue}. That theorem (script \texttt{r195\_midfail\_symbolic.py}, rerun by the r198 script)
+Proposition~\ref{prop:mid-window-residue}. That theorem (script \texttt{r195\_midfail\_symbolic.py}, rerun by the script)
 gives \(d_m=-m/4\) identically in \(\mathbb Q(a,\lambda)\). It is computed with exactly the \(c_M\) above: full
-\(\Sigma_m^{-1}\) and full tensors. So \(\Delta d=0\). The r198 script also checks that zeroing the host row and column of
-\(\Sigma_2^{-1}\) changes \(d_2\), so the \(O(1)\) entries flagged by r196 really are part of the identity.
+\(\Sigma_m^{-1}\) and full tensors. So \(\Delta d=0\). A separate script also checks that zeroing the host row and column of
+\(\Sigma_2^{-1}\) changes \(d_2\), so the \(O(1)\) entries flagged by the residual check really are part of the identity.
 The remainders are \(O(n^{-2}a^{-2})\).
 
 Collecting, \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1}+n^{-2}a^{-2}+n^{-2}a^{-3})=O(n^{-1}a^{-1})\), because
@@ -3571,7 +3570,7 @@ checks the \(L=1\) specialisation against~\cite[eq.~(8)]{Gao21} and
 
 \begin{hypothesis}[Second-derivative bound, growing degree]
 \label{hyp:d2phi}
-For \(1\le L\le D/2\), \(L^2\lvert\partial_{\bar a}^2\Phi_0\rvert\le 4D\), with \(\Phi_0\) the tilted pairing functional of the growing-degree argument below. Checked numerically to four digits for \(D\le1000\) (r216, \texttt{v2/scripts/r216\_d2.py}); no closed-form proof.
+For \(1\le L\le D/2\), \(L^2\lvert\partial_{\bar a}^2\Phi_0\rvert\le 4D\), with \(\Phi_0\) the tilted pairing functional of the growing-degree argument below. Checked numerically to four digits for \(D\le1000\) (\texttt{v2/scripts/r216\_d2.py}); no closed-form proof.
 \end{hypothesis}
 
 \begin{proposition}[Conditional on Hypothesis~\ref{hyp:d2phi}: growing degree, \(L\)-factors concentrate, \(L\)-free]
@@ -3677,7 +3676,7 @@ exactly (\texttt{v2/scripts/r3\_worker3\_ell.py}) at \(K=nq/2\)
 \[
 n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2}.
 \]
-Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (r216; the earlier sampled grid missed it). The argument uses instead Hypothesis~\ref{hyp:d2phi}, \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
+Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (the earlier sampled grid missed it). The argument uses instead Hypothesis~\ref{hyp:d2phi}, \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
 the \(-\lambda(g)^2\) slope \(\approx-(D-2L)/n\) being cancelled by the other three exponents.  So
 \(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and, conditionally on the bound stated above, \(\partial_K^2\Phi_0=O(D/(L^2n^2))\) uniformly on \(W\) (the bare form \(O(n^{-2})\) is false for fixed \(L\ge2\)). Hence, with \(\xi=K-nq/2\), \(|\xi|\le\omega\sigma_K\) on \(W\), \(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert\le |\ell|\,\omega\sigma_K+\tfrac12\sup_W|\partial_K^2\Phi_0|\,\omega^2\sigma_K^2 =O\bigl(\omega/(L\sqrt{nD})+\omega^2/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) (no use of \(D^3=o(n)\) here). Therefore
 \(\EE_Q[e^{\Phi_0(K)}\mathbf 1_W]=e^{\Phi_0(nq/2)}\,Q(W)\,(1+o(1))\).  No local limit theorem beyond the centre is used:
@@ -3763,7 +3762,7 @@ with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
 \end{lemma}
 \begin{proof}
-This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\); the statement was read at source in r224 (arXiv:2012.01492v3, page image of Theorem~6; see Section~\ref{sec:tools}). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/M^3)\) with \(M=Dn\) the \emph{untilded} sum (r224 correction: the source has \(M\), not \(\widetilde M\)), which is \(1+O(D^2/n^2)\); the theorem states no dependence of the \(O\)-constant on \(c\), so \(C_G\) is read as depending on the fixed \(c\) through the hypothesis \(\widetilde M=\Omega(M)\).
+This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\); the statement was read at source (arXiv:2012.01492v3, page image of Theorem~6; see Section~\ref{sec:tools}). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/M^3)\) with \(M=Dn\) the \emph{untilded} sum (correction after reading the source: the source has \(M\), not \(\widetilde M\)), which is \(1+O(D^2/n^2)\); the theorem states no dependence of the \(O\)-constant on \(c\), so \(C_G\) is read as depending on the fixed \(c\) through the hypothesis \(\widetilde M=\Omega(M)\).
 The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\) (this uses only that the \(O\)-constant of~\cite[Theorem~6]{Gao20} depends on \(c\) alone under \(\widetilde M\ge cM\)): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
 The earlier quantitative form with \(D\le\varepsilon_0n\) is not claimed; only \(D=o(n)\) is used, and every consumer is an asymptotic statement.
 \end{proof}
@@ -4145,7 +4144,7 @@ Hamiltonian with probability \(1-o(1)\); this covers constant \(D\) as well
 Otherwise \(D>c_0n\), so \(D>\sqrt n\log n\) for large \(n\), and \(D<n/2\) forces
 \(D\le n-4\) for every \(n\ge 8\); then \cite[Theorem~2.4]{KSVW01} (for
 \(\sqrt n\log n<d\le n-4\), a.a.s.\ \(d\)-connected and Hamiltonian) applies.
-(Both statements are transcribed from the cited papers; the transcription was compared with them in note r179.)
+(Both statements are transcribed from the cited papers; the transcription was compared with them in the notes.)
 So \(\PP(H\text{ is Hamiltonian})\to1\) uniformly over \(3\le D<n/2\): any sequence of degrees splits into subsequences lying in one of the two cases.
 
 On that event let \(C\) be a uniform random Hamilton cycle of \(H\); on the
@@ -5464,7 +5463,7 @@ Averaging over \(F_1\) with weight \(\PP(\mathcal D_1)\) and dividing by
 This proves the lower bound.
 (Exact enumeration at \(n=6,8\), \(L\le2\), script
 \texttt{v2/scripts/r177\_overlap\_exact.py}, is a consistency check only.
-The lower bound was re-read in round r221, which corrected the two slips above; the
+The lower bound was re-read, which corrected the two slips above; the
 re-read is a single-author check, not an outside referee.
 Theorem~\ref{thm:peel-second-moment} uses only the first claim and the upper bound,
 not this lower bound, because the variance ratio is at least \(0\) trivially.)
@@ -5991,9 +5990,9 @@ A floating-point run at \(n=400\), including overlaps up to \(T=1810\)
 \begin{remark}[Status of (R\(2^*\))]
 \label{rem:r2star-status}
 Proposition~\ref{prop:peel-cubic-cancels} needs (R\(2^*\)) as well as Hypothesis~\ref{hyp:peel-kappa2}; so it is conditional on both, and (R\(2^*\)) is not an unconditional input (status below).
-(R\(2^*\)) is proved modulo the r88 hand steps, which no one has refereed (the interval arithmetic of r110 and r139 checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
-and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
-per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
+(R\(2^*\)) is proved modulo the hand steps behind \(A_0=270\), which no one has refereed (the interval arithmetic checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
+and without zero-freeness; it uses the exact one-factor exposure identity at the single real \(y\), the
+per-factor bound, and the comparison lemmas
 (\texttt{v2/notes/r95\_link.md}, \texttt{v2/notes/r100\_ally.md}, \texttt{v2/notes/r101\_referee.md}).
 \emph{Hypotheses.} Fix \(c\) and put \(Y=2/c\), \(w=\max(Y-1,1)\). Then (R\(2^*\)) holds uniformly for
 \(y\in[1/2,Y]\), which contains \(\lambda^{-1}(1+O(L/n))\) for \(\lambda\in[c,1-c]\), when \(n\) is even,
@@ -6002,15 +6001,14 @@ in \(Y\) (\(8.8\cdot10^4\) at \(Y=3\), \(1.4\cdot10^7\) at \(Y=10\)). Every sequ
 range. The case \(L=1\) is covered by an exact factorial-moment computation: \(T\) is then the overlap of two uniform
 perfect matchings, \(\EE y^T=e^{(y-1)/2}(1+O_y(1/n))\), and the defect in (R\(2^*\)) is \(O(n^{-3})\) numerically.
 \emph{Not covered:} \(\lambda\to0\) or \(\lambda\to1\) with \(n\) (\(c\) and \(Y\) are fixed, and \(n_0\) depends on them).
-\emph{Status of the inputs.} (i) The comparison Lemma~\(\Psi\) for \(x\in(3,Y]\) is proved (r105,
-\texttt{v2/notes/r105\_psi.md}; the constants depend only on \(x\varepsilon L\) being small, and \(C_\Psi\) is unchanged).
+\emph{Status of the inputs.} (i) The comparison Lemma~\(\Psi\) for \(x\in(3,Y]\) is proved (\texttt{v2/notes/r105\_psi.md}; the constants depend only on \(x\varepsilon L\) being small, and \(C_\Psi\) is unchanged).
 It uses \(|B|\le\beta L^2/2\), which needs \(L\ge2\); this is why the range above starts at \(L=2\) and \(L=1\) is treated exactly.
-(ii) The constant \(A_0=270\) of r88 is proved by interval arithmetic (r110, \texttt{v2/notes/r110\_a0.md}; the sharp value of the bound is \(266.11\)).
-That check verifies the arithmetic of the bound given r88's steps (identity and the \(S\), \(\bar x\), \(\delta\) estimates), which r88 checked
-by brute force and r110 did not re-derive. For all \(Y\ge3\) the \(Y\)-dependent constant of r100 is interval-certified with \(1/Y\) as a
-third variable (r139, \texttt{v2/notes/r139\_a0.md}): \(A_0(Y)\le\frac{101}{100}\bigl((Y-1)(Y^4+6Y^2-4)+(Y-1)^2\bigr)\le1.2Y^5\), with the same caveat on r88's steps. (iii) r63 was refereed internally (\texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
-exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); r94 uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
-r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which r95 supplies;
+(ii) The constant \(A_0=270\) is proved by interval arithmetic (\texttt{v2/notes/r110\_a0.md}; the sharp value of the bound is \(266.11\)).
+That check verifies the arithmetic of the bound given the earlier steps (identity and the \(S\), \(\bar x\), \(\delta\) estimates), which was checked
+by brute force and was not re-derived. For all \(Y\ge3\) the \(Y\)-dependent constant is interval-certified with \(1/Y\) as a
+third variable (\texttt{v2/notes/r139\_a0.md}): \(A_0(Y)\le\frac{101}{100}\bigl((Y-1)(Y^4+6Y^2-4)+(Y-1)^2\bigr)\le1.2Y^5\), with the same caveat on those steps. (iii) The per-factor bound was refereed internally (\texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
+exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); The m=0 reference uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
+admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which is supplied below;
 see Remark~\ref{rem:rounds-r40-r41}. Nothing on this page, and no statement of this paper, depends on bounds for \(\kappa_k\) with \(k\ge5\)
 (formerly ``gap~4'') or on a zero-free disc (\(Z_R\)); those are abandoned side questions (see Section~\ref{sec:status}). The bounds on \(\kappa_3,\kappa_4\) that
 are proved are in Proposition~\ref{prop:kappa34}.
@@ -6031,10 +6029,10 @@ Here \(n_*(c)=\max\bigl(n_0(Y),n_{\mathrm{IM}}(c)\bigr)\) with \(n_0\) as in Rem
 \end{outline}
 
 \noindent\emph{Status.} This is a deferred outline, not a finished theorem. The argument below is complete only modulo
-(i) the hand steps of r88, which no one has refereed, (ii) the interval-arithmetic constants of r110 and r139, whose inputs are those same steps,
+(i) the hand steps behind \(A_0=270\), which no one has refereed, (ii) the interval-arithmetic constants of the A0 bound, whose inputs are those same steps,
 (iii) the uniformity in the host of the comparison of~\cite{IM25}, argued in Remark~\ref{rem:peel-sqrt-depends}, and (iv) an uncomputed threshold
 \(n_{\mathrm{IM}}(c)\). Its content is a \emph{second proof} at linear degree: it gives no nesting range beyond Proposition~\ref{thm:long-step}, which already
-reaches every \(L=o(n)\) at linear degrees (round r143 found no statement in this paper for which it is needed).
+reaches every \(L=o(n)\) at linear degrees (an audit found no statement in this paper for which it is needed).
 
 \begin{proof}[Sketch of proof]
 Lower bound: Cauchy--Schwarz. Upper bound: the proof of Proposition~\ref{prop:peel-cubic-cancels} with the following
@@ -6079,7 +6077,7 @@ Outline~\ref{thm:peel-second-moment-sqrt} uses \cite{IM25} exactly as Lemma~\ref
 cumulant comparison there is the form of~\cite[Theorem~2.5]{IM25}. Its \(S_n\)-average is over relabellings of the
 indices of one fixed pair of covariance arrays, not over hosts, and the hypotheses are verified above from row-sum bounds
 that hold for every \(L\)-regular pair \((F_1,F_2)\); so the comparison is uniform in \((F_1,F_2)\). It also inherits the status of
-(R\(2^*\)) in Remark~\ref{rem:r2star-status} (interval-arithmetic constants of r110, unrefereed hand steps of r88).
+(R\(2^*\)) in Remark~\ref{rem:r2star-status} (interval-arithmetic constants of the A0 bound, unrefereed hand steps behind \(A_0=270\)).
 The threshold \(n_{\mathrm{IM}}(c)\) is not explicit. The range is \(\lambda\in[c,1-c]\) and \(L\le\sqrt n/(3w)\); beyond \(\sqrt n\)
 the containment lemma does not apply.
 \end{remark}
@@ -6106,8 +6104,8 @@ This cancellation is not needed on \(L=o(n^{1/2})\). It assumes the cumulant par
 of Lemma~\ref{lem:containment-ratio} has no \(L^4/n^2\) piece. Bounds on \(\kappa_k\) for \(k\ge4\) and
 summing the cumulant tail are \emph{not} needed for the proposition: (R\(2^*\)) is
 proved by another route (Remark~\ref{rem:r2star-status}). Those bounds would be
-the cumulant route to the same statement; (Lam) of r96/r99, a variance bound on the
-Papangelou intensity that would give them, is false (r102: \(\mathrm{sd}(R)/c^2\sim\sqrt n\) at \(L=2\)), and its
+the cumulant route to the same statement; (Lam), a variance bound on the
+Papangelou intensity that would give them, is false (\(\mathrm{sd}(R)/c^2\sim\sqrt n\) at \(L=2\)), and its
 corrected form (Lam\(^\sharp\)) is open and equivalent to bounding the factorial-moment ratios.
 Past \(n^{1/2}\) the containment lemma itself no longer applies.
 For fixed \(L\) the \(k=4\) term is settled by
@@ -6138,7 +6136,7 @@ to \(G(n,p)\).
 
 \begin{proposition}[Nearly regular unconstrained matching moment --- conditional on (H\(_\varepsilon\)) and the extension of Gao20, Theorem~6]
 \label{prop:residual-nearly-regular-matching}
-% r217: downgraded. Only constant g is proved (Theorem thm:residual-matching-constrained);
+% downgraded: only constant g is proved (Theorem thm:residual-matching-constrained);
 % the uniform O(eps_n) error for non-constant g in the window is not derived.
 Assume~\cite[Theorem~6]{Gao20} for graphical degree sequences \(g\) with
 maximum degree \(\Delta(g)=o(n^{1/2})\), and assume \textbf{(H\(_\varepsilon\))}: the
@@ -6337,7 +6335,7 @@ Conjecture~residual-factor-sharp.
 
 \begin{proposition}[Residual moment implies asymptotic second peel-weight flatness --- conditional]
 \label{prop:residual-to-peel-weight}
-% r217: its m=1 input is prop:residual-nearly-regular-matching (conditional); constant-g case only.
+% its m=1 input is prop:residual-nearly-regular-matching (conditional); constant-g case only.
 In the matching-peel setting of~\cite{PlusOneV1}, write
 \(N_m(R_G)\) for the number of \(m\)-factors of the residual
 \(R_G=G^*_0\setminus G\). Suppose that on the residual event there is a
@@ -6377,7 +6375,7 @@ Chebyshev's inequality at relative height \(\varepsilon_n\to 0\) slowly enough t
 The first-moment hypothesis replaces the conditional mean by
 \((1+o(1))\nu_n\), uniformly in \(G\).
 At \(m=1\), Proposition~\ref{thm:residual-factor-fixed} settles unconstrained
-regular matching moments; the nearly regular case (Proposition~\ref{prop:residual-nearly-regular-matching}) is conditional after r217, and
+regular matching moments; the nearly regular case (Proposition~\ref{prop:residual-nearly-regular-matching}) is conditional after the later analysis, and
 Proposition~\ref{cor:residual-first-moment} supplies the Bernoulli first
 moment; the host-restricted residual second moment remains.
 \end{proof}
@@ -6503,13 +6501,12 @@ but not closed: a 4th-order Taylor covers only $L=o(n^{5/12})$, and bounding
 all higher cumulants remains open.
 
  The window MGF $I(s)=\EE[e^{st};t\le2/n]$ is analytic (no divergence),
-and r59b proves it has no zeros on $|s|\le R=0.01(n+1)^2$ via a Borel--Carathéodory
-contour bound. r60 chains all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the r57
-tail, (B) Taylor linearisation from the Penrose bounds on $\Phi'',\Phi'''$, (C) cumulant
-extraction from r59b's zero-free disc with Cauchy, and (D) the pure-case cumulant bound.
+and the zero-free disc proves it has no zeros on $|s|\le R=0.01(n+1)^2$ via a Borel--Carathéodory
+contour bound. The chain combines all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the tail, (B) Taylor linearisation from the Penrose bounds on $\Phi'',\Phi'''$, (C) cumulant
+extraction from the zero-free disc with Cauchy, and (D) the pure-case cumulant bound.
 The chain rests on three inputs quoted and not reproved: Penrose's $\Phi'$ and $\Phi''$
-bounds (c0, c1 absolute but unspecified), the r59b zero-free disc, and the r57 tail.
-Explicit c0, c1, and verification of Penrose's constants against the r60 requirements
+bounds (c0, c1 absolute but unspecified), the zero-free disc, and the tail.
+Explicit c0, c1, and verification of Penrose's constants against the requirements
 (roughly $c_0, c_1<1/50$) are open.
 
 \emph{Conclusion:} gap~2 remains open, blocked by reproof of Penrose and verification
@@ -6521,7 +6518,7 @@ is now complete.
 \label{rem:rounds-r61-r63}
 Notation as in Remark~\ref{rem:rounds-r52-r60}: \(t=1/\chi^2_{n+1}\),
 \(Z=\EE_t[\Xi(tw)]\), \(\Phi=\ln\Xi(tw)\), \(a=\Phi'(q_1)\), and \(F_2=\Phi_1q_1+\Phi_2q_2+\kappa_2\Phi_1^2/2\)
-the r36 second-order formula (\(\Phi_1=\Phi'(0)\), \(\Phi_2=\Phi''(0)/2\), \(\kappa_2=q_2-q_1^2\)).
+the second-order formula (\(\Phi_1=\Phi'(0)\), \(\Phi_2=\Phi''(0)/2\), \(\kappa_2=q_2-q_1^2\)).
 The host has maximum degree \(\Lambda\) (\(\Lambda\le2L\) in the recursion) and \(\omega=\max(|x-1|,1)\).
 Gap~2 needs the per-factor error times the number \(L\) of factors to tend to \(0\).
 
@@ -6535,11 +6532,11 @@ If \(p\propto e^{-V}\) on \([\alpha,\beta]\) with \(V''\ge k\) and \(|V'''|\le B
 This gives \(|\kappa_3|\le4B/k^3\) plus explicit boundary and higher-order terms.
 On \(J=[3/(4n),5/(4n)]\) with tilt \(|s|\le n^2/100\) and \(n\ge10^4\), it yields \(|\kappa_3|\le4205\,n^{-5}\).
 Exact quadrature gives \(\kappa_3n^5\in[13.8,18.7]\).
-Herbst, Bakry--\'Emery and the r59b zero-free disc are no longer used.
-The cluster bound of r55 makes the r60 constants explicit: \(|\Phi'|\le0.535\,\omega n\Lambda\) and \(|\Phi''|\le7.77\,\omega^2n\Lambda^2\) on \(t\le2/n\).
-The r60 smallness assumption on \(c_0\) is therefore not needed.
+Herbst, Bakry--\'Emery and the zero-free disc are no longer used.
+The cluster bound makes the constants explicit: \(|\Phi'|\le0.535\,\omega n\Lambda\) and \(|\Phi''|\le7.77\,\omega^2n\Lambda^2\) on \(t\le2/n\).
+The smallness assumption on \(c_0\) is therefore not needed.
 The \(t>2/n\) tail also gets a two-line proof.
-Assembling r52, r55, r57, r60 and r63 (\texttt{v2/notes/r63.md}; script \texttt{v2/scripts/r63\_kappa3\_sharp.py}) gives:
+Assembling the cited steps (\texttt{v2/notes/r63.md}; script \texttt{v2/scripts/r63\_kappa3\_sharp.py}) gives:
 for \(1\le\Lambda\le\sqrt n\) and \(n\ge6\cdot10^4\omega^2\),
 \[
 |\ln Z-F_2|\le\bigl(125\,\omega^3+50\,\omega^2e^{2\omega^2}\bigr)\Lambda^3/n^2,
@@ -6550,8 +6547,8 @@ hence a summed error \(O(L^4/n^2)=o(1)\) for \(L=o(\sqrt n)\).
 and the Mayer-series identity for \(\ln\Xi\).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
 The argument was refereed internally (notes \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the fixes in Remark~\ref{rem:r2star-status}.
-It settles gap~2 only in the per-factor form of r52. It does not check that the r36 recursion consumes exactly
-this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100, modulo the unrefereed r88 hand steps (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
+It settles gap~2 only in the per-factor form. It does not check that the recursion consumes exactly
+this statement uniformly over its factors. (R\(2^*\)) is proved separately, modulo the unrefereed hand steps behind \(A_0=270\) (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of the earlier chain or this lemma. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
 \begin{remark}[Lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
@@ -6560,33 +6557,33 @@ this statement uniformly over its factors. (R\(2^*\)) is proved separately by r9
 It is \textbf{bypassed}: the \(k\)-cycle first-order statement below no longer uses it.
 Notes: \texttt{v2/notes/r62.md}, \texttt{r66a.md}, \texttt{r66b.md}, \texttt{r67a.md}, \texttt{r67b.md}, \texttt{r67c.md}, \texttt{r68\_verified.md}.
 
-\emph{r62 (regular base, \(B=2\)).}
+\emph{Regular base, \(B=2\).}
 For any degree sequence \(d\), \(u\ne v\), \(d'=d+e_u-e_v\) and \(K=\mathrm{codeg}(u,v)+\mathbf 1_{uv}\),
 \(N(d')/N(d)=\mathbb E_d\bigl[(d_v-K)/(d_u+1-K)\bigr]\) (bijection \(G\mapsto G-vx+ux\); brute-force checked).
 With factorial-moment bounds on \(K\), lemma (M) holds at \(B=2\) on a \(D\)-regular base for all \(D\le n/(16e)\), error \(\le C D/n^2\), \(C\) absolute.
-Non-regular bases are not covered by r62.
+Non-regular bases are not covered by this lemma.
 
-\emph{r65, corrected by r66b.}
-An earlier version of this section (round r65) claimed an exact two-switch identity \(P(B)=P(A)\rho\).
+\emph{Corrected two-switch step.}
+An earlier version of this section claimed an exact two-switch identity \(P(B)=P(A)\rho\).
 That identity is \emph{wrong}: it omits \(z_w=P(B,K=d_v)\), the graphs in \(B\) with no preimage.
 The correct identity is \(P(B)=P(A)\rho+z_w\); equivalently
 \(p_{uv}\bigl(1+\sum_w\rho_w\bigr)=d_u-\sum_w r_w(1-\rho_w)-\sum_w z_w\), \(r_w=P(uv,uw)\).
 It was brute-force checked on all graphs for 11 degree sequences, \(n=6,\dots,8\) (997 triples), and \(z_w>0\) occurs in 14 of 33 small cases.
 It holds for every degree sequence, but \(z\) is \(O(1/n)\) relative only by a sketched bound.
-The r65 conclusion for one step on a regular base survives:
-\(p''=\tfrac{(D-1)^2}{D(n-2)}(1+\theta)\), \(|\theta|\le C_1/n\) with \(C_1\approx1000\) crude, resting on r62 Lemma~A and the sketch for \(z\).
+The conclusion for one step on a regular base survives:
+\(p''=\tfrac{(D-1)^2}{D(n-2)}(1+\theta)\), \(|\theta|\le C_1/n\) with \(C_1\approx1000\) crude, resting on the Lemma~A of the regular-base section and the sketch for \(z\).
 The step error is of order \(D^2/n^2\), not \(D/n^2\), when only \(G_0\) is used.
-On a non-regular base the switching identity gives the base marginal only to relative \(1/n\); numerically a true \(-0.7/n\) gap remains, so r66b could not close a non-regular \(M\)-changing step.
+On a non-regular base the switching identity gives the base marginal only to relative \(1/n\); numerically a true \(-0.7/n\) gap remains, so this step could not be closed a non-regular \(M\)-changing step.
 
-\emph{r66a (bookkeeping).}
+\emph{Bookkeeping.}
 Assuming hypotheses (H) (error \(\le CkD^2/n^2\) over the \(k\) steps) and (H0) (\(B\) unit degree change costs \(O(BD/n)\)),
 a per-step error \(D^2/n^2\) suffices for the \(k\)-cycle statement when \(D=o(\sqrt n)\). This was conditional on (H),(H0) and checked by an exact DP.
 
-\emph{r67a, r67b.}
-r67a proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crude constants): choose the generic endpoint as the switching vertex so that exchangeability gives an exact degree-sum identity, and treat the closing step by the corrected two-switch identity. It is checked by enumeration (\(n=7,8\)) and exact DP (\(n\le32\)) in \texttt{v2/scripts/r67a\_brute.py} and \texttt{v2/scripts/r67a\_dp.py}.
-r67b proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\le n/600\)) from the Euler identity \(d_uN(d)=\sum_v\sum_{j\ge1}(-1)^{j+1}N(d-je_u-je_v)\) plus the corrected two-switch identity, using only first-order inputs. Its constants are hand-computed, and the DP check stops at \(n\le32\), \(D\le6\).
+\emph{Two-step bounds.}
+The k-cycle path case proves (H) for the \(k\)-cycle path, per-step error \(C(D^2+kD)/n^2\) (crude constants): choose the generic endpoint as the switching vertex so that exchangeability gives an exact degree-sum identity, and treat the closing step by the corrected two-switch identity. It is checked by enumeration (\(n=7,8\)) and exact DP (\(n\le32\)) in \texttt{v2/scripts/r67a\_brute.py} and \texttt{v2/scripts/r67a\_dp.py}.
+The near-regular case proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\le D\), \(12\le D\le n/600\)) from the Euler identity \(d_uN(d)=\sum_v\sum_{j\ge1}(-1)^{j+1}N(d-je_u-je_v)\) plus the corrected two-switch identity, using only first-order inputs. Its constants are hand-computed, and the DP check stops at \(n\le32\), \(D\le6\).
 
-\emph{r67c, r68 (the \(k\)-cycle theorem).}
+\emph{The \(k\)-cycle theorem.}
 
 \section{Side results (S6)}
 
@@ -6689,23 +6686,23 @@ expansion on \(L=o(n^{1/2})\), with the cluster constants not written.
 leads to a second-order cluster expansion, checked numerically, in which the
 \(L^3/n\) term is an explicit deterministic coefficient. It matches the known
 \(\kappa_2\) exactly, with residual \(O(L^4/n^2)\), so no uncancelled \(L^3/n\)
-term remains. Correction (r43/r44): \(q_k=n^{-k}e^{\varphi(k)}\) with
+term remains. Correction: \(q_k=n^{-k}e^{\varphi(k)}\) with
 \(\varphi(k)=k^2/n+\psi(k)\), so the weight is \emph{not} product-form over edges
 (it carries a mean-field \(e^{k^2/n}\) factor) and plain Kotecky--Preiss does not
 apply to this sum as stated. This is a sketch.
-Numerics show the gap-3 backward map is contractive. r45's total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; the r46 recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. Round r48 computes the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). Round r50 tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Round r52 (sketch): the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). Round r55 makes the constants explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), using Penrose's tree bound (quoted, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Rounds r53 and r56 (lemma L1\('\) for arbitrary \(d\)): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
+Numerics show the gap-3 backward map is contractive. An earlier total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; a recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. The \(k=3\) clusters are computed the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). An exact enumeration tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Sketch: the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). The constants are made explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), using Penrose's tree bound (quoted, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Lemma L1\('\) for arbitrary \(d\): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
 
-A zero-freeness test (r47, r49; numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
+A zero-freeness test (numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
 
 \emph{Superseded; retired.}
-(R\(2^*\)) is now proved by rounds r95 and r100 on the range of Remark~\ref{rem:r2star-status}, and gap~4
-below is not an input to that proof (nor to any statement here; the audit of round r143 found that closing it
-would change no theorem, so it is retired, not pursued). The r36 chain had four listed gaps, kept here as a record: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
+(R\(2^*\)) is now proved on the range of Remark~\ref{rem:r2star-status}, and gap~4
+below is not an input to that proof (nor to any statement here; the audit found that closing it
+would change no theorem, so it is retired, not pursued). The earlier chain had four listed gaps, kept here as a record: a tail bound for the overlap \(m_j=|F\cap U_j|\) needed to linearise
 in \(m_j\) (circular with the \(O(L^3/n)\)-accurate Lemma~\ref{lem:avoid-overlap}
 unless bootstrapped); a rigorous Kotecky--Preiss bound with signed weights; error
 propagation through the backward recursion; and verification of \(\kappa_k\), \(k\ge3\),
 and of tail summability (only \(x=2\) was tested). Gap~4 (\(\kappa_k\), \(k\ge3\), via (T3) or the zero-free disc (Z\(_R\)))
-is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (r92c, by \(\sigma\)-relabelling; r128 gives a zero-free disc of radius about \(n/(1087L)\) for all \(L\) but only for the proxy \(f_{\mathrm{CM}}\), and (Z\(_R\)) for the true generating function is open and retired, Section~\ref{sec:status}), Lemma K as
+is bypassed, not closed. (Z\(_R\)) is known only for \(L=o((\log n)^{1/4})\) (by \(\sigma\)-relabelling; a zero-free disc of radius about \(n/(1087L)\) for all \(L\) but only for the proxy \(f_{\mathrm{CM}}\), and (Z\(_R\)) for the true generating function is open and retired, Section~\ref{sec:status}), Lemma K as
 stated is false there, and the Ursell and S-gas routes were refuted.
  The uniform-in-\(D\) local-variation lemma L1\('\) for arbitrary degree
 sequences and \(D\le n^c\) is open. Asymptotic-enumeration formulas control
@@ -6719,7 +6716,7 @@ Kotecky--Preiss cluster expansion on \(D\le cn^{1/4}\) (with weaker error
 \label{rem:rounds-r40-r41}
 Both items are \emph{sketch level}; nothing here is upgraded to a theorem.
 
- The weight in the r30 factorial-moment bound E3 is recomputed with
+ The weight in the factorial-moment bound E3 is recomputed with
 explicit \(D\). A fresh position is a loop, of mean \(\lambda_1=(D-1)/2\), or a double
 edge, of mean \(\lambda_2=(D-1)^2/4\); the fresh weight is exactly
 \(w=\lambda_1+\lambda_2=(D^2-1)/4\) (elementary, checked against exact means).
@@ -6727,29 +6724,29 @@ Defect sites weigh at most \(2l^2D^2n^{-(p-q)}\) and free sites are counted by b
 giving \(f\le D\delta\) for total defect \(\delta\). Then
 \(l!\,\EE\binom{X+Y}{l}\le 2w^l(1+R_l)\) with \(R_l\le 2\rho_l/n\),
 \(\rho_l=2l^3D^2(Dl^2)^D\). The previous range \(D\le c(\ln n)^{1/4}\) improves to
-\(D\le\sqrt{\ln n}-4\ln\ln n-O(1)\), conditional on the unrechecked r30/r38
+\(D\le\sqrt{\ln n}-4\ln\ln n-O(1)\), conditional on the unrechecked earlier steps
 dependencies (relative Lipschitz step, application section, ordering constants of
 defect types). The barrier \(\sqrt{\ln n}\) is intrinsic to absolute-value
-Bonferroni (error \(e^{2w}\)); beyond it a cumulant route is needed. The r30 remark on
+Bonferroni (error \(e^{2w}\)); beyond it a cumulant route is needed. The remark on
 the true weights is corrected: they are \((D-1)/2\) and \((D-1)^2/4\).
 Numerics (\texttt{v2/scripts/r40\_E3\_check.py}) reproduce: exact fresh means, moment
 ratios \(0.94\)--\(1.00\), and the range table (e.g.\ \(\ln n=2303\): \(D\le20\)).
 Notes: \texttt{v2/notes/r40\_E3.md}.
 
- The circularity in gap~1 of r36 is avoided by bounding each conditional
+ The circularity in gap~1 is avoided by bounding each conditional
 one-step overlap \(X_i=|M_i'\cap F|\) by iterated switching,
 \(\PP(S\subseteq M)\le(n-2s-2-4L)^{-s}\) (elementary modulo constants), which makes
 \(X_i\) sub-Poisson\((L/2)\) in mgf given any history. A tower-property mgf argument
 then gives \(\PP(m_j\ge CL^2)\le e^{-cL^2}\); tilts \(y\in[1/2,2e]\) cost a
 deterministic \(e^{O(L)}\) per step. Only the one-step bound is proof-grade; the tilt,
 the tail, and the integration of \(m\) (needed because \(e^{-cL^2}\) alone is not enough when
-\(L^2\lesssim\log n\)) are sketched. Gaps 2--4 of r36 (signed KP constants, error
+\(L^2\lesssim\log n\)) are sketched. Gaps 2--4 (signed KP constants, error
 propagation, \(\kappa_k\) for \(k\ge3\)) are not needed for (R\(2^*\)) (Remark~\ref{rem:r2star-status}).
-\emph{Correction:} r41 \S2 and r36 \S3 identified \(\nu_L\) with the sequential model (\(M_1\) uniform, \(M_i\)
+\emph{Correction:} The earlier notes identified \(\nu_L\) with the sequential model (\(M_1\) uniform, \(M_i\)
 uniform on the perfect matchings of \(K_n-U_i\)) and said the avoid-factors cancel exactly. That is false:
 \(\nu_L\) is the sequential law reweighted by \(\prod_j\zeta(U_j)\), \(\zeta(U)=\PP(\text{uniform matching avoids }U)\), and
-\(\zeta\) is not constant on \((j-1)\)-regular \(U\) (at \(n=8\), \(\zeta(C_8)\neq\zeta(2C_4)\)). r95's Lemma Link repairs this at cost
-\(K(1)L^4/n^2\), proved from r63. The one-step overlap bound above concerns the sequential model only. Numerics
+\(\zeta\) is not constant on \((j-1)\)-regular \(U\) (at \(n=8\), \(\zeta(C_8)\neq\zeta(2C_4)\)). The Lemma Link repairs this at cost
+\(K(1)L^4/n^2\), proved from the per-factor bound. The one-step overlap bound above concerns the sequential model only. Numerics
 (\texttt{v2/scripts/r41\_tail\_and\_x.py}): small-\(n\) Monte Carlo is sub-Poisson
 (not a test of tail constants); the \(x\)-scan residual \(\cdot n^2/L^4\) stays bounded
 (\(0.12,1,6.9,50\) for \(x=1.5,2,3,5\)), second-order formula only.
@@ -6760,8 +6757,8 @@ Notes: \texttt{v2/notes/r41\_overlap\_tail.md}.
 \label{rem:weak-law-false}
 Residual step~2 (the avoidance lemma on host degrees \(g\)) cannot be proved in
 the stated form. Its variance hypothesis is false in regime~(B) at the pairing
-level (r15w1, r33). The weak-law form was left open in r33 because a second moment
-can be dominated by a rare overlap. Round r37 answers this: with \(X=Z/\EE Z\), the
+level. The weak-law form was left open because a second moment
+can be dominated by a rare overlap. The next step answers this: with \(X=Z/\EE Z\), the
 statistic \(\Lambda(H)=\sum_{uv\in H}y_uy_v\) (with \(y_v\) the host-degree
 deviations) has a planted mean shift of
 \(\sqrt K\) null standard deviations, with unchanged variance, so the planted law is a
@@ -6846,7 +6843,7 @@ The step formula is
 The cycle brackets \(b_j\) sum to \(k(2D+k-4)\), which gives \(f_1\).
 The case \(D=3,4\) needs no separate proposition, since the chain can be oriented so that \(d_v\ge2\).
 
-\emph{Status.} The round-by-round log behind this outline (rounds r69--r86, with the exact-arithmetic scripts) is in \texttt{v2/notes/r229\_history.md}. Lemma (M) as originally phrased (fourth cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
+\emph{Status.} The log behind this outline (with the exact-arithmetic scripts) is in \texttt{v2/notes/r229\_history.md}. Lemma (M) as originally phrased (fourth cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
 \end{remark}
 
 \subsection{Restatements that reduce nothing}
@@ -7047,7 +7044,7 @@ flatness-plus-contiguity argument with the roles of \(d\) and \(\ell\) exchanged
 \begin{remark}[Relation to Proposition~\ref{thm:long-step}]
 \label{rem:long-sparse-vs-conj}
 Proposition~\ref{thm:long-sparse-near-complete} is a one-deletion of length
-\(\omega(n^{1/2})\), but the short degrees \(d\) and \(n-d-L=\ell\) are
+\(\omega(n^{1/2})\), but the short degrees \(d\) and \(n-1-d-L=\ell\) are
 \(o(n^{1/3})\) rather than \(\Theta(n)\).
 Proposition~\ref{thm:long-step} is the same conclusion with all four margins linear.
 The complementary factor count does not reach that band:
@@ -10592,7 +10589,7 @@ only the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) value of Lemma~\ref{lem:phi6-
 \end{enumerate}
 The inputs of Proposition~\ref{thm:mllt-sparse} from \cite[Theorem~2.6 and Lemma~2.7]{IM25} were checked
 against the source (notes \texttt{r185\_midfail.md}); they are not the problem.
-The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is an exact computer-algebra identity in \(\mathbb Q(a,\lambda)\) (finite rational computation,
+The grid evaluation and the field computation agree. The identity for all \((a,\lambda)\) is an exact computer-algebra identity in \(\mathbb Q(a,\lambda)\) (finite rational computation,
 per-package formulas asserted by \texttt{r222\_package\_identities.py}); it is not a hand derivation, and it is only as sound as the Wick-class enumeration and edge-limit inputs listed above;
 the order-\(1/n\) error control that turns it into a variance rate is that of Lemma~\ref{lem:a-minus-two-class}
 and has not been re-refereed.
@@ -10720,7 +10717,7 @@ and~\ref{rem:eight-factors} indicate that the term cancels, but that is not prov
 joint cumulants are \(O(n(na)^{r-(\ell_1+\cdots+\ell_r)/2})\), so the expansion runs in
 powers of \(1/(na)=1/L\) with terms \(n/L,\,n/L^2,\,n/L^3,\ldots\). The first is cancelled in
 the second difference (Lemma~\ref{lem:cumulant-constant}), and the \(a^{-2}\) part of the
-second also cancels (Lemma~\ref{lem:sparse-second-diff}, proved in r198 from the exact identity of r195). Formally, then, the relative
+second also cancels (Lemma~\ref{lem:sparse-second-diff}, proved from the exact identity). Formally, then, the relative
 variance is \(O(1/L+n/L^3)\) throughout \(n^{1/3}\ll L\), which contains the window. The
 obstruction is analytic, not algebraic. Any bound on \(\int|F|\) loses the factor
 \(e^{\Theta(1/a)}=e^{\Theta(n/L)}\) against \(\int F\), because
@@ -10733,12 +10730,12 @@ Lemma~\ref{lem:factor-tilt} removes the size restriction on factor tilts: for an
 angle \(\xi_F\), the star of that vertex is \(\chi(\xi)^{n-1}\) (gain \(e^{-\Omega(L)}\)) times an
 \(O(a)\) analytic perturbation of the untilted star, whose total size on the box is
 \(O(a\,n\cdot n^{\varepsilon}(na)^{-1/2})=O(n^{\varepsilon}L^{1/2})=o(L)\).
-\emph{Round r197 (notes \texttt{v2/notes/r197\_tilted\_bulk.md}).} The signed bulk evaluation is now
+\emph{Tilted bulk (notes \texttt{v2/notes/r197\_tilted\_bulk.md}).} The signed bulk evaluation is now
 proved for bad vertices inside the analytic region: Step~6 of the proof of
 Proposition~\ref{thm:mllt-sparse}, with Lemma~\ref{lem:diagram-weights}. In the whitened coordinates
 \(\boldsymbol x=T^{-1}\tilde{\boldsymbol\Theta}\) every bad set \(S\) gives an exact product region. The
 bulk is an IM25 integral with \(S\) pinned, and the pinning and tilts change \(\operatorname{Re}h\) by
-\(o(1)(|S|+|x_S|^2)\). This closes the annulus gap found in r194 and r196, so
+\(o(1)(|S|+|x_S|^2)\). This closes the annulus gap found earlier, so
 Proposition~\ref{thm:mllt-sparse} and the range \(\sqrt n=o(L)\) of Proposition~\ref{thm:long-step} no
 longer rest on it.
 With Lemma~\ref{lem:sparse-second-diff} it also gives the range \(L\ge C_0\sqrt n\)
@@ -10838,7 +10835,7 @@ gives \(v_i^\pm\le C_c/n^2\), so the budget is at most \(L\sqrt{C_c}/n\).
 
 The open conjectures (Conjecture~Q and its config-split form,
 the residual conjectures), the reductions to them, the \((L_d)\) program with each open input named,
-the open inputs of rounds r207--r217, and the retired routes with their refutations
+the open inputs listed earlier, and the retired routes with their refutations
 are stated in the companion file \texttt{program.tex}
 (built separately, with the same preamble, referring back to this file).
 In short, the open items in this paper are:
