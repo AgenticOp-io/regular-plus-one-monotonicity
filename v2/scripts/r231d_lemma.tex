@@ -1,0 +1,41 @@
+\begin{lemma}[Large-overlap tail]
+\label{lem:linear-tail}
+Let \(c\in(0,1/2]\), \(a=D/n\in[c,1-c]\), and \(1\ll L\), \(L^2=o(n)\), \(Ln\) even, and let \(\rho(F_1,F_2)=N(F_1\cup F_2)N(\emptyset)/(N(F_1)N(F_2))\) for \(L\)-regular graphs \(F_1,F_2\) on \([n]\).
+Assume the determinant input used in Propositions~\ref{thm:linear-below-sqrt} and~\ref{thm:half-below-sqrt} (from~\cite{PlusOneV1}): the logarithm of the determinant ratio is at most \(C_0(k+L^2)/n\) in absolute value, for every \(k=|F_1\cap F_2|\le Ln/2\).
+Put \(w=(2/c)e^{C_0}\) and \(\kappa_0=e^2w+2\).
+Then for every constant \(\kappa\ge\kappa_0\), with \(F_1,F_2\) independent and uniform,
+\[
+\EE\bigl[\rho(F_1,F_2)\,1_{\{|F_1\cap F_2|>\kappa L^2\}}\bigr]\le 3e^{C_0}e^{-L^2}+o(1)\to0 .
+\]
+Consequently the large-overlap tail of Propositions~\ref{thm:linear-below-sqrt} and~\ref{thm:half-below-sqrt} vanishes (take \(\kappa\ge\kappa_0\) there; this is permitted, since the expansion of Proposition~\ref{prop:origin-linear} holds for every fixed \(\kappa\)).
+\end{lemma}
+
+\begin{proof}
+Write \(s=Ln/2\), \(M=Ln\), \(k=|F_1\cap F_2|\).
+
+\emph{Step 1: the ratio is at most \(e^{C_0}w^k\).}
+Write \(\log\rho=f(2s-k)+f(0)-2f(s)+\Delta\) with \(f\) as in Proposition~\ref{prop:origin-linear} and \(|\Delta|\le C_0(k+L^2)/n\).
+With \(N=E_0-e\), \(M_e=m_0-e\) one has \(f(e)=-M_e\log M_e-(N-M_e)\log(N-M_e)+N\log N\) and \(N-M_e\) is constant, so \(f'(e)=\log(M_e/N)\) and \(f''(e)=1/N-1/M_e<0\).
+For \(0\le e\le Ln\) and \(L\le cn/4\) (true for large \(n\)), \(M_e/N\ge(cn^2/2-Ln)/(n^2/2)\ge c/2\), so \(\log(c/2)\le f'\le0\).
+Concavity gives \(f(2s)+f(0)-2f(s)\le0\), and \(f(2s-k)-f(2s)\le k\log(2/c)\). Hence
+\(\log\rho\le k\log(2/c)+C_0(k+L^2)/n\le k\log w+C_0\), using \(L^2\le n\) and \(1/n\le1\).
+
+\emph{Step 2: overlap law.}
+Fix \(F_1\), a set \(A\subseteq F_1\) with \(|A|=j\le M/4\), and let \(F_2\) be uniform. Realise \(F_2\) as the configuration model (\(M\) points, \(L\) per vertex) conditioned on being simple; every simple graph has \((L!)^n\) pairings. By McKay--Wormald (Combinatorica 11 (1991)), \(p_s=\PP(\text{simple})=\exp(-(L^2-1)/4-L^3/(12n)+O(L^2/n))\ge e^{-L^2}\) for \(L^2=o(n)\), \(n\) large (cited, not re-derived).
+For each edge \(uv\in A\) choose a point in cell \(u\) and a point in cell \(v\) (at most \(L^2\) ways); a fixed set of \(j\) disjoint point pairs lies in a uniform pairing with probability \(1/\prod_{i=1}^j(M-2i+1)\le(2/M)^j\) since \(M-2i+1\ge M/2\) for \(j\le M/4\). So
+\(\PP(A\subseteq F_2)\le e^{L^2}(2L^2/M)^j=e^{L^2}(2L/n)^j.\)
+A union bound over the \(\binom sj\) such sets gives \(\PP(k=j)\le\PP(k\ge j)\le\binom sj(2L/n)^je^{L^2}\) for \(j\le j_0:=\lfloor s/2\rfloor\le M/4\).
+
+\emph{Step 3a: \(\kappa L^2<k\le j_0\).}
+\(\binom sk(2L/n)^k\le(es\cdot 2L/(nk))^k=(eL^2/k)^k\). With Step 1,
+\(\sum_{\kappa L^2<k\le j_0}\PP(k)\,e^{C_0}w^k\le e^{C_0}e^{L^2}\sum_{k>\kappa L^2}(ewL^2/k)^k.\)
+For \(k>\kappa L^2\), \(ewL^2/k<ew/\kappa\le ew/(e^2w+2)<1/e\), so the sum is at most \(\sum_{k>\kappa L^2}e^{-k}\le2e^{-\kappa L^2}\), and the whole is \(\le2e^{C_0}e^{(1-\kappa)L^2}\le2e^{C_0}e^{-L^2}\) as \(\kappa\ge2\).
+(For large \(n\), \(j_0>\kappa L^2\) because \(L=o(\sqrt n)\); otherwise this range is empty.)
+
+\emph{Step 3b: \(k>j_0\).}
+Since \(w\ge1\), \(\sum_{k>j_0}\PP(k)e^{C_0}w^k\le e^{C_0}w^s\PP(k\ge j_0)\le e^{C_0}w^s2^s(2L/n)^{j_0}e^{L^2}\).
+Now \(2L/n\le2n^{-1/2}\) for large \(n\), \(j_0\ge s/2-1\), and \(L^2\le s\) (as \(L\le n/2\)), so the logarithm is at most
+\(C_0+s(\log(2w)+1)-(s/2-1)\bigl(\tfrac12\log n-\log2\bigr)\le-\tfrac s8\log n\to-\infty\) for large \(n\).
+Adding Steps 3a and 3b gives the claim (with \(3e^{C_0}\) absorbing constants).
+\end{proof}
+
