@@ -205,7 +205,7 @@ Other nesting results: \cite{Gao21} (\(d\to d+1\) for \(\omega(1)=d\le n^{1/3}\)
 results of Gao--Isaev--McKay. The full nesting conjecture is open. (Taken from the introductions of those papers;
 we have not re-read their proofs for this audit.)
 \item \textbf{The long step at linear length is not new.}
-Proposition~\ref{cor:long-step-all} for linear \(L\), and Corollary~\ref{cor:long-step-linear}, are
+Proposition~\ref{cor:long-step-all} for linear \(L\), and Proposition~\ref{cor:long-step-linear}, are
 implied by the \(\Omega(d)\) nesting of~\cite{BIM25}. What this paper adds is
 \(L=o(n)\) at linear degrees (Proposition~\ref{thm:long-step}) and the factor-moment statements behind it.
 \item \textbf{The ordered-peel theorem through \(\sqrt n\)} (Outline~\ref{thm:peel-second-moment-sqrt},
@@ -314,7 +314,7 @@ The coupling is a free configuration split~\cite{Wormald99,JLR00}, not the
 matching peel of the rate-\(1/3\) residual.
 Recorded from the companion; not proved here and not re-checked in this audit.
 
-\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}; (conditional on PlusOneV1, thm:linear-below-sqrt)]
+\begin{proposition}[Linear-host factor moment below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}]
 \label{thm:linear-below-sqrt}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(L\to\infty\) satisfy \(Ln\) even, \(L\le D\), and
@@ -560,7 +560,7 @@ be the hypergeometric law of the overlap of two uniform \(L\)-subsets of a
 \(D\)-set, let \(S\) be a sum of \(n\) independent copies, and put
 \(\alpha_0=L^2/D=\EE S/n\).
 
-\begin{proposition}[One deletion below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}; (conditional on PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt)]
+\begin{proposition}[One deletion below the square root; conditional on Proposition~\ref{thm:plus-one-recorded}]
 \label{thm:deletion-below-sqrt}
 Let \(n\) be even and let \(d,L\) satisfy
 \(\min(d,n-d,d+L,n-d-L)=\Theta(n)\), with \(dn\) and \(Ln\) even,
@@ -605,7 +605,7 @@ on \(G(n,D)\). Combining that identity with the \(o(n^{1/3})\) moment of
 ~\cite{PlusOneV1} enters the past-\(\sqrt{n}\) regime along the near-complete
 side.
 
-\begin{theorem}[Long step from in-probability flatness (conditional)]
+\begin{proposition}[Long step from in-probability flatness (conditional)]
 \label{thm:long-from-flat}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Theorem~\ref{conj:long-step}.
@@ -620,7 +620,7 @@ tend to \(1\) in probability.
 Then there is a coupling of a \(d\)-regular graph \(G\) and a \((d+L)\)-regular
 graph \(H\) with \(G\subset H\) such that each marginal is within total variation
 \(o(1)\) of the uniform regular graph of the same degree.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Let \(D=d+L\) and let \(\mathcal T_D\) be the set of \(D\)-regular graphs on \([n]\).
@@ -677,10 +677,10 @@ Proposition~\ref{thm:long-step}; the window \(L\asymp\sqrt n\) is closed under \
 Proposition~\ref{thm:deletion-below-sqrt} gives the deletion for
 \(L^2=o(n)\), and Proposition~\ref{thm:third-step-recorded} already
 occupies \(L=o(n^{1/3})\).
-Theorem~\ref{thm:long-exact-upper} removes the upper factor count from the list:
+Proposition~\ref{thm:long-exact-upper} removes the upper factor count from the list:
 the upper graph can be sampled exactly, and only one inverse-weighted extension
 count remains.
-Theorem~\ref{thm:long-from-peel} replaces that count by the number of ordered
+Proposition~\ref{thm:long-from-peel} replaces that count by the number of ordered
 sequences of \(L\) successive perfect matchings.
 Proposition~\ref{prop:peel-budget} sums the matching-scale increment: under a
 recurrence that adds \(O(1/n)\) at each matching, the relative variance of the
@@ -1167,7 +1167,7 @@ the \(2k\)-set, so \(\|\Delta\|_F=O(\sqrt{k})\), and
 \(\|H^{-1}\|=O(1/n)\). The product is \(O(k/n^2)\).
 \end{proof}
 
-\begin{proposition}[Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200); (conditional on IM25)]
+\begin{proposition}[Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200)]
 \label{thm:matching-linear-rate}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
@@ -4241,7 +4241,7 @@ Conjecture~\ref{conj:Q}.
 
 \section{The ordered peel (S5)}
 
-\begin{theorem}[Long step with an exact upper graph (conditional)]
+\begin{proposition}[Long step with an exact upper graph (conditional)]
 \label{thm:long-exact-upper}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Theorem~\ref{conj:long-step}.
@@ -4269,7 +4269,7 @@ Then \(H\) is exactly uniform, \(\PP(G\subset H)=1-\delta\), and
 In particular, \(\delta=o(1)\) and \(a/\bar a\to 1\) in \(L^1\) produce both
 marginals within total variation \(o(1)\) of uniform, with containment failing
 on an event of probability \(o(1)\).
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 The graph \(H\) is drawn from \(\mu_{d+L}\), so its marginal is exact.
@@ -4319,9 +4319,9 @@ where the last step substitutes \(|\mathcal T_d|/|\mathcal T_{d+L}|=(1-\delta)/\
 
 \begin{remark}[The upper count need not be flat]
 \label{rem:exact-upper-eight}
-Theorem~\ref{thm:long-from-flat} asks for flatness of both factor counts, because
+Proposition~\ref{thm:long-from-flat} asks for flatness of both factor counts, because
 the uniform containment pair reweights each side by its own count.
-Theorem~\ref{thm:long-exact-upper} uses the upper count only through the
+Proposition~\ref{thm:long-exact-upper} uses the upper count only through the
 weights \(1/Z\). A host with a large count contributes less per factor, so a
 spike in \(Z\) need not move \(a\).
 On eight vertices, with \(d=2\) and \(L=2\), every \(4\)-regular graph has a
@@ -4364,7 +4364,7 @@ complement of a \(2\)-factor on eight vertices. The ratio
 cancellation that removes a factor-count spike when both degrees are linear.
 \end{remark}
 
-\begin{theorem}[Long step from an ordered matching peel (conditional)]
+\begin{proposition}[Long step from an ordered matching peel (conditional)]
 \label{thm:long-from-peel}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Theorem~\ref{conj:long-step}.
@@ -4382,7 +4382,7 @@ tend to \(1\) in probability.
 Then there is a coupling of a \(d\)-regular graph \(G\) and a
 \((d+L)\)-regular graph \(H\) with \(G\subset H\) such that each marginal is
 within total variation \(o(1)\) of the uniform regular graph of the same degree.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Let \(\mathcal T_D\) be the set of \(D\)-regular graphs, and write
@@ -4424,7 +4424,7 @@ For each host with \(P_{d+L}>0\), the decompositions of its \(L\)-factors
 partition its ordered sequences, so \(\sum_g b(g)=(1-\delta)|\mathcal T_{d+L}|\).
 The average of \(b\) is therefore
 \(\bar b=(1-\delta)\,|\mathcal T_{d+L}|/|\mathcal T_d|\).
-The same algebra as in Theorem~\ref{thm:long-exact-upper} gives
+The same algebra as in Proposition~\ref{thm:long-exact-upper} gives
 \[
 \dTV(G,\mu_d)
 =
@@ -4440,7 +4440,7 @@ In-probability flatness supplies \(\eta\le\alpha\) and \(\delta\le\alpha\), for
 all large \(n\), such that both
 \(\PP(|P_{d+L}-\pi|\ge\alpha\pi)\le\eta\) and
 \(\PP(|Q-\kappa|\ge\alpha\kappa)\le\eta\).
-The same degree sum as in the proof of Theorem~\ref{thm:long-from-flat}
+The same degree sum as in the proof of Proposition~\ref{thm:long-from-flat}
 converts the second of these into \(\EE|Q/\kappa-1|\le 2\alpha+2\eta\): the
 identity \(1-(1-\eta)(1-\alpha)=\alpha+\eta-\alpha\eta\) was checked, so the
 graphs outside the concentration window hold at most the fraction
@@ -4529,7 +4529,7 @@ for every such degree and every \(j<L\),
 Then \(\Var P_L/(\EE P_L)^2=O(L/n)\).
 In particular the hypothesis \(L=o(n)\) forces \(P_L/\EE P_L\to 1\) in
 probability at the degrees \(d+L\) and \(n-1-d\), and
-Theorem~\ref{thm:long-from-peel} supplies the coupling in
+Proposition~\ref{thm:long-from-peel} supplies the coupling in
 Theorem~\ref{conj:long-step}.
 \end{proposition}
 
@@ -4547,12 +4547,12 @@ O\Bigl(\frac1n\Bigr)
 O\Bigl(\frac{L}{n}\Bigr).
 \]
 The recurrence is used at the two degrees \(d+L\) and \(n-1-d\) that
-Theorem~\ref{thm:long-from-peel} needs; the second lies outside
+Proposition~\ref{thm:long-from-peel} needs; the second lies outside
 \([d,d+L]\) in general, which is why the hypothesis includes it, and the base
 case holds at every linear degree.
 Whenever \(L=o(n)\) the right-hand side tends to \(0\).
 Chebyshev's inequality gives the in-probability flatness required by
-Theorem~\ref{thm:long-from-peel}, at degree \(d+L\) and at degree \(n-1-d\).
+Proposition~\ref{thm:long-from-peel}, at degree \(d+L\) and at degree \(n-1-d\).
 \end{proof}
 
 The recurrence is the remaining estimate.
@@ -4650,7 +4650,7 @@ Flatness of \(P_L\) does not identify flatness of the factor count \(Z_L\).
 The additive increment in Proposition~\ref{prop:peel-budget} remains a
 separate unproved cancellation.
 
-\begin{proposition}[Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\cite{IM25}; (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:successive-peel}
 Let \(n\) be even, let \(c\in(0,1/2]\), and let \(D\) and \(L\ge 1\) satisfy
 \(D\le(1-c)n\) and \(D-L+1\ge n/2\).
@@ -4701,7 +4701,7 @@ successive uniform perfect matchings of the complement to a uniform
 containment is sure, and the upper law is within \(C_cL/n\) of
 \(\mu_{d+L}\).
 
-\begin{proposition}[Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\cite{IM25}; (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:peel-bounded-to-flat}
 Assume the hypotheses of Proposition~\ref{thm:successive-peel}.
 Write \(P_j^{(e)}\) for the number of ordered sequences of \(j\) successive
@@ -4963,7 +4963,7 @@ For real \(q\), Lyapunov's inequality gives
 \(\EE[Y^q]\le\EE[Y^{\lceil q\rceil}]^{q/\lceil q\rceil}\).
 \end{proof}
 
-\begin{proposition}[Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25}; (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
 \label{thm:peel-moments}
 Fix \(c\in(0,1/2]\), an integer \(j\ge1\), and a real \(q\ge1\).
 Let \(n\) be even and let \(e\) satisfy \(\min(e-j+1,n-e)\ge cn\).
@@ -6033,7 +6033,7 @@ and by the closed form of \(\kappa_2=-L^3/n+L^2/n+O(L^4/n^2)\) the \(L^3/n\) ter
 \(A+B/(2\lambda)-(1-\lambda)^2/(2\lambda^2)=0\). What is left is \(O(L^2/n+L^4/n^2)=O(L^2/n)\) on \(L\le\sqrt n/(3w)\).
 \end{proof}
 
-\begin{proposition}[Ordered peel flatness through \(c'\sqrt n\); conditional on Outline~\ref{thm:peel-second-moment-sqrt}; (conditional on IM25, PlusOneV1, thm:peel-second-moment-sqrt)]
+\begin{proposition}[Ordered peel flatness through \(c'\sqrt n\); conditional on Outline~\ref{thm:peel-second-moment-sqrt}]
 \label{cor:peel-flat-sqrt}
 Fix \(c\in(0,1/2]\), let \(w'=\max(4/c-1,1)\), and assume the hypotheses of Proposition~\ref{thm:successive-peel}. For \(n\) large and
 \(L\le\sqrt n/(3w')\),
@@ -7031,7 +7031,7 @@ obstruction to Theorem~\ref{conj:long-step}; the argument uses transitivity of
 smaller side, so the matching-gap deletion is not confined to the linear band.
 \end{remark}
 
-\begin{proposition}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25}); (conditional on PlusOneV1)]
+\begin{proposition}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25})]
 \label{thm:process-to-Q}
 Assume~\cite[Conjecture~1.3]{BIM25}.
 Then Conjecture~\ref{conj:Q} holds: for every \(d\ge C\log n\) and
@@ -7057,7 +7057,7 @@ The process graphs \(G_{i_\pm}\) couple with the binomial graphs of matching
 density, losing \(o(1)\) probability.
 \end{proof}
 
-\begin{proposition}[Final-window reduction (conditional; the hypothesis restates the conclusion); (conditional on PlusOneV1)]
+\begin{proposition}[Final-window reduction (conditional; the hypothesis restates the conclusion)]
 \label{thm:window}
 Suppose that whenever \(d\ge C_3\log n\) and
 \[
@@ -7089,7 +7089,7 @@ The ``symmetric lower-window statement'' is stated nowhere in this paper and the
 conditional and should be read as a restatement, not a reduction.
 \end{remark}
 
-\begin{proposition}[Long step from the factor moment (conditional form); (conditional on PlusOneV1)]
+\begin{proposition}[Long step from the factor moment (conditional form)]
 \label{thm:long-from-moment}
 Assume Theorem~\ref{conj:factor-moment} at every degree \(D\) with
 \(\min(D,n-D)=\Theta(n)\).
@@ -7179,16 +7179,16 @@ Lemma~\ref{lem:deletion-density} bound the right-hand side by
 \(\sqrt{\Var(X)\cdot O(1/n^2)}=|\mu|\sqrt{\varepsilon\cdot O(1/n^2)}\).
 \end{proof}
 
-\begin{corollary}[Long step at linear length]
+\begin{proposition}[Long step at linear length; (conditional)]
 \label{cor:long-step-linear}
 Fix \(c\in(0,1/4]\), let \(n\) be even, and let \(d,L\) satisfy \(d\ge cn\),
 \(L\ge cn\) and \(n-1-d-L\ge cn\).
 There is a coupling of a uniform \(d\)-regular graph and a uniform
 \((d+L)\)-regular graph with \(\PP(G_d\subseteq G_{d+L})=1-o(1)\).
-\end{corollary}
+\end{proposition}
 
 \begin{proof}
-The proof of Theorem~\ref{thm:long-from-flat} uses only the in-probability
+The proof of Proposition~\ref{thm:long-from-flat} uses only the in-probability
 flatness of \(Z_L\) at host degrees \(d+L\) and \(n-1-d\), not \(L=o(n)\).
 At host degree \(d+L\), the factor length is \(L\), the co-length is \(d\), and
 the complement degree is \(n-1-d-L\). At host degree \(n-1-d\), they are \(L\),
@@ -7196,7 +7196,7 @@ the complement degree is \(n-1-d-L\). At host degree \(n-1-d\), they are \(L\),
 All of these are at least \(cn\ge\frac c2(n-1)\), so
 Theorem~\ref{thm:factor-moment-conditional} and Chebyshev's inequality give
 both flatnesses.
-Theorem~\ref{thm:long-from-flat} then gives \(G\subset H\) surely, with both
+Proposition~\ref{thm:long-from-flat} then gives \(G\subset H\) surely, with both
 marginals within total variation \(o(1)\) of uniform.
 Gluing maximal couplings of each marginal with its uniform law gives exact
 uniform marginals with \(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
@@ -7224,7 +7224,7 @@ If \(\alpha=0\), then \(L_n=o(n)\) and
 further subsequence has \(L_n^2=o(n)\) or \(n^{1/2}=o(L_n)\), so
 Proposition~\ref{thm:long-step} gives a contradiction.
 If \(\alpha>0\), then \(L_n\ge\frac\alpha2n\) eventually, and
-Corollary~\ref{cor:long-step-linear} with \(\min(c,\alpha/2)\) gives a
+Proposition~\ref{cor:long-step-linear} with \(\min(c,\alpha/2)\) gives a
 contradiction.
 \end{proof}
 
@@ -7497,7 +7497,7 @@ Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums t
 withdrawn. Nothing about the BIM scale follows from them.
 \end{remark}
 
-\begin{proposition}[Selection reduction for the container (conditional on item (iii)); (conditional on PlusOneV1)]
+\begin{proposition}[Selection reduction for the container (conditional on item (iii))]
 \label{thm:selection-reduces}
 Let \(d\), \(m\), and \(G^*_0\sim G\bigl(n,(1+\varepsilon_0)d/n\bigr)\) be as in the
 matching-peel construction of~\cite{PlusOneV1}, and write
@@ -8577,7 +8577,7 @@ The ratio \(\EE[Z^2]/(\EE Z)^2\) is the average, over pairs of \(L\)-factors, of
 the extension ratio \(N(F_1\cup F_2)N(\emptyset)/(N(F_1)N(F_2))\).
 That ratio still depends on the intersection of the two factors.
 Flatness of these scalars does not flatten it.
-Theorem~\ref{thm:long-from-flat} needs the factor counts themselves to be flat
+Proposition~\ref{thm:long-from-flat} needs the factor counts themselves to be flat
 in probability, which remains open on the balanced range.
 Proposition~\ref{prop:six-det-mass} shows that a vanishing determinant, on six
 vertices, contributes one fifth of the sum of the counts rather than the whole
@@ -10634,7 +10634,7 @@ the order-\(1/n\) error control that turns it into a variance rate is that of Le
 and has not been re-refereed.
 \end{proof}
 
-\begin{proposition}[One deletion of a long factor; conditional on Proposition~\ref{thm:plus-one-recorded}; (conditional on IM25, PlusOneV1, thm:deletion-below-sqrt, thm:linear-below-sqrt, thm:long-step, thm:plus-one-recorded)]
+\begin{proposition}[One deletion of a long factor; conditional on Proposition~\ref{thm:plus-one-recorded}]
 \label{thm:long-step}
 \label{conj:long-step}
 Let \(n\) be even and let \(d\) and \(L\) satisfy \(L=o(n)\),
@@ -10677,7 +10677,7 @@ Proposition~\ref{cor:factor-moment-sqrt}) applies to the \(L\)-factor count at
 host degree \(d+L\), where \(D-L=d\) and \(n-1-D=n-1-d-L\), and at host degree
 \(n-1-d\), where \(D-L=n-1-d-L\) and \(n-1-D=d\). Both relative variances tend
 to \(0\), so by Chebyshev's inequality both normalised counts tend to \(1\) in
-probability, and Theorem~\ref{thm:long-from-flat} gives a pair \(G\subset H\)
+probability, and Proposition~\ref{thm:long-from-flat} gives a pair \(G\subset H\)
 with each marginal within total variation \(o(1)\) of uniform.
 
 In the last two cases, glue a maximal coupling of each marginal with its
@@ -10742,7 +10742,7 @@ small constant.
 (a) Chaining sub-\(\sqrt n\) steps. Proposition~\ref{prop:chain-budget} is the exact
 budget: steps of length \(\ell\) close the window as soon as the relative variance
 \(v_\ell\) of the \(\ell\)-factor count is \(o(\ell^2/n)\) at the linear host degrees
-involved (Corollary~\ref{cor:window-criterion}); \(\ell=1\) is the matching condition
+involved (Proposition~\ref{cor:window-criterion}); \(\ell=1\) is the matching condition
 above. Proposition~\ref{thm:linear-below-sqrt} gives only \(v_\ell=o(1)\). Its error terms
 include the determinant ratio \(O((k+\ell^2)/n)\), which is never expanded, and the
 box remainder, of order \(n^{-1/4}\), so the best rate its proof supports is
@@ -10814,7 +10814,7 @@ coupling of \(G_d\sim\mu_d\) and \(G_{d+L}\sim\mu_{d+L}\) with
 \begin{proof}
 Fix \(i\) and let \((G,H)\) be uniform on the set of pairs with \(G\) \(D_{i-1}\)-regular,
 \(H\) \(D_i\)-regular and \(G\subset H\); it is nonempty because \(\EE Z_i^+>0\). By the proof of
-Theorem~\ref{thm:long-from-flat},
+Proposition~\ref{thm:long-from-flat},
 \(\dTV(\mathcal L(H),\mu_{D_i})=\frac12\EE|Z_i^+/\EE Z_i^+-1|\le\frac12\sqrt{v_i^+}\)
 (Cauchy--Schwarz), and \(\mathcal L(G)\) is \(\mu_{D_{i-1}}\) reweighted by the number
 of \(D_i\)-regular supergraphs, which has the law of \(Z_i^-\), so
@@ -10830,7 +10830,7 @@ consecutive pair distributed as above. Containment is transitive, so
 \(\PP(Y_0\not\subseteq Y_k)\le\sum_i\PP(Y_{i-1}\not\subseteq Y_i)\).
 \end{proof}
 
-\begin{corollary}[A per-step rate closes the window]
+\begin{proposition}[A per-step rate closes the window; (conditional)]
 \label{cor:window-criterion}
 Fix \(c\in(0,1/4]\). Suppose that \(\ell=\ell(n)\ge1\) satisfies
 \(\max v_{\ell'}(D)=o(\ell^2/n)\), the maximum taken over \(\ell'\in[\ell,2\ell)\) and over
@@ -10839,7 +10839,7 @@ is the relative variance of the \(\ell'\)-factor count of a uniform \(D\)-regula
 Then the conclusion of Proposition~\ref{thm:long-step} holds for every \(L\) with
 \(\ell\le L=O(\sqrt n)\) and \(\min(d,n-d,d+L,n-d-L)\ge2c n\), with no condition on
 \(L/\sqrt n\). The case \(\ell=1\) is the matching condition \(v_1=o(1/n)\).
-\end{corollary}
+\end{proposition}
 
 \begin{proof}
 Write \(L=q\ell+r\) with \(q\ge1\) and \(0\le r<\ell\). Use \(q-1\) steps of length \(\ell\) and
@@ -10849,7 +10849,7 @@ the hypothesis for large \(n\), because \(L=o(n)\) and the margins are \(2cn\). 
 \(q\cdot o(\ell/\sqrt n)=o(L/\sqrt n)=o(1)\).
 \end{proof}
 
-\begin{proposition}[Every \(L=o(n)\) by matching steps; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200); (conditional on IM25)]
+\begin{proposition}[Every \(L=o(n)\) by matching steps; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200)]
 \label{cor:long-step-all-L}
 Assume Theorems~1.2 and~1.3 of~\cite{IM25}. Fix \(c\in(0,1/4]\). Let \(n\) be even,
 \(L\ge1\), \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\). There is a coupling of a uniform
@@ -10946,11 +10946,11 @@ settles co-length one on every host of degree \(o(n)\).
 The earlier claim that the mid-window rate fails is withdrawn
 (Proposition~\ref{prop:mid-window-residue}); the weight \(-2\) residue vanishes.
 The four-linear-margin deletion is Proposition~\ref{thm:long-step}.
-Theorem~\ref{thm:long-from-flat} reduces that long step to in-probability
+Proposition~\ref{thm:long-from-flat} reduces that long step to in-probability
 flatness of the two factor counts.
-Theorem~\ref{thm:long-exact-upper} makes the upper graph exact and leaves
+Proposition~\ref{thm:long-exact-upper} makes the upper graph exact and leaves
 only the inverse-weighted extension count \(a(G)\).
-Theorem~\ref{thm:long-from-peel} reduces it instead to in-probability flatness
+Proposition~\ref{thm:long-from-peel} reduces it instead to in-probability flatness
 of the ordered matching-peel count, and Proposition~\ref{prop:peel-budget}
 reaches every \(L=o(n)\) once each added matching increases the relative
 variance by \(O(1/n)\).
@@ -11132,7 +11132,7 @@ The formal cubic \(L^3/(4n)\) is not the relative variance.
 
 \paragraph{Proposition~\ref{thm:long-step}.}
 The deletion follows from flatness of both factor counts, by
-Theorem~\ref{thm:long-from-flat}; that flatness is
+Proposition~\ref{thm:long-from-flat}; that flatness is
 Proposition~\ref{thm:factor-moment-sparse} on \(L=\omega(\sqrt{n})\).
 The matching chain (Proposition~\ref{thm:matching-linear-rate} and
 Lemma~\ref{lem:matching-step-l1}) is proved assuming Theorems~1.2 and~1.3

@@ -34,6 +34,8 @@ def closure(lbl, stack=()):
     if n["own_status"] in BAD:
         ext.add(lbl)
     cond = bool(ext) or n["effective_status"] in BAD
+    if re.search(r"conditional|assumes", n["title"], re.I):
+        cond = True
     for dep in n["deps"]:
         e, c = closure(dep, stack + (lbl,))
         ext |= e
@@ -63,7 +65,10 @@ if apply_to:
         m = re.match(r"\\begin\{" + env + r"\}(\[(.*)\])?\s*$", lines[s0])
         assert m, (lbl, lines[s0])
         title = m.group(2)
-        lines[s0] = "\\begin{proposition}[" + (title + "; " if title else "") + tag + "]"
+        if re.search(r"conditional|assumes", title or "", re.I):
+            tag = ""
+        body = "; ".join(x for x in (title, tag) if x)
+        lines[s0] = "\\begin{proposition}" + ("[" + body + "]" if body else "")
         depth = 0
         for j in range(s0 + 1, len(lines)):
             depth += len(re.findall(r"\\begin\{" + env + r"\}", lines[j]))

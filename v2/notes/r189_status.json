@@ -45,7 +45,7 @@
  "thm:long-from-flat": {
   "env": "theorem",
   "line": 608,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "lem:two-factor-identities": {
@@ -418,13 +418,13 @@
  "thm:long-exact-upper": {
   "env": "theorem",
   "line": 4244,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "thm:long-from-peel": {
   "env": "theorem",
   "line": 4367,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "prop:peel-budget": {
@@ -792,7 +792,7 @@
  "cor:long-step-linear": {
   "env": "corollary",
   "line": 7182,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "cor:long-step-all": {
@@ -951,7 +951,7 @@
  "thm:sharp-rate-short": {
   "env": "proposition",
   "line": 8180,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "prop:switching-accumulation": {
@@ -1372,13 +1372,13 @@
  "prop:chain-budget": {
   "env": "proposition",
   "line": 10800,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "cor:window-criterion": {
   "env": "corollary",
   "line": 10833,
-  "conditional": false,
+  "conditional": true,
   "inputs": []
  },
  "cor:long-step-all-L": {
