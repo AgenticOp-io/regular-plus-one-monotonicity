@@ -710,9 +710,11 @@ symbolic algebra from the definitions.
 For the identity, put \(a=t\lambda\). After clearing the denominator
 \(12t\lambda^3(1-t)(1-\lambda)\), the numerator of \(c_3+c_1-2c_2\) is a
 polynomial of degree less than \(7\) in \(t\) and in \(\lambda\).
-It vanishes at all \(49\) points of the grid
-\(\lambda\in\{9/17,\ldots,15/17\}\), \(t\in\{1/19,\ldots,7/19\}\), by exact rational
-arithmetic, so it is identically zero.
+Substituting the three formulas and clearing denominators, the
+rational function \(c_3+c_1-2c_2\) reduces to \(0\) as an exact identity in the
+field \(\mathbb Q(a,\lambda)\). This is a finite symbolic simplification (no grid,
+no floating point); it was confirmed by exact \texttt{sympy} \texttt{cancel} with
+\texttt{v2/scripts/r220a\_cumulant\_identity.py}, which asserts the zero result.
 The termwise second differences were computed the same way.
 \end{proof}
 
@@ -5755,9 +5757,14 @@ Lemma~\ref{lem:decomp-overlap}) but would also need a lower bound on the
 \(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
-\begin{proposition}[The cubic order cancels]
+\begin{hypothesis}[Second factorial cumulant of the overlap]
+\label{hyp:peel-kappa2}
+Under \(\nu_L\otimes\nu_L\), for \(L\)-regular \(F_1,F_2\) with \(L\le n^{1/2}/2\), the second factorial cumulant of \(T=|F_1\cap F_2|\) equals \(-L^3/n+L^2/n+O(L^4/n^2)\). This is the closed form asserted in the proof of Proposition~\ref{prop:peel-cubic-cancels} (adjacent pairs of edges contribute \(-2\), disjoint pairs \(+1\)). It is not derived in this paper. Exact enumeration of \(\nu_L\) at \((n,L)\in\{(6,2),(6,3),(8,2),(8,3)\}\) is consistent with it but is not a proof.
+\end{hypothesis}
+
+\begin{proposition}[The cubic order cancels (conditional on hyp:peel-kappa2)]
 \label{prop:peel-cubic-cancels}
-In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
+Assume Hypothesis~\ref{hyp:peel-kappa2}. In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
 \(\psi(e)=(N_0-e)H(\lambda(e))\) with \(H\) the binary entropy, \(N_0=\binom n2\),
 \(\lambda(e)\) as in the proof of Lemma~\ref{lem:containment-ratio}, and
 \(s=Ln/2\). The second difference of \(\psi\) in
@@ -5799,15 +5806,11 @@ then \(\Var P_L/(\EE P_L)^2\to0\) throughout \(L=o(n^{1/2})\).
 The derivatives \(\psi'(e)=\log\lambda(e)\) and
 \(\psi'''(0)=-(1-\lambda^2)/(\lambda^2N_0^2)\) are exact; \(A\) is
 \(s^3\psi'''(0)\) at \(s=Ln/2\), and \(B\) is the first-order change of
-\(-\log\lambda(2s)\). The factorial cumulant \(\kappa_2\) has an exact closed form
-that uses only \(L\)-regularity and vertex-relabelling symmetry of \(\nu_L\):
-adjacent pairs of edges contribute \(-2\), disjoint pairs \(+1\). It agrees with
-exact enumeration of \(\nu_L\) for \((n,L)\in\{(6,2),(6,3),(8,2),(8,3)\}\) as
-rationals. With \(\log\EE[x^T]=\sum_k\kappa_k(x-1)^k/k!\), the cubic coefficient
+\(-\log\lambda(2s)\). The factorial cumulant \(\kappa_2\) is taken from
+Hypothesis~\ref{hyp:peel-kappa2}; it is not derived here. With \(\log\EE[x^T]=\sum_k\kappa_k(x-1)^k/k!\), the cubic coefficient
 \(C(x)\) is \(\kappa_2\)'s \(-L^3/n\) times \((x-1)^2/2\). The three coefficients
-and their zero sum are sympy identities; \(A\) and \(B\) also match \(\psi\) evaluated
-to \(60\) digits at \(n\in\{10^6,10^7\}\)
-(\texttt{v2/scripts/residual/worker2\_peel\_cubic.py}).
+and their zero sum are exact symbolic identities. Floating-point comparisons of \(A\) and \(B\) with \(\psi\)
+(\texttt{v2/scripts/residual/worker2\_peel\_cubic.py}) are supplementary sanity checks and are not used above.
 
 For~\eqref{eq:peel-upper}: since \(\EE[P_L^2]\ge(\EE P_L)^2\), only an upper bound
 is needed, and every nonpositive term may be dropped. Taylor's theorem at \(Ln\)
@@ -5828,10 +5831,10 @@ Lemma~\ref{lem:containment-ratio}. Collecting the \(T\)-linear terms into
 \(BLT/n\) inside \(-\log\lambda(Ln)\). Averaging \(e^{\beta_nT}\) and using the
 cubic cancellation above, the \(L^2\) and \(L^3/n\) orders cancel and
 \(\Var P_L/(\EE P_L)^2\le\exp(O(L^2/n+L^4/n^2+L^6/n^4)+R_{\mathrm{tail}})-1\), with
-\(R_{\mathrm{tail}}\) the left side of (R2\(^*\)). The constants are sympy checks,
-and the bound on the remainder is also checked in floating point at \(n=400\),
-including overlaps up to \(T=1810\)
-(\texttt{v2/scripts/residual/r2\_worker2\_peel.py}).
+\(R_{\mathrm{tail}}\) the left side of (R2\(^*\)). The constants are exact symbolic
+identities. The remainder bound is the analytic estimate above, valid for \(n-2\ge 12L\) and \(L\le n^{1/2}/2\).
+A floating-point run at \(n=400\), including overlaps up to \(T=1810\)
+(\texttt{v2/scripts/residual/r2\_worker2\_peel.py}), is supplementary and is not used in the argument.
 \end{proof}
 
 \begin{remark}[Status of (R\(2^*\))]
