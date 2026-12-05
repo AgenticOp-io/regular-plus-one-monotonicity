@@ -56,9 +56,9 @@ only, read at source where the citation is listed in Section~\ref{sec:tools}. A
 with failure probability \(o(1)\), inside every degree at least \(3\)
 (Theorems~\ref{thm:long-hamilton-dirac} and~\ref{thm:long-hamilton-wide}), and a matching
 inside every Dirac host (Theorem~\ref{thm:long-matching-into-dirac}).
-\item \textbf{Unconditional.} Concentration of \(L\)-factors in growing degree:
-for \(D^3=o(n)\) (Theorem~\ref{thm:growing-degree-factor}) and past \(n^{1/3}\), through
-\cite[Theorem~6]{Gao20} (Theorem~\ref{thm:growing-degree-gao}).
+\item \textbf{Conditional.} Concentration of \(L\)-factors in growing degree:
+for \(D^3=o(n)\) (Proposition~\ref{thm:growing-degree-factor}) and past \(n^{1/3}\), through
+\cite[Theorem~6]{Gao20} (Proposition~\ref{thm:growing-degree-gao}), both conditional on Hypothesis~\ref{hyp:d2phi} (\(L^2|\partial_{\bar a}^2\Phi_0|\le4D\), numerical).
 \item \textbf{Unconditional.} The multi-colour local limit theorem at linear densities
 (Theorem~\ref{thm:mllt}) and the moments of the matching count, uniform in the order
 (Theorem~\ref{thm:uniform-moments}). The second moment of the peel count at polynomial length
@@ -3421,7 +3421,12 @@ checks the \(L=1\) specialisation against~\cite[eq.~(8)]{Gao21} and
 \(\phi(D,1)=1/4\).
 \end{proof}
 
-\begin{theorem}[Growing degree: \(L\)-factors concentrate, \(L\)-free]
+\begin{hypothesis}[Second-derivative bound, growing degree]
+\label{hyp:d2phi}
+For \(1\le L\le D/2\), \(L^2\lvert\partial_{\bar a}^2\Phi_0\rvert\le 4D\), with \(\Phi_0\) the tilted pairing functional of the growing-degree argument below. Checked numerically to four digits for \(D\le1000\) (r216, \texttt{v2/scripts/r216\_d2.py}); no closed-form proof.
+\end{hypothesis}
+
+\begin{proposition}[Conditional on Hypothesis~\ref{hyp:d2phi}: growing degree, \(L\)-factors concentrate, \(L\)-free]
 \label{thm:growing-degree-factor}
 Let \(D\to\infty\) with \(D^3=o(n)\), and let \(1\le L\le D-1\) satisfy, with
 \(L^*=\min(L,D-L)\), \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\) and
@@ -3439,7 +3444,7 @@ so \(\Var Z/(\EE Z)^2\to0\) and \(Z/\EE Z\to1\) in probability. The
 hypotheses hold throughout the BIM range of
 Conjecture~residual-moment-BIM on the McKay scale of
 Proposition~\ref{thm:residual-moment}.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Complements of \(L\)-factors in \(G\) are \((D-L)\)-factors, so \(Z\) is the
@@ -3524,7 +3529,7 @@ exactly (\texttt{v2/scripts/r3\_worker3\_ell.py}) at \(K=nq/2\)
 \[
 n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2}.
 \]
-Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (r216; the earlier sampled grid missed it). The argument uses instead the conditional bound \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\) (true numerically to four digits for \(D\le1000\); no closed-form proof yet), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
+Exactly, \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0=\frac{2D^4N(D,L)}{L^4(D-2)^2(D-1)^2(D-L)^4}\), where \(N\) is the degree-7 polynomial printed by \texttt{v2/scripts/r216\_d2.py}. For fixed \(L\ge2\) this grows like \(D(L-1)^2/L^4\), so \(|n^2\partial_K^2\Phi_0|=O(1)\) is FALSE (r216; the earlier sampled grid missed it). The argument uses instead Hypothesis~\ref{hyp:d2phi}, \(L^2|\partial_{\bar a}^2\Phi_0|\le 4D\) for \(1\le L\le D/2\), which gives \(n^2|\partial_K^2\Phi_0|\le 16D/L^2\). The factor-window bound below is conditional on it.
 the \(-\lambda(g)^2\) slope \(\approx-(D-2L)/n\) being cancelled by the other three exponents.  So
 \(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and, conditionally on the bound stated above, \(\partial_K^2\Phi_0=O(D/(L^2n^2))\) uniformly on \(W\) (the bare form \(O(n^{-2})\) is false for fixed \(L\ge2\)). Hence, with \(\xi=K-nq/2\), \(|\xi|\le\omega\sigma_K\) on \(W\), \(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert\le |\ell|\,\omega\sigma_K+\tfrac12\sup_W|\partial_K^2\Phi_0|\,\omega^2\sigma_K^2 =O\bigl(\omega/(L\sqrt{nD})+\omega^2/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) (no use of \(D^3=o(n)\) here). Therefore
 \(\EE_Q[e^{\Phi_0(K)}\mathbf 1_W]=e^{\Phi_0(nq/2)}\,Q(W)\,(1+o(1))\).  No local limit theorem beyond the centre is used:
@@ -3565,9 +3570,9 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 \(d=o(n^{9/26}(\log n)^{-1/26})\).
 \end{proof}
 
-\begin{remark}[What the growing-degree theorem does and does not close]
+\begin{remark}[What the growing-degree proposition does and does not close]
 \label{rem:growing-degree-scope}
-Theorem~\ref{thm:growing-degree-factor} proves the conclusion of
+Proposition~\ref{thm:growing-degree-factor} (conditional on Hypothesis~\ref{hyp:d2phi}) gives the conclusion of
 Conjecture~residual-factor-sharp in the stated range, with the
 \(L\)-free shape of Theorem~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
@@ -3739,7 +3744,7 @@ Step~4 was also compared with Gao's \(A,B\) enumerated literally over all states
 graphs; the discrepancy is \(0.6\)--\(3.9\,e/n^2\), inside the bound (same script, section~2).
 \end{proof}
 
-\begin{theorem}[Growing degree past \(n^{1/3}\)]
+\begin{proposition}[Conditional on Hypothesis~\ref{hyp:d2phi}: growing degree past \(n^{1/3}\)]
 \label{thm:growing-degree-gao}
 Let \(D\to\infty\) with \(D=o(n)\) and \(1\le L\le D-1\), and put
 \(L^*=\min(L,D-L)\). Suppose \(L^*\le(\tfrac12-c)D\) for a fixed \(c>0\), and
@@ -3753,7 +3758,7 @@ Along \(Dn,Ln\) even, the number \(Z\) of \(L\)-factors of a uniform \(D\)-regul
 \]
 For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (via Lemma~\ref{hyp:gao6}, i.e.\ \cite[Theorem~6]{Gao20}; the range using only the McKay estimate is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
 The range contains that of Theorem~\ref{thm:growing-degree-factor}, since \(L^*D^2\le D^3\).
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Take \(L=L^*\) as before. The proof of Theorem~\ref{thm:growing-degree-factor} is followed with
@@ -3770,9 +3775,7 @@ with degrees \(h\le D\) and \(g=D\mathbf 1-h\),
 \]
 because both sides equal \(N(g,X)\prod_vg_v!/(Dn-2|X|-1)!!\), where \(N(g,X)\) counts simple
 graphs with degrees \(g\) avoiding \(X\), and the \(D\)-regular simple graphs containing \(X\) are
-exactly the unions of \(X\) with those graphs. The identity was checked by exhaustive enumeration
-of pairings and graphs for seven pairs \((n,D,X)\) with \(n\le8\)
-(\texttt{v2/scripts/r114\_residual\_sharp.py}, section~1). The same holds for \(R'\) and \(F\).
+exactly the unions of \(X\) with those graphs. Here is the count behind the identity. Condition on \(X\subseteq\) the pairing; the other \(Dn-2|X|\) points carry a uniform pairing, of which there are \((Dn-2|X|-1)!!\). A simple graph with degrees \(g\) avoiding \(X\) is produced by exactly \(\prod_vg_v!\) of them (at each \(v\), assign its \(g_v\) points bijectively to its \(g_v\) incident edges, and distinct assignments give distinct pairings since the graph is simple). This gives the probability \(N(g,X)\prod_vg_v!/(Dn-2|X|-1)!!\) stated above. A small exhaustive check at seven triples \((n,D,X)\) with \(n\le8\) (\texttt{v2/scripts/r114\_residual\_sharp.py}, section~1) agrees. The same holds for \(R'\) and \(F\).
 In \((\ast)\) the factor \(\PP(\mathcal S)\) then occurs once in \(\EE[Z^2\mathbf 1_{\mathcal S}]\),
 once explicitly, and twice in \(\EE[Z\mathbf 1_{\mathcal S}]^2\), so it cancels exactly and is never
 estimated. Proposition~\ref{prop:seq-gao}, with \(c\) replaced by \(\min(2c,\tfrac12)\) (since
