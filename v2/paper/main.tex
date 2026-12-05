@@ -6186,7 +6186,7 @@ p=\frac{L}{n-1}.
 At \(t=0\) this is the empty-host series \((-L^2+L-1)/n^2\) of~\cite{PlusOneV1}.
 The phase removes the unsigned \(-1/n\).
 It leaves the stub-total shift \(2t/(Ln)\).
-Wolfram returned no series for the full \(q/p\); exact rational arithmetic
+No closed-form series for the full \(q/p\) was obtained; exact rational arithmetic
 at \(L\in\{4,10\}\) and the listed \((n,t)\) in the ledger confirms the
 residual after subtracting \(2t/(Ln)\) is \(O((L^2+t)/n^2)\).
 \end{proposition}
@@ -6225,7 +6225,8 @@ Keeping the stub shift \(2t/(Ln)\) and subtracting the adjacent wedges cancels
 the cubic on every linear host; that is Theorem~\ref{thm:linear-below-sqrt},
 for \(L^2=o(n)\). Degree \(n/2\) is
 Theorem~\ref{thm:half-below-sqrt}.
-The factor moment past \(\sqrt{n}\) stays open.
+The factor moment past \(\sqrt{n}\) is Theorem~\ref{thm:factor-moment}
+(via Theorem~\ref{thm:factor-moment-sparse}).
 The long deletion is Theorem~\ref{thm:long-step}.
 \end{remark}
 
@@ -6256,7 +6257,7 @@ The same expansion of \(q_3-p\) continues
 \[
 q_3-p=\frac4{n^2}-\frac{L^3}{n^3}+O\Bigl(\frac{L^2+1}{n^3}\Bigr).
 \]
-Wolfram returned no result for the coefficient of \(L^3\). Exact rational
+The coefficient of \(L^3\) is identified from exact rational
 arithmetic gives
 \[
 n\bigl(n^2(q_3-p)-4\bigr)-(-L^3+L^2-5L+20+8/L)
@@ -6807,7 +6808,7 @@ Clearing the denominator \(2a^2\) produces the numerator
 -L^2(a-1)(aL+L+a-1)+2a(2L-1)(a-1)k.
 \end{align*}
 Exact expansion of this numerator in \(\mathbb{Q}[a,L,k]\) is the zero
-polynomial, as recorded in the ledger after Wolfram returned no result pod.
+polynomial, as recorded in the ledger.
 The coefficient of \(1/n\) is therefore
 \[
 \frac{L^2(a-1)(La+L+a-1)}{2a^2}-\frac{(2L-1)(a-1)k}{a}.
@@ -6941,8 +6942,9 @@ Theorem~\ref{thm:half-below-sqrt}, and for every fixed density it is
 asymptotic to \(L^2(1-a)^2/(2a^2 n)\).
 That quantity is not \(o(L^3/n^3)\), and \(L^2/n\) leaves the expansion
 once \(L=\omega(\sqrt{n})\). The past-square-root moment is
-Theorem~\ref{thm:factor-moment}; the mid-window rate is not
-established (Proposition~\ref{prop:mid-window-residue}).
+Theorem~\ref{thm:factor-moment}; the mid-window weight
+\(-2\) residue vanishes (Theorem~\ref{prop:mid-window-residue}), with the rate conditional on
+its error control.
 
 \begin{remark}[The square-root logarithm is not the excess]
 \label{rem:eight-factors}
@@ -7512,7 +7514,7 @@ quantities are
 Note that \(\lambda(g)\) carries \(\EE a^2\), not \((\EE a)^2\): this is the
 term of Proposition~\ref{prop:overlap-not-weight}, kept.
 For the single factor, \(\lambda(L\mathbf 1)+\lambda(L\mathbf 1)^2=(L^2-1)/4\),
-\(\lambda(g')=(D-L-1)/2\), \(\mu(g',F)=L(D-L)/2\), and the sum is
+\(\lambda(g')+\lambda(g')^2=((D-L)^2-1)/4\), \(\mu(g',F)=L(D-L)/2\), and the sum is
 \((D^2-2)/4\). Substituting the moments and clearing denominators gives the
 second identity. The algebra was carried out symbolically
 (\texttt{v2/scripts/fixed\_degree\_factor/mckay\_exponent.py}), which also
@@ -7710,12 +7712,12 @@ with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
 \end{lemma}
 \begin{proof}
-This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3, text read in round r178) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
+This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
 The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
 The earlier quantitative form with \(D\le\varepsilon_0n\) is not claimed; only \(D=o(n)\) is used, and every consumer is an asymptotic statement.
 \end{proof}
 An error \(O(D^2/n^2)\) per edge cannot distinguish the exponential from the product form of the
-second-order correction (round r142), so the range statements below that use it are limited by that black-box error.
+second-order correction, so the range statements below that use it are limited by that black-box error.
 
 \begin{lemma}[Covariances of edge-indicator functions]
 \label{lem:seq-smooth}
@@ -7851,7 +7853,7 @@ Along \(Dn,Ln\) even, the number \(Z\) of \(L\)-factors of a uniform \(D\)-regul
 \frac{\EE[Z^2]}{(\EE Z)^2}=\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))=1+o(1),
 \qquad x=\frac1{D-1}.
 \]
-For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (under Lemma~\ref{hyp:gao6}; the unconditional range is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
+For bounded \(L^*\) this is \(D=o(n^{1/2})\); for \(L^*=O(\sqrt D)\) it is \(D=o(n^{2/5})\) (via Lemma~\ref{hyp:gao6}, i.e.\ \cite[Theorem~6]{Gao20}; the range using only the McKay estimate is \(D^3=o(n)\), Theorem~\ref{thm:growing-degree-factor}).
 The range contains that of Theorem~\ref{thm:growing-degree-factor}, since \(L^*D^2\le D^3\).
 \end{theorem}
 
@@ -7974,7 +7976,7 @@ In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
 Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
 own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
 and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter is automatic for \(m\le\delta^{2/3}\). In
-particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (under Lemma~\ref{hyp:gao6}). Not covered:
+particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (via Lemma~\ref{hyp:gao6}). Not covered:
 the rate \(m^2/\delta^3\) (the errors are only shown to be \(o(1)\)); the part of the conjecture
 with \(\delta^2m\gtrsim n\), which exists only for \(\delta\gtrsim n^{1/3}\); the band
 \(m\approx\delta/2\); and nearly regular hosts. The remaining barrier \(\delta^2m=o(n)\) is the
@@ -8245,7 +8247,7 @@ the next display was checked, so the trace equals
 \]
 On an \(L\)-regular host this agrees with the eigenvalue formula.
 The numerator of the difference is the zero polynomial, as recorded in the
-ledger after Wolfram returned no result pod.
+ledger.
 The union has \(Ln-k\) edges and degree-square sum \(4nL^2-8Lk+\Sigma\).
 The Gaussian integral contributes \(-\frac12\log\det(I-C)\).
 With \(\log\det(I-C)=-\sum_{j\ge 1}\operatorname{tr}(C^j)/j\), the degree-2 piece
