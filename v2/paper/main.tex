@@ -6258,6 +6258,21 @@ only, not verified). So the displayed bound is conditional on an unproved unifor
 error bound (hypothesis (H\(_\varepsilon\))); it is proved only for constant \(g\).
 \end{proof}
 
+\begin{lemma}[Window growth of the matching mean, empty host]
+\label{lem:residual-window-empty-host}
+Let \(n\) be even, \(G=\emptyset\), \(\delta\to\infty\) with \(\delta^2\log n=o(n)\). Then
+\(\log\bigl(\EE_{(\delta+2)\mathbf 1}Y/\EE_{\delta\mathbf 1}Y\bigr)=(1+o(1))\,n/\delta\).
+\end{lemma}
+\begin{proof}
+Uses the sparse regular-graph count of McKay--Wormald~\cite{MW91} (\(g=o(n^{1/2})\)), quoted from memory, \emph{not} read at source in this round:
+\(N_g(K_n)=P(g)\exp(-\tfrac{g^2-1}4-\tfrac{g^3}{12n}+O(g^2/n))\), \(P(g)=(gn-1)!!/(g!)^n\); only the \(g\)-dependence of the exponent matters, and its combination below is \(O(1)+O(\delta^2/n)\). Let \(q_h\) be the probability that a uniform \(h\)-regular graph avoids a fixed perfect matching \(M\). By the exact identity above, \(\EE_gY=(n-1)!!\,N_{g-1}(K_n)q_{g-1}/N_g(K_n)\), so
+\[
+\log\frac{\EE_{\delta+2}Y}{\EE_{\delta}Y}=-S(f)+\log\frac{q_{\delta+1}}{q_{\delta-1}}+O(1),\quad
+S(F)=F(\delta+2)-F(\delta+1)-F(\delta)+F(\delta-1),
+\]
+with \(f(g)=\log(gn-1)!!-n\log g!\) and the \(O(1)\) from the McKay--Wormald exponent. \emph{Main term.} \(S(F)=\int F''(\delta+t)w(t)\,dt\) with \(w\ge0\), \(\int w=2\), supported in \([-1,2]\). Write \(\log(m-1)!!=h(m)=\log\Gamma(m+1)-\log\Gamma(m/2+1)-\tfrac m2\log2\); using \(\tfrac1{x+1}<\psi'(x+1)<\tfrac1x\), \(h''(m)=\tfrac1{2m}(1+O(1/m))\), and \(\frac{d^2}{dg^2}\log g!=\tfrac1g(1+O(1/g))\). Hence \(f''(g)=n^2h''(gn)-n\psi'(g+1)=-\tfrac n{2g}(1+O(1/g))\) on \([\delta-1,\delta+2]\) and \(-S(f)=(1+O(1/\delta))\,n/\delta\). \emph{The \(q\)-term.} \(q_h\le1\). For the lower bound, by symmetry \(q_h=\EE_H\,\mathrm{pm}(\overline H)/(n-1)!!\), where \(\overline H\) has minimum degree \(\ge n-1-h\). Match greedily the smallest remaining vertex while \(k>k_0\) vertices remain (\(k_0\) the least even integer \(\ge2h+2\)): at least \(k-1-h\) choices; the last \(k_0\) vertices induce a graph of minimum degree \(\ge k_0/2\), which has a Hamilton cycle (Dirac) and so a perfect matching. Thus \(q_h\ge\prod_{k>k_0}(1-\tfrac h{k-1})/(k_0-1)!!\ge\exp(-C h\log n)\) for \(h\le n^{1/2}\). Therefore \(|\log q_h|=O(\delta\log n)=o(n/\delta)\) since \(\delta^2\log n=o(n)\), and the lemma follows.
+\end{proof}
+
 \begin{hypothesis}[Matching-mean ratio across the residual window; corrected, not derived]
 \label{hyp:residual-prefactor}
 \emph{Retracted form.} The earlier version asserted that \(\sum_{M\subseteq C}N(C,g;M)/N(C,g)\) is bounded away from \(0\) and \(\infty\) uniformly in \(G\) for \(g=\delta\mathbf 1\) and \((\delta+2)\mathbf 1\). That statement is incompatible with the growth below, and is withdrawn.
@@ -6266,7 +6281,7 @@ error bound (hypothesis (H\(_\varepsilon\))); it is proved only for constant \(g
 \[
 \log\frac{\EE_{(\delta+2)\mathbf 1}Y}{\EE_{\delta\mathbf 1}Y}=(1+o(1))\frac n\delta .
 \]
-This is not derived in this paper. Its only support is the formal Stirling expansion in Lemma~\ref{lem:residual-window-means} below, which is not a proof and is not checked numerically.
+For \(G=\emptyset\) it is proved (Lemma~\ref{lem:residual-window-empty-host}, assuming the quoted McKay--Wormald count, for \(\delta^2\log n=o(n)\)); for general \(G\) it is not derived in this paper. Its only support there is the formal Stirling expansion in Lemma~\ref{lem:residual-window-means} below, which is not a proof and is not checked numerically.
 \end{hypothesis}
 
 \begin{proposition}[Constrained matching means are \emph{not} flat across the window (conditional on hyp:residual-prefactor)]
@@ -11136,6 +11151,9 @@ N.~C.~Wormald,
 \emph{Models of random regular graphs},
 in \emph{Surveys in Combinatorics, 1999},
 LMS Lecture Note Ser.\ 267, Cambridge Univ.\ Press, 1999, pp.~239--298.
+
+\bibitem{MW91}
+B.~D. McKay and N.~C. Wormald, Asymptotic enumeration by degree sequence of graphs with degrees \(o(n^{1/2})\), Combinatorica 11 (1991), 369--382.
 
 \bibitem{McK85}
 B.~D.~McKay,
