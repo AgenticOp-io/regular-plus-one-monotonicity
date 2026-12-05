@@ -69,8 +69,8 @@ is Theorem~\ref{thm:peel-second-moment}.
 Proposition~\ref{thm:factor-rate}); the matching variance \(O(1/n^2)\) at every linear degree
 (Proposition~\ref{thm:matching-linear-rate}); and the peel flatness up to \(n^{1/3}\)
 (Proposition~\ref{thm:peel-second-moment-third}).
-\item \textbf{Open.} Conjecture~\ref{conj:Q} (Chernoff-scale sandwich) and
-Conjecture~\ref{conj:config-split}. They are in the section ``Open problems and program''.
+\item \textbf{Open.} Conjecture~Q (Chernoff-scale sandwich) and
+Conjecture~config-split. They are stated in \texttt{program.tex}.
 \end{enumerate}
 The labels in the status table of Section~\ref{sec:status} give the status of every
 named statement. The input table is generated from the dependency ledger.
@@ -106,11 +106,11 @@ or outlined statement. The counts are of statements (environments), not of pages
 \input{status_table}
 
 \paragraph{Conjectures.}
-Conjecture~\ref{conj:Q} (Chernoff-scale sandwich with vanishing gap) is open. It follows from
+Conjecture~Q (Chernoff-scale sandwich with vanishing gap) is open. It follows from
 the process conjecture of~\cite[Conjecture~1.3]{BIM25} (Proposition~\ref{thm:process-to-Q}).
-Conjecture~\ref{conj:config-split} does not imply Conjecture~\ref{conj:Q}: it outputs a
-\emph{regular} upper graph, while Conjecture~\ref{conj:Q} needs a binomial one.
-Conjecture~\ref{conj:residual-moment-bim} is probably false as stated.
+Conjecture~config-split does not imply Conjecture~Q: it outputs a
+\emph{regular} upper graph, while Conjecture~Q needs a binomial one.
+Conjecture~residual-moment-BIM is probably false as stated.
 
 \paragraph{Unverified premise.}
 The sandwich rate \(1/3\) of~\cite{PlusOneV1} is a re-reading of the proof of~\cite{BIM25}
@@ -3437,7 +3437,7 @@ a uniform \(D\)-regular graph satisfies
 \]
 so \(\Var Z/(\EE Z)^2\to0\) and \(Z/\EE Z\to1\) in probability. The
 hypotheses hold throughout the BIM range of
-Conjecture~\ref{conj:residual-moment-bim} on the McKay scale of
+Conjecture~residual-moment-BIM on the McKay scale of
 Proposition~\ref{thm:residual-moment}.
 \end{theorem}
 
@@ -3568,7 +3568,7 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 \begin{remark}[What the growing-degree theorem does and does not close]
 \label{rem:growing-degree-scope}
 Theorem~\ref{thm:growing-degree-factor} proves the conclusion of
-Conjecture~\ref{conj:residual-factor-sharp} in the stated range, with the
+Conjecture~residual-factor-sharp in the stated range, with the
 \(L\)-free shape of Theorem~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
 window and concentration errors are only shown to be \(o(1)\).
@@ -3585,7 +3585,7 @@ The only place where Theorem~\ref{thm:growing-degree-factor} needs
 \(D^3=o(n)\) for every \(L\) is the McKay error \(O(D^3/n)\) of the steps \(R\)
 and \(R'\) (and of \(\PP(\mathcal S)\)). Those steps are subgraph probabilities in
 \(G(n,D)\), and~\cite[Theorem~6]{Gao20}, which
-Conjecture~\ref{conj:residual-factor-sharp} assumes, gives them to relative
+Conjecture~residual-factor-sharp assumes, gives them to relative
 error \(O(D^2/n^2)\) per edge.
 
 \begin{lemma}[Sequence form of {\cite[Theorem~6]{Gao20}}]
@@ -3870,7 +3870,7 @@ The assembly is unchanged, with \(\PP(\mathcal S)\) cancelled as in~(a).
 
 \begin{remark}[What the transfer through~\cite{Gao20} leaves open]
 \label{rem:growing-degree-gao-scope}
-In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
+In Conjecture~residual-factor-sharp (\(m=L\), \(\delta=D\)),
 Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
 own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
 and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter holds for \(m=O(\sqrt\delta)\) once \(\delta=o(n^{2/3})\), and for \(m\le\delta^{2/3}\) once \(\delta=o(n^{3/8})\) (not on the whole range \(\delta=o(n^{2/5})\)). In
@@ -4083,7 +4083,7 @@ Proposition~\ref{thm:long-matching-at-least-three}.
 \label{rem:unconditional-scope}
 This is a nesting of two regular graphs with \emph{both} marginals exact, deletion
 length \(L=n-2-d\), and the \(G\)-degree \(d\) arbitrary up to \(n-4\). The upper
-degree is fixed at \(n-2\), so it is not Conjecture~\ref{conj:Q} (Chernoff-scale
+degree is fixed at \(n-2\), so it is not Conjecture~Q (Chernoff-scale
 sandwich with the upper degree near \(d\)), and it does not give four linear
 margins. It is the first part of Proposition~\ref{thm:long-matching-gap} extended
 from \(d\le n/2-1\) (Dirac, \(\epsilon_n=0\)) to \(d\le n-4\)
@@ -4102,7 +4102,7 @@ Theorems~\ref{thm:long-matching-gap} (first part),
 identities used above. Everything resting on the
 companion, on \cite[Theorem~6]{Gao20}, on the rate-\(1/9\)
 sandwich, on item~(iii), or on numerics remains conditional, as does
-Conjecture~\ref{conj:Q}.
+Conjecture~Q.
 
 
 \section{The ordered peel (S5)}
@@ -6169,7 +6169,7 @@ This is Lemma~ratio-error of~\cite{PlusOneV1}. The extension from matchings to
 \(m\)-factors with \(m=o(\sqrt\delta)\) does not follow by averaging a factor
 \(1+O(K/\delta)\) on the uniform overlap window
 (Proposition~\ref{prop:overlap-mass}); that extension is
-Conjecture~\ref{conj:residual-factor-sharp}.
+Conjecture~residual-factor-sharp.
 \end{proof}
 
 \begin{proposition}[Residual moment implies asymptotic second peel-weight flatness --- conditional, r217]
@@ -6317,7 +6317,7 @@ Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \label{rem:rounds-r52-r60}
 These rounds advance the reduction from binomial second moment M2 to the pure-case
 Gamma-cumulant bound. Gap~2 (which three items remain open) is part of Lemma~\ref{lem:avoid-overlap}
-and Conjecture~\ref{conj:residual-moment-bim}.
+and Conjecture~residual-moment-BIM.
 
 \emph{Partial progress.}
 (r52, r55) The \(k\ge3\) cluster remainder in the KP expansion for \(t\le2/n\)
@@ -6900,9 +6900,9 @@ smaller side, so the matching-gap deletion is not confined to the linear band.
 \begin{proposition}[Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25})]
 \label{thm:process-to-Q}
 Assume~\cite[Conjecture~1.3]{BIM25}.
-Then Conjecture~\ref{conj:Q} holds: for every \(d\ge C\log n\) and
+Then Conjecture~Q holds: for every \(d\ge C\log n\) and
 \(\varepsilon\ge C\sqrt{(\log n)/d}\) with \(C\) large absolute, there is a coupling
-as in Conjecture~\ref{conj:Q}.
+as in Conjecture~Q.
 \end{proposition}
 
 \begin{proof}
@@ -6936,7 +6936,7 @@ the following holds: if \((G,G^*_0)\) is a coupling at rate
 then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
 \(\PP(G\subset H)=1-o(1)\).
 Assume the symmetric lower-window statement.
-Then Conjecture~\ref{conj:Q} holds for all \(d\ge C_3\log n\).
+Then Conjecture~Q holds for all \(d\ge C_3\log n\).
 \end{proposition}
 
 \begin{proof}
@@ -6949,7 +6949,7 @@ The symmetric argument produces the lower graph.
 \begin{remark}[Status of Proposition~\ref{thm:window} (r145, r157)]
 This reduces nothing. The hypothesis is a binomial upper graph at
 \(\varepsilon=C\sqrt{\log n/d}\), which is the upper half of
-Conjecture~\ref{conj:Q}; the coupling \((G,G^*_0)\) is never used in the proof.
+Conjecture~Q; the coupling \((G,G^*_0)\) is never used in the proof.
 The ``symmetric lower-window statement'' is stated nowhere in this paper and the
 ``symmetric argument'' has no route written out. The result is labelled
 conditional and should be read as a restatement, not a reduction.
@@ -7382,7 +7382,7 @@ on \(N(G^*_0)\ge 1\).
 \]
 then \(\dTV(\nu_D,\mu_D)\to 0\).
 \item If in addition \(\dTV(\mathcal{L}_{d,m},\nu_D)\to 0\), then
-Conjecture~\ref{conj:config-split} holds.
+Conjecture~config-split holds.
 \end{enumerate}
 \end{proposition}
 
@@ -7663,7 +7663,7 @@ The numerical ratio is exact summation over \(\Omega_2\times\Omega_2\).
 \end{proof}
 
 This does not disprove item (iii), and it does not close
-Conjecture~\ref{conj:config-split}.
+Conjecture~config-split.
 The peel still has to match \(\nu_D\), and the interesting range for that
 conjecture has \(D=\Theta(d)\) past \(n^{1/3}\).
 
@@ -7970,7 +7970,7 @@ The series is \(x^3/6+x^4/8+O(x^5)\).
 Theorem~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
 as it must be: complements of \(L\)-factors are \((D-L)\)-factors, and
 \(L=D-1\) counts perfect matchings. The rate
-\(m^2/\delta^3\) of Conjecture~\ref{conj:residual-factor-sharp} is therefore not
+\(m^2/\delta^3\) of Conjecture~residual-factor-sharp is therefore not
 the sharp shape. At fixed degree the excess is \(1/(6\delta^3)\) for every
 \(m\), and the factor \(m^2\) is an overestimate.
 Lemma~\ref{lem:factor-one-dim} is exact for every \(n,D,L\), and the Laplace step
@@ -8100,7 +8100,7 @@ not an artifact: the McKay enumeration error is \(O(\delta^3/n)\), and extractin
 the \(o(\delta^{-3})\) rate forces \(\delta^6/n=o(1)\), i.e.\ \(\delta=o(n^{1/6})\).
 Beyond \(\delta=n^{1/6}\) the McKay error is \(\gg\delta^{-3}\), so no expansion
 with that error can resolve the coefficient \(1/(6\delta^3)\). This explains why
-Conjecture~\ref{conj:residual-factor-sharp}, which asks for the rate throughout
+Conjecture~residual-factor-sharp, which asks for the rate throughout
 \(\delta=o(n^{2/5})\), is cleanly provable only up to \(\delta=o(n^{1/6})\) by the
 present McKay route; the range \(n^{1/6}\lesssim\delta=o(n^{2/5})\) requires a
 sharper enumeration than~\cite[Theorem~14]{Gao21}.
@@ -8175,7 +8175,7 @@ infinity. At \(\delta=n^{2/5}\) it is \(\Theta(m^3 n^{1/5})\), which tends to
 infinity. The ratio bound recorded in Remark~\ref{rem:binomial-edge} is
 therefore too coarse, on the overlap \(K\sim nm^2/(2\delta)\) that carries an
 \(m\)-factor second moment, to prove
-Conjecture~\ref{conj:residual-factor-sharp}.
+Conjecture~residual-factor-sharp.
 \end{proposition}
 
 \begin{proof}
@@ -8792,7 +8792,7 @@ at every \(G_0\). Take that common value as \(c_n\).
 \label{rem:iii-orbit-not-split}
 Corollary~\ref{cor:iii-one-orbit} identifies \(\nu_D\) with \(\mu_D\) for
 \(D\in\{1,n-2\}\) once \(\PP(N\ge 1)\to 1\), but
-Conjecture~\ref{conj:config-split} asks for \(\mathcal{L}_{d,m}\) at
+Conjecture~config-split asks for \(\mathcal{L}_{d,m}\) at
 Chernoff-scale \(D=d+m\) with \(m=\Theta\sqrt{d\log n}\), which is not
 concentrated on those two degrees.
 \end{remark}
@@ -9344,7 +9344,7 @@ at total variation bounded away from \(0\), so
 The exact uniformity of the sprinkle posterior therefore does not transfer
 to a \(G(n,p)\) host.
 (The fixed-graph sprinkle of~\cite{PlusOneV1} is the same variance
-obstruction for Conjecture~\ref{conj:Q}.)
+obstruction for Conjecture~Q.)
 \end{proposition}
 
 \begin{proof}
@@ -9817,7 +9817,7 @@ in~\cite{PlusOneV1}---that every \(D\)-regular spanning subgraph of the host
 has the same number of \(d\)-factors---fails for the complete host \(K_6\) at
 \((d,m)=(1,1)\).
 Literal equality of \(Z_d\) on \(\Omega_D\) is false in general.
-Any use of that identity for Conjecture~\ref{conj:config-split} needs
+Any use of that identity for Conjecture~config-split needs
 asymptotic flatness of \(Z_d\) on the \(D\)-factors of the random host
 \(G^*_0\), in a range where \(1\)-factor obstructions of odd-cycle type are
 absent.
@@ -9847,10 +9847,10 @@ The two flatnesses are coupled through the inverse-count problem.
 
 \begin{remark}[Residual moment and Chernoff]
 \label{rem:b3-b4}
-Conjecture~\ref{conj:residual-moment-bim} asks for a second moment of \(m\)-factors
+Conjecture~residual-moment-BIM asks for a second moment of \(m\)-factors
 of the actual residual \(R=G^*_0\setminus G\).
 The Bernoulli comparison of~\cite{PlusOneV1} diverges and is not that model.
-Conjecture~\ref{conj:Q} asks for a Chernoff-scale sandwich.
+Conjecture~Q asks for a Chernoff-scale sandwich.
 Hybrid thinning and freeze-and-sprinkle are blocked in~\cite{PlusOneV1}.
 The remaining routes are a proof of~\cite[Conjecture~1.3]{BIM25}, or a new
 coupling whose output is binomial rather than hybrid (no such coupling is known).
@@ -9865,7 +9865,7 @@ of the residual lemmas there, every residual degree satisfies
 \]
 simultaneously in \(v\), with \(\varepsilon_0=\Theta((\log n/d)^{1/3})\) at the
 process-optimal rate.
-Conditionally on that degree sequence \(\mathbf{d}_R\), Conjecture~\ref{conj:residual-moment-bim}
+Conditionally on that degree sequence \(\mathbf{d}_R\), Conjecture~residual-moment-BIM
 asks for relative variance \(o(1)\) of the number of \(m\)-factors of a random
 graph with degree sequence \(\mathbf{d}_R\) constrained to the residual edge
 set---equivalently, concentration of \(N_m(R)\) inside the class of graphs with
@@ -9881,7 +9881,7 @@ scale \(\varepsilon_0 d\), not an unconstrained binomial host.
 \begin{proof}
 The degree assertion is~\cite[Lemma~residual-sharp]{PlusOneV1} (and the
 companion cut/expansion lemmas).
-The reformulation is the definition of Conjecture~\ref{conj:residual-moment-bim}
+The reformulation is the definition of Conjecture~residual-moment-BIM
 on that event, together with the blocked Bernoulli comparison.
 \end{proof}
 
@@ -9900,10 +9900,10 @@ This is Proposition~\ref{thm:factor-moment} with \((D,L)=(\delta,m)\).
 \begin{remark}[Constrained residual remains open]
 \label{rem:residual-unconstrained}
 Write \(\delta:=\varepsilon_0 d=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
-\(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:config-split}.
+\(m=\Theta\sqrt{d\log n}\) as in Conjecture~config-split.
 Then \(\sqrt\delta=o(m)\) and \(m=o(\delta)\), so the degree scale sits in the
 past-\(\sqrt\delta\) factor-moment window relative to \(\delta\).
-Conjecture~\ref{conj:residual-moment-bim} asks for the same second moment inside the
+Conjecture~residual-moment-BIM asks for the same second moment inside the
 BIM residual edge set \(E(R)\), not for a uniform \(\delta\)-regular graph.
 Proposition~\ref{thm:residual-unconstrained} settles the unconstrained
 \emph{linear}-degree analogue; it does not apply at \(\delta=o(n)\).
@@ -9945,7 +9945,7 @@ for the number \(Y\) of perfect matchings of a uniform \(\delta\)-regular
 graph (Proposition~\ref{prop:residual-sublinear} puts \(\delta=o(n)\)).
 Consequently the unconstrained regular matching moment at scale \(\delta\) is
 settled; Proposition~\ref{thm:residual-moment} at \(m=1\) closes the matching case
-\emph{at exact degree}, while Conjecture~\ref{conj:residual-moment-bim} still needs the
+\emph{at exact degree}, while Conjecture~residual-moment-BIM still needs the
 relative variance for the actual residual host (Proposition~\ref{prop:residual-nearly-reg}),
 a nearly regular degree sequence, which the window mixture does not supply
 (Corollary~\ref{cor:residual-matching-window}).
@@ -10150,14 +10150,14 @@ concentration holds only around the random mean \(\EE[Y\mid G,\deg R]\).
 \begin{proposition}[BIM unconstrained under sharp leftover]
 \label{prop:residual-sharp-bim}
 Write \(\delta=\Theta\bigl(d^{8/9}(\log n)^{1/9}\bigr)\) and
-\(m=\Theta\sqrt{d\log n}\) as in Conjecture~\ref{conj:residual-moment-bim}.
+\(m=\Theta\sqrt{d\log n}\) as in Conjecture~residual-moment-BIM.
 Then
 \[
 \frac{m^2}{\delta^3}
 =
 \Theta\Bigl(\frac{(\log n)^{2/3}}{d^{5/3}}\Bigr)\to0
 \]
-whenever \(d/\log n\to\infty\). Thus Conjecture~\ref{conj:residual-factor-sharp}
+whenever \(d/\log n\to\infty\). Thus Conjecture~residual-factor-sharp
 would settle item~(i) of Proposition~\ref{prop:residual-two-gaps} throughout the
 BIM range with \(\delta=o(n^{2/5})\) (in particular
 \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\)).
@@ -10176,7 +10176,7 @@ the separate requirement \(\delta^2 m/n\to0\).
 \begin{proposition}[General \(m\): two remaining estimates]
 \label{prop:residual-two-gaps}
 Write \(\delta:=\varepsilon_0 d\) and \(m=\Theta\sqrt{d\log n}\) as in
-Conjecture~\ref{conj:config-split}. Closing Conjecture~\ref{conj:residual-moment-bim}
+Conjecture~config-split. Closing Conjecture~residual-moment-BIM
 splits into:
 \begin{enumerate}
 \item an unconstrained \(m\)-factor second moment for nearly regular hosts of
@@ -10193,7 +10193,7 @@ For \(1<m=o(\sqrt\delta)\) the uniform-overlap estimate does not close
 item~(i) (Proposition~\ref{prop:overlap-mass}).
 At the BIM length \(m=\Theta\sqrt{d\log n}\) one has
 \(m/\sqrt\delta=\Theta\bigl(d^{1/18}(\log n)^{4/9}\bigr)\to\infty\).
-Conjecture~\ref{conj:residual-factor-sharp} asks for the rate
+Conjecture~residual-factor-sharp asks for the rate
 \(O(m^2/\delta^3)\) on \(m=o(\delta^{3/2})\), which covers both the withdrawn
 range and the BIM length by Proposition~\ref{prop:residual-sharp-bim}.
 The fallback is a sparse-host analogue of Proposition~\ref{thm:factor-moment}
@@ -10219,7 +10219,7 @@ sublinear degree it is Proposition~\ref{thm:residual-factor-fixed} for \(m=1\),
 and, for exactly regular hosts with \(\delta^3=o(n)\),
 Theorem~\ref{thm:growing-degree-factor} for every \(m\) in the BIM range
 (Remark~\ref{rem:growing-degree-scope}); nearly regular hosts remain
-Conjecture~\ref{conj:residual-factor-sharp}.
+Conjecture~residual-factor-sharp.
 The blocked comparisons are
 Propositions~bernoulli-moment, free-not-residual, and hybrid-singular
 of~\cite{PlusOneV1}.
@@ -10256,7 +10256,7 @@ Then \(\sum|\mathrm{law}_1-\mathrm{law}_3|=\EE_{\mathrm{Unif}\,\Omega_d^+}|1-N_m
 \end{proof}
 
 These two lemmas show that the config-split inputs need only \emph{second} moments of counts under null laws, never an inverse moment \(\EE[1/N]\) or a lower tail.
-They do not prove Conjecture~\ref{conj:config-split}: what remains is stated in Section~\ref{sec:status}. The identity of Lemma~\ref{lem:size-bias} was checked in
+They do not prove Conjecture~config-split: what remains is stated in Section~\ref{sec:status}. The identity of Lemma~\ref{lem:size-bias} was checked in
 exact arithmetic on all hosts at \(n\le7\) (\texttt{v2/scripts/r140\_inv\_moment.py}, \texttt{v2/notes/r140\_out.txt}); small \(n\) says nothing about the asymptotic regime.
 
 \subsection{An unconditional nesting theorem}
@@ -10275,70 +10275,7 @@ Each row is a script path mentioned in the text, with the statements it is cited
 The map records mentions; it does not certify that a script reproduces its statement.
 \input{appendix_scripts}
 
-\section*{Open problems and program}
-
-\subsection{Open problems}
-
-\begin{conjecture}[Quantitative sandwich]
-\label{conj:Q}
-There is a constant \(C\) such that for every \(d\ge C\log n\) and
-\(\varepsilon\ge C\sqrt{(\log n)/d}\), a uniform \(d\)-regular graph can be coupled
-between \(G\bigl(n,(1-\varepsilon)d/n\bigr)\) and \(G\bigl(n,(1+\varepsilon)d/n\bigr)\)
-with failure probability \(o(1)\).
-\end{conjecture}
-
-\begin{conjecture}[Host-restricted splitting, canonical peel]
-\label{conj:config-split}
-Let \(d\to\infty\), \(m=\Theta\sqrt{d\log n}\), \(D:=d+m\), and
-\(G^*_0\sim G(n,p)\) with \(p=(1+\varepsilon_0)d/n\), as in
-Proposition~\ref{thm:selection-reduces}.
-For a graph \(Y\) write \(\Omega_k(Y)\) for the set of \(k\)-regular spanning
-subgraphs of \(Y\), \(N_k(Y):=\lvert\Omega_k(Y)\rvert\), and
-\(\Omega_d^+(G^*_0):=\{G\in\Omega_d(G^*_0):N_m(G^*_0\setminus G)\ge1\}\).
-The canonical peel draws \(G\) uniformly from \(\Omega_d^+(G^*_0)\), on the
-event that this set is nonempty, and then \(H\) uniformly from
-\(\Omega_m(G^*_0\setminus G)\). Let \(\mathcal{L}_{d,m}\) be the law of
-\(G\cup H\). Then \(\dTV(\mathcal{L}_{d,m},\mu_D)\to0\).
-\end{conjecture}
-
-\begin{remark}[Why the canonical peel]
-\label{rem:config-split-canonical}
-An earlier statement took \(G\) from the sandwich coupling of~\cite{BIM25},
-whose conditional law given \(G^*_0\) is not specified
-(Proposition~\ref{prop:peel-first-not-free}), so the peel law depended on that
-coupling. Item (iv) of Proposition~\ref{thm:selection-reduces} is a triangle
-inequality and holds for any peel law, but the peel-weight route to its
-hypothesis (Section~\ref{sec:peel-gaps}) assumes the canonical posterior. A
-coupling with \(G\sim\mu_d\) whose posterior is uniform on
-\(\Omega_d(G^*_0)\) up to \(o(1)\) in averaged total variation forces
-\(\dTV(\nu_d,\mu_d)\to0\), which is item (iii\('\)) of
-Proposition~\ref{prop:iii-averaged} at degree \(d\). The canonical
-\(G\)-marginal is not \(\mu_d\): on \(K_6\) with \(d=2\), \(p=1/2\) its
-distance is \(0.0557\) (exact). If that distance tends to \(0\),
-Conjecture~\ref{conj:config-split} and gluing of maximal couplings give
-\(G\sim\mu_d\) and \(F\sim\mu_D\) with \(G\subset F\) with probability
-\(1-o(1)\).
-
-The canonical peel has
-\(\mathcal{L}_{d,m}(F\mid G^*_0)=W(F)/N_d^+(G^*_0)\), where
-\(W(F)=\sum_{G\in\Omega_d(F)}1/N_m(G^*_0\setminus G)\) and
-\(\sum_F W(F)=N_d^+(G^*_0)\). So \(\mathcal{L}_{d,m}\) is \(S_n\)-invariant and
-equals \(\mu_D\) when \(S_n\) is transitive on \(\Omega_D\). Every peel law
-lives on \(\{F:Z_d(F)\ge1\}\), so its distance to \(\mu_D\) is at least
-\(\mu_D(Z_d=0)\) for any coupling. At fixed \((d,m)=(1,1)\) that bound tends to
-\(1\) (odd cycles), so \(d\to\infty\) cannot be dropped. The conjecture is not known to follow from any set of
-per-host inputs. The earlier (r117) three-input list was replaced in round r140 by
-\((\mathrm{H}1),(\mathrm{H}2),(\mathrm{N}1)\) (Section~\ref{sec:status}),
-and round r146 gives numerical evidence that the per-host inputs fail, so any
-proof must average over hosts.
-Exact enumeration at \(n=6\) and Monte Carlo at \(n=8,10\) with bounded
-\(d,m\) show no decay in \(n\); most of the distance is the \(Z_d\)-tilt,
-which does not vanish at fixed degree. Those sizes do not test
-\(d\to\infty\) (\texttt{v2/notes/r117\_config\_split.md}).
-The regular-to-regular consequence
-(\(G\sim\mu_d\), \(F\sim\mu_D\), \(G\subset F\)) also needs
-\(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\).
-\end{remark}
+\section*{Conditional propositions on factor moments and long steps}
 
 \begin{proposition}[Residual matching moment at exact degree, McKay scale; (conditional on PlusOneV1, conj:residual-factor-sharp)]
 \label{thm:residual-moment}
@@ -10364,34 +10301,10 @@ Lemma~\ref{lem:residual-window-means} and Corollary~\ref{cor:residual-matching-w
 The unconstrained \(m\)-factor moment on exactly regular hosts is
 Theorem~\ref{thm:growing-degree-factor} for every \(m\) in the BIM range;
 the degree-conditioned residual version for \(m>1\) remains
-Conjecture~\ref{conj:residual-factor-sharp}. The overlap bound used in an
+Conjecture~residual-factor-sharp. The overlap bound used in an
 earlier draft does not control the second moment
 (Proposition~\ref{prop:overlap-mass}).
 \end{proposition}
-
-\begin{conjecture}[Residual moment at BIM length]
-\label{conj:residual-moment-bim}
-In the matching-peel setting of~\cite{PlusOneV1}, with
-\(m=\Theta\sqrt{d\log n}\), the number of \(m\)-factors of the residual
-\(R=G^*_0\setminus G\), conditionally on \(G\), has relative variance \(o(1)\).
-\end{conjecture}
-
-\begin{remark}[Status of Conjecture~\ref{conj:residual-moment-bim} (r115, r118)]
-\label{rem:residual-moment-bim-status}
-For a Bernoulli\((p)\) residual \(R\) on a fixed host \(C\) with \(N\) edges,
-\(\EE[Z\mid k]=F(C)\,(k)_j/(N)_j\) exactly (\(k=\lvert R\rvert\), \(j=nm/2\), \(Z\) the
-number of \(m\)-factors), so \(\Var(Z)/(\EE Z)^2\ge\exp(\Theta(nm^2/\delta))-1\to\infty\)
-on the BIM scale: the Bernoulli reading is false. In the peel law
-\(R\mid G\) is the \(1/N(G\cup R)\)-tilt of Bernoulli, \(N(\cdot)\) the number of
-\(d\)-factors, and the identity is no longer exact. We do \emph{not} prove the
-conjecture false for the peel law; exact enumeration (\(n\le 8\)) shows the tilt
-lowers but does not collapse \(\Var(k\mid G)\) and increases the relative variance of \(Z\).
-Conditioning on \(\lvert R\rvert\) alone does not repair it (the degree sequence of \(R\)
-still fluctuates, heuristically by \(m^2\sqrt n/\delta\) in \(\log\EE[Z\mid\cdot]\)).
-The statement that can be true is the exact-degree form: condition on \(\deg R=g\)
-(Proposition~\ref{thm:residual-matching-constrained} for \(m=1\),
-Conjecture~\ref{conj:residual-factor-sharp} for \(m>1\)). Unrefereed.
-\end{remark}
 
 \begin{proposition}[Factor second moment past \(\sqrt{n}\); (conditional on IM25, PlusOneV1, thm:linear-below-sqrt)]
 \label{thm:factor-moment}
@@ -10743,302 +10656,22 @@ contains a perfect matching. Proposition~\ref{thm:matching-linear-rate} (with \(
 gives \(v_i^\pm\le C_c/n^2\), so the budget is at most \(L\sqrt{C_c}/n\).
 \end{proof}
 
-\begin{conjecture}[Sharp unconstrained \(m\)-factor rate]
-\label{conj:residual-factor-sharp}
-Assume~\cite[Theorem~6]{Gao20}. Let \(n\) be even with \(mn\) even, and let
-\(\delta\to\infty\) and \(m\) satisfy \(\delta n\) even, \(1\le m\le\delta\),
-\(m=o(\delta^{3/2})\), and \(\delta=o(n^{2/5})\). The number \(Z\) of \(m\)-factors of
-a uniform \(\delta\)-regular graph satisfies
-\[
-\frac{\Var Z}{(\EE Z)^2}
-=
-O\Bigl(\frac{m^2}{\delta^3}+\frac{\delta^2 m}{n}\Bigr)\to0.
-\]
-At \(m=1\) this is Proposition~\ref{thm:residual-factor-fixed}. The same
-statement for \(1<m=o(\sqrt\delta)\) was the range previously written as a
-theorem; Proposition~\ref{prop:overlap-mass} withdraws that argument.
-The live attack is a ratio for pairs of \(m\)-factors sharp enough to run
-the Laplace expansion of~\cite[§3.4]{Gao21} at overlap
-\(K\sim nm^2/(2\delta)\). The pair-count bound of
-Remark~\ref{rem:binomial-edge}, summed out to that overlap, is too coarse
-to close the estimate
-(Proposition~\ref{prop:switching-sparse-mode}).
-The McKay weight is not a function of the overlap total alone for \(m\ge 2\)
-(Proposition~\ref{prop:overlap-not-weight}); at \(m=1\) it is, and at overlap
-\(1/\delta\) it is exactly the loop and double-edge correction
-(Proposition~\ref{prop:mode-phi}).
-\emph{Status.} The conclusion \(\Var Z/(\EE Z)^2\to0\) is now
-Theorem~\ref{thm:growing-degree-factor}, for \(\delta^3=o(n)\),
-\(\min(m,\delta-m)^7=o(\delta^2n)\) and \(\min(m,\delta-m)\le(\tfrac12-c)\delta\),
-with the \(m\)-free limit shape \(\exp(\sum_{k\ge3}x^k/2k)\) in place of the
-rate \(m^2/\delta^3\). Under~\cite[Theorem~6]{Gao20}, which the conjecture
-assumes, Theorem~\ref{thm:growing-degree-gao} extends the conclusion to
-\(\min(m,\delta-m)\,\delta^2=o(n)\), with the same side conditions; this
-includes \(m=O(\sqrt\delta)\) for all \(\delta=o(n^{2/5})\)
-(under Lemma~\ref{hyp:gao6}; Remark~\ref{rem:growing-degree-gao-scope}). The \emph{rate} \(1/(6\delta^3)\) itself is
-Proposition~\ref{thm:sharp-rate-short} (conditional on its error budget) for \(\delta=o(n^{1/6})\) (where the McKay
-error \(O(\delta^3/n)\) is sub-\(\delta^{-3}\)); the range
-\(n^{1/6}\lesssim\delta=o(n^{2/5})\) remains conjectural and needs a sharper
-enumeration (Remark~\ref{rem:n16-barrier}). What also remains conjectural is
-the band \(m\approx\delta/2\) and nearly regular hosts.
-The length \(m=o(\delta^{3/2})\) is the
-natural envelope of the \(m^2/\delta^3\) rate.
-At fixed \(\delta\), Theorem~\ref{thm:fixed-degree-factor} gives the
-\(m\)-free limit \(1/(6(\delta-1)^3)+O(\delta^{-4})\), so the bound is not sharp
-in \(m\). The sharper form expected is
-\(\frac1{6\delta^3}(1+o(1))+O(\delta^2\min(m,\delta-m)/n)\)
-(Remark~\ref{rem:fixed-degree-sharp}).
-The ratio \(\approx4\) between \(m=2\) and \(m=1\) that a sample on \(n=8\),
-\(\delta=5\) shows is a finite-\(n\) effect; it is not the asymptotic shape.
-\end{conjecture}
+\section*{Open problems}
+\label{sec:open-problems}
 
-\subsection{Program}
-\label{sec:program}
-
-Version 1.0 is sent. This manuscript is the bar.
-Two workstreams, in the order they can move a theorem into this file.
-Neither workstream retries a blocked attack.
-
-\paragraph{Workstream A: a signed \(L\)-factor generating function.}
-Proposition~\ref{prop:signed-matching-host} is the sequential product
-with remaining stubs and phase together.
-The identified main term after a typical matching host is still
-\(p(1+\Theta(L/n))\).
-That product does not produce a theorem past \(L=o(n^{1/3})\).
-Proposition~\ref{prop:triple-mass-order} is the same principal term summed on
-three-edge matchings: mass \(-L^8/(48n^2)\), below the cubic only for
-\(L=o(n^{1/5})\), with the Theorem~6 error of the same order.
-Complementation in the host does: Theorems~\ref{thm:factor-complementary}
-and~\ref{thm:factor-rate-complementary} settle the near-complete factor side
-\(D-L=o(n^{1/3})\) on linear hosts.
-Free-extension flatness does: Theorems~\ref{thm:factor-dense-host} and
-~\ref{thm:factor-rate-dense-host} settle near-complete hosts throughout
-\(\ell(s+\ell)^2/n=o(1)\).
-The sublinear matching variance does: Proposition~\ref{thm:factor-sublinear-colength-one}
-settles co-length one on every host of degree \(o(n)\).
-The earlier claim that the mid-window rate fails is withdrawn
-(Proposition~\ref{prop:mid-window-residue}); the weight \(-2\) residue vanishes.
-The four-linear-margin deletion is Proposition~\ref{thm:long-step}.
-Proposition~\ref{thm:long-from-flat} reduces that long step to in-probability
-flatness of the two factor counts.
-Proposition~\ref{thm:long-exact-upper} makes the upper graph exact and leaves
-only the inverse-weighted extension count \(a(G)\).
-Proposition~\ref{thm:long-from-peel} reduces it instead to in-probability flatness
-of the ordered matching-peel count, and Proposition~\ref{prop:peel-budget}
-reaches every \(L=o(n)\) once each added matching increases the relative
-variance by \(O(1/n)\).
-Proposition~\ref{prop:aligned-peel} is the coarser recurrence obtained by
-bounding the covariance against the complement matching count: it yields
-\(O(L^2/n)\) and stops at \(\sqrt{n}\).
-Proposition~\ref{prop:spectral-det} shows that the signless-Laplacian
-determinant is not the missing comparison, and
-Proposition~\ref{prop:resolvent-trace} does the same for the resolvent trace.
-Proposition~\ref{prop:entropy-ceiling} places every host under one exponential,
-and Proposition~\ref{prop:six-det-mass} shows that on six vertices the hosts
-with vanishing determinant contribute one fifth of the sum of the counts.
-The matching-gap deletion of Proposition~\ref{thm:long-matching-gap}
-is already past \(\sqrt{n}\) for every \(d\le n/2-1\), and with three linear
-margins whenever \(\min(d,n-d)=\Theta(n)\).
-
-\paragraph{Workstream B: the peel and the Chernoff window.}
-Proposition~\ref{prop:target-cn} is the scale of item (iii): the constant
-must be \(1/(\lvert\Omega_D\rvert p^{Dn/2})\), not \(1/\EE[N]\).
-Chebyshev about the mean of \(N\) is the wrong scale.
-Proposition~\ref{prop:iii-as-tail} rewrites item (iii) as a lower-tail bound
-on \(N\) at the threshold \(1/c_n\).
-Proposition~\ref{prop:integral-a} is the Laplace/Stieltjes form of that
-comparison, and Proposition~\ref{prop:iii-two-sided} identifies the exact
-defect \(a-c_n=I_{\mathrm{low}}-I_{\mathrm{surv}}\); the one-sided bound of
-Proposition~\ref{prop:iii-weighted-tail} weakens the
-pointwise demand to
-\(\int_1^{1/c_n}\PP(N<u\mid\text{containment})/u^2\,du=o(c_n)\).
-Proposition~\ref{prop:indep-rv-closed} evaluates the relative second moment
-under edge independence as
-\((1-\pi^2+\pi^2 p^{-1})^{\binom{n}{2}-s}=\exp(\Theta(Dn))\).
-Proposition~\ref{prop:tilt-gap} isolates the remaining Chebyshev obstruction
-under \(\mu_D\) as a tilt comparison for \(\Delta=K_{12}-K_{012}\).
-Proposition~\ref{prop:near-disjoint-miss} blocks second-moment methods
-restricted to factors with intersection \(o(D^2/\log(nD))\).
-Proposition~\ref{prop:packing-miss} blocks edge-disjoint alteration.
-Proposition~\ref{prop:indep-indicators-kill} shows that independent
-containment indicators would force \(N\) onto the intersection-biased mean and
-kill item (iii); dependence is necessary.
-Proposition~\ref{prop:azuma-miss} shows that edge-exposure Azuma with the
-crude Lipschitz \(\lvert\Omega_D\rvert\) does not see the bulk lower tail.
-Proposition~\ref{prop:host-switches} gives only \(N\to\infty\).
-Proposition~\ref{prop:sn-orbit} reduces the comparison to isomorphism types
-and does not close it.
-Remark~\ref{rem:small-n-inv} shows the inverse count already differs across
-the two \(2\)-regular types on six vertices.
-Proposition~\ref{prop:switch-not-flat-a} shows that the switch graph on those
-seventy graphs is connected, so switch adjacency does not flatten \(a\).
-Proposition~\ref{prop:sprinkle-posterior-gap} blocks transferring the exact
-uniformity of a regular-plus-sprinkle posterior to a \(G(n,p)\) host.
-Proposition~\ref{prop:nu-sn} shows that edge densities cannot detect the gap.
-Proposition~\ref{prop:nu-rn} identifies item (iii) with \(\nu_D=\mu_D\).
-Proposition~\ref{cor:subgraph-bias} converts any inverse-count oscillation into
-a subgraph-density gap.
-Proposition~\ref{prop:triangle-proxy} records that neither the unconditional
-nor the conditional first-moment triangle proxy supplies \(\EE[N_T/N]\).
-Proposition~\ref{prop:switch-not-bulk} shows that the switch lower bound
-reaches only \(D^{O(1)}\), not the bulk scale.
-Proposition~\ref{prop:switch-iterated} extends that obstruction to
-polynomial-depth exploration in the switch graph.
-The missing estimate is still an upper bound on \(\EE[1/N\mid\text{containment}]\)
-at the target scale, uniformly across isomorphism types.
-Proposition~\ref{prop:peel-first-not-free} records that the sandwich posterior
-is not the first peel flatness.
-Proposition~\ref{prop:nm-not-flat} shows that the second peel flatness fails
-literally for \((d,m)=(1,1)\) on six vertices.
-Proposition~\ref{prop:free-not-residual} keeps free complement flatness from
-supplying the peel.
-Proposition~\ref{prop:residual-nearly-reg} places Conjecture~\ref{conj:residual-moment-bim}
-on the nearly regular residual degree sequence of scale \(\varepsilon_0 d\).
-Proposition~\ref{prop:zd-not-flat} shows that the third peel-weight flatness
-fails as a literal equality already on \(K_6\), so Conjecture~\ref{conj:config-split}
-needs asymptotic flatness of \(Z_d\) on the host.
-Conjectures~\ref{conj:config-split}, \ref{conj:residual-moment-bim} (probably false as stated), and
-\ref{conj:Q} stay open.
-The three peel-weight flatnesses of~\cite{PlusOneV1} are a separate
-identification of \(\mathcal{L}_{d,m}\) with \(\nu_D\).
-Together they would imply Conjecture~\ref{conj:config-split} (the second and third fail as literal identities at \(n=6\), Propositions~\ref{prop:nm-not-flat} and~\ref{prop:zd-not-flat}).
-A second moment on the residual \(R=G^*_0\setminus G\) itself, not on an
-independent Bernoulli graph, is Conjecture~\ref{conj:residual-moment-bim};
-Proposition~\ref{cor:residual-matching-proxy} and
-Proposition~\ref{prop:residual-two-gaps} split that conjecture by \(m\).
-Lemma~\ref{lem:peel-from-factor} records the \(D(F)\)-transfer for the ordered
-peel past \(n^{1/3}\); Remark~\ref{rem:fjs-not-flat} removes one false shortcut.
-A thinning of that residual whose output is binomial, or a proof of
-~\cite[Conjecture~1.3]{BIM25}, would give Conjecture~\ref{conj:Q}; no argument
-is known for the thinning, which is listed as a possibility only.
-
-\subsection{What would close each statement}
-
-\paragraph{Conjecture~\ref{conj:Q}.}
-\cite[Theorem~1.1]{BIM25} gives, for each fixed \(\varepsilon>0\), a constant
-\(C\) such that the sandwich holds for every \(d\ge C\log n\) with both edge
-probabilities between \((1-\varepsilon)d/n\) and \((1+\varepsilon)d/n\).
-Conjecture~\ref{conj:Q} allows the gap to tend to \(0\), at size
-\(C\sqrt{(\log n)/d}\).
-Once \(d/\log n\to\infty\), that quantity tends to \(0\), and a fixed-gap
-theorem does not reach it. The dependence of their \(C\) on \(\varepsilon\) is
-not given.
-At \(d=\Theta(\log n)\) the same square root is a constant, and the
-introduction of~\cite{BIM25} records the minimum-degree obstruction: for each
-\(C>0\) there is an \(\varepsilon>0\) such that if \(d=C\log n\), then
-\(G(n,(1+\varepsilon)d/n)\) has minimum degree less than \(d\) with probability
-\(1-o(1)\).
-\cite[Conjecture~1.3]{BIM25} asks for one regular graph sandwiched in the
-whole random graph process. The authors state that a proof seems to require
-ideas beyond the proof of their Theorem~1.1.
-Proposition~\ref{thm:process-to-Q} is the deduction of
-Conjecture~\ref{conj:Q} from that process statement.
-A thinning of the rate-\(1/3\) residual down to surplus \(\sqrt{d\log n}\)
-whose output is binomial would be another route; no argument is known, and it
-is listed as a possibility only.
-Hybrid-to-binomial and freeze-and-sprinkle are blocked.
-
-\paragraph{Conjecture~\ref{conj:config-split}.}
-Item (iii) of Proposition~\ref{thm:selection-reduces} together with the three
-peel-weight flatnesses of~\cite{PlusOneV1}.
-Proposition~\ref{prop:iii-two-sided} identifies the exact defect
-\(a-c_n=I_{\mathrm{low}}-I_{\mathrm{surv}}\); the one-sided bound of
-Proposition~\ref{prop:iii-weighted-tail} is the coarser sufficient condition
-\(I_{\mathrm{low}}=o(c_n)\).
-Remarks~\ref{rem:iii-weighted-n6} and~\ref{rem:iii-weighted-n8} record the
-defect on \(n=6\) (exact) and \(n=8\) (Monte Carlo): two-sided cancellation
-beats the pointwise mass, but orbit gaps remain.
-Proposition~\ref{prop:iii-averaged} replaces the uniform item (iii), which
-Remark~\ref{rem:iii-uniform-vs-averaged} expects to be false, by its
-\(\mu_D\)-averaged form, which is exactly \(\dTV(\nu_D,\mu_D)\to0\); what remains is
-the small-subgraph-conditioning bound on the cycle effects \(\eta_k\) as
-\(D\to\infty\).
-The regular-to-regular consequence (\(G\sim\mu_d\), \(F\sim\mu_D\), \(G\subset F\))
-additionally needs \(\dTV(\lambda,\mu_d)\to0\), i.e.\ item (iii\('\)) at degree \(d\)
-; this is not among the inputs listed above.
-Free splitting already gives the increment throughout \(d+m=o(n^{1/3})\),
-and is a different coupling.
-
-\paragraph{Proposition~\ref{thm:residual-moment}.}
-Settled for matchings \emph{at exact degree} on the McKay scale
-\(\delta(d+\delta)^2/n=o(1)\), by the constrained expansion
-(Proposition~\ref{thm:residual-matching-constrained}).
-The window-mixture lift (formerly Lemma~\ref{lem:residual-window-means}) does \emph{not}
-hold: the matching means move by \((n/\delta)^{\Theta(n)}\) across the window
-(now Lemma~\ref{lem:residual-window-means} records this failure), so the window-conditioned
-relative variance diverges (Corollary~\ref{cor:residual-matching-window}).
-Proposition~\ref{prop:overlap-mass} withdraws the overlap leftover
-\(O(m^2/\delta)\) for \(m>1\). Lengths \(1<m=o(\delta^{3/2})\) are
-Conjecture~\ref{conj:residual-factor-sharp}; the exact-degree \(m\)-factor case is
-Theorem~\ref{thm:growing-degree-factor}.
-
-\paragraph{Conjecture~\ref{conj:residual-moment-bim}.}
-BIM length \(m=\Theta\sqrt{d\log n}\) with \(m\gg\sqrt\delta\): needs a
-sparse-host multi-colour LLT (or equivalent) for constrained \(m\)-factor
-moments past \(\sqrt\delta\), together with the residual-law comparison
-(Proposition~\ref{prop:residual-two-gaps}).
-Conjecture~\ref{conj:residual-factor-sharp} is the unconstrained half at rate
-\(O(m^2/\delta^3)\); Proposition~\ref{prop:residual-sharp-bim} records that
-this rate vanishes on the BIM scale. Remark~\ref{lem:sparse-package-residues}
-records corrected package residues, but does not extend
-Proposition~\ref{thm:mllt-sparse}. Proposition~\ref{prop:mllt-vanishing-margin}
-shows the obstruction is sharp: state-pair products degrade to
-\(\Theta(\lambda)\). The formal variance scale once derived from the five-package residue is withdrawn
-(Remark~\ref{prop:bim-residual-scale}). Past the McKay scale the constrained
-enumeration error is no longer negligible. Unconditional Bernoulli second
-moments remain blocked.
-
-\paragraph{Proposition~\ref{thm:factor-moment}.}
-Settled, except that the below-\(\sqrt{n}\) half (Proposition~\ref{thm:linear-below-sqrt}) still has an open tail for \(K>\kappa L^2\) (review r214, item 3). The past-\(\sqrt{n}\) half is the multi-colour local limit
-(Theorems~\ref{thm:mllt},~\ref{thm:mllt-sparse}) with
-\(c_3+c_1-2c_2=0\) (Lemma~\ref{lem:cumulant-constant}); the
-below-\(\sqrt{n}\) half is Proposition~\ref{thm:linear-below-sqrt}; the short
-complementary lengths are Theorems~\ref{thm:factor-complementary},
-~\ref{thm:factor-dense-host}, and~\ref{thm:factor-sublinear-colength-one}.
-
-\paragraph{Proposition~\ref{thm:factor-rate}.}
-The rate \(o(L^3/n^3)\) on every range listed in that theorem: complementary
-and dense-host sides, linear length, and \(n^{3/4}=o(L)\).
-Proposition~\ref{prop:mid-window-residue} retracts an earlier claim that the rate fails in the mid window
-(relative variance \(\sim 287(1-\lambda)/(216\lambda L)\)); the weight \(-2\) residue is \(0\) identically (r195).
-The formal cubic \(L^3/(4n)\) is not the relative variance.
-
-\paragraph{Proposition~\ref{thm:long-step}.}
-The deletion follows from flatness of both factor counts, by
-Proposition~\ref{thm:long-from-flat}; that flatness is
-Proposition~\ref{thm:factor-moment-sparse} on \(L=\omega(\sqrt{n})\).
-The matching chain (Proposition~\ref{thm:matching-linear-rate} and
-Lemma~\ref{lem:matching-step-l1}) is proved assuming Theorems~1.2 and~1.3
-of~\cite{IM25} (r200), and then closes the window \(L\asymp\sqrt n\)
-(Proposition~\ref{cor:long-step-all-L}); without that assumption the window is open
-(Remark~\ref{rem:long-step-window}).
-On the range \(L^2=o(n)\) the factor variance is
-Proposition~\ref{thm:linear-below-sqrt}, and the resulting deletion is
-Proposition~\ref{thm:deletion-below-sqrt}.
-Proposition~\ref{prop:aligned-peel} remains the Cauchy--Schwarz bound under a
-matching variance \(O(1/n)\): that coarser input stops at \(\sqrt{n}\).
-Proposition~\ref{prop:spectral-det} removes the signless-Laplacian determinant
-as an obstruction on the event that the nontrivial spectral radius is
-\(O(\sqrt{n})\), and Proposition~\ref{prop:resolvent-trace} removes the
-resolvent trace on the same event.
-Proposition~\ref{prop:entropy-ceiling} bounds every host by one exponential.
-Proposition~\ref{prop:six-det-mass} shows that a vanishing determinant
-contributes one fifth of the sum of the counts on six vertices.
-The extension ratio of a pair of factors is still open.
-Proposition~\ref{thm:long-sparse-near-complete} gives contiguity (not total variation) of the
-two marginals in the sparse-to-near-complete regime; Proposition~\ref{thm:long-matching-gap} settles the matching-gap deletion to
-degree \(n-2\) for every \(d\le n/2-1\); Theorem~\ref{thm:long-matching-into-dirac}
-settles matching nesting into every Dirac host; Proposition~\ref{thm:long-matching-growing}
-settles matching nesting into every growing degree.
-Theorem~\ref{thm:long-hamilton-dirac} places a uniform Hamilton cycle in every
-Dirac host, and Theorem~\ref{thm:long-hamilton-wide} extends that coupling to
-every degree at least \(3\).
-Proposition~\ref{thm:long-matching-at-least-three} places a uniform perfect matching
-in every degree at least \(3\).
-Remark~\ref{rem:hamilton-not-mu2} records that the cycle marginal is not \(\mu_2\).
-Remark~\ref{rem:long-complement-empty} records that the
-near-complete moment does not supply both ends under four linear margins.
-
+The open conjectures (Conjecture~Q and its config-split form,
+the residual conjectures), the reductions to them, the \((L_d)\) program with each open input named,
+the open inputs of rounds r207--r217, and the retired routes with their refutations
+are stated in the companion file \texttt{program.tex}
+(built separately, with the same preamble, referring back to this file).
+In short, the open items in this paper are:
+\begin{itemize}
+\item the window \(\sqrt n/\omega\le L<C_0\sqrt n\) of the long step, and the cited input
+  (Theorems~1.2 and~1.3 of~\cite{IM25}) under which the matching chain closes it;
+\item the \(m\)-factor rate for residual graphs, and the factor-moment conjectures of this section;
+\item Conjecture~Q (quantitative sandwich) and config-split, each stated in \texttt{program.tex}.
+\end{itemize}
+Nothing is proved in \texttt{program.tex} that is not proved in this file or cited.
 
 \section*{Acknowledgements}
 The exact \(+1\) theorem, the recorded reductions, and the blocked attacks
