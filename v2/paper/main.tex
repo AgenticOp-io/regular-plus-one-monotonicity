@@ -7708,7 +7708,7 @@ The displayed series follows, and the checked expansion isolates the
 \(-1/n\) empty-host term from the stub-total shift \(2t/(Ln)\).
 \end{proof}
 
-\begin{proposition}[Signed Gao term after a matching host; computer-assisted]
+\begin{proposition}[Signed Gao term after a matching host; conditional on the numerical expansion]
 \label{prop:signed-matching-host}
 Assume~\cite[Theorem~6]{Gao20}. Let \(n>8\), let \(L\ge 2\) satisfy
 \(Ln\) even and \(L\le n/10\), and let \(H\) be a matching of \(t\) edges
@@ -7739,9 +7739,10 @@ p=\frac{L}{n-1}.
 At \(t=0\) this is the empty-host series \((-L^2+L-1)/n^2\) of~\cite{PlusOneV1}.
 The phase removes the unsigned \(-1/n\).
 It leaves the stub-total shift \(2t/(Ln)\).
+\emph{Not proved:} the displayed \(O((L^2+t)/n^2)\) bound is a hypothesis.
 No closed-form series for the full \(q/p\) was obtained; exact rational arithmetic
-at \(L\in\{4,10\}\) and the listed \((n,t)\) in the ledger confirms the
-residual after subtracting \(2t/(Ln)\) is \(O((L^2+t)/n^2)\).
+at \(L\in\{4,10\}\) and the listed \((n,t)\) in the ledger is numerical evidence for it, not a proof,
+and everything below that uses it is conditional on it.
 \end{proposition}
 
 \begin{proof}
@@ -7783,7 +7784,7 @@ The factor moment past \(\sqrt{n}\) is Proposition~\ref{thm:factor-moment}
 The long deletion is Proposition~\ref{thm:long-step}.
 \end{remark}
 
-\begin{proposition}[Principal three-matching mass; computer-assisted]
+\begin{proposition}[Principal three-matching mass; conditional on numerical identification]
 \label{prop:triple-mass-order}
 Let \(n>8\) and let \(L\ge 2\) satisfy \(Ln\) even and \(L\le n/10\).
 Write \(p=L/(n-1)\) and
@@ -7792,7 +7793,7 @@ After a host of two disjoint edges, with
 \(\widetilde M=Ln-4\) and \(\widetilde M_2=(L-1)(Ln-8)\), the phase and the
 \(\mathcal W\)-contribution of Proposition~\ref{prop:signed-matching-host}
 give the principal conditional probability \(q_3\).
-The limit \(n^2(q_3-p)\to 4\) was checked.
+The limit \(n^2(q_3-p)\to 4\) is a hypothesis supported by exact rational evaluation at sampled \((L,n)\); it is not proved, and neither is the \(L^3\) coefficient identified from \((L,n)=(5,400),(5,1600)\).
 The piece of the third cumulant that uses only this constant,
 \[
 p\,q_{\mathrm{disj}}\cdot\frac4{n^2}-2p^2(q_{\mathrm{disj}}-p),
@@ -8052,7 +8053,7 @@ The two summands are the loop and double-edge contributions:
 \]
 \end{proof}
 
-\begin{proposition}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error budget]
+\begin{proposition}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error budget and sizes (H1)--(H4)]
 \label{thm:sharp-rate-short}
 Assume~\cite[Theorem~14]{Gao21} (as quoted there from~\cite{McK85}; \cite[Theorem~4.6]{McK85} itself has not been re-read). Let \(\delta\to\infty\), \(\delta n\) even,
 \(1\le m\le\delta\) with \(\min(m,\delta-m)\le(\tfrac12-c)\delta\) for a fixed \(c>0\) (the band \(m\approx\delta/2\) is excluded, as in Remark~\ref{rem:growing-degree-gao-scope}), \(mn\) even, and suppose \(\delta^6=o(n)\). Write \(Z\) for
@@ -8064,7 +8065,7 @@ the number of \(m\)-factors of a uniform \(\delta\)-regular graph. Then
 +
 O\Bigl(\frac{\delta^2 m}{n}\Bigr),
 \]
-provided the error budget
+provided the four error sizes hold, namely \textbf{(H1)} the McKay enumeration error is \(O(\delta^3/n)\), \textbf{(H2)} the class-sum fluctuation is \(O(m^4/n)\), \textbf{(H3)} the pairing-sum fluctuation is \(O(m^5/(\delta^2 n))\), \textbf{(H4)} the \(K\)-dependence is \(O(m^2\delta/n)\) (with its odd-term cancellation); these are hypotheses, not proved; and provided the error budget
 \[
 \frac{\delta^6}{n},\quad \frac{m^4\delta^3}{n},\quad \frac{m^5\delta}{n},\quad \frac{m^2\delta^4}{n}
 \]
@@ -8900,12 +8901,14 @@ A proof of item (iii) must control \(\EE[1/N]\) at that bulk scale, not at
 the intersection-biased mean.
 \end{remark}
 
-\begin{proposition}[Near-disjoint factors miss the bulk scale]
+\begin{proposition}[Near-disjoint factors miss the bulk scale; heuristic, conditional on edge independence]
 \label{prop:near-disjoint-miss}
 Assume the contain-first hypotheses of~\cite{PlusOneV1}: \(D=o(n^{1/3})\),
 \(p=(1+\varepsilon)D/n\) with \(0<\varepsilon=o(1)\), and write
 \(\pi=D/(n-1)\) and \(s=Dn/2\).
-Under the same edge-independence approximation used for the contain-first mean,
+\emph{Hypothesis (edge independence):} the intersection \(K=\lvert E(H)\cap E(G_0)\rvert\) of a uniform \(D\)-factor with a fixed \(D\)-regular \(G_0\) is \(\mathrm{Bin}(s,\pi)\).
+This is a heuristic, not proved; the result below is heuristic and conditional on it.
+Under this hypothesis,
 \[
 \EE\bigl[p^{-K}1_{K=0}\bigr]
 =
@@ -9351,7 +9354,10 @@ In every vanishing or fixed-\(\varepsilon\) regime the single-vertex degree laws
 at total variation bounded away from \(0\), so
 \(\dTV(\mathrm{law}(H),G(n,p))\not\to 0\).
 The exact uniformity of the sprinkle posterior therefore does not transfer
-to a \(G(n,p)\) host.
+to a \(G(n,p)\) host. The total-variation lower bound is proved only
+when the two degree variances have fixed positive limits; for diverging
+variances (\(D\to\infty\)) the claim that variance ratio \(\ne1\) forces TV bounded
+away from \(0\) rests on a local-CLT comparison of the two binomial laws that is not written out, so that part is conditional on it.
 (The fixed-graph sprinkle of~\cite{PlusOneV1} is the same variance
 obstruction for Conjecture~Q.)
 \end{proposition}
@@ -9362,8 +9368,8 @@ The marginal computation is
 Given \(H\), every \(D\)-factor is equally likely because each was produced
 with probability \(q^{e(H)-Dn/2}\) times the uniform draw of \(G\).
 The series of the variance ratio was checked.
-Two laws on \(\mathbb Z\) whose variances tend to different positive limits
-(or to \(0\) and a positive limit) stay at positive total variation; the
+Two laws on \(\mathbb Z\) whose variances tend to different positive \emph{finite} limits
+stay at positive total variation (the diverging-variance case needs the local CLT noted in the statement); the
 product structure over vertices upgrades that to the graph laws.
 \end{proof}
 
@@ -9599,7 +9605,7 @@ conditional expectation of \(a\) given containment of a class-sensitive \(F\)
 differs from \(\bar a\).
 \end{proof}
 
-\begin{proposition}[Triangle first moments do not identify \(\nu_D\)]
+\begin{proposition}[Triangle first moments do not identify \(\nu_D\); conditional on the triangle-density hypothesis]
 \label{prop:triangle-proxy}
 Let \(D\ge 2\) with \(Dn\) even, let \(p\in(0,1)\), and fix a labelled triangle
 \(T\).
@@ -9670,9 +9676,9 @@ is \(\lvert\Omega_T\rvert/\lvert\Omega_D\rvert\), the first display.
 Given \(T\subset G^*_0\), the three edges of \(T\) are present, so an \(H\) with
 intersection size \(k\) contributes \(p^{Dn/2-k}\); dividing numerator and
 denominator by \(p^{Dn/2-3}\) yields the conditional ratio.
-The order comparison \(\lvert\Omega_T\rvert\sim\lvert\Omega_D\rvert\pi^3\) is the
-definition of the edge density \(\pi\) under the usual configuration-model
-asymptotics for a fixed triangle; the ratio to \(\lvert\Omega_D\rvert p^3\) is
+The order comparison \(\lvert\Omega_T\rvert\sim\lvert\Omega_D\rvert\pi^3\) is \emph{not proved here}: it is the hypothesis
+\(\mu_D(T\subset H)=(1+o(1))\pi^3\) (a triangle-density input, with \(\pi=D/(n-1)\)), assumed throughout the asymptotic statements of this proposition;
+the exact identities above do not use it; the ratio to \(\lvert\Omega_D\rvert p^3\) is
 then \((\pi/p)^3\).
 The generating function
 \(\sum_k\binom{3}{k}\pi^k((1-\pi)p)^{3-k}=(\pi+(1-\pi)p)^3\) is the
