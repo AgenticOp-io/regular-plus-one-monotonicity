@@ -2958,7 +2958,8 @@ Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
 every quadratic contribution cancels up to \(O(L/n)\), leaving an
 upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
 that exponent is \(o(1)\); the converse now has its overlap input (the two-sided
-Lemma~ef{lem:decomp-overlap}) but would also need a lower bound on the
+Lemma~
+ef{lem:decomp-overlap}) but would also need a lower bound on the
 \(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
@@ -4800,7 +4801,7 @@ only at order \(1/n^2\). The fourth derivative of \(\eta\) is bounded on
 \([c/2,1-c/2]\), so the Lagrange remainder in
 Proposition~\ref{prop:origin-linear} is \(O_c((k^4+1)/n^2)\) on this longer
 range, not only for a bounded overlap. The coefficient of \(1/n\) at \(L=1\)
-reduces to \(\gamma(k-1)\), and that reduction was checked. Thus
+reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~ef{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
 \[
 \log R_{\mathrm{ent}}(k)
 =
@@ -4818,8 +4819,8 @@ the three host densities and multiplied by \(n\), has constant term
 \[
 W(k)=\frac{4a^2 k-2a^2-2ak+1}{2a^2}.
 \]
-The series agrees with \(W(k)\), and the algebraic reduction of \(W\) was
-checked. The angular traces of Remark~\ref{rem:matching-trace-coefficient}
+The series agrees with \(W(k)\); this is an exact rational-function expansion
+in \(\mathbb{Q}(a)[k]\) (script 	exttt{r181\_reduction.py}). The angular traces of Remark~\ref{rem:matching-trace-coefficient}
 contribute \((1/2-k)/n\).
 The logarithm of the ratio is therefore the main term plus \(c(k)/n\), where
 \[
@@ -4835,8 +4836,13 @@ e^{-(\lambda^{-1}-1)/2}\EE[\lambda^{-K}]
 \]
 and \((\lambda^{-1}-1)/2=(1-a)/(2a)+O(1/n)\).
 The same tilt has mean \(1/(2a)+O(1/n)\).
-Substituting that mean into \(c\) and adding \((1-a)/(2a)\) produces \(0\).
-The identity was checked.
+Substituting that mean into \(c\) and adding \((1-a)/(2a)\) produces \(0\):
+indeed \(c(k)=(a-1)(2ak+a-1)/(2a^2)\), which at \(k=1/(2a)\) equals
+\(-(1-a)/(2a)\) (exact check in 	exttt{r181\_reduction.py}).
+This proof takes from~\cite{PlusOneV1} that the Gaussian integrals of the three hosts
+differ in the ratio only through the determinant, trace and radius terms listed above,
+so that no further host-dependent \(1/n\) term arises from the cubic and quartic
+cumulants; that input is not re-derived here.
 The average of the ratio over \(k\le\log n\) is therefore \(1+O_c(1/n^2)\).
 The tail \(k>\log n\) is negligible, as in the linear-band argument
 of~\cite{PlusOneV1}, because it is bounded by a constant multiple of
