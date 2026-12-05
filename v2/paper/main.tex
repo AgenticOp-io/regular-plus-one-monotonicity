@@ -559,10 +559,13 @@ then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Theorem~\ref{thm:mllt-sq
 \end{theorem}
 
 \begin{proof}
-It is enough to treat three kinds of sequence, since every sequence with
-\(L^2=o(n)\) has a subsequence on which \(L\) is constant or \(L\to\infty\).
+Each claim is \(\PP=1-o(1)\) along a sequence, so it suffices to show that every subsequence
+has a further subsequence along which the claim holds. Every sequence with
+\(L^2=o(n)\) has a subsequence on which \(L\) is constant or \(L\to\infty\), so it is enough to
+treat three kinds of sequence.
 
-\emph{\(L\) constant.} Apply Theorem~\ref{thm:plus-one-recorded} at the degrees
+\emph{\(L\) constant.} Apply Theorem~\ref{thm:plus-one-recorded} (recorded from the companion
+paper, not re-proved here) at the degrees
 \(d,d+1,\ldots,d+L-1\), all of which are linear, so the assumption
 on~\cite{Gao20} is not used. Each step is a kernel from the uniform law to the
 uniform law with containment failing with probability \(o(1)\); composing
@@ -585,6 +588,10 @@ with each marginal within total variation \(o(1)\) of uniform.
 In the last two cases, glue a maximal coupling of each marginal with its
 uniform law to the pair. The resulting uniform graphs satisfy
 \(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
+
+The conditional clause \(\PP(G_d\not\subseteq G_{d+L})=O(L/n)\) for every \(L=o(n)\) is not
+covered by the three cases above. It is Corollary~\ref{cor:long-step-all-L}, which
+chains \(L\) matching steps under Theorems~1.2 and~1.3 of~\cite{IM25}.
 \end{proof}
 
 \begin{remark}[The window \(L\asymp\sqrt n\) (r181; closed under~\cite{IM25} in r200)]
@@ -7581,9 +7588,9 @@ exactly (\texttt{v2/scripts/r3\_worker3\_ell.py}) at \(K=nq/2\)
 n\,\partial_K\Phi_0=-\frac{D^3(D-2L)^2}{L^2(D-1)^2(D-2)(D-L)^2},\qquad |n^2\partial_K^2\Phi_0|=O(1),
 \]
 the \(-\lambda(g)^2\) slope \(\approx-(D-2L)/n\) being cancelled by the other three exponents.  So
-\(\ell:=\partial_K\Phi_0=O(1/n)\) and \(\partial_K^2\Phi_0=O(n^{-2})\) uniformly on \(W\), whence
-\(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert=O\bigl(C_0D\sigma_K/n+C_0^2D^2\sigma_K^2/n^2\bigr)
-=O\bigl(\sqrt{D/n}+L^2D/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) and \(D^3=o(n)\).  Therefore
+\(\ell:=\partial_K\Phi_0=O(1/(nL^2))\) (the exact slope is \(O(1/(nL^2))\) since \(D^3/((D-1)^2(D-2))=O(1)\) and \((D-2L)^2\le(D-L)^2\)) and \(\partial_K^2\Phi_0=O(n^{-2})\) uniformly on \(W\). The second bound is a computed fact, not a printed closed form: \(n^2\partial_K^2\Phi_0=4\,\partial_{\bar a}^2\Phi_0\) is evaluated symbolically and bounded on a sample grid by \texttt{v2/scripts/r186\_second\_derivative.py}. Hence
+\(\sup_W\lvert\Phi_0(K)-\Phi_0(nq/2)\rvert=O\bigl(C_0D\sigma_K/(nL^2)+C_0^2D^2\sigma_K^2/n^2\bigr)
+=O\bigl(\sqrt{D/n}/L+L^2D/n\bigr)\to0\), using \(\sigma_K^2=O(nL^2/D)\) and \(D^3=o(n)\), using \(\sigma_K^2=O(nL^2/D)\) and \(D^3=o(n)\).  Therefore
 \(\EE_Q[e^{\Phi_0(K)}\mathbf 1_W]=e^{\Phi_0(nq/2)}\,Q(W)\,(1+o(1))\).  No local limit theorem beyond the centre is used:
 \(Q(W)\to1\) is the statement that the terms outside \(W\) are negligible, which is the Chernoff bound of the next paragraph
 (there \(x_{\mathrm e}/p=O(D^{3/2}/(L\sqrt n))\to0\) is exactly \(D^3=o(L^2n)\), implied by \(D^3=o(n)\)); the inside sum is
@@ -7667,8 +7674,8 @@ with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
 \end{lemma}
 \begin{proof}
-This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
-The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
+This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\); the hypothesis list below is taken from the statement as recorded in this paper (not re-read at source in the referee round r186). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
+The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\) (this uses only that the \(O\)-constant of~\cite[Theorem~6]{Gao20} depends on \(c\) alone under \(\widetilde M\ge cM\)): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
 The earlier quantitative form with \(D\le\varepsilon_0n\) is not claimed; only \(D=o(n)\) is used, and every consumer is an asymptotic statement.
 \end{proof}
 An error \(O(D^2/n^2)\) per edge cannot distinguish the exponential from the product form of the
@@ -7930,7 +7937,7 @@ The assembly is unchanged, with \(\PP(\mathcal S)\) cancelled as in~(a).
 In Conjecture~\ref{conj:residual-factor-sharp} (\(m=L\), \(\delta=D\)),
 Theorem~\ref{thm:growing-degree-gao} proves \(\Var Z/(\EE Z)^2\to0\) whenever the conjecture's
 own second error term \(\delta^2m/n\) tends to \(0\), provided \(\min(m,\delta-m)\le(\tfrac12-c)\delta\)
-and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter is automatic for \(m\le\delta^{2/3}\). In
+and \(\min(m,\delta-m)^7=o(\delta^2n)\); the latter holds for \(m=O(\sqrt\delta)\) once \(\delta=o(n^{2/3})\), and for \(m\le\delta^{2/3}\) once \(\delta=o(n^{3/8})\) (not on the whole range \(\delta=o(n^{2/5})\)). In
 particular it covers \(m=O(\sqrt\delta)\) on the whole range \(\delta=o(n^{2/5})\) (via Lemma~\ref{hyp:gao6}). Not covered:
 the rate \(m^2/\delta^3\) (the errors are only shown to be \(o(1)\)); the part of the conjecture
 with \(\delta^2m\gtrsim n\), which exists only for \(\delta\gtrsim n^{1/3}\); the band
