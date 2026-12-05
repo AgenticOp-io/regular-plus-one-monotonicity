@@ -13,7 +13,7 @@
   The earlier sampled grid (r186_second_derivative.py) missed this because it used few small-L points and a threshold of 50 at D up to 1e4.
 - Replacement in main.tex: the factor-window paragraph now uses the **conditional** bound L^2 |d2 Phi0/d abar^2| <= 4D for 1<=L<=D/2 (numerically true to four digits up to D=1000, no closed-form proof), giving n^2|d_K^2 Phi0| <= 16D/L^2 and remainder O(omega/(L sqrt(nD)) + omega^2/n) -> 0. This is conditional; it does not use D^3=o(n) for that step.
 - r186_second_derivative.py is left as-is (its grid check is not a proof and its O(1) conclusion is wrong). Do not cite it for the bound.
-- Still open: a closed-form proof of L^2 |N| D^3 <= 8 L^2 ... i.e. |d2| <= 4D/L^2 on 1<=L<=D/2; the factor-window claim (thm:growing-degree-factor, window step) and anything citing it remain conditional on it.
+- Still open: a closed-form proof of L^2 |d2| <= 4D on 1<=L<=D/2 (equivalently D^3|N| <= 8 L^2 (D-2)^2 (D-1)^2 (D-L)^4); the factor-window claim (thm:growing-degree-factor, window step) and anything citing it remain conditional on it.
 
 ## Checks
 - `python -I v2/scripts/r216_d2.py`: exit 0 (sympy derivative = closed form, d1 formula, growth at L=2, symmetry L<->D-L).
