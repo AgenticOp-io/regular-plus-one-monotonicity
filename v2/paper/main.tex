@@ -4212,11 +4212,11 @@ Let \(\boldsymbol X\) have independent standard normal components conditioned on
 \([-n^\varepsilon,n^\varepsilon]\), and let \(\boldsymbol\Xi\) be standard normal. Then
 \[
 \int_{T(\boldsymbol S)}F=G\,\PP(\boldsymbol\Xi\in\boldsymbol S)\,\EE e^{g(\boldsymbol X)}
-=G\,(1+O(e^{-n^{2\varepsilon}/3}))\,(1+K)^{mn}\exp\Bigl(\sum_{r=1}^s\frac{\kappa_r}{r!}\Bigr),
+=G\,(1+O(e^{-n^{2\varepsilon}/3}))\,(1+\varkappa)^{mn}\exp\Bigl(\sum_{r=1}^s\frac{\kappa_r}{r!}\Bigr),
 \]
 because \(\det\tilde A^{-1/2}\) and \(\det A^{-1/2}\) differ by the Jacobian
 \(\det(D_a)^{n/2}\) of the rescaling. Moreover
-\(|(1+K)^{mn}-1|\le Cn(100\alpha)^{s+1}\le C'n^{-9/8}\omega(n)^{-17/2}=o(n^{-1}a^{-1})\).
+\(|(1+\varkappa)^{mn}-1|\le Cn(100\alpha)^{s+1}\le C'n^{-9/8}\omega(n)^{-17/2}=o(n^{-1}a^{-1})\).
 
 \emph{The cumulants.}
 Let \(\ell_0=10s+60\) (so \(\ell_0=220\)) and write \(\tilde\Phi=\sum_{\ell=3}^{\ell_0}\tilde\Phi_\ell+\tilde\Phi_{>\ell_0}\),
@@ -4255,14 +4255,17 @@ are purely imaginary.) By Lemma~\ref{lem:edge-cumulants}:
 and \(\EE X^2=\frac1{36}\bigl(6S_3T_3+18\frac n{n-1}T_1\bigr)\) with
 \(S_3=\sum\gamma(P,P')^3=1+O(1/n)\), so the order-\(1\) and order-\(2\)
 contributions are \(c_m+O(1/(na))\).
-\item Every even cumulant of total degree at least \(8\) in the \(u_P\), and every
-mixed cumulant of total degree at least \(8\), is
-\(O(n(na)^{-2})=O(n^{-1}a^{-2})\).
+\item Every cumulant of total degree at least \(6\) in the \(u_P\) other than
+\(\kappa_2(\Phi_3,\Phi_3)\), including \(\EE\Phi_6\) and the mixed ones, has weight
+\(r-\sum\ell_i/2\le-2\) and is \(O(n(na)^{-2})=O(n^{-1}a^{-2})\) (r201: the printed ``at least \(8\)''
+omitted \(\EE\Phi_6\), which has the same order).
 \item Odd cumulants contribute only to \(\operatorname{Im}h\), hence only to the
 phase of \(e^h\). Since \(N_m\) is a positive integer, the \(2^m\) boxes sum to a
 positive real, and the phase error is absorbed in the \(O(n^{-1}a^{-2})\) after
 taking absolute values box by box (each box has the same
-\(|e^h|=e^{\operatorname{Re}h}\)).
+\(|e^h|=e^{\operatorname{Re}h}\)). In fact the \(2^m\) box integrals are equal: shifting every angle of
+colour \(i\) by \(\pi\) adds \(2\pi\) to each \(u_{jk}\) and multiplies the target phase by
+\((-1)^{\sum_jd^{(i)}_j}=1\) (r201).
 \end{itemize}
 Hence
 \[
@@ -4354,8 +4357,8 @@ so \(M^S_1\le Ca^{-1/2}\beta^2\) and \(M^S_2\le Ca^{-1/2}\beta\). The added part
 \(\widehat\Delta_1,\widehat\Delta_2\) are therefore at most
 \(Cn^{\varepsilon-1/2}ya^{-1/2}\beta^2+Cn^{2\varepsilon-1}ya^{-1/2}\beta\), and with \(y<y_{\max}\) and
 \(\beta^2=C_6^2Y^2/n\) this is \(o(\alpha)\) uniformly in \(a\ge\omega n^{-1/2}\) (script, item~3).
-Hence \(\EE e^{g_S(\boldsymbol X')}=(1+K_S)^{m(n-y)}e^{h_S}\) with
-\(h_S=\sum_{r\le s}\kappa_r(g_S(\boldsymbol X'))/r!\) and \(|1+K_S|^{m(n-y)}\le2\).
+Hence \(\EE e^{g_S(\boldsymbol X')}=(1+\varkappa_S)^{m(n-y)}e^{h_S}\) with
+\(h_S=\sum_{r\le s}\kappa_r(g_S(\boldsymbol X'))/r!\) and \(|1+\varkappa_S|^{m(n-y)}\le2\).
 
 (c2) \emph{Comparison of cumulants:} \(\operatorname{Re}h_S\le\operatorname{Re}h+\delta_n(y+|x_S|^2)+n^{-10}\),
 with \(\delta_n\to0\) uniformly in \(S\), \(x_S\) and \(a\ge\omega n^{-1/2}\).
@@ -4416,7 +4419,7 @@ Lemma~\ref{lem:diagram-weights} bound the difference by \(C\frac yn\cdot n(na)^{
 The number of terms depends only on \(s\), \(\ell_0\) and \(m\), which proves~(c2).
 
 (d) \emph{Summation.} By Step~5,
-\(|\int_{U_\emptyset}F|=G\,\PP(\boldsymbol\Xi\in\boldsymbol S)|1+K|^{mn}e^{\operatorname{Re}h}\ge\frac12Ge^{\operatorname{Re}h}\).
+\(|\int_{U_\emptyset}F|=G\,\PP(\boldsymbol\Xi\in\boldsymbol S)|1+\varkappa|^{mn}e^{\operatorname{Re}h}\ge\frac12Ge^{\operatorname{Re}h}\).
 By (c1), (c2), \(\sigma_2\le|x_S|^2\), and \(\delta_n\le1/12\) for large \(n\),
 \[
 \Bigl|\int_{U_S}F\Bigr|
