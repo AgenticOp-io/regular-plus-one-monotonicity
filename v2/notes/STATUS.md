@@ -282,3 +282,12 @@ r196 (2026-12-04): PARTIAL. thm:mllt-sparse refereed: s=16 remainder, cumulant o
 - r230 Wormald99 (Thm 2.19, 4.1, Sec. 2): PARTIAL. Williams PDF returns 403; not checked. v2/notes/r230_sources.md
 - r230 Hoeffding63 (cgf comparison): PARTIAL. JSTOR paywalled; not checked. v2/notes/r230_sources.md
 - r230 RW94 (Thm 1, constant D): PARTIAL. No full text reachable; hamedges.pdf is RW01, not RW94. v2/notes/r230_sources.md
+- r229 G32 (2026-12-05): PARTIAL. Round tags and retraction wording removed from statement titles and the retraction remark; k-cycle round log moved to notes/r229_history.md. Remaining "(rNN)" tags in rem:rounds-* proof-step remarks. Build 0 err 0 undef. v2/notes/r229.md
+- r229 G34 (2026-12-05): PROVED (fixed). Empty headers "Further cumulant and size-bias lemmas" and "An unconditional nesting theorem" removed; "Two size-bias reductions" is a notation paragraph. Build 0 err 0 undef. v2/notes/r229.md
+- r229 G35 (2026-12-05): PROVED (fixed). 14 PlusOneV1 companion names each cited once as [PlusOneV1, label] in a paragraph before the bibliography. v2/notes/r229.md
+- r229 G36 (2026-12-05): PROVED (fixed). One label on lem:matching-cumulant; conj: aliases of three theorems removed with references retargeted; sum over the five states uses pi_{5-state}. v2/notes/r229.md
+- r229 G37 (2026-12-05): PARTIAL. Algebra not displayed for the "was checked" identities; about 60 instances remain in main.tex. v2/notes/r229.md
+- r229 G38 (2026-12-05): PROVED (fixed). cor:subgraph-bias unconditional (proof uses only unconditional props); prop:intersection-var, prop:residual-two-gaps, prop:off-host marked conditional on PlusOneV1; lem:deletion-density relabelled -plusone; whp argument for prop:off-host written (Chebyshev + Markov). v2/notes/r229.md
+- r229 G43 (2026-12-05): PROVED (no conflict left). main.tex displays one constant set, the one r86_assembly.py asserts; the other set is only in notes/r165_audit.md. v2/notes/r229.md
+- r229 G44 (2026-12-05): PROVED (rounding checked). Exact rerun of r171_small_n_inv.py gives a6/cn [1.0098,1.0191], a33/cn [0.8853,0.9415]; paper intervals are outward roundings; 0.257 and 0.296 are at p=1/2 with c_n ~ 0.290, stated in the remark. v2/notes/r229.md
+- r229 G45 (2026-12-05): PROVED (fixed). Proof of thm:residual-moment moved after its statement. v2/notes/r229.md

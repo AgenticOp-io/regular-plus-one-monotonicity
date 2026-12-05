@@ -34,7 +34,7 @@
 
 \section*{Open problems and program}
 
-This file holds what \texttt{main.tex} moved out of its Open problems section (round r190).
+This file holds what \texttt{main.tex} moved out of its Open problems section.
 Cross-references to statements in \texttt{main.tex} are prefixed \texttt{M-} and resolve against its \texttt{aux} file, so compile \texttt{main.tex} first.
 
 \begin{conjecture}[Quantitative sandwich]
@@ -135,7 +135,7 @@ O\Bigl(\frac{m^2}{\delta^3}+\frac{\delta^2 m}{n}\Bigr)\to0.
 \]
 At \(m=1\) this is Proposition~\ref{M-thm:residual-factor-fixed}. The same
 statement for \(1<m=o(\sqrt\delta)\) was the range previously written as a
-theorem; Proposition~\ref{M-prop:overlap-mass} withdraws that argument.
+theorem; Proposition~\ref{M-prop:overlap-mass} gives the overlap bound instead.
 The live attack is a ratio for pairs of \(m\)-factors sharp enough to run
 the Laplace expansion of~\cite[§3.4]{Gao21} at overlap
 \(K\sim nm^2/(2\delta)\). The pair-count bound of
@@ -195,8 +195,7 @@ Free-extension flatness does, conditionally: Propositions~\ref{M-thm:factor-dens
 \(\ell(s+\ell)^2/n=o(1)\).
 The sublinear matching variance does, conditionally: Proposition~\ref{M-thm:factor-sublinear-colength-one}
 (conditional on PlusOneV1) treats co-length one on every host of degree \(o(n)\).
-The earlier claim that the mid-window rate fails is withdrawn
-(Proposition~\ref{M-prop:mid-window-residue}); the weight \(-2\) residue vanishes.
+The weight \(-2\) residue vanishes (Proposition~\ref{M-prop:mid-window-residue}).
 The four-linear-margin deletion is Proposition~\ref{M-thm:long-step}.
 Proposition~\ref{M-thm:long-from-flat} reduces that long step to in-probability
 flatness of the two factor counts.
@@ -346,7 +345,7 @@ The window-mixture lift (formerly Lemma~\ref{M-lem:residual-window-means}) does 
 hold: the matching means move by \((n/\delta)^{\Theta(n)}\) across the window
 (now Lemma~\ref{M-lem:residual-window-means} records this failure), so the window-conditioned
 relative variance diverges (Corollary~\ref{M-cor:residual-matching-window}).
-Proposition~\ref{M-prop:overlap-mass} withdraws the overlap leftover
+Proposition~\ref{M-prop:overlap-mass} bounds the overlap leftover
 \(O(m^2/\delta)\) for \(m>1\). Lengths \(1<m=o(\delta^{3/2})\) are
 Conjecture~\ref{conj:residual-factor-sharp}; the exact-degree \(m\)-factor case is
 Proposition~\ref{M-thm:growing-degree-factor} (conditional on Hypothesis~\ref{M-hyp:d2phi}).
@@ -362,8 +361,7 @@ this rate vanishes on the BIM scale. Remark~\ref{M-lem:sparse-package-residues}
 records corrected package residues, but does not extend
 Proposition~\ref{M-thm:mllt-sparse}. Proposition~\ref{M-prop:mllt-vanishing-margin}
 shows the obstruction is sharp: state-pair products degrade to
-\(\Theta(\lambda)\). The formal variance scale once derived from the five-package residue is withdrawn
-(Remark~\ref{M-prop:bim-residual-scale}). Past the McKay scale the constrained
+\(\Theta(\lambda)\). Past the McKay scale the constrained
 enumeration error is no longer negligible. Unconditional Bernoulli second
 moments remain blocked.
 
@@ -378,8 +376,7 @@ complementary lengths are Theorems~\ref{M-thm:factor-complementary},
 \paragraph{Proposition~\ref{M-thm:factor-rate}.}
 The rate \(o(L^3/n^3)\) on every range listed in that theorem: complementary
 and dense-host sides, linear length, and \(n^{3/4}=o(L)\).
-Proposition~\ref{M-prop:mid-window-residue} retracts an earlier claim that the rate fails in the mid window
-(relative variance \(\sim 287(1-\lambda)/(216\lambda L)\)); the weight \(-2\) residue is \(0\) identically (r195).
+The weight \(-2\) residue is \(0\) identically (Proposition~\ref{M-prop:mid-window-residue}).
 The formal cubic \(L^3/(4n)\) is not the relative variance.
 
 \paragraph{Proposition~\ref{M-thm:long-step}.}
@@ -388,7 +385,7 @@ Proposition~\ref{M-thm:long-from-flat}; that flatness is
 Proposition~\ref{M-thm:factor-moment-sparse} on \(L=\omega(\sqrt{n})\).
 The matching chain (Proposition~\ref{M-thm:matching-linear-rate} and
 Lemma~\ref{M-lem:matching-step-l1}) is proved assuming Theorems~1.2 and~1.3
-of~\cite{IM25} (r200), and then closes the window \(L\asymp\sqrt n\)
+of~\cite{IM25}, and then closes the window \(L\asymp\sqrt n\)
 (Proposition~\ref{M-cor:long-step-all-L}); without that assumption the window is open
 (Remark~\ref{M-rem:long-step-window}).
 On the range \(L^2=o(n)\) the factor variance is
