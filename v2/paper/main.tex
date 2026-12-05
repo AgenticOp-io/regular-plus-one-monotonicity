@@ -72,8 +72,8 @@ Proposition~\ref{thm:factor-rate}); the matching variance \(O(1/n^2)\) at every 
 \item \textbf{Open.} Conjecture~Q (Chernoff-scale sandwich) and
 Conjecture~config-split. They are stated in \texttt{program.tex}.
 \end{enumerate}
-The labels in the status table of Section~\ref{sec:status} give the status of every
-named statement. The input table is generated from the dependency ledger.
+The labels in the status table of Section~\ref{sec:status} give the status of the
+main statements it lists. The input table is generated from the dependency ledger.
 
 \section{Prior art and status}
 \label{sec:status}
@@ -86,8 +86,7 @@ a corollary gives nesting \(G_{d_1}\subset G_{d_2}\) with \(d_2-d_1=\Omega(d_1)\
 Other nesting results: \cite{Gao21} (\(d\to d+1\) for \(\omega(1)=d\le n^{1/3}\)) and the dense
 results of Gao--Isaev--McKay. The full nesting conjecture is open. These statements are taken from
 the introductions of those papers; their proofs were not re-read for this paper.
-\item The long step at linear length is implied by the \(\Omega(d)\) nesting of~\cite{BIM25}
-(Corollary~\ref{cor:long-step-linear}). The contribution here is \(L=o(n)\) at linear degrees,
+\item The long step at linear length (Corollary~\ref{cor:long-step-linear}) is proved here from the factor moment. For \(L=\Omega(d)\) it is also a consequence of the \(\Omega(d)\) nesting of~\cite{BIM25}, which we do not use. The contribution here is \(L=o(n)\) at linear degrees,
 which is conditional (Proposition~\ref{thm:long-step}).
 \item The ordered-peel theorem through \(\sqrt n\) (Outline~\ref{thm:peel-second-moment-sqrt},
 Corollary~\ref{cor:peel-flat-sqrt}) holds at linear degree only, rests on the
@@ -2964,7 +2963,7 @@ the quotients \(1/2\) and \(1/3\).
 The count is not an asymptotic statement.
 \end{remark}
 
-\begin{remark}[Matching traces leave a density coefficient]
+\begin{remark}[Heuristic: matching traces leave a density coefficient; not used]
 \label{rem:matching-trace-coefficient}
 Let \(c\in(0,1/2]\) and let \(a=D/n\) satisfy \(c\le a\le 1-c\).
 For each fixed overlap \(k\), Proposition~\ref{prop:origin-linear} at \(L=1\)
@@ -3010,8 +3009,7 @@ At \(z=1/a\) the excess is \((1-a)/(2an)\).
 
 Averaging \(\frac{1-a}{a}(k-1)-k+\frac12\) against the \(z^k\)-tilt of a
 Poisson random variable of mean \(1/2\), whose mean is \(1/(2a)\), and adding
-that excess, produces the coefficient \((a-1)(2a-1)/(2a^2)\). The identity
-was checked. It vanishes at \(a=1/2\) and not at a general density in
+that excess, produces the coefficient \((a-1)(2a-1)/(2a^2)\). This coefficient, for the origin and trace package without the Gaussian factor, vanishes at \(a=1/2\) and not at a general density in
 \((0,1)\).
 
 The Gaussian factor \(-\frac{n-1}{2}\log(\lambda(1-\lambda))\), evaluated at
@@ -3019,11 +3017,11 @@ the three host densities, has \(1/n\) coefficient
 \((4a^2 k-2a^2-2ak+1)/(2a^2)\).
 Added to the origin and the first trace, the coefficient of \(k\) cancels.
 The averaged coefficient becomes \((1-a)/(2a^2)\), which equals \(1\) at
-\(a=1/2\). Both identities were checked. That value is incompatible with the
+\(a=1/2\). This is a different package from the one above, so the two values at \(a=1/2\) do not conflict. This remark is a heuristic computation and no statement depends on it. That value is incompatible with the
 \(O(1/n^2)\) rate in Proposition~half-rate of~\cite{PlusOneV1}, so this
 Gaussian factor is not an additional term in the ratio.
 
-Those two packages leave a nonzero multiple of \(1/n\). The width by itself
+With the Gaussian factor included the packages leave a nonzero multiple of \(1/n\); the width by itself
 is the incompatible package. The adjustment of the vertex radii contributes
 the further term \(-\gamma k/n\), and with that term the width cancels, which
 is the content of Proposition~\ref{thm:matching-linear-rate} (proved by a different
@@ -3134,8 +3132,8 @@ That is Proposition~\ref{thm:linear-below-sqrt}.
 The half-degree cancellation is the case \(a=1/2\) of a density-dependent
 identity. The stub \(k(k-1)/(Ln)\) does not see the host, but the tilt that
 extracts the linear overlap does, and the Bernoulli mean of the stub moves
-with that tilt. The screen still blocks the claim that the signed product
-tends to \(1\). The argument below keeps the stub as a main term.
+with that tilt. The claim that the signed product
+tends to \(1\) is not established at this point. The argument below keeps the stub as a main term.
 
 
 \section{Growing degree (S3)}
@@ -4014,7 +4012,7 @@ If \(\sqrt{n}\log n<D\), then \(D-2>\sqrt{n}\log n-2\), and the identity
 \(n^{1/2}=o(D-2)\).
 \end{proof}
 
-\begin{proposition}[Matching inside every degree at least \(3\); (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Matching inside every degree at least \(3\); proved from cited Hamiltonicity theorems, no IM25 or PlusOneV1]
 \label{thm:long-matching-at-least-three}
 Let \(n\) be even, let \(Dn\) be even, and let \(3\le D\le n-1\). There is a
 coupling of a perfect matching \(M\) and a \(D\)-regular graph \(H\) with both
@@ -4058,7 +4056,7 @@ selection reductions of~\cite{PlusOneV1}.
 The proofs are repeated where they are short; some steps still cite the companion (not re-checked here), and
 Proposition~\ref{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
 
-\begin{proposition}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\); (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\); proved from cited Hamiltonicity theorems, no IM25 or PlusOneV1]
 \label{thm:unconditional-matching-gap-all}
 Let \(n\) be even. For each \(d\) with \(1\le d\le n-4\) and \(dn\) even there is a
 coupling of \(G\sim\mu_d\) and \(H\sim\mu_{n-2}\), both exactly uniform, with
@@ -5425,7 +5423,7 @@ to the \(\boldsymbol d^X\)-factors of \(K_n-X\), which gives the identity.
 We check Assumptions~1.1(a,c,d) of~\cite{IM25} for \(G=K_n-X\), with
 \(g_j=n-1-x_j\) and \(\boldsymbol d=\boldsymbol d^X\).
 Then we check the hypotheses of~\cite[Theorem~1.3]{IM25}, which supply
-(b) and (e). Take \(\sigma=1/2\) and \(\tau_Q=1/2\).
+(e), and, with the \(Q^{-1}\) bound of~\cite[Theorem~A.1(a)]{IM25}, (b). Take \(\sigma=1/2\) and \(\tau_Q=1/2\).
 \begin{itemize}
 \item[(a)] \(d^X_j=D-x_j\le n-1-x_j=g_j\).
 \item[(c)] The ratio \(\lambda=\sum_jd^X_j/\sum_jg_j\) differs from
@@ -5467,8 +5465,7 @@ order \(L^3/n\) and \(L^4/n^2\) cancel after averaging over \(F_1,F_2\).
 These terms do not vanish individually, by
 Proposition~factor-cubic and Proposition~cubic-not-identified
 of~\cite{PlusOneV1}.
-No such expansion of the full count is carried out here; the cubic order is
-handled conditionally in Proposition~\ref{prop:peel-cubic-cancels}.
+Lemma~\ref{lem:containment-ratio} carries the expansion of the count out to cubic order; the cancellation of the cubic terms after averaging is conditional (Proposition~\ref{prop:peel-cubic-cancels}), and no expansion beyond cubic order is carried out here.
 The displayed terms of~\eqref{eq:mckay-hit} cannot replace it.
 For an \(L\)-regular \(X\), a term such as \(|X|X_2/n^3=L^3/(2n)\) is of cubic
 order. In McKay's range \(|X|=O(n^{1+2\varepsilon})\), the same term is
@@ -6203,7 +6200,7 @@ Then
 \]
 in probability, uniformly in \(G\): the second peel-weight flatness of
 Proposition~peel-weights of~\cite{PlusOneV1} holds asymptotically.
-At \(m=1\), Proposition~\ref{thm:residual-moment} supplies only the \emph{exact-degree}
+The case \(m=1\) is not covered by this proposition: its premise fails there. At \(m=1\), Proposition~\ref{thm:residual-moment} supplies only the \emph{exact-degree}
 variance; the deterministic-normaliser premise above (with a deterministic \(\nu_n\))
 \emph{fails} because the first moment is not flat
 (Lemma~\ref{lem:residual-window-means}, Proposition~\ref{cor:residual-matching-window}).
@@ -6324,7 +6321,7 @@ Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \begin{remark}[Gap-2 Chernoff and Gamma-cumulant step: status]
 \label{rem:rounds-r52-r60}
 These rounds advance the reduction from binomial second moment M2 to the pure-case
-Gamma-cumulant bound. Gap~2 (which three items remain open) is part of Lemma~\ref{lem:avoid-overlap}
+Gamma-cumulant bound. Gap~2 (which three items remain open) is part of the \(D\)-uniform L1\('\) estimate described below (a different statement from Lemma~\ref{lem:avoid-overlap})
 and Conjecture~residual-moment-BIM.
 
 \emph{Partial progress.}
@@ -6333,7 +6330,7 @@ and Conjecture~residual-moment-BIM.
 \(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound on
 \(\Phi'\) and \(\Phi''\). The \(t>2/n\) tail and Gamma-cumulant linearisation are open.
 
-(r53, r56) Lemma~\ref{lem:avoid-overlap} (the \(D\)-uniform L1$'$ bound on degree-sequence
+(r53, r56) The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
 enumeration) is not proved. Both attack routes---differentiable Isaev--McKay and cluster
 expansion at short scale---reduce to the same 4th-cumulant gap: an error of order
 \(O(D^2/n^2)\) versus the needed \(O(D^3/n^2)\). Exact DP to \(n=40\) is consistent with
@@ -6601,7 +6598,7 @@ uniform on the perfect matchings of \(K_n-U_i\)) and said the avoid-factors canc
 Notes: \texttt{v2/notes/r41\_overlap\_tail.md}.
 \end{remark}
 
-\begin{remark}[{The weak law \(Z/\EE[Z\mid G,\deg R=g]\to1\) is false (sketch)}]
+\begin{remark}[{Heuristic: the weak law \(Z/\EE[Z\mid G,\deg R=g]\to1\) fails at the pairing level (sketch)}]
 \label{rem:weak-law-false}
 Residual step~2 (the avoidance lemma on host degrees \(g\)) cannot be proved in
 the stated form. Its variance hypothesis is false in regime~(B) at the pairing
@@ -6854,7 +6851,7 @@ The complementary factor count does not reach that band:
 Remark~\ref{rem:long-complement-empty} records the obstruction.
 \end{remark}
 
-\begin{proposition}[Long deletion leaving a matching gap; (conditional on IM25)]
+\begin{proposition}[Long deletion leaving a matching gap; first part from Dirac's theorem only, the rate statement conditional on IM25]
 \label{thm:long-matching-gap}
 Let \(n\) be even and let \(d\) satisfy \(dn\) even and \(1\le d\le n/2-1\).
 Set \(L:=n-2-d\). Then \(L\ge n/2-1\), so \(n^{1/2}=o(L)=o(n)\), and there is a
@@ -6981,7 +6978,7 @@ graph \(H\) with \(G\subset H\) such that each marginal is within total variatio
 \begin{remark}
 The label \texttt{conj:factor-moment} is an alias of the proved
 Proposition~\ref{thm:factor-moment}, and
-Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:factor-moment-sparse} give the moment unconditionally at
+Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:factor-moment-sparse} give the moment, conditionally on~\cite{IM25} (and~\cite{PlusOneV1} where those theorems say so), at
 linear length and for \(n^{1/2}=o(L)\), so the hypothesis of Proposition~\ref{thm:long-from-moment} is not
 open in those ranges. Elsewhere it remains an assumption. Read the theorem as a
 conditional reduction.
@@ -7107,7 +7104,7 @@ contradiction.
 \end{proof}
 
 \begin{remark}[Prior art for the long step]
-For \(L=\Omega(d)\) (in particular linear \(L\)), Corollaries~\ref{cor:long-step-linear} and~\ref{cor:long-step-all} follow from the nesting corollary of~\cite{BIM25}
+For \(L=\Omega(d)\) (in particular linear \(L\)), Corollaries~\ref{cor:long-step-linear} and~\ref{cor:long-step-all} are also consequences of the nesting corollary of~\cite{BIM25} (the proofs here use the factor-moment route and do not cite it)
 (\(G_{d_1}\subset G_{d_2}\) whenever \(d_2-d_1=\Omega(d_1)\) and \(d_1=\omega(\log n)\)), and dense nesting is also in Gao--Isaev--McKay. The new range is \(L=o(n)\) at linear degrees (Proposition~\ref{thm:long-step}). See Section~\ref{sec:status}.
 \end{remark}
 
@@ -7375,7 +7372,7 @@ Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums t
 withdrawn. Nothing about the BIM scale follows from them.
 \end{remark}
 
-\begin{proposition}[Selection reduction for the container (conditional on item (iii))]
+\begin{proposition}[Selection reduction for the container (conditional on item (iii), which is expected to fail as stated)]
 \label{thm:selection-reduces}
 Let \(d\), \(m\), and \(G^*_0\sim G\bigl(n,(1+\varepsilon_0)d/n\bigr)\) be as in the
 matching-peel construction of~\cite{PlusOneV1}, and write
