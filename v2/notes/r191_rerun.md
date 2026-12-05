@@ -11,9 +11,8 @@ Appendix B (v2/paper/appendix_scripts.tex) names 42 scripts. Results (timeout 90
 
 | Result | Count | Scripts |
 |---|---|---|
-| PASS | 33 | see table below |
+| PASS | 38 | listed below |
 | FAIL | 4 | r129b_switch.py, r189_status.py, r189_status_table.py, residual/r2_worker1_tv.py |
-| Not runnable as written | 2 (in the FAIL column) | r189_status.py, r189_status_table.py: need arguments |
 | Total | 42 | |
 
 Failures:
@@ -51,3 +50,4 @@ Non-theorem spine items (not Theorems, so outside the rule): thm:kcycle-r68 and 
 
 ## Not changed
 No main.tex edits in this round. Items above are findings for the owner. Recommended: downgrade thm:growing-degree-factor (and its dependents S3/S6) to conditional and fix the ledger, which currently marks it proved.
+
