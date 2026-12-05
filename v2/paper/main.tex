@@ -230,10 +230,10 @@ which are supplied by Assumption~1.1(d) as in the source's proof of Theorem~1.3.
 \emph{Hamiltonicity inputs.} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
 were read; RW94 was \emph{not} read and is only a remark for constant \(D\) (redundant given CFR02).
 
-\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality (Section on the colouring count); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
+\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality~\cite{Penrose67} (Section on the colouring count); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
 \cite[Theorem~2.19]{Wormald99}, applied to a pairing of an arbitrary point set by the ``proof applies verbatim'' argument);
 Hoeffding~\cite{Hoeffding63} (classical, cited only for the standard inequality). The statements that rest on them keep that dependence:
-the Penrose input is a quoted standard input, and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
+the Penrose input~\cite{Penrose67} is a quoted standard input, and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
 
 \subsection{Companion results}
 \label{sec:companion-results}
@@ -6483,7 +6483,7 @@ and Conjecture~residual-moment-BIM.
 \emph{Partial progress.}
  The \(k\ge3\) cluster remainder in the KP expansion for \(t\le2/n\)
 (where \(G\ge n/4\) and the Gamma MGF is entire) is bounded with explicit constants,
-\(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound on
+\(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound~\cite{Penrose67} on
 \(\Phi'\) and \(\Phi''\). The \(t>2/n\) tail and Gamma-cumulant linearisation are open.
 
  The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
@@ -6502,14 +6502,14 @@ all higher cumulants remains open.
 
  The window MGF $I(s)=\EE[e^{st};t\le2/n]$ is analytic (no divergence),
 and the zero-free disc proves it has no zeros on $|s|\le R=0.01(n+1)^2$ via a Borel--Carathéodory
-contour bound. The chain combines all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the tail, (B) Taylor linearisation from the Penrose bounds on $\Phi'',\Phi'''$, (C) cumulant
+contour bound. The chain combines all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the tail, (B) Taylor linearisation from the Penrose bounds~\cite{Penrose67} on $\Phi'',\Phi'''$, (C) cumulant
 extraction from the zero-free disc with Cauchy, and (D) the pure-case cumulant bound.
-The chain rests on three inputs quoted and not reproved: Penrose's $\Phi'$ and $\Phi''$
+The chain rests on three inputs quoted and not reproved: Penrose's~\cite{Penrose67} $\Phi'$ and $\Phi''$
 bounds (c0, c1 absolute but unspecified), the zero-free disc, and the tail.
-Explicit c0, c1, and verification of Penrose's constants against the requirements
+Explicit c0, c1, and verification of Penrose's~\cite{Penrose67} constants against the requirements
 (roughly $c_0, c_1<1/50$) are open.
 
-\emph{Conclusion:} gap~2 remains open, blocked by reproof of Penrose and verification
+\emph{Conclusion:} gap~2 remains open, blocked by reproof of Penrose~\cite{Penrose67} and verification
 of the c0, c1 numerics. The core reduction (window-to-pure-case with error tracking)
 is now complete.
 \end{remark}
@@ -6543,7 +6543,7 @@ for \(1\le\Lambda\le\sqrt n\) and \(n\ge6\cdot10^4\omega^2\),
 \]
 hence a summed error \(O(L^4/n^2)=o(1)\) for \(L=o(\sqrt n)\).
 
-\emph{Status.} This is proved modulo one quoted standard input: Penrose's tree-graph inequality
+\emph{Status.} This is proved modulo one quoted standard input: Penrose's tree-graph inequality~\cite{Penrose67}
 and the Mayer-series identity for \(\ln\Xi\).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
 The argument was refereed internally (notes \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the fixes in Remark~\ref{rem:r2star-status}.
@@ -10903,6 +10903,11 @@ Electron.\ J.\ Combin.\ \textbf{11} (2004), R66.
 W.~Hoeffding,
 \emph{Probability inequalities for sums of bounded random variables},
 J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30.
+
+\bibitem{Penrose67}
+O.~Penrose,
+\emph{Convergence of fugacity expansions for classical systems},
+in \emph{Statistical Mechanics: Foundations and Applications}, ed.\ A.~Bak, Benjamin, New York, 1967.
 
 \bibitem{Janson95}
 S.~Janson,
