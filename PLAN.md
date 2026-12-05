@@ -12,6 +12,9 @@ User goal (2026-12-04): actually prove these if possible; if not, derive a new s
 
 ## Step 7 (r199): independent check of r195/r198. Re-derive from main.tex alone (not reading r195_midfail_symbolic.py) the n^{-1} coefficient d_m = -m/4 of the weight -2 packages and the vanishing second difference, with a separate exact implementation; compare. Output `v2/notes/r199_second_diff_check.md`.
 
+## Step 8 (r200): prove hyp:matching-cumulant (r193): second difference over the four hosts of the Isaev-McKay cumulant term is O((1+T)^k/n^2). Needs a finer expansion of the Gaussian covariance carried through every cumulant (rem:r193-status), esp. vertex-disjoint edge pairs. Closing it restores thm:matching-linear-rate and gives W1, hence the long-step window via prop:chain-budget. Output `v2/notes/r200_matching_cumulant.md`.
+## Step 9 (r201): independent referee of lem:diagram-weights and the rewritten Step 6 of thm:mllt-sparse (r197), which now carry thm:long-step for L >= C0 sqrt n. Output `v2/notes/r201_diagram_weights_check.md`.
+
 # Plan: integrate into one cohesive proof (r180-r192)
 
 ## Where things stand (2026-12-04, after r179)
