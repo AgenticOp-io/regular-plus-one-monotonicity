@@ -217,195 +217,195 @@ Missing seeds: none
 
 | label | line | env | title | proof | own | effective | downgraded by | flags |
 |---|---|---|---|---|---|---|---|---|
-| `thm:plus-one-recorded` | 272 | theorem | v1.0, recorded | no | recorded-v1 | recorded-v1 |  |  |
-| `thm:third-step-recorded` | 287 | theorem | One deletion of length \(o(n^{1/3})\), recorded | no | recorded-v1 | recorded-v1 |  |  |
-| `thm:free-chernoff-recorded` | 300 | theorem | Chernoff increments by free splitting, recorded | no | recorded-v1 | recorded-v1 |  |  |
-| `conj:Q` | 316 | conjecture | Quantitative sandwich | no | conjecture | conjecture |  |  |
-| `conj:config-split` | 324 | conjecture | Host-restricted splitting, canonical peel | no | conjecture | conjecture |  |  |
-| `thm:residual-moment` | 377 | theorem | Residual matching moment at exact degree, McKay scale | no | cited-published | conjecture | conj:residual-factor-sharp |  |
-| `conj:residual-moment-bim` | 406 | conjecture | Residual moment at BIM length | no | conjecture | conjecture |  |  |
-| `thm:factor-moment` | 430 | theorem | Factor second moment past \(\sqrt{n}\) | yes | proved | recorded-v1 | thm:linear-below-sqrt |  |
-| `thm:factor-rate` | 452 | theorem | Factor rate | yes | proved | proved |  |  |
-| `prop:mid-window-residue` | 477 | theorem | Weight \(-2\) cancellation: the \(287/216\) residue is replaced by \(0\) | yes | proved | proved |  | defers to notes/scripts |
-| `thm:long-step` | 544 | theorem | One deletion of a long factor; conditional on Theorem~\ref{thm:plus-one-recorded} | yes | recorded-v1 | recorded-v1 |  |  |
-| `prop:chain-budget` | 707 | proposition | Chained deletions with an explicit budget (r194) | yes | proved | proved |  |  |
-| `cor:window-criterion` | 740 | corollary | A per-step rate closes the window | yes | proved | proved |  |  |
-| `cor:long-step-all-L` | 759 | corollary | Every \(L=o(n)\) by matching steps; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200) | yes | proved | proved |  |  |
-| `prop:factor-complement-bijection` | 790 | proposition | Complementary factor counts agree | yes | proved | proved |  |  |
-| `thm:factor-complementary` | 804 | theorem | Factor second moment for near-complete factors | yes | proved | proved |  |  |
-| `thm:factor-rate-complementary` | 825 | theorem | Factor rate for near-complete factors | yes | proved | proved |  |  |
-| `thm:factor-sublinear-colength-one` | 847 | theorem | Factor second moment for co-length one on sublinear hosts | yes | proved | proved |  |  |
-| `thm:factor-dense-host` | 874 | theorem | Factor second moment for near-complete hosts | yes | proved | proved |  |  |
-| `thm:factor-rate-dense-host` | 920 | theorem | Factor rate for near-complete hosts | yes | proved | proved |  |  |
-| `thm:long-sparse-near-complete` | 943 | theorem | Long deletion from sparse to near-complete | yes | proved | proved |  |  |
-| `thm:long-matching-gap` | 997 | theorem | Long deletion leaving a matching gap | yes | proved | proved |  |  |
-| `thm:long-matching-into-dirac` | 1052 | theorem | Long nesting from a matching into every Dirac host | yes | proved | proved |  |  |
-| `thm:long-matching-growing` | 1081 | theorem | Long nesting of a matching into every growing degree | yes | proved | proved |  |  |
-| `thm:long-hamilton-dirac` | 1119 | theorem | Hamilton cycle inside every Dirac host | yes | proved | proved |  |  |
-| `thm:long-hamilton-wide` | 1139 | theorem | Hamilton cycle in every degree at least \(3\) | yes | proved | proved |  |  |
-| `thm:long-matching-at-least-three` | 1174 | theorem | Matching inside every degree at least \(3\) | yes | proved | proved |  |  |
-| `thm:process-to-Q` | 1218 | theorem | Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25 | yes | proved | proved |  |  |
-| `thm:window` | 1244 | theorem | Final-window reduction (conditional; the hypothesis restates the conclusion) | yes | proved | proved |  |  |
-| `thm:long-from-moment` | 1276 | theorem | Long step from the factor moment (conditional form) | yes | proved | proved |  |  |
-| `thm:long-from-flat` | 1308 | theorem | Long step from in-probability flatness (conditional) | yes | proved | proved |  |  |
-| `thm:long-exact-upper` | 1391 | theorem | Long step with an exact upper graph (conditional) | yes | proved | proved |  |  |
-| `thm:long-from-peel` | 1514 | theorem | Long step from an ordered matching peel (conditional) | yes | proved | proved |  |  |
-| `prop:peel-budget` | 1660 | proposition | Matching peels add through every \(o(n)\) length | yes | proved | proved |  |  |
-| `lem:deletion-density` | 1713 | lemma | Size-biased deletion density; the \(O(1/n^2)\) bounds are conditional on Theorem~\ref{thm: | yes | proved | proved |  |  |
-| `lem:size-bias-shift` | 1745 | lemma | One deletion shifts a statistic by \(O(1/n)\) | yes | proved | proved |  |  |
-| `prop:aligned-peel` | 1771 | proposition | Aligned peel recurrence stops at the square root | yes | proved | proved |  |  |
-| `prop:aligned-peel-square` | 1808 | proposition | Formal peel bound with the linear matching variance | yes | proved | proved |  |  |
-| `thm:successive-peel` | 1858 | theorem | Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
-| `thm:peel-bounded-to-flat` | 1909 | theorem | Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
-| `thm:two-peel-variance` | 2020 | theorem | Two-matching peel variance | yes | proved | proved |  |  |
-| `cor:three-peel-flat` | 2104 | corollary | Three-matching peel flatness | yes | proved | proved |  |  |
-| `lem:fixed-moments` | 2131 | lemma | Fixed moments of the matching count | yes | proved | proved |  |  |
-| `thm:peel-moments` | 2171 | theorem | Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
-| `cor:fixed-peel-flat` | 2228 | corollary | Fixed-length peel flatness | yes | proved | proved |  |  |
-| `lem:overlap-one` | 2282 | lemma | Overlap with one matching | yes | proved | proved |  |  |
-| `thm:uniform-moments` | 2328 | theorem | Moments of the matching count, uniform in the order | yes | proved | proved |  |  |
-| `thm:log-peel-flat` | 2402 | theorem | Peel flatness at logarithmic length | yes | proved | proved |  |  |
-| `lem:avoid-overlap` | 2464 | lemma | One matching with a forbidden graph | yes | proved | proved |  | defers to notes/scripts |
-| `lem:decomp-overlap` | 2568 | lemma | Overlap of two matching decompositions | yes | proved | proved |  | defers to notes/scripts |
-| `thm:peel-second-moment` | 2658 | theorem | Second moment of the peel count at polynomial length | yes | proved | proved |  |  |
-| `cor:poly-peel-flat` | 2709 | corollary | Peel flatness at polynomial length | yes | proved | proved |  |  |
-| `prop:im-containment` | 2742 | proposition | Containment probabilities past \(n^{1/3}\) | yes | proved | proved |  |  |
-| `lem:two-factor-identities` | 2823 | lemma | Exponential-order identities for two factors | yes | proved | proved |  |  |
-| `lem:containment-ratio` | 2901 | lemma | Containment ratio to cubic order | yes | proved | proved |  |  |
-| `thm:peel-second-moment-third` | 3071 | theorem | Peel second moment up to \(n^{1/3}\) | yes | proved | proved |  |  |
-| `cor:peel-flat-third` | 3116 | corollary | Peel flatness up to \(n^{1/3}\) | yes | proved | proved |  |  |
-| `prop:peel-cubic-gap` | 3143 | proposition | Peel gap is an averaged cubic | yes | proved | proved |  |  |
-| `prop:peel-cubic-cancels` | 3174 | proposition | The cubic order cancels | yes | proved | proved |  | defers to notes/scripts |
-| `thm:peel-second-moment-sqrt` | 3280 | outline | Peel second moment through \(L\le c'\sqrt n\); deferred | yes | outline | outline |  | defers to notes/scripts |
-| `cor:peel-flat-sqrt` | 3319 | corollary | Ordered peel flatness through \(c'\sqrt n\); conditional on Outline~\ref{thm:peel-second-m | yes | proved | outline | thm:peel-second-moment-sqrt |  |
-| `prop:cycle-first-order` | 3378 | proposition | First-order cycle counts, fixed degree | yes | proved | proved |  | defers to notes/scripts |
-| `hyp:mllt` | 3591 | hypothesis | Multi-colour local limit at linear densities | no | proved | proved |  |  |
-| `lem:cumulant-constant` | 3604 | lemma | The cumulant constant cancels | yes | proved | proved |  |  |
-| `thm:factor-moment-conditional` | 3631 | theorem | Factor second moment at linear length | yes | proved | proved |  |  |
-| `cor:long-step-linear` | 3653 | corollary | Long step at linear length | yes | proved | proved |  |  |
-| `cor:long-step-all` | 3676 | corollary | Long step at every length | yes | proved | recorded-v1 | thm:long-step |  |
-| `cor:factor-moment-diagonal` | 3707 | corollary | Slowly vanishing densities | yes | proved | proved |  |  |
-| `lem:mllt-far` | 3736 | lemma | Dominant points and the far region | yes | proved | proved |  |  |
-| `lem:edge-cumulants` | 3813 | lemma | Cumulants of edge sums | yes | proved | proved |  |  |
-| `thm:mllt` | 3852 | theorem | Multi-colour local limit at linear densities | yes | proved | proved |  |  |
-| `lem:mllt-tilt` | 3988 | lemma | Complex tilt of a pair law | yes | proved | proved |  |  |
-| `lem:factor-tilt` | 4008 | lemma | A factor tilt of any size is an \(O(a)\) perturbation (r194) | yes | proved | proved |  | defers to notes/scripts |
-| `lem:diagram-weights` | 4068 | lemma | Wick diagrams with vertex weights (r197) | yes | proved | proved |  |  |
-| `thm:mllt-sparse` | 4114 | theorem | Multi-colour local limit past the square-root density | yes | proved | proved |  | defers to notes/scripts |
-| `lem:precision-lead` | 4491 | lemma | Precision matrix at small factor density | yes | proved | proved |  |  |
-| `lem:sparse-second-diff` | 4523 | lemma | Second difference kills \(a^{-2}\) | yes | proved | proved |  | defers to notes/scripts |
-| `lem:phi6-varw-delta` | 4580 | lemma | Sextic--quartic package at order \(a^{-1}\) | yes | proved | proved |  | defers to notes/scripts |
-| `lem:c35-delta` | 4624 | lemma | Degree-eight cross term at order \(a^{-1}\) | yes | proved | proved |  | defers to notes/scripts |
-| `lem:a-minus-two-class` | 4648 | lemma | Packages at the \(a^{-2}\) weight | yes | proved | proved |  | defers to notes/scripts |
-| `lem:k3xxw-delta` | 4696 | lemma | Triple package at order \(a^{-1}\) | yes | proved | proved |  |  |
-| `lem:k4-delta` | 4716 | lemma | Quartic package at order \(a^{-1}\) | yes | proved | proved |  |  |
-| `prop:mllt-vanishing-margin` | 4754 | proposition | Linear margins are sharp for the sparse MLLT weights | yes | proved | proved |  |  |
-| `thm:factor-moment-sparse` | 4795 | theorem | Factor second moment past \(\sqrt n\) | yes | proved | proved |  |  |
-| `thm:mllt-sqrt` | 4814 | theorem | Local limit at the square-root scale (r197) | yes | proved | proved |  |  |
-| `cor:factor-moment-sqrt` | 4853 | corollary | Factor second moment for \(L\ge C_0\sqrt n\) (r197) | yes | proved | proved |  |  |
-| `cor:factor-rate-linear` | 4870 | corollary | Factor rate at linear length | yes | proved | proved |  |  |
-| `cor:factor-rate-sparse` | 4881 | corollary | Factor rate past \(n^{3/4}\) | yes | proved | proved |  |  |
-| `lem:mismatch-shift` | 5008 | lemma | Shifted radii for a matching union | yes | proved | proved |  |  |
-| `thm:matching-linear-rate` | 5074 | theorem | Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\cite{IM25}  | yes | proved | proved |  |  |
-| `lem:r193-hosts` | 5263 | lemma | The four hosts satisfy the hypotheses | yes | proved | proved |  |  |
-| `lem:r193-overlap` | 5313 | lemma | Overlap law | yes | proved | proved |  |  |
-| `prop:r193-explicit` | 5333 | proposition | Explicit part of the second difference | yes | proved | proved |  |  |
-| `lem:r193-cov` | 5436 | lemma | Covariance comparison | yes | proved | proved |  |  |
-| `thm:matching-rate-one-over-n` | 5459 | theorem | Matching variance \(O(1/n)\) at linear degree | yes | proved | proved |  |  |
-| `lem:matching-cumulant` | 5512 | lemma | Second difference of the cumulant term (r200) | yes | proved | proved |  |  |
-| `cor:matching-rate-reduction` | 5674 | corollary | Reduction of Theorem~\ref{thm:matching-linear-rate} to the cumulant estimate | yes | proved | proved |  |  |
-| `lem:matching-step-l1` | 5742 | lemma | One matching deletion has total variation \(O(1/n)\); conditional on Theorem~\ref{thm:matc | yes | proved | proved |  |  |
-| `thm:selection-reduces` | 5792 | theorem | Selection reduction for the container (conditional on item (iii)) | yes | proved | proved |  |  |
-| `prop:intersection-var` | 5863 | proposition | Intersection of a fixed factor with \(G(n,L)\) | yes | proved | proved |  |  |
-| `prop:off-host` | 5894 | proposition | Off-host intersection | yes | proved | proved |  |  |
-| `prop:host-count-second` | 5923 | proposition | Second moment of the binomial-host subgraph count | yes | proved | proved |  |  |
-| `prop:indep-rv-closed` | 5966 | proposition | Independence approximation of the relative second moment | yes | proved | proved |  |  |
-| `prop:untilted-tilt` | 6029 | proposition | Untilted pairwise factor is exponentially large | yes | proved | proved |  |  |
-| `prop:tilt-gap` | 6057 | proposition | The remaining Chebyshev gap is a tilt comparison | yes | proved | proved |  | numerical |
-| `prop:unsigned-shift` | 6105 | proposition | Unsigned stub-total shift | yes | proved | proved |  |  |
-| `prop:signed-matching-host` | 6128 | proposition | Signed Gao term after a matching host; computer-assisted | yes | proved | proved |  |  |
-| `prop:triple-mass-order` | 6203 | proposition | Principal three-matching mass; computer-assisted | yes | proved | proved |  |  |
-| `lem:wedge-tail` | 6301 | lemma | Janson lower tail for wedges | yes | proved | proved |  |  |
-| `lem:contain-short` | 6358 | lemma | Containment of a short subgraph | yes | proved | proved |  | numerical |
-| `lem:stub-wedge` | 6415 | lemma | Stub and wedges up to the square root | yes | proved | proved |  |  |
-| `thm:half-below-sqrt` | 6630 | theorem | Half-degree factor moment below the square root | yes | proved | proved |  | numerical |
-| `prop:origin-linear` | 6737 | proposition | Origin leftover at linear density | yes | proved | proved |  |  |
-| `thm:linear-below-sqrt` | 6791 | theorem | Linear-host factor moment below the square root; conditional on Theorem~\ref{thm:plus-one- | yes | recorded-v1 | recorded-v1 |  |  |
-| `lem:factor-one-dim` | 7037 | lemma | Exact one-dimensional second moment | yes | proved | proved |  |  |
-| `lem:factor-rate` | 7088 | lemma | The overlap rate dominates the pairing gain | yes | proved | proved |  |  |
-| `lem:factor-config` | 7139 | lemma | Configuration second moment is \(L\)-free | yes | proved | proved |  |  |
-| `thm:fixed-degree-factor` | 7174 | theorem | Fixed-degree \(L\)-factors have the matching excess | yes | proved | proved |  | numerical |
-| `prop:mode-phi` | 7264 | proposition | Matching exponent at overlap \(1/\delta\) | yes | proved | proved |  |  |
-| `prop:overlap-not-weight` | 7310 | proposition | The overlap sum does not fix the McKay weight | yes | proved | proved |  |  |
-| `lem:four-pairings` | 7409 | lemma | Second moment through four pairings | yes | proved | proved |  |  |
-| `lem:mckay-exponent` | 7445 | lemma | The McKay exponent at the typical overlap | yes | proved | proved |  | defers to notes/scripts |
-| `thm:growing-degree-factor` | 7492 | theorem | Growing degree: \(L\)-factors concentrate, \(L\)-free | yes | proved | proved |  | defers to notes/scripts, numerical |
-| `hyp:gao6` | 7659 | lemma | Sequence form of {\cite[Theorem~6]{Gao20}} | yes | proved | proved |  |  |
-| `lem:seq-smooth` | 7688 | lemma | Covariances of edge-indicator functions | yes | proved | proved |  |  |
-| `prop:seq-gao` | 7714 | proposition | Subgraph probabilities to relative error \(D^2/H//n^2\) | yes | proved | proved |  | defers to notes/scripts |
-| `thm:growing-degree-gao` | 7810 | theorem | Growing degree past \(n^{1/3}\) | yes | proved | proved |  | defers to notes/scripts, numerical |
-| `thm:sharp-rate-short` | 7956 | proposition | Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error b | yes | proved | proved |  | defers to notes/scripts |
-| `prop:switching-accumulation` | 8019 | proposition | Switching errors accumulate as \(L^3/n\) | yes | proved | proved |  |  |
-| `prop:switching-sparse-mode` | 8064 | proposition | Sparse overlap mode exceeds the switching budget | yes | proved | proved |  |  |
-| `thm:deletion-below-sqrt` | 8111 | theorem | One deletion below the square root; conditional on Theorem~\ref{thm:plus-one-recorded} | yes | recorded-v1 | recorded-v1 |  |  |
-| `prop:host-trace` | 8143 | proposition | Host traces do not cancel the square-root logarithm | yes | proved | proved |  |  |
-| `prop:spectral-det` | 8257 | proposition | Signless-Laplacian determinant | yes | proved | proved |  |  |
-| `prop:resolvent-trace` | 8320 | proposition | Resolvent trace | yes | proved | proved |  |  |
-| `prop:entropy-ceiling` | 8406 | proposition | Entropy ceiling | yes | proved | proved |  |  |
-| `lem:small-set-expand` | 8457 | lemma | Small sets expand | yes | proved | proved |  |  |
-| `prop:six-det-mass` | 8475 | proposition | Six vertices, singular hosts | yes | proved | proved |  |  |
-| `prop:target-cn` | 8578 | proposition | The only possible inverse-count constant | yes | proved | proved |  |  |
-| `prop:host-degree-marginal` | 8630 | proposition | Host degrees given containment | yes | proved | proved |  |  |
-| `prop:host-switches` | 8655 | proposition | Available switches in the complement | yes | proved | proved |  |  |
-| `prop:sn-orbit` | 8696 | proposition | \(S_n\) reduces the inverse count to isomorphism type | yes | proved | proved |  |  |
-| `cor:iii-one-orbit` | 8719 | corollary | Item (iii) on a single orbit | yes | proved | proved |  |  |
-| `prop:switch-not-flat-a` | 8793 | proposition | Switch connectivity does not flatten the inverse count | yes | proved | proved |  | numerical |
-| `prop:near-disjoint-miss` | 8836 | proposition | Near-disjoint factors miss the bulk scale | yes | proved | proved |  |  |
-| `prop:iii-as-tail` | 8905 | proposition | Item (iii) is a lower-tail bound on \(N\) | yes | proved | proved |  | numerical |
-| `prop:integral-a` | 8961 | proposition | Integral representation of the inverse count | yes | proved | proved |  |  |
-| `prop:iii-weighted-tail` | 8993 | proposition | Weighted lower-tail criterion for item (iii) | yes | proved | proved |  |  |
-| `prop:iii-two-sided` | 9037 | proposition | Two-sided Stieltjes criterion for item (iii) | yes | proved | proved |  |  |
-| `prop:packing-miss` | 9124 | proposition | Edge-disjoint packing misses the bulk | yes | proved | proved |  |  |
-| `prop:indep-indicators-kill` | 9146 | proposition | Independent containment indicators would kill item (iii) | yes | proved | proved |  |  |
-| `prop:azuma-miss` | 9199 | proposition | Edge-exposure Azuma misses the bulk lower tail | yes | proved | proved |  |  |
-| `prop:sprinkle-posterior-gap` | 9255 | proposition | Regular-plus-sprinkle host is singular to \(G(n,p)\) | yes | proved | proved |  |  |
-| `prop:nu-sn` | 9303 | proposition | Selection law is \(S_n\)-invariant | yes | proved | proved |  |  |
-| `prop:nu-rn` | 9334 | proposition | Radon--Nikodym of selection versus uniform | yes | proved | proved |  |  |
-| `prop:iii-averaged` | 9373 | proposition | Averaged item (iii) is equivalent to total variation | yes | proved | proved |  | defers to notes/scripts |
-| `thm:tv-planting` | 9424 | theorem | Degree-conditioned planting bound for (iii\('\)) | yes | proved | proved |  | defers to notes/scripts |
-| `thm:tv-regular-host` | 9457 | theorem | Regular hosts satisfy (iii\('\)) | yes | proved | proved |  |  |
-| `cor:subgraph-bias` | 9496 | corollary | Subgraph densities track inverse-count oscillation | yes | proved | proved |  |  |
-| `prop:triangle-proxy` | 9535 | proposition | Triangle first moments do not identify \(\nu_D\) | yes | proved | proved |  |  |
-| `prop:switch-not-bulk` | 9619 | proposition | Switch lower bound misses the bulk scale | yes | proved | proved |  |  |
-| `prop:switch-iterated` | 9662 | proposition | Iterated switches still miss the bulk | yes | proved | proved |  | numerical |
-| `prop:peel-first-not-free` | 9709 | proposition | Sandwich posterior is not \(d\)-factor uniformity | yes | proved | proved |  |  |
-| `prop:nm-not-flat` | 9731 | proposition | Residual matching count depends on the peeled factor | yes | proved | proved |  |  |
-| `prop:free-not-residual` | 9751 | proposition | Free complement flatness is not residual flatness | yes | proved | proved |  |  |
-| `prop:zd-not-flat` | 9772 | proposition | \(d\)-factor counts are not constant on \(\Omega_D\) | yes | proved | proved |  |  |
-| `prop:residual-nearly-reg` | 9823 | proposition | Residual moment lives on a nearly regular degree sequence | yes | proved | conjecture | conj:residual-moment-bim |  |
-| `thm:residual-unconstrained` | 9852 | theorem | Unconstrained residual moment | yes | proved | recorded-v1 | thm:factor-moment |  |
-| `prop:residual-sublinear` | 9884 | proposition | Residual scale is sublinear | yes | proved | proved |  |  |
-| `cor:residual-matching-proxy` | 9896 | corollary | Residual matching moment: unconstrained regular case | yes | proved | proved |  |  |
-| `prop:residual-not-tv` | 9923 | proposition | Literal TV with \(\mu_\delta\) is unavailable | yes | proved | proved |  |  |
-| `prop:residual-nearly-regular-matching` | 9944 | proposition | Nearly regular unconstrained matching moment --- conditional, r217 | yes | proved | conjecture | thm:residual-factor-fixed |  |
-| `thm:bern-degree-uniform` | 9986 | theorem | Bernoulli degree conditioning is constrained uniform | yes | proved | proved |  |  |
-| `thm:residual-matching-constrained` | 10026 | theorem | Constrained residual matching moment | yes | proved | proved |  |  |
-| `lem:residual-window-means` | 10090 | lemma | Constrained matching means are \emph{not} flat across the window | yes | proved | proved |  | defers to notes/scripts, numerical |
-| `cor:residual-matching-window` | 10142 | corollary | Degree-window mixture \emph{fails} | yes | proved | proved |  |  |
-| `prop:residual-degree-conditioned` | 10165 | proposition | Degree-conditioned Bernoulli residual is the \(m=1\) target | yes | proved | proved |  |  |
-| `thm:residual-moment-m1` | 10202 | corollary | Residual matching moment: exact degree only | yes | proved | conjecture | thm:residual-moment |  |
-| `thm:residual-matching-mean` | 10231 | theorem | Bernoulli residual matching mean | yes | proved | proved |  |  |
-| `cor:residual-first-moment` | 10250 | corollary | Residual first-moment flatness from free matching flatness | yes | proved | proved |  |  |
-| `prop:overlap-mass` | 10280 | proposition | Uniform overlap does not carry the second moment | yes | proved | proved |  |  |
-| `thm:residual-factor-fixed` | 10309 | theorem | Unconstrained matching moment at sublinear degree | yes | proved | conjecture | conj:residual-factor-sharp |  |
-| `conj:residual-factor-sharp` | 10329 | conjecture | Sharp unconstrained \(m\)-factor rate | no | conjecture | conjecture |  |  |
-| `prop:residual-sharp-bim` | 10378 | proposition | BIM unconstrained under sharp leftover | yes | proved | proved |  |  |
-| `prop:residual-two-gaps` | 10404 | proposition | General \(m\): two remaining estimates | yes | proved | conjecture | conj:residual-factor-sharp |  |
-| `prop:residual-to-peel-weight` | 10456 | proposition | Residual moment implies asymptotic second peel-weight flatness --- conditional, r217 | yes | proved | conjecture | prop:residual-nearly-regular-matching |  |
-| `lem:peel-from-factor` | 10503 | lemma | Ordered-peel moment from factor moment | yes | proved | proved |  |  |
-| `prop:peel-transfer-threshold` | 10559 | proposition | Peel transfer threshold from factor moment | yes | proved | proved |  |  |
-| `thm:kcycle-r68` | 10708 | outline | \(k\)-cycle expectation; r67c; deferred, not refereed externally | no | outline | outline |  |  |
-| `prop:kappa34` | 10766 | proposition | \(\kappa_3\) and \(\kappa_4\) of the overlap | yes | proved | proved |  | defers to notes/scripts |
-| `lem:size-bias` | 10803 | lemma | Size bias | yes | proved | proved |  |  |
-| `lem:host-averaged-tv` | 10818 | lemma | Host-averaged total variation without inverse moments | yes | proved | proved |  |  |
-| `thm:unconditional-matching-gap-all` | 11092 | theorem | Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\) | yes | proved | proved |  |  |
+| `thm:plus-one-recorded` | 275 | theorem | v1.0, recorded | no | recorded-v1 | recorded-v1 |  |  |
+| `thm:third-step-recorded` | 290 | theorem | One deletion of length \(o(n^{1/3})\), recorded | no | recorded-v1 | recorded-v1 |  |  |
+| `thm:free-chernoff-recorded` | 303 | theorem | Chernoff increments by free splitting, recorded | no | recorded-v1 | recorded-v1 |  |  |
+| `thm:linear-below-sqrt` | 317 | theorem | Linear-host factor moment below the square root; conditional on Theorem~\ref{thm:plus-one- | yes | recorded-v1 | recorded-v1 |  |  |
+| `thm:deletion-below-sqrt` | 563 | theorem | One deletion below the square root; conditional on Theorem~\ref{thm:plus-one-recorded} | yes | recorded-v1 | recorded-v1 |  |  |
+| `thm:long-from-flat` | 608 | theorem | Long step from in-probability flatness (conditional) | yes | proved | proved |  |  |
+| `lem:two-factor-identities` | 691 | lemma | Exponential-order identities for two factors | yes | proved | proved |  |  |
+| `hyp:mllt` | 769 | hypothesis | Multi-colour local limit at linear densities | no | proved | proved |  |  |
+| `lem:cumulant-constant` | 782 | lemma | The cumulant constant cancels | yes | proved | proved |  |  |
+| `thm:factor-moment-conditional` | 809 | theorem | Factor second moment at linear length | yes | proved | proved |  |  |
+| `lem:mllt-far` | 831 | lemma | Dominant points and the far region | yes | proved | proved |  |  |
+| `lem:edge-cumulants` | 908 | lemma | Cumulants of edge sums | yes | proved | proved |  |  |
+| `lem:diagram-weights` | 947 | lemma | Wick diagrams with vertex weights (r197) | yes | proved | proved |  |  |
+| `lem:phi6-varw-delta` | 993 | lemma | Sextic--quartic package at order \(a^{-1}\) | yes | proved | proved |  | defers to notes/scripts |
+| `lem:a-minus-two-class` | 1037 | lemma | Packages at the \(a^{-2}\) weight | yes | proved | proved |  | defers to notes/scripts |
+| `thm:factor-moment-sparse` | 1085 | theorem | Factor second moment past \(\sqrt n\) | yes | proved | proved |  |  |
+| `lem:mismatch-shift` | 1104 | lemma | Shifted radii for a matching union | yes | proved | proved |  |  |
+| `thm:matching-linear-rate` | 1170 | theorem | Matching variance throughout the linear band; assumes Theorems~1.2 and~1.3 of~\cite{IM25}  | yes | proved | proved |  |  |
+| `lem:r193-hosts` | 1359 | lemma | The four hosts satisfy the hypotheses | yes | proved | proved |  |  |
+| `lem:r193-overlap` | 1409 | lemma | Overlap law | yes | proved | proved |  |  |
+| `prop:r193-explicit` | 1429 | proposition | Explicit part of the second difference | yes | proved | proved |  |  |
+| `lem:r193-cov` | 1532 | lemma | Covariance comparison | yes | proved | proved |  |  |
+| `thm:matching-rate-one-over-n` | 1555 | theorem | Matching variance \(O(1/n)\) at linear degree | yes | proved | proved |  |  |
+| `lem:matching-cumulant` | 1608 | lemma | Second difference of the cumulant term (r200) | yes | proved | proved |  |  |
+| `cor:matching-rate-reduction` | 1770 | corollary | Reduction of Theorem~\ref{thm:matching-linear-rate} to the cumulant estimate | yes | proved | proved |  |  |
+| `lem:matching-step-l1` | 1838 | lemma | One matching deletion has total variation \(O(1/n)\); conditional on Theorem~\ref{thm:matc | yes | proved | proved |  |  |
+| `lem:wedge-tail` | 1888 | lemma | Janson lower tail for wedges | yes | proved | proved |  |  |
+| `lem:contain-short` | 1945 | lemma | Containment of a short subgraph | yes | proved | proved |  | numerical |
+| `lem:stub-wedge` | 2002 | lemma | Stub and wedges up to the square root | yes | proved | proved |  |  |
+| `prop:origin-linear` | 2217 | proposition | Origin leftover at linear density | yes | proved | proved |  |  |
+| `prop:factor-complement-bijection` | 2274 | proposition | Complementary factor counts agree | yes | proved | proved |  |  |
+| `thm:factor-complementary` | 2288 | theorem | Factor second moment for near-complete factors | yes | proved | proved |  |  |
+| `thm:factor-rate-complementary` | 2309 | theorem | Factor rate for near-complete factors | yes | proved | proved |  |  |
+| `thm:factor-dense-host` | 2331 | theorem | Factor second moment for near-complete hosts | yes | proved | proved |  |  |
+| `thm:factor-rate-dense-host` | 2377 | theorem | Factor rate for near-complete hosts | yes | proved | proved |  |  |
+| `thm:mllt` | 2400 | theorem | Multi-colour local limit at linear densities | yes | proved | proved |  |  |
+| `thm:mllt-sparse` | 2536 | theorem | Multi-colour local limit past the square-root density | yes | proved | proved |  | defers to notes/scripts |
+| `lem:sparse-second-diff` | 2913 | lemma | Second difference kills \(a^{-2}\) | yes | proved | proved |  | defers to notes/scripts |
+| `thm:mllt-sqrt` | 2970 | theorem | Local limit at the square-root scale (r197) | yes | proved | proved |  |  |
+| `cor:factor-moment-sqrt` | 3009 | corollary | Factor second moment for \(L\ge C_0\sqrt n\) (r197) | yes | proved | proved |  |  |
+| `cor:factor-rate-linear` | 3026 | corollary | Factor rate at linear length | yes | proved | proved |  |  |
+| `cor:factor-rate-sparse` | 3037 | corollary | Factor rate past \(n^{3/4}\) | yes | proved | proved |  |  |
+| `thm:half-below-sqrt` | 3164 | theorem | Half-degree factor moment below the square root | yes | proved | proved |  | numerical |
+| `lem:factor-one-dim` | 3274 | lemma | Exact one-dimensional second moment | yes | proved | proved |  |  |
+| `lem:factor-rate` | 3325 | lemma | The overlap rate dominates the pairing gain | yes | proved | proved |  |  |
+| `prop:overlap-not-weight` | 3376 | proposition | The overlap sum does not fix the McKay weight | yes | proved | proved |  |  |
+| `lem:four-pairings` | 3475 | lemma | Second moment through four pairings | yes | proved | proved |  |  |
+| `lem:mckay-exponent` | 3511 | lemma | The McKay exponent at the typical overlap | yes | proved | proved |  | defers to notes/scripts |
+| `thm:growing-degree-factor` | 3558 | theorem | Growing degree: \(L\)-factors concentrate, \(L\)-free | yes | proved | proved |  | defers to notes/scripts, numerical |
+| `hyp:gao6` | 3725 | lemma | Sequence form of {\cite[Theorem~6]{Gao20}} | yes | proved | proved |  |  |
+| `lem:seq-smooth` | 3754 | lemma | Covariances of edge-indicator functions | yes | proved | proved |  |  |
+| `prop:seq-gao` | 3780 | proposition | Subgraph probabilities to relative error \(D^2/H//n^2\) | yes | proved | proved |  | defers to notes/scripts |
+| `thm:growing-degree-gao` | 3876 | theorem | Growing degree past \(n^{1/3}\) | yes | proved | proved |  | defers to notes/scripts, numerical |
+| `thm:long-matching-into-dirac` | 4025 | theorem | Long nesting from a matching into every Dirac host | yes | proved | proved |  |  |
+| `thm:long-matching-growing` | 4054 | theorem | Long nesting of a matching into every growing degree | yes | proved | proved |  |  |
+| `thm:long-hamilton-dirac` | 4092 | theorem | Hamilton cycle inside every Dirac host | yes | proved | proved |  |  |
+| `thm:long-hamilton-wide` | 4112 | theorem | Hamilton cycle in every degree at least \(3\) | yes | proved | proved |  |  |
+| `thm:long-matching-at-least-three` | 4147 | theorem | Matching inside every degree at least \(3\) | yes | proved | proved |  |  |
+| `thm:unconditional-matching-gap-all` | 4191 | theorem | Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\) | yes | proved | proved |  |  |
+| `thm:long-exact-upper` | 4244 | theorem | Long step with an exact upper graph (conditional) | yes | proved | proved |  |  |
+| `thm:long-from-peel` | 4367 | theorem | Long step from an ordered matching peel (conditional) | yes | proved | proved |  |  |
+| `prop:peel-budget` | 4513 | proposition | Matching peels add through every \(o(n)\) length | yes | proved | proved |  |  |
+| `prop:aligned-peel` | 4566 | proposition | Aligned peel recurrence stops at the square root | yes | proved | proved |  |  |
+| `prop:aligned-peel-square` | 4603 | proposition | Formal peel bound with the linear matching variance | yes | proved | proved |  |  |
+| `thm:successive-peel` | 4653 | theorem | Successive uniform peeling above half degree; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
+| `thm:peel-bounded-to-flat` | 4704 | theorem | Bounded peel moments give peel flatness; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
+| `thm:two-peel-variance` | 4815 | theorem | Two-matching peel variance | yes | proved | proved |  |  |
+| `cor:three-peel-flat` | 4899 | corollary | Three-matching peel flatness | yes | proved | proved |  |  |
+| `lem:fixed-moments` | 4926 | lemma | Fixed moments of the matching count | yes | proved | proved |  |  |
+| `thm:peel-moments` | 4966 | theorem | Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25} | yes | proved | proved |  |  |
+| `cor:fixed-peel-flat` | 5023 | corollary | Fixed-length peel flatness | yes | proved | proved |  |  |
+| `lem:overlap-one` | 5077 | lemma | Overlap with one matching | yes | proved | proved |  |  |
+| `thm:uniform-moments` | 5123 | theorem | Moments of the matching count, uniform in the order | yes | proved | proved |  |  |
+| `thm:log-peel-flat` | 5197 | theorem | Peel flatness at logarithmic length | yes | proved | proved |  |  |
+| `lem:avoid-overlap` | 5259 | lemma | One matching with a forbidden graph | yes | proved | proved |  | defers to notes/scripts |
+| `lem:decomp-overlap` | 5363 | lemma | Overlap of two matching decompositions | yes | proved | proved |  | defers to notes/scripts |
+| `thm:peel-second-moment` | 5453 | theorem | Second moment of the peel count at polynomial length | yes | proved | proved |  |  |
+| `cor:poly-peel-flat` | 5504 | corollary | Peel flatness at polynomial length | yes | proved | proved |  |  |
+| `prop:im-containment` | 5537 | proposition | Containment probabilities past \(n^{1/3}\) | yes | proved | proved |  |  |
+| `lem:containment-ratio` | 5618 | lemma | Containment ratio to cubic order | yes | proved | proved |  |  |
+| `thm:peel-second-moment-third` | 5788 | theorem | Peel second moment up to \(n^{1/3}\) | yes | proved | proved |  |  |
+| `cor:peel-flat-third` | 5833 | corollary | Peel flatness up to \(n^{1/3}\) | yes | proved | proved |  |  |
+| `prop:peel-cubic-gap` | 5860 | proposition | Peel gap is an averaged cubic | yes | proved | proved |  |  |
+| `prop:peel-cubic-cancels` | 5891 | proposition | The cubic order cancels | yes | proved | proved |  | defers to notes/scripts |
+| `thm:peel-second-moment-sqrt` | 5997 | outline | Peel second moment through \(L\le c'\sqrt n\); deferred | yes | outline | outline |  | defers to notes/scripts |
+| `cor:peel-flat-sqrt` | 6036 | corollary | Ordered peel flatness through \(c'\sqrt n\); conditional on Outline~\ref{thm:peel-second-m | yes | proved | outline | thm:peel-second-moment-sqrt |  |
+| `prop:peel-first-not-free` | 6095 | proposition | Sandwich posterior is not \(d\)-factor uniformity | yes | proved | proved |  |  |
+| `prop:residual-nearly-regular-matching` | 6117 | proposition | Nearly regular unconstrained matching moment --- conditional, r217 | yes | proved | conjecture | thm:residual-factor-fixed |  |
+| `lem:residual-window-means` | 6159 | lemma | Constrained matching means are \emph{not} flat across the window | yes | proved | proved |  | defers to notes/scripts, numerical |
+| `thm:residual-matching-mean` | 6211 | theorem | Bernoulli residual matching mean | yes | proved | proved |  |  |
+| `cor:residual-first-moment` | 6230 | corollary | Residual first-moment flatness from free matching flatness | yes | proved | proved |  |  |
+| `prop:overlap-mass` | 6260 | proposition | Uniform overlap does not carry the second moment | yes | proved | proved |  |  |
+| `thm:residual-factor-fixed` | 6289 | theorem | Unconstrained matching moment at sublinear degree | yes | proved | conjecture | conj:residual-factor-sharp |  |
+| `prop:residual-to-peel-weight` | 6309 | proposition | Residual moment implies asymptotic second peel-weight flatness --- conditional, r217 | yes | proved | conjecture | prop:residual-nearly-regular-matching |  |
+| `lem:peel-from-factor` | 6356 | lemma | Ordered-peel moment from factor moment | yes | proved | proved |  |  |
+| `prop:peel-transfer-threshold` | 6412 | proposition | Peel transfer threshold from factor moment | yes | proved | proved |  |  |
+| `prop:cycle-first-order` | 6564 | proposition | First-order cycle counts, fixed degree | yes | proved | proved |  | defers to notes/scripts |
+| `cor:residual-matching-window` | 6777 | corollary | Degree-window mixture \emph{fails} | yes | proved | proved |  |  |
+| `thm:kcycle-r68` | 6800 | outline | \(k\)-cycle expectation; r67c; deferred, not refereed externally | no | outline | outline |  |  |
+| `prop:kappa34` | 6858 | proposition | \(\kappa_3\) and \(\kappa_4\) of the overlap | yes | proved | proved |  | defers to notes/scripts |
+| `thm:factor-sublinear-colength-one` | 6898 | theorem | Factor second moment for co-length one on sublinear hosts | yes | proved | proved |  |  |
+| `thm:long-sparse-near-complete` | 6925 | theorem | Long deletion from sparse to near-complete | yes | proved | proved |  |  |
+| `thm:long-matching-gap` | 6979 | theorem | Long deletion leaving a matching gap | yes | proved | proved |  |  |
+| `thm:process-to-Q` | 7034 | theorem | Process conjecture implies Chernoff sandwich (conditional on Conjecture~1.3 of~\cite{BIM25 | yes | proved | proved |  |  |
+| `thm:window` | 7060 | theorem | Final-window reduction (conditional; the hypothesis restates the conclusion) | yes | proved | proved |  |  |
+| `thm:long-from-moment` | 7092 | theorem | Long step from the factor moment (conditional form) | yes | proved | proved |  |  |
+| `lem:deletion-density` | 7124 | lemma | Size-biased deletion density; the \(O(1/n^2)\) bounds are conditional on Theorem~\ref{thm: | yes | proved | proved |  |  |
+| `lem:size-bias-shift` | 7156 | lemma | One deletion shifts a statistic by \(O(1/n)\) | yes | proved | proved |  |  |
+| `cor:long-step-linear` | 7182 | corollary | Long step at linear length | yes | proved | proved |  |  |
+| `cor:long-step-all` | 7205 | corollary | Long step at every length | yes | proved | recorded-v1 | thm:long-step |  |
+| `cor:factor-moment-diagonal` | 7236 | corollary | Slowly vanishing densities | yes | proved | proved |  |  |
+| `lem:mllt-tilt` | 7265 | lemma | Complex tilt of a pair law | yes | proved | proved |  |  |
+| `lem:factor-tilt` | 7285 | lemma | A factor tilt of any size is an \(O(a)\) perturbation (r194) | yes | proved | proved |  | defers to notes/scripts |
+| `lem:precision-lead` | 7345 | lemma | Precision matrix at small factor density | yes | proved | proved |  |  |
+| `lem:c35-delta` | 7377 | lemma | Degree-eight cross term at order \(a^{-1}\) | yes | proved | proved |  | defers to notes/scripts |
+| `lem:k3xxw-delta` | 7401 | lemma | Triple package at order \(a^{-1}\) | yes | proved | proved |  |  |
+| `lem:k4-delta` | 7421 | lemma | Quartic package at order \(a^{-1}\) | yes | proved | proved |  |  |
+| `prop:mllt-vanishing-margin` | 7459 | proposition | Linear margins are sharp for the sparse MLLT weights | yes | proved | proved |  |  |
+| `thm:selection-reduces` | 7500 | theorem | Selection reduction for the container (conditional on item (iii)) | yes | proved | proved |  |  |
+| `prop:intersection-var` | 7571 | proposition | Intersection of a fixed factor with \(G(n,L)\) | yes | proved | proved |  |  |
+| `prop:off-host` | 7602 | proposition | Off-host intersection | yes | proved | proved |  |  |
+| `prop:host-count-second` | 7631 | proposition | Second moment of the binomial-host subgraph count | yes | proved | proved |  |  |
+| `prop:indep-rv-closed` | 7674 | proposition | Independence approximation of the relative second moment | yes | proved | proved |  |  |
+| `prop:untilted-tilt` | 7737 | proposition | Untilted pairwise factor is exponentially large | yes | proved | proved |  |  |
+| `prop:tilt-gap` | 7765 | proposition | The remaining Chebyshev gap is a tilt comparison | yes | proved | proved |  | numerical |
+| `prop:unsigned-shift` | 7813 | proposition | Unsigned stub-total shift | yes | proved | proved |  |  |
+| `prop:signed-matching-host` | 7836 | proposition | Signed Gao term after a matching host; computer-assisted | yes | proved | proved |  |  |
+| `prop:triple-mass-order` | 7911 | proposition | Principal three-matching mass; computer-assisted | yes | proved | proved |  |  |
+| `lem:factor-config` | 8009 | lemma | Configuration second moment is \(L\)-free | yes | proved | proved |  |  |
+| `thm:fixed-degree-factor` | 8044 | theorem | Fixed-degree \(L\)-factors have the matching excess | yes | proved | proved |  | numerical |
+| `prop:mode-phi` | 8134 | proposition | Matching exponent at overlap \(1/\delta\) | yes | proved | proved |  |  |
+| `thm:sharp-rate-short` | 8180 | proposition | Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error b | yes | proved | proved |  | defers to notes/scripts |
+| `prop:switching-accumulation` | 8243 | proposition | Switching errors accumulate as \(L^3/n\) | yes | proved | proved |  |  |
+| `prop:switching-sparse-mode` | 8288 | proposition | Sparse overlap mode exceeds the switching budget | yes | proved | proved |  |  |
+| `prop:host-trace` | 8335 | proposition | Host traces do not cancel the square-root logarithm | yes | proved | proved |  |  |
+| `prop:spectral-det` | 8449 | proposition | Signless-Laplacian determinant | yes | proved | proved |  |  |
+| `prop:resolvent-trace` | 8512 | proposition | Resolvent trace | yes | proved | proved |  |  |
+| `prop:entropy-ceiling` | 8598 | proposition | Entropy ceiling | yes | proved | proved |  |  |
+| `lem:small-set-expand` | 8649 | lemma | Small sets expand | yes | proved | proved |  |  |
+| `prop:six-det-mass` | 8667 | proposition | Six vertices, singular hosts | yes | proved | proved |  |  |
+| `prop:target-cn` | 8770 | proposition | The only possible inverse-count constant | yes | proved | proved |  |  |
+| `prop:host-degree-marginal` | 8822 | proposition | Host degrees given containment | yes | proved | proved |  |  |
+| `prop:host-switches` | 8847 | proposition | Available switches in the complement | yes | proved | proved |  |  |
+| `prop:sn-orbit` | 8888 | proposition | \(S_n\) reduces the inverse count to isomorphism type | yes | proved | proved |  |  |
+| `cor:iii-one-orbit` | 8911 | corollary | Item (iii) on a single orbit | yes | proved | proved |  |  |
+| `prop:switch-not-flat-a` | 8985 | proposition | Switch connectivity does not flatten the inverse count | yes | proved | proved |  | numerical |
+| `prop:near-disjoint-miss` | 9028 | proposition | Near-disjoint factors miss the bulk scale | yes | proved | proved |  |  |
+| `prop:iii-as-tail` | 9097 | proposition | Item (iii) is a lower-tail bound on \(N\) | yes | proved | proved |  | numerical |
+| `prop:integral-a` | 9153 | proposition | Integral representation of the inverse count | yes | proved | proved |  |  |
+| `prop:iii-weighted-tail` | 9185 | proposition | Weighted lower-tail criterion for item (iii) | yes | proved | proved |  |  |
+| `prop:iii-two-sided` | 9229 | proposition | Two-sided Stieltjes criterion for item (iii) | yes | proved | proved |  |  |
+| `prop:packing-miss` | 9316 | proposition | Edge-disjoint packing misses the bulk | yes | proved | proved |  |  |
+| `prop:indep-indicators-kill` | 9338 | proposition | Independent containment indicators would kill item (iii) | yes | proved | proved |  |  |
+| `prop:azuma-miss` | 9391 | proposition | Edge-exposure Azuma misses the bulk lower tail | yes | proved | proved |  |  |
+| `prop:sprinkle-posterior-gap` | 9447 | proposition | Regular-plus-sprinkle host is singular to \(G(n,p)\) | yes | proved | proved |  |  |
+| `prop:nu-sn` | 9495 | proposition | Selection law is \(S_n\)-invariant | yes | proved | proved |  |  |
+| `prop:nu-rn` | 9526 | proposition | Radon--Nikodym of selection versus uniform | yes | proved | proved |  |  |
+| `prop:iii-averaged` | 9565 | proposition | Averaged item (iii) is equivalent to total variation | yes | proved | proved |  | defers to notes/scripts |
+| `thm:tv-planting` | 9616 | theorem | Degree-conditioned planting bound for (iii\('\)) | yes | proved | proved |  | defers to notes/scripts |
+| `thm:tv-regular-host` | 9649 | theorem | Regular hosts satisfy (iii\('\)) | yes | proved | proved |  |  |
+| `cor:subgraph-bias` | 9688 | corollary | Subgraph densities track inverse-count oscillation | yes | proved | proved |  |  |
+| `prop:triangle-proxy` | 9727 | proposition | Triangle first moments do not identify \(\nu_D\) | yes | proved | proved |  |  |
+| `prop:switch-not-bulk` | 9811 | proposition | Switch lower bound misses the bulk scale | yes | proved | proved |  |  |
+| `prop:switch-iterated` | 9854 | proposition | Iterated switches still miss the bulk | yes | proved | proved |  | numerical |
+| `prop:nm-not-flat` | 9901 | proposition | Residual matching count depends on the peeled factor | yes | proved | proved |  |  |
+| `prop:free-not-residual` | 9921 | proposition | Free complement flatness is not residual flatness | yes | proved | proved |  |  |
+| `prop:zd-not-flat` | 9942 | proposition | \(d\)-factor counts are not constant on \(\Omega_D\) | yes | proved | proved |  |  |
+| `prop:residual-nearly-reg` | 9993 | proposition | Residual moment lives on a nearly regular degree sequence | yes | proved | conjecture | conj:residual-moment-bim |  |
+| `thm:residual-unconstrained` | 10022 | theorem | Unconstrained residual moment | yes | proved | recorded-v1 | thm:factor-moment |  |
+| `prop:residual-sublinear` | 10054 | proposition | Residual scale is sublinear | yes | proved | proved |  |  |
+| `cor:residual-matching-proxy` | 10066 | corollary | Residual matching moment: unconstrained regular case | yes | proved | proved |  |  |
+| `prop:residual-not-tv` | 10093 | proposition | Literal TV with \(\mu_\delta\) is unavailable | yes | proved | proved |  |  |
+| `thm:bern-degree-uniform` | 10114 | theorem | Bernoulli degree conditioning is constrained uniform | yes | proved | proved |  |  |
+| `thm:residual-matching-constrained` | 10154 | theorem | Constrained residual matching moment | yes | proved | proved |  |  |
+| `prop:residual-degree-conditioned` | 10218 | proposition | Degree-conditioned Bernoulli residual is the \(m=1\) target | yes | proved | proved |  |  |
+| `thm:residual-moment-m1` | 10255 | corollary | Residual matching moment: exact degree only | yes | proved | conjecture | thm:residual-moment |  |
+| `prop:residual-sharp-bim` | 10284 | proposition | BIM unconstrained under sharp leftover | yes | proved | proved |  |  |
+| `prop:residual-two-gaps` | 10310 | proposition | General \(m\): two remaining estimates | yes | proved | conjecture | conj:residual-factor-sharp |  |
+| `lem:size-bias` | 10362 | lemma | Size bias | yes | proved | proved |  |  |
+| `lem:host-averaged-tv` | 10377 | lemma | Host-averaged total variation without inverse moments | yes | proved | proved |  |  |
+| `conj:Q` | 10409 | conjecture | Quantitative sandwich | no | conjecture | conjecture |  |  |
+| `conj:config-split` | 10417 | conjecture | Host-restricted splitting, canonical peel | no | conjecture | conjecture |  |  |
+| `thm:residual-moment` | 10470 | theorem | Residual matching moment at exact degree, McKay scale | no | cited-published | conjecture | conj:residual-factor-sharp |  |
+| `conj:residual-moment-bim` | 10499 | conjecture | Residual moment at BIM length | no | conjecture | conjecture |  |  |
+| `thm:factor-moment` | 10523 | theorem | Factor second moment past \(\sqrt{n}\) | yes | proved | recorded-v1 | thm:linear-below-sqrt |  |
+| `thm:factor-rate` | 10545 | theorem | Factor rate | yes | proved | proved |  |  |
+| `prop:mid-window-residue` | 10570 | theorem | Weight \(-2\) cancellation: the \(287/216\) residue is replaced by \(0\) | yes | proved | proved |  | defers to notes/scripts |
+| `thm:long-step` | 10637 | theorem | One deletion of a long factor; conditional on Theorem~\ref{thm:plus-one-recorded} | yes | recorded-v1 | recorded-v1 |  |  |
+| `prop:chain-budget` | 10800 | proposition | Chained deletions with an explicit budget (r194) | yes | proved | proved |  |  |
+| `cor:window-criterion` | 10833 | corollary | A per-step rate closes the window | yes | proved | proved |  |  |
+| `cor:long-step-all-L` | 10852 | corollary | Every \(L=o(n)\) by matching steps; assumes Theorems~1.2 and~1.3 of~\cite{IM25} (r200) | yes | proved | proved |  |  |
+| `conj:residual-factor-sharp` | 10873 | conjecture | Sharp unconstrained \(m\)-factor rate | no | conjecture | conjecture |  |  |

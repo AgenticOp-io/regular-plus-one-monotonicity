@@ -1,0 +1,1400 @@
+{
+ "thm:plus-one-recorded": {
+  "env": "theorem",
+  "line": 275,
+  "conditional": true,
+  "inputs": [
+   "thm:plus-one-recorded"
+  ]
+ },
+ "thm:third-step-recorded": {
+  "env": "theorem",
+  "line": 290,
+  "conditional": true,
+  "inputs": [
+   "thm:third-step-recorded"
+  ]
+ },
+ "thm:free-chernoff-recorded": {
+  "env": "theorem",
+  "line": 303,
+  "conditional": true,
+  "inputs": [
+   "thm:free-chernoff-recorded"
+  ]
+ },
+ "thm:linear-below-sqrt": {
+  "env": "theorem",
+  "line": 317,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "thm:linear-below-sqrt"
+  ]
+ },
+ "thm:deletion-below-sqrt": {
+  "env": "theorem",
+  "line": 563,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "thm:deletion-below-sqrt",
+   "thm:linear-below-sqrt"
+  ]
+ },
+ "thm:long-from-flat": {
+  "env": "theorem",
+  "line": 608,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:two-factor-identities": {
+  "env": "lemma",
+  "line": 691,
+  "conditional": false,
+  "inputs": []
+ },
+ "hyp:mllt": {
+  "env": "hypothesis",
+  "line": 769,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:cumulant-constant": {
+  "env": "lemma",
+  "line": 782,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:factor-moment-conditional": {
+  "env": "theorem",
+  "line": 809,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:mllt-far": {
+  "env": "lemma",
+  "line": 831,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:edge-cumulants": {
+  "env": "lemma",
+  "line": 908,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:diagram-weights": {
+  "env": "lemma",
+  "line": 947,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:phi6-varw-delta": {
+  "env": "lemma",
+  "line": 993,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:a-minus-two-class": {
+  "env": "lemma",
+  "line": 1037,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:factor-moment-sparse": {
+  "env": "theorem",
+  "line": 1085,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:mismatch-shift": {
+  "env": "lemma",
+  "line": 1104,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:matching-linear-rate": {
+  "env": "theorem",
+  "line": 1170,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:r193-hosts": {
+  "env": "lemma",
+  "line": 1359,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:r193-overlap": {
+  "env": "lemma",
+  "line": 1409,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:r193-explicit": {
+  "env": "proposition",
+  "line": 1429,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:r193-cov": {
+  "env": "lemma",
+  "line": 1532,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:matching-rate-one-over-n": {
+  "env": "theorem",
+  "line": 1555,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:matching-cumulant": {
+  "env": "lemma",
+  "line": 1608,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "cor:matching-rate-reduction": {
+  "env": "corollary",
+  "line": 1770,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:matching-step-l1": {
+  "env": "lemma",
+  "line": 1838,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "lem:wedge-tail": {
+  "env": "lemma",
+  "line": 1888,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:contain-short": {
+  "env": "lemma",
+  "line": 1945,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:stub-wedge": {
+  "env": "lemma",
+  "line": 2002,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:origin-linear": {
+  "env": "proposition",
+  "line": 2217,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:factor-complement-bijection": {
+  "env": "proposition",
+  "line": 2274,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:factor-complementary": {
+  "env": "theorem",
+  "line": 2288,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:factor-rate-complementary": {
+  "env": "theorem",
+  "line": 2309,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:factor-dense-host": {
+  "env": "theorem",
+  "line": 2331,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:factor-rate-dense-host": {
+  "env": "theorem",
+  "line": 2377,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:mllt": {
+  "env": "theorem",
+  "line": 2400,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:mllt-sparse": {
+  "env": "theorem",
+  "line": 2536,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:sparse-second-diff": {
+  "env": "lemma",
+  "line": 2913,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:mllt-sqrt": {
+  "env": "theorem",
+  "line": 2970,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "cor:factor-moment-sqrt": {
+  "env": "corollary",
+  "line": 3009,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "cor:factor-rate-linear": {
+  "env": "corollary",
+  "line": 3026,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:factor-rate-sparse": {
+  "env": "corollary",
+  "line": 3037,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:half-below-sqrt": {
+  "env": "theorem",
+  "line": 3164,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "lem:factor-one-dim": {
+  "env": "lemma",
+  "line": 3274,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:factor-rate": {
+  "env": "lemma",
+  "line": 3325,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:overlap-not-weight": {
+  "env": "proposition",
+  "line": 3376,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:four-pairings": {
+  "env": "lemma",
+  "line": 3475,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:mckay-exponent": {
+  "env": "lemma",
+  "line": 3511,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:growing-degree-factor": {
+  "env": "theorem",
+  "line": 3558,
+  "conditional": false,
+  "inputs": []
+ },
+ "hyp:gao6": {
+  "env": "lemma",
+  "line": 3725,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:seq-smooth": {
+  "env": "lemma",
+  "line": 3754,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:seq-gao": {
+  "env": "proposition",
+  "line": 3780,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:growing-degree-gao": {
+  "env": "theorem",
+  "line": 3876,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:long-matching-into-dirac": {
+  "env": "theorem",
+  "line": 4025,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:long-matching-growing": {
+  "env": "theorem",
+  "line": 4054,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:long-hamilton-dirac": {
+  "env": "theorem",
+  "line": 4092,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:long-hamilton-wide": {
+  "env": "theorem",
+  "line": 4112,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:long-matching-at-least-three": {
+  "env": "theorem",
+  "line": 4147,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:unconditional-matching-gap-all": {
+  "env": "theorem",
+  "line": 4191,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:long-exact-upper": {
+  "env": "theorem",
+  "line": 4244,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:long-from-peel": {
+  "env": "theorem",
+  "line": 4367,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:peel-budget": {
+  "env": "proposition",
+  "line": 4513,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "prop:aligned-peel": {
+  "env": "proposition",
+  "line": 4566,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:aligned-peel-square": {
+  "env": "proposition",
+  "line": 4603,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:successive-peel": {
+  "env": "theorem",
+  "line": 4653,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:peel-bounded-to-flat": {
+  "env": "theorem",
+  "line": 4704,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "thm:two-peel-variance": {
+  "env": "theorem",
+  "line": 4815,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "cor:three-peel-flat": {
+  "env": "corollary",
+  "line": 4899,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "lem:fixed-moments": {
+  "env": "lemma",
+  "line": 4926,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:peel-moments": {
+  "env": "theorem",
+  "line": 4966,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "cor:fixed-peel-flat": {
+  "env": "corollary",
+  "line": 5023,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "lem:overlap-one": {
+  "env": "lemma",
+  "line": 5077,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:uniform-moments": {
+  "env": "theorem",
+  "line": 5123,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:log-peel-flat": {
+  "env": "theorem",
+  "line": 5197,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "lem:avoid-overlap": {
+  "env": "lemma",
+  "line": 5259,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:decomp-overlap": {
+  "env": "lemma",
+  "line": 5363,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:peel-second-moment": {
+  "env": "theorem",
+  "line": 5453,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:poly-peel-flat": {
+  "env": "corollary",
+  "line": 5504,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "prop:im-containment": {
+  "env": "proposition",
+  "line": 5537,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "lem:containment-ratio": {
+  "env": "lemma",
+  "line": 5618,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:peel-second-moment-third": {
+  "env": "theorem",
+  "line": 5788,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "cor:peel-flat-third": {
+  "env": "corollary",
+  "line": 5833,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "prop:peel-cubic-gap": {
+  "env": "proposition",
+  "line": 5860,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "prop:peel-cubic-cancels": {
+  "env": "proposition",
+  "line": 5891,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:peel-second-moment-sqrt": {
+  "env": "outline",
+  "line": 5997,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "thm:peel-second-moment-sqrt"
+  ]
+ },
+ "cor:peel-flat-sqrt": {
+  "env": "corollary",
+  "line": 6036,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "thm:peel-second-moment-sqrt"
+  ]
+ },
+ "prop:peel-first-not-free": {
+  "env": "proposition",
+  "line": 6095,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:residual-nearly-regular-matching": {
+  "env": "proposition",
+  "line": 6117,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-factor-sharp"
+  ]
+ },
+ "lem:residual-window-means": {
+  "env": "lemma",
+  "line": 6159,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:residual-matching-mean": {
+  "env": "theorem",
+  "line": 6211,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:residual-first-moment": {
+  "env": "corollary",
+  "line": 6230,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:overlap-mass": {
+  "env": "proposition",
+  "line": 6260,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:residual-factor-fixed": {
+  "env": "theorem",
+  "line": 6289,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-factor-sharp"
+  ]
+ },
+ "prop:residual-to-peel-weight": {
+  "env": "proposition",
+  "line": 6309,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-factor-sharp"
+  ]
+ },
+ "lem:peel-from-factor": {
+  "env": "lemma",
+  "line": 6356,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:peel-transfer-threshold": {
+  "env": "proposition",
+  "line": 6412,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:cycle-first-order": {
+  "env": "proposition",
+  "line": 6564,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:residual-matching-window": {
+  "env": "corollary",
+  "line": 6777,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:kcycle-r68": {
+  "env": "outline",
+  "line": 6800,
+  "conditional": true,
+  "inputs": [
+   "thm:kcycle-r68"
+  ]
+ },
+ "prop:kappa34": {
+  "env": "proposition",
+  "line": 6858,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:factor-sublinear-colength-one": {
+  "env": "theorem",
+  "line": 6898,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:long-sparse-near-complete": {
+  "env": "theorem",
+  "line": 6925,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:long-matching-gap": {
+  "env": "theorem",
+  "line": 6979,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:process-to-Q": {
+  "env": "theorem",
+  "line": 7034,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:window": {
+  "env": "theorem",
+  "line": 7060,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:long-from-moment": {
+  "env": "theorem",
+  "line": 7092,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "lem:deletion-density": {
+  "env": "lemma",
+  "line": 7124,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "lem:size-bias-shift": {
+  "env": "lemma",
+  "line": 7156,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "cor:long-step-linear": {
+  "env": "corollary",
+  "line": 7182,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:long-step-all": {
+  "env": "corollary",
+  "line": 7205,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "thm:deletion-below-sqrt",
+   "thm:linear-below-sqrt",
+   "thm:long-step",
+   "thm:plus-one-recorded"
+  ]
+ },
+ "cor:factor-moment-diagonal": {
+  "env": "corollary",
+  "line": 7236,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:mllt-tilt": {
+  "env": "lemma",
+  "line": 7265,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:factor-tilt": {
+  "env": "lemma",
+  "line": 7285,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:precision-lead": {
+  "env": "lemma",
+  "line": 7345,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:c35-delta": {
+  "env": "lemma",
+  "line": 7377,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:k3xxw-delta": {
+  "env": "lemma",
+  "line": 7401,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:k4-delta": {
+  "env": "lemma",
+  "line": 7421,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:mllt-vanishing-margin": {
+  "env": "proposition",
+  "line": 7459,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:selection-reduces": {
+  "env": "theorem",
+  "line": 7500,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:intersection-var": {
+  "env": "proposition",
+  "line": 7571,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:off-host": {
+  "env": "proposition",
+  "line": 7602,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:host-count-second": {
+  "env": "proposition",
+  "line": 7631,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:indep-rv-closed": {
+  "env": "proposition",
+  "line": 7674,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:untilted-tilt": {
+  "env": "proposition",
+  "line": 7737,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:tilt-gap": {
+  "env": "proposition",
+  "line": 7765,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:unsigned-shift": {
+  "env": "proposition",
+  "line": 7813,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:signed-matching-host": {
+  "env": "proposition",
+  "line": 7836,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:triple-mass-order": {
+  "env": "proposition",
+  "line": 7911,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "lem:factor-config": {
+  "env": "lemma",
+  "line": 8009,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:fixed-degree-factor": {
+  "env": "theorem",
+  "line": 8044,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:mode-phi": {
+  "env": "proposition",
+  "line": 8134,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:sharp-rate-short": {
+  "env": "proposition",
+  "line": 8180,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:switching-accumulation": {
+  "env": "proposition",
+  "line": 8243,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:switching-sparse-mode": {
+  "env": "proposition",
+  "line": 8288,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:host-trace": {
+  "env": "proposition",
+  "line": 8335,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:spectral-det": {
+  "env": "proposition",
+  "line": 8449,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:resolvent-trace": {
+  "env": "proposition",
+  "line": 8512,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:entropy-ceiling": {
+  "env": "proposition",
+  "line": 8598,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:small-set-expand": {
+  "env": "lemma",
+  "line": 8649,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:six-det-mass": {
+  "env": "proposition",
+  "line": 8667,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:target-cn": {
+  "env": "proposition",
+  "line": 8770,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:host-degree-marginal": {
+  "env": "proposition",
+  "line": 8822,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:host-switches": {
+  "env": "proposition",
+  "line": 8847,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:sn-orbit": {
+  "env": "proposition",
+  "line": 8888,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:iii-one-orbit": {
+  "env": "corollary",
+  "line": 8911,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:switch-not-flat-a": {
+  "env": "proposition",
+  "line": 8985,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:near-disjoint-miss": {
+  "env": "proposition",
+  "line": 9028,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:iii-as-tail": {
+  "env": "proposition",
+  "line": 9097,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:integral-a": {
+  "env": "proposition",
+  "line": 9153,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:iii-weighted-tail": {
+  "env": "proposition",
+  "line": 9185,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:iii-two-sided": {
+  "env": "proposition",
+  "line": 9229,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:packing-miss": {
+  "env": "proposition",
+  "line": 9316,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:indep-indicators-kill": {
+  "env": "proposition",
+  "line": 9338,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:azuma-miss": {
+  "env": "proposition",
+  "line": 9391,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:sprinkle-posterior-gap": {
+  "env": "proposition",
+  "line": 9447,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:nu-sn": {
+  "env": "proposition",
+  "line": 9495,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:nu-rn": {
+  "env": "proposition",
+  "line": 9526,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:iii-averaged": {
+  "env": "proposition",
+  "line": 9565,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:tv-planting": {
+  "env": "theorem",
+  "line": 9616,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:tv-regular-host": {
+  "env": "theorem",
+  "line": 9649,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:subgraph-bias": {
+  "env": "corollary",
+  "line": 9688,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:triangle-proxy": {
+  "env": "proposition",
+  "line": 9727,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:switch-not-bulk": {
+  "env": "proposition",
+  "line": 9811,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:switch-iterated": {
+  "env": "proposition",
+  "line": 9854,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:nm-not-flat": {
+  "env": "proposition",
+  "line": 9901,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:free-not-residual": {
+  "env": "proposition",
+  "line": 9921,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:zd-not-flat": {
+  "env": "proposition",
+  "line": 9942,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:residual-nearly-reg": {
+  "env": "proposition",
+  "line": 9993,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-moment-bim"
+  ]
+ },
+ "thm:residual-unconstrained": {
+  "env": "theorem",
+  "line": 10022,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "thm:linear-below-sqrt"
+  ]
+ },
+ "prop:residual-sublinear": {
+  "env": "proposition",
+  "line": 10054,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "cor:residual-matching-proxy": {
+  "env": "corollary",
+  "line": 10066,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:residual-not-tv": {
+  "env": "proposition",
+  "line": 10093,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:bern-degree-uniform": {
+  "env": "theorem",
+  "line": 10114,
+  "conditional": false,
+  "inputs": []
+ },
+ "thm:residual-matching-constrained": {
+  "env": "theorem",
+  "line": 10154,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "prop:residual-degree-conditioned": {
+  "env": "proposition",
+  "line": 10218,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1"
+  ]
+ },
+ "thm:residual-moment-m1": {
+  "env": "corollary",
+  "line": 10255,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-factor-sharp"
+  ]
+ },
+ "prop:residual-sharp-bim": {
+  "env": "proposition",
+  "line": 10284,
+  "conditional": false,
+  "inputs": []
+ },
+ "prop:residual-two-gaps": {
+  "env": "proposition",
+  "line": 10310,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "conj:residual-factor-sharp",
+   "thm:linear-below-sqrt"
+  ]
+ },
+ "lem:size-bias": {
+  "env": "lemma",
+  "line": 10362,
+  "conditional": false,
+  "inputs": []
+ },
+ "lem:host-averaged-tv": {
+  "env": "lemma",
+  "line": 10377,
+  "conditional": false,
+  "inputs": []
+ },
+ "conj:Q": {
+  "env": "conjecture",
+  "line": 10409,
+  "conditional": true,
+  "inputs": [
+   "conj:Q"
+  ]
+ },
+ "conj:config-split": {
+  "env": "conjecture",
+  "line": 10417,
+  "conditional": true,
+  "inputs": [
+   "conj:config-split"
+  ]
+ },
+ "thm:residual-moment": {
+  "env": "theorem",
+  "line": 10470,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-factor-sharp"
+  ]
+ },
+ "conj:residual-moment-bim": {
+  "env": "conjecture",
+  "line": 10499,
+  "conditional": true,
+  "inputs": [
+   "PlusOneV1",
+   "conj:residual-moment-bim"
+  ]
+ },
+ "thm:factor-moment": {
+  "env": "theorem",
+  "line": 10523,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "thm:linear-below-sqrt"
+  ]
+ },
+ "thm:factor-rate": {
+  "env": "theorem",
+  "line": 10545,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1"
+  ]
+ },
+ "prop:mid-window-residue": {
+  "env": "theorem",
+  "line": 10570,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "thm:long-step": {
+  "env": "theorem",
+  "line": 10637,
+  "conditional": true,
+  "inputs": [
+   "IM25",
+   "PlusOneV1",
+   "thm:deletion-below-sqrt",
+   "thm:linear-below-sqrt",
+   "thm:long-step",
+   "thm:plus-one-recorded"
+  ]
+ },
+ "prop:chain-budget": {
+  "env": "proposition",
+  "line": 10800,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:window-criterion": {
+  "env": "corollary",
+  "line": 10833,
+  "conditional": false,
+  "inputs": []
+ },
+ "cor:long-step-all-L": {
+  "env": "corollary",
+  "line": 10852,
+  "conditional": true,
+  "inputs": [
+   "IM25"
+  ]
+ },
+ "conj:residual-factor-sharp": {
+  "env": "conjecture",
+  "line": 10873,
+  "conditional": true,
+  "inputs": [
+   "conj:residual-factor-sharp"
+  ]
+ }
+}
