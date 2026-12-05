@@ -1,4 +1,17 @@
-# Plan: close r192 gaps (r221-r228) -- APPROVED by user 2026-12-05 ("continue"), started
+# Plan: prove the hypotheses main.tex still assumes (r231-r238) -- asked by user 2026-12-05 ("keep ... creating new math to achieve the goal")
+
+Same rules: `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial (what is missing)" or "refuted". Build main.tex and program.tex in a clean temp copy of v2/paper: 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". If proved, turn the hypothesis into a lemma with its proof in main.tex and drop "conditional on" from every statement that used only it. Retired routes stay retired (see STATUS.md).
+
+## Step 1 (r231): hyp:linear-tail (T) large-overlap tail and (S) uniform series remainder. Output `v2/notes/r231.md`.
+## Step 2 (r232): hyp:mllt multi-colour local limit at linear densities: prove from IM25 read at source, or state exactly what IM25 lacks. Output `v2/notes/r232.md`.
+## Step 3 (r233): hyp:contain-expansion per-step expansion of edge probabilities from Gao20 Thm 6 (sequence form, lem hyp:gao6). Output `v2/notes/r233.md`.
+## Step 4 (r234): hyp:d2phi closed-form bound L^2|d^2 Phi_0| <= 4D. Output `v2/notes/r234.md`.
+## Step 5 (r235): hyp:peel-kappa2 second factorial cumulant of the overlap under nu_L x nu_L. Output `v2/notes/r235.md`.
+## Step 6 (r236): hyp:residual-prefactor matching-sum prefactor bounded uniformly in the host. Output `v2/notes/r236.md`.
+## Step 7 (r237): hyp:cycle-first-order f_1(k) for E C_k at fixed degree (literature: McKay-Wormald-Wysocka; or switching). Output `v2/notes/r237.md`.
+## Step 8 (r238): Penrose citation: add a bibitem and \cite at its nine uses in main.tex, or replace it with a checked source for the tree-graph bound. Output `v2/notes/r238.md`.
+
+# Plan: close r192 gaps (r221-r228) -- DONE (r221-r230, see STATUS.md)
 
 User rule (2026-12-04, same as below): `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial" or "refuted"/"downgraded". Build main.tex and program.tex in a clean temp copy of v2/paper (an old untracked main.aux shadows in-place builds): 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". Gap ids G1-G31 are from `v2/notes/r192_referee.md`.
 
