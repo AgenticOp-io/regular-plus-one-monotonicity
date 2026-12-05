@@ -296,3 +296,4 @@ r196 (2026-12-04): PARTIAL. thm:mllt-sparse refereed: s=16 remainder, cumulant o
 - r230 G43 (2026-12-05): PROVED (rechecked). Outline kcycle-r68 displays only the constants 0.53k^4+10.5k^3+365k^2+1.41e4 kD; no other set in main.tex. v2/notes/r229.md
 - r230 G44 (2026-12-05): PROVED (rechecked). Exact rerun of r171_small_n_inv.py: a(C6)/c_n in [1.0098,1.0191], a(C3uC3)/c_n in [0.8853,0.9415]; paper intervals [1.009,1.020], [0.885,0.942] are outward roundings. v2/notes/r229.md
 - r230 G45 (2026-12-05): PROVED (rechecked). Proof of prop:residual-moment (line ~10486) follows its statement (~10458). v2/notes/r229.md
+r231 (2026-12-05): PARTIAL. (S) reduced to a remainder bound: formal 1/n expansion of the displayed series gives the claimed 1/n term with L-degree k+2 at order x^k (formal, not proved); (T) not attempted, open. main.tex unchanged. v2/notes/r231.md, v2/scripts/r231_s_expansion.py
