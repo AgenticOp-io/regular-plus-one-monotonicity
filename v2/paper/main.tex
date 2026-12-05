@@ -222,6 +222,16 @@ negative results (items that block second-moment methods). The bounds on \(\kapp
 decompositions are Proposition~\ref{prop:kappa34}; the two size-bias reductions used for config-split are
 Lemmas~\ref{lem:size-bias} and~\ref{lem:host-averaged-tv}.
 
+\paragraph{Proved conditional on \cite{IM25} Theorems~1.2 and~1.3 only (r200--r206).}
+Theorem~\ref{thm:matching-linear-rate} (matching variance \(O(1/n^2)\) at every linear degree),
+Corollary~\ref{cor:long-step-all-L} (the long step for every \(L=o(n)\), including the window \(L\asymp\sqrt n\)),
+and with them the long-step part of the spine (S1), are proved assuming those two theorems.
+\cite{IM25} is an unrefereed preprint; its constants \(n_0,\varepsilon_0,\hat c\) are existential, not explicit, so no numerical
+threshold \(n_{\mathrm{IM}}(c)\) is available; the error \(O(n^{-p})\) is uniform over the four hosts used in
+Lemma~\ref{lem:matching-cumulant}, because its constants depend on the host only through \((p,B,C,\sigma,\tau_Q,\varepsilon)\),
+which depend only on \(c\) (r205). The checks of the \(r=3,4\) cumulant terms (r204) are numerical evidence only, not part of the proof:
+they were run at \(T=0\), for \(r=3\) up to \(n=40\) and for \(r=4\) only up to \(n=16\).
+
 \paragraph{Outlined, not finished.}
 Outline~\ref{thm:peel-second-moment-sqrt} (and so Corollary~\ref{cor:peel-flat-sqrt}) and
 Outline~\ref{thm:kcycle-r68} (the \(k\)-cycle expectation).
@@ -592,14 +602,11 @@ Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
 bounded number of steps from the two covered ranges has total length
 \(o(\sqrt n)\) or \(\omega(\sqrt n)\), never \(\asymp\sqrt n\). An unbounded number of
 steps needs a rate for each step (Proposition~\ref{prop:chain-budget}).
-The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
+The window follows from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
-Theorem~\ref{thm:matching-linear-rate}.
-Theorem~\ref{thm:matching-rate-one-over-n} (r193) gives only \(O(1/n)\).
-Corollary~\ref{cor:matching-rate-reduction} reduces \(o(1/n)\), and the full
-conjecture, to the cumulant estimate of
-Lemma~\ref{lem:matching-cumulant}.
+Theorem~\ref{thm:matching-linear-rate}, which is proved (r200) assuming
+Theorems~1.2 and~1.3 of~\cite{IM25}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
 \emph{Upper part of the window (sketch, now a theorem: see the end of this paragraph).}
@@ -1348,7 +1355,7 @@ can dominate \(\EE[Z^2]\) while carrying an arbitrarily small fraction of
 \(\EE Z\), which is all the total-variation estimate sees.
 Flatness of the factor count on \(L=\omega(\sqrt{n})\) is
 Theorem~\ref{thm:factor-moment-sparse}, and the deletion is
-Theorem~\ref{thm:long-step}; the window \(L\asymp\sqrt n\) is open
+Theorem~\ref{thm:long-step}; the window \(L\asymp\sqrt n\) is closed under \cite{IM25} by Corollary~\ref{cor:long-step-all-L}
 (Remark~\ref{rem:long-step-window}).
 Theorem~\ref{thm:deletion-below-sqrt} gives the deletion for
 \(L^2=o(n)\), and Theorem~\ref{thm:third-step-recorded} already
