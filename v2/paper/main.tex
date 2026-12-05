@@ -591,9 +591,15 @@ The first two hold for \(a\ge C_0n^{-1/2}\) with a large constant
 \(N_m\) has the stated form with \(e^{c_m+e_m+o(1)}\), and
 Lemma~\ref{lem:sparse-second-diff} gives \(e_3+e_1-2e_2=O(1/(na))\), so
 \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
-Two points are unchecked: that the tilted expansion on \(B_s^{n-1}\) keeps its
-\(e^{o(1)}\) when the tilt is of constant size, and that the \(O(1)\) parts of
-the contractions in Lemma~\ref{lem:sparse-second-diff} are uniform.
+Two points were unchecked (r196 now reports on them).
+(i)~At constant tilt the tilted expansion on \(B_s^{n-1}\) gives \(e^{O(1)}\), not \(e^{o(1)}\);
+that is harmless against the Gaussian decay in \(\xi\), but the tilt estimate itself is
+the unproved annulus step of Theorem~\ref{thm:mllt-sparse} (see its proof), so the window
+sketch inherits that gap.
+(ii)~The uniformity of the \(O(1)\) parts of the contractions in
+Lemma~\ref{lem:sparse-second-diff} is not established: the proof of that lemma has a gap
+(the \(a^{-2}\) cancellation is supported by an exact check at points only).
+The sketch is therefore not completed.
 Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
 from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
 small constant.
@@ -3816,7 +3822,7 @@ Expand \(\chi(y+z)=\sum_s\pi_m(s)e^{i\langle y+z,s\rangle}
 =\chi(z)\sum_s\pi_z(s)e^{i\langle y,s\rangle}=\chi(z)\,\chi_z(y)\).
 \end{proof}
 
-\begin{theorem}[Multi-colour local limit past the square-root density]
+\begin{theorem}[Multi-colour local limit past the square-root density; annulus step incomplete, see proof]
 \label{thm:mllt-sparse}
 Fix \(c\in(0,1/4]\). Let \(\omega(n)\to\infty\) be arbitrary.
 Uniformly for \(n\) even, \(m\in\{1,2,3\}\), and
@@ -3890,11 +3896,23 @@ Expanding \(e^\eta\le1+\eta e^\eta\) as in Step~2 of Theorem~\ref{thm:mllt}, wit
 \(\int_{R_1}g\le(1+C/(na))G_1(n)\), where \(R_1\) is the one-vertex box.
 Let \(B_s\) be the set where \(|\tilde\theta^{(i)}_j|\le\rho_s=n^{-1/2+\varepsilon}/(2m)\) for all
 \(i,j\), with \(\tilde\Theta_j=D_a^{1/2}\Theta_j\), and put
-\(\beta=K\,n^{-1/2}a^{-1/2}\). Then \(\rho_s<\beta\) for large \(n\), since
-\(a^{-1/2}\le n^{1/4}\omega(n)^{-1/2}\) and \(n^{\varepsilon-1/4}\omega(n)^{1/2}\to0\).
+\(\beta=K\,n^{-1/2}a^{-1/2}\).
 Choose \(K\) large enough that \(c_2K^2>2C\), where \(C\) is the quartic
 constant in \(e^{C/a}\) from \(\int g\) and \(c_2\) is the Gaussian constant in
 \(g(x)\le e^{-c_2(n-2)\|x\|_D^2}\).
+\emph{Two cases (r196).} Here \(\rho_s<\beta\) holds exactly when
+\(a<(2mK)^2n^{-2\varepsilon}=(2mK)^2n^{-1/12}\); an earlier version asserted it for all
+\(a\ge\omega n^{-1/2}\), the inequality used pointing the wrong way.
+\emph{Case~II, \(a\ge(2mK)^2n^{-1/12}\).} Every point of \(R\setminus B_s\) has some
+\(\|\tilde\Theta_j\|_D\ge\rho_s\) (up to the constant between box and ball),
+and the product bound gives, from that vertex, a factor
+\(e^{-c_2n\rho_s^2}=e^{-c_2n^{2\varepsilon}/(4m^2)}\) against the loss \(e^{C/a}\le e^{Cn^{2\varepsilon}/(4m^2K^2)}\);
+since \(C/K^2<c_2/2\) the product is \(e^{-\Omega(n^{2\varepsilon})}\), and
+\(|c_m|\le C'/a\le C'n^{2\varepsilon}/(4m^2K^2)\) is absorbed in the same way after enlarging \(K\).
+So \(\int_{R\setminus B_s}|F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\) with no annulus.
+\emph{Case~I, \(a<(2mK)^2n^{-1/12}\)} (so \(\rho_s<\beta\), and
+\(a^{-1/2}\le n^{1/4}\omega(n)^{-1/2}\) with \(n^{\varepsilon-1/4}\omega(n)^{1/2}\to0\)): the
+argument below.
 
 To bound \(\int_{R\setminus B_s}F\), split into the annulus
 \(\rho_s\le\|\tilde\Theta_j\|_D\le\beta\) for some \(j\), and the region where some
@@ -3918,7 +3936,10 @@ F=\Bigl(\prod_{k\ne x}\chi(\xi+\Theta_k)\,e^{-i\langle\boldsymbol d_x,\xi\rangle
 \cdot F^\sharp(\boldsymbol\Theta_{-x}),
 \]
 where \(F^\sharp\) uses the complex tilt \(\pi_{\xi+\Theta_k}\) on edges from \(x\).
-Since \(\|\Theta_k\|_D\le\rho_s\le\|\xi\|_D/2\) for large \(n\),
+Since \(\|\Theta_k\|_D\le\sqrt m\rho_s\le\|\xi\|_D/2\) (this needs the annulus to start at
+\(2\sqrt m\,\rho_s\) and \(B_s\) to be the ball of that radius, with \(\rho_s\) reduced by a
+constant so that \(B_s\subseteq T(\boldsymbol S)\) below still holds; r196: as first written the
+annulus started at \(\rho_s\), where \(\|\Theta_k\|_D\le\|\xi\|_D/2\) can fail),
 \[
 \prod_{k\ne x}|\chi(\xi+\Theta_k)|
 \le\exp\bigl(-c_1'(n-1)\|\xi\|_D^2/4\bigr),\qquad c_1'=\tfrac{2c^3}{\pi^2}.
@@ -3951,11 +3972,23 @@ Gaussian on the remaining vertices, multiplying by
 \le e^{m\|\xi\|_D^2}\), because \(\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\le1\).
 So the net factor in \(\|\xi\|_D^2\) is at most \(e^{-c_1'n\|\xi\|_D^2/8}\) for
 large \(n\).
-The untitled integral over \(B_s^{n-1}\) is
+The untilted integral over \(B_s^{n-1}\) is
 \(G_{n-1}e^{c_m+O(n^{-1}a^{-2})}\) by the parallelepiped expansion of
 Step~5 below, applied to \(K_{n-1}\) (that expansion does not use the
 outer-region bound); the tilt changes each cumulant of order at most
-\(s=16\) by \(o(1)\). Hence
+\(s=16\) by \(O(a^{-1/2}\|\xi\|_D+\|\xi\|_D^4/a)\), which is \(O(1)\) on the annulus
+(it is \(o(1)\) only when \(K/(n^{1/2}a)\to0\)) and is absorbed by the factor
+\(e^{-c_1'n\|\xi\|_D^2/8}\).
+\textbf{Referee status (r196): this sentence and the annulus decomposition are not
+proved here.} (i)~The text integrates over \(\Theta_x=\xi\) with all other vertices in \(B_s\),
+which omits configurations with two or more vertices outside \(B_s\); these need the tilt
+for a set of bad vertices and a combinatorial bound over the set.
+(ii)~The change of each cumulant under the tilt, and the passage from
+\(K_{n-1}\) to the vertex-reduced form (the extra factor \(\prod_k\chi(\Theta_k)\) shifts
+\(Q_{n-1}\) to \(Q_n\)), are asserted from the same derivative bounds as Step~5 but the
+joint-cumulant estimate for the tilt terms \(R(\xi,\Theta_k)\) is not written out.
+The outer region, Case~II, the box expansion and the cumulant orders do not depend on this.
+Hence
 \(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/8}\,e^{o(1)}Ge^{c_m}\), and
 \[
 \sum_x\int_{\rho_s\le\|\xi\|_D\le\beta}|I(\xi)|\,d\xi
@@ -4169,9 +4202,20 @@ as \(a\to0\). It is enough to show \(\alpha_3+\alpha_1-2\alpha_2=0\).
 
 By Lemma~\ref{lem:precision-lead}, \(\Sigma_m^{-1}=a^{-1}J_m+O(1)\) with
 \(J_m\) the orthogonal sum of \(m-1\) factor projectors, and
-\((\Sigma_3^{-1})_{F_1F_2}=0\). A monomial of weight \(a^{-2}\) uses
-\(J_m\) exactly twice. Partition those diagrams by the set \(S\) of factor
-colours met by the two \(J\)-edges.
+\((\Sigma_3^{-1})_{F_1F_2}=0\). A diagram has \(a\)-order
+\(\#\{\text{factor--factor edges}\}-\#\{\text{tensors with a factor leg}\}\)
+(each such tensor is \(O(a)\)); the \(a^{-2}\) diagrams are those where this equals \(2\).
+(An earlier version said such a diagram uses \(J_m\) exactly twice. That is false:
+\(\EE\Phi_6\) with a one-colour \(\kappa_6\) uses three factor edges and one tensor.)
+Partition those diagrams by the set \(S\) of factor colours met by the factor edges.
+\emph{Referee status (r196).} The case analysis below is a sketch: it does not
+account for the \(O(1)\) entries of \(\Sigma_m^{-1}\) (host--host and host--factor), which enter the
+\(a^{-2}\) diagrams and differ between \((\Sigma_3^{-1})_{GG}\) and \((\Sigma_2^{-1})_{GG}\).
+So \(\alpha_m=(m-1)\alpha_2\) is not proved by it. The conclusion
+\(\Delta e=O(n^{-1}a^{-1})\) is supported by the exact computation of
+\texttt{v2/scripts/r185\_wick\_independent.py} (second difference of the five weight\(-2\)
+packages has zero \(a^{-2}\) part, and in fact zero total, at nine rational points and by fits at
+five values of \(\lambda\)), which is a check at points, not a proof for all \((a,\lambda)\).
 \begin{itemize}
 \item If \(S=\{i\}\), the diagram factors through the
 \((1_G,1_{F_i})\) marginal, which is \(\pi_2\), and contributes
@@ -4190,10 +4234,8 @@ weight-\(a^{-2}\) part is the orthogonal sum over factor colours of the
 corresponding \(\pi_2\) contractions. (Explicitly:
 \(\EE\Phi_6\) has no mixed \(a^{-2}\) term, and the second difference of the
 \(a^{-2}\) coefficients in \(\EE\Phi_6\) and in \(\tfrac12\operatorname{Var}W\) both
-vanish; for the packages that can matter this is now a symbolic fact:
-by Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} the exact second differences of
-the four package families have only a simple pole at \(a=0\), computed in
-\(\mathbb Q(a,\lambda)\) by \texttt{v2/scripts/r170\_residues\_symbolic.py}.)
+vanish. The earlier appeal to \texttt{r170\_residues\_symbolic.py} is withdrawn: that script
+omits disjoint-edge links (r185). Its replacement is the check at points recorded above.)
 \end{itemize}
 Hence \(\alpha_m=(m-1)\alpha_2(\lambda)\) with \(\alpha_1=0\), so
 \(\Delta\alpha=0\) and \(\Delta e=O(n^{-1}a^{-1})\).
@@ -4676,7 +4718,8 @@ only at order \(1/n^2\). The fourth derivative of \(\eta\) is bounded on
 \([c/2,1-c/2]\), so the Lagrange remainder in
 Proposition~\ref{prop:origin-linear} is \(O_c((k^4+1)/n^2)\) on this longer
 range, not only for a bounded overlap. The coefficient of \(1/n\) at \(L=1\)
-reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~ef{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
+reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~
+ef{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
 \[
 \log R_{\mathrm{ent}}(k)
 =
