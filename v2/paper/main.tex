@@ -1953,17 +1953,47 @@ The choice \(\gamma=t/(2(\mu+\Delta))\) is at most \(1/2\) and produces
 \(-t^2/(4(\mu+\Delta))\).
 \end{proof}
 
-\begin{hypothesis}[Per-step expansion of the edge probabilities]
-\label{hyp:contain-expansion}
-For every graph \(A\) of maximum degree at most \(L\) with at most \(\kappa L^2\) edges (any fixed \(\kappa\)),
-the \(1/n\) coefficient of \(\log(\PP(A\subset G(n,L))/p^{k})\) is the principal term of
-Proposition~\ref{lem:contain-short}, and the remainder is bounded as displayed there. This is the per-step expansion of
-\cite[Theorem~6]{Gao20} summed over the exposure. It is not derived in this paper.
-\end{hypothesis}
+\begin{lemma}[One step of the exposure]
+\label{lem:contain-step}
+Fix \(\kappa\ge1\). Let \(L=L_n\) satisfy \(L\le n/10\), \(Ln\) even, \(L^2=o(n)\), and let \(n\) be large. Let \(H_1\) be a graph with \(t\le\kappa L^2\) edges and maximum degree at most \(L\), let \(uv\notin H_1\), and let \(r_u,r_v\) be the degrees of \(u,v\) in \(H_1\). Put \(N_u=\sum_{x\in N_{H_1}(u)}(L-d^{H_1}_x)\), \(N_v\) likewise, \(N=N_u+N_v\), and let \(Q_t\) be the number of wedges of \(H_1\). Let \(q=\PP(uv\in G(n,L)\mid H_1\subseteq G(n,L))\) and \(p=L/(n-1)\). Then
+\[
+\log\frac{q}{p}=\log\frac{(L-r_u)(L-r_v)}{L^2}+\frac{2t+N-r_ur_v-r_u-r_v}{Ln}+\rho,
+\qquad |\rho|\le C_\kappa\frac{L^2+Q_t}{n^2},
+\]
+with \(C_\kappa\) depending only on \(\kappa\).
+\end{lemma}
 
-\begin{proposition}[Containment of a short subgraph (conditional on hyp:contain-expansion)]
+\begin{proof}
+Write \(s=r_u+r_v\), \(P=r_ur_v\), \(\tilde d_i=L-d^{H_1}_i\), \(\widetilde M=\sum_i\tilde d_i=Ln-2t\) and \(\widetilde M_2=\sum_i\tilde d_i(\tilde d_i-1)\). Since \(\sum_i d_i^{H_1}=2t\) and \(\sum_i d_i^{H_1}(d_i^{H_1}-1)=2Q_t\),
+\[
+\widetilde M_2=nL(L-1)-4t(L-1)+2Q_t .
+\]
+Hence \(\widetilde M_2/\widetilde M=(L-1)+e\) with \(e=(2Q_t-2t(L-1))/\widetilde M\). Since \(t\le\kappa L^2\) and \(Ln\) is large, \(\widetilde M\ge Ln/2\), so \(|e|\le 4(Q_t+\kappa L^2)/n\).
+
+Since \(H_1\) has maximum degree at most \(L\) and \(t\le Ln/4=(1-\tfrac12)Ln/2\), Lemma~\ref{hyp:gao6} with \(D=L\), \(c=\tfrac12\), \(H_2=\emptyset\) applies. It gives \(q=\frac{(L-r_u)(L-r_v)}{\widetilde M}(1-A)(1-B)(1+\eta)\) with \(|\eta|\le C_G L^2/n^2\). Here \(\tilde d_u=L-r_u\) and \(\tilde d_v=L-r_v\).
+
+\emph{The term \(A\).} Let \(w=\sum_{\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\). Since \(|\mathcal W|\le2t\) and \(\tilde d\le L\), \(0\le w\le 2tL^2/\widetilde M^2\le 8\kappa L^2/n^2\). Using \(\widetilde M_2/\widetilde M^2=(L-1+e)/\widetilde M\) and \(\widetilde M_2^2/\widetilde M^3=(L-1+e)^2/\widetilde M\),
+\[
+A=\frac{(L-1+e)(L+e)}{\widetilde M}+w=\frac{L(L-1)}{\widetilde M}+\frac{e(2L-1)+e^2}{\widetilde M}+w .
+\]
+Also \(\frac{L(L-1)}{\widetilde M}=\frac{L-1}{n}+\frac{(L-1)2t}{n\widetilde M}\), and the last term is at most \(4t/n^2\). Therefore \(A=\frac{L-1}{n}+\alpha\) with \(|\alpha|\le C_\kappa(Q_t+L^2)/n^2\).
+
+\emph{The term \(B\).} Expanding \(\bar\phi\) with \(\widetilde M_2/\widetilde M=L-1+e\) gives \(\bar\phi=-2(2L-s)+2-N-(2L-s-2)(L-1)+(L-r_u)(L-r_v)-(2L-s-2)e\). The terms without \(e\) simplify exactly to \(-L^2+s+P-N\): the \(L\)-linear and constant parts cancel, and the \(s\)-linear parts cancel. So \(\bar\phi=-L^2+s+P-N+\gamma\) with \(|\gamma|\le 8L(Q_t+\kappa L^2)/n\). Since \(|1/\widetilde M-1/(Ln)|\le 4\kappa/n^2\) and \(|N|\le Ls\), \(P\le Ls/2\), \(s\le 2L\),
+\[
+B=\frac{\bar\phi}{\widetilde M}=-\frac{L}{n}+\frac{s+P-N}{Ln}+\beta,\qquad |\beta|\le C_\kappa\frac{Q_t+L^2}{n^2}.
+\]
+Here \(N\le Ls\) because each neighbour \(x\) of \(u\) or \(v\) in \(H_1\) has \(\tilde d_x\le L\), and \(P\le Ls/2\) because \(r_u,r_v\le L\).
+
+\emph{Logarithm.} Since \(p^{-1}=(n-1)/L\) and \(\widetilde M=Ln-2t\),
+\[
+\frac qp=\frac{(L-r_u)(L-r_v)}{L^2}\cdot\frac{n-1}{n-2t/L}\,(1-A)(1-B)(1+\eta).
+\]
+Now \(\log\frac{n-1}{n-2t/L}=-\frac1n+\frac{2t}{Ln}+O\bigl(\frac1{n^2}+\frac{t^2}{L^2n^2}\bigr)\), with the \(O\) absolute, using \(|\log(1-x)+x|\le x^2\) for \(|x|\le\tfrac12\); and \(t^2/(L^2n^2)\le\kappa^2L^2/n^2\). Also \(\log(1-A)=-A+O(A^2)\), \(\log(1-B)=-B+O(B^2)\), \(\log(1+\eta)=\eta\), with \(A^2,B^2,\eta=O_\kappa(L^2/n^2)\). Collecting, the \(1/n\) terms are \(-\frac1n-\frac{L-1}{n}+\frac Ln=0\) from the \(\frac{n-1}{n-2t/L}\), \(A\) and \(B\) parts, and the remaining \(1/n\) terms are \(\frac{2t}{Ln}-\frac{s+P-N}{Ln}\). This gives the claim with \(\rho=-\alpha-\beta+O_\kappa(L^2/n^2)\).
+\end{proof}
+
+\begin{proposition}[Containment of a short subgraph]
 \label{lem:contain-short}
-Assume~\cite[Theorem~6]{Gao20} and Hypothesis~\ref{hyp:contain-expansion}. Let \(L\le n/10\). Let \(A\) be a graph with
+Let \(L\le n/10\) with \(Ln\) even and \(L^2=o(n)\). Let \(A\) be a graph with
 \(k\le 2L^2\) edges and maximum degree at most \(L\), and assume \(t\le Ln/4\)
 throughout the exposure of its edges. Write \(p=L/(n-1)\), let \(d_v\) be the
 degree of vertex \(v\) in \(A\), and let \(Q(A)=\sum_v\binom{d_v}{2}\). Then
@@ -1971,54 +2001,23 @@ degree of vertex \(v\) in \(A\), and let \(Q(A)=\sum_v\binom{d_v}{2}\). Then
 \log\frac{\PP(A\subset G(n,L))}{p^k}
 =
 \frac{k(k-1)}{Ln}+\sum_v\log\frac{(L)_{d_v}}{L^{d_v}}+\theta_A,
+\qquad
+|\theta_A|\le C\Bigl(\frac{Q(A)+1}{n}+\frac{L^4}{n^2}\Bigr),
 \]
-where \(|\theta_A|\le C\bigl((Q(A)+1)/n+L^4/n^2\bigr)\) for an absolute constant \(C\),
-once \(L^2=o(n)\).
+for an absolute constant \(C\).
 \end{proposition}
 
 \begin{proof}
-Expose the edges of \(A\) in any order. At a step with \(t\) preceding edges,
-Theorem~6 of~\cite{Gao20} supplies the conditional probability \(q\) of the
-next edge with relative error \(O(L^2/n^2)\), because
-\(\Delta^5 n/M^3=O(L^2/n^2)\) and the remaining stub total is
-\(\widetilde M=Ln-2t\ge Ln/2\).
-A product of \(k\) such factors is \(\exp(O(k L^2/n^2))=\exp(O(L^4/n^2))\).
+Expose the edges \(e_1,\dots,e_k\) of \(A\) in any order and let \(H_j=\{e_1,\dots,e_{j-1}\}\), with \(t_j=j-1\) edges. Then \(\PP(A\subset G)=\prod_j\PP(e_j\in G\mid H_j\subseteq G)\), so \(\PP(A\subset G)/p^k=\prod_j q_j/p\). Apply Lemma~\ref{lem:contain-step} to each factor, with \(r_u^{(j)},r_v^{(j)}\), \(N^{(j)}\), \(P^{(j)}\), \(Q_{t_j}\) the quantities for \(H_j\) and \(e_j=uv\). The hypotheses are satisfied because \(H_j\subseteq A\) has maximum degree at most \(L\), \(t_j\le k\le2L^2\), and \(t_j\le Ln/4\).
 
-Write \(r_u,r_v\) for the number of preceding edges of \(A\) at the two
-endpoints, and \(N_u,N_v\) for the sums of the remaining degrees of those
-neighbours. The principal term has logarithm
-\[
-\log\frac{(L-r_u)(L-r_v)}{L^2}+\frac{2t}{Ln}
-+\frac{N_u+N_v-r_ur_v-r_u-r_v}{Ln}+O\Bigl(\frac{L^2+t+Q_t+t^2/L^2}{n^2}\Bigr),
-\]
-where \(Q_t\) is the number of wedges in the preceding graph. The coefficient
-of \(1/n\) is taken from Hypothesis~\ref{hyp:contain-expansion}; it is not derived here, and no numerical check is used. Summing the displayed \(1/n\) errors over the
-exposure produces \(O(Q(A)/n)\), because
-\(\sum(r_u+r_v)=Q(A)\) and \(N_u\le L r_u\).
-On the graphs of this lemma, \(Q(A)\le kL\le 2L^3\), and the accumulated \(1/n^2\) errors
-are \(O(k(L^2+k)/n^2)=O(L^4/n^2)\to 0\).
+Summing the principal parts: \(\sum_j 2t_j/(Ln)=k(k-1)/(Ln)\). Since \(r_u^{(j)}\) runs over \(0,\dots,d_u-1\) as the edges at \(u\) are exposed in turn, \(\sum_j\log\frac{(L-r^{(j)}_u)(L-r^{(j)}_v)}{L^2}=\sum_v\log\frac{(L)_{d_v}}{L^{d_v}}\) exactly.
 
-The sum of \(\log((L-r_u)/L)\) over the exposure is exactly
-\(\sum_v\log((L)_{d_v}/L^{d_v})\), and the sum of \(2t/(Ln)\) is
-\(k(k-1)/(Ln)\).
-The bound \(k\le 2L^2\) is used only as \(k=O(L^2)\). The same argument
-applies with \(2L^2\) replaced by \(\kappa L^2\) for any fixed \(\kappa\),
-the threshold \(\varepsilon_n\) then depending on \(\kappa\).
-The sum of the per-step \(Q_t/n^2\) errors is at most \(kQ(A)/n^2\).
-For \(k\le\kappa L^2\) and \(L^2=o(n)\) this is absorbed in \(O(Q(A)/n)\), and
-the remaining \(1/n^2\) errors are \(O_\kappa(L^4/n^2)\). Thus
-\[
-|\theta_A|
-\le
-C_\kappa\Bigl(\frac{Q(A)+1}{n}+\frac{L^4}{n^2}\Bigr)
-\]
-for every graph of maximum degree at most \(L\) with at most \(\kappa L^2\)
-edges, once \(L\le n/10\) and \(L^2=o(n)\).
+Remainder: write \(s_j=r^{(j)}_u+r^{(j)}_v\). Then \(\sum_j s_j=\sum_v\binom{d_v}{2}=Q(A)\), because each wedge of \(A\) is counted once, at the later of its two edges. Using \(N^{(j)}\le Ls_j\) and \(P^{(j)}\le Ls_j/2\), we get \(|N^{(j)}-P^{(j)}-s_j|/(Ln)\le 3s_j/n\). So the total of these terms is at most \(3Q(A)/n\). The error terms satisfy \(\sum_j|\rho_j|\le C_\kappa\sum_j(L^2+Q_{t_j})/n^2\le C_\kappa(kL^2+kQ(A))/n^2\le C_\kappa(L^4+L^2Q(A))/n^2\). Since \(L^2/n\to0\), \(L^2Q(A)/n^2\le Q(A)/n\) for large \(n\). Hence \(|\theta_A|\le C((Q(A)+1)/n+L^4/n^2)\).
 \end{proof}
 
-\begin{proposition}[Stub and wedges up to the square root (conditional on hyp:contain-expansion)]
+\begin{proposition}[Stub and wedges up to the square root]
 \label{lem:stub-wedge}
-Assume~\cite[Theorem~6]{Gao20} and Hypothesis~\ref{hyp:contain-expansion}. Let \(L\to\infty\) satisfy \(L\le n/10\) and
+Let \(L\to\infty\) satisfy \(L\le n/10\) and
 \(L^2=o(n)\). Let each edge of a fixed \(L\)-regular graph be
 retained independently with probability \(\alpha\), where
 \(c_1 L/n\le\alpha\le c_2 L/n\) for fixed positive constants \(c_1,c_2\).

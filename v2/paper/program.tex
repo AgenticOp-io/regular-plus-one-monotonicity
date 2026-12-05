@@ -478,7 +478,7 @@ evidence shows no decay in \(n\), but those sizes do not test \(d\to\infty\).
 \item Residual-window downgrade. The \(O(\varepsilon_n)\) error of Proposition~\ref{M-prop:residual-nearly-regular-matching}
   is unsupported, since the window lemma shows the mean moves by \(\exp(\Theta(n\log(n/\delta)))\). The statement is
   conditional; the constant \(g\) case is proved.
-\item Per-step expansion of the edge probabilities \texttt{hyp:contain-expansion}. The \(1/n\) coefficient of the log-containment ratio and its \(O(Q(A)/n+L^4/n^2)\) remainder are not derived from~\cite{Gao20} Theorem~6 here, so the containment and stub-and-wedge propositions are conditional on it. The earlier numerical check is not a proof.
+\item Per-step expansion of the edge probabilities (now \texttt{lem:contain-step}, proved from \texttt{hyp:gao6} with the step sum in \texttt{lem:contain-short}). The \(1/n\) coefficient is the principal term and the remainder is \(O(Q(A)/n+L^4/n^2)\); the earlier numerical check is not used.
 \item Matching-sum prefactor in the residual window \texttt{hyp:residual-prefactor}. The sum over matchings is assumed to be a common factor bounded away from \(0\) and \(\infty\); the Stirling step for the prefactor is proved.
 \item First-order cycle coefficient \texttt{hyp:cycle-first-order}. The \(1/n\) coefficient \(f_1(k)\) of \(\EE C_k\) is displayed but not derived; the constants were cross-checked by exact enumeration at \(D=3,4,5\). Proposition~
 \ref{M-prop:cycle-first-order} is conditional on it.
