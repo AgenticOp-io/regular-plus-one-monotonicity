@@ -31,7 +31,7 @@ It builds the graph, assigns a status (proved / cited-published / recorded-v1 / 
 
 ## Phase 1: referee the spine (parallel, one theorem per worker, adversarial, fresh context)
 Each worker re-derives one proof from main.tex alone, re-runs the scripts that proof cites, and reports sound / sound with fixes / gap. Fixes go into main.tex only for that statement.
-### Step 2 (r181): thm:matching-linear-rate + lem:matching-step-l1 + prop:origin-linear + lem:mismatch-shift (S1 linchpin).
+### Step 2 (r181) -- DONE (gap: higher Laplace terms not derived; thm demoted to conjecture, long-step re-proved except L~sqrt n): thm:matching-linear-rate + lem:matching-step-l1 + prop:origin-linear + lem:mismatch-shift (S1 linchpin).
 Prove the "reduction was checked" step by hand or by exact symbolic computation. Compare the O(1/n^2) claim with the literature on dense random-regular perfect-matching counts (Isaev-McKay); if published, cite it.
 ### Step 3 (r182): thm:long-step chain assembly.
 Check the kernel composition, the empty-step bound and the uniformity of the constants across the L steps.
@@ -39,7 +39,7 @@ Check the kernel composition, the empty-step bound and the uniformity of the con
 thm:linear-below-sqrt, thm:half-below-sqrt and thm:deletion-below-sqrt, against Gao20 Thm 6 as read in r178.
 ### Step 5 (r184): S2 past sqrt n.
 thm:mllt-sparse: the n^{-3/8} remainder, lem:sparse-second-diff, and the r165 leftovers lem:avoid-overlap and the omega cap.
-### Step 6 (r185): r170's two open inputs for thm:factor-rate-mid-fail.
+### Step 6 (r185) -- DONE (IM25 form OK; 287/216 refuted, theorem retracted): r170's two open inputs for thm:factor-rate-mid-fail.
 Read the IM25 Thm 2.6/Lem 2.7 specialised form from page images. Re-derive gamma_eq, gamma_share and gamma_dis independently of the existing scripts. If this fails, demote the theorem to a conditional proposition.
 ### Step 7 (r186): S3.
 Referee thm:growing-degree-factor and the r178 sequence-form Lemma (the diagonal argument for uniformity over H1).
