@@ -230,10 +230,10 @@ which are supplied by Assumption~1.1(d) as in the source's proof of Theorem~1.3.
 \emph{Hamiltonicity inputs.} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
 were read; RW94 was \emph{not} read and is only a remark for constant \(D\) (redundant given CFR02).
 
-\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality~\cite{Penrose67} (Section on the colouring count); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
+\emph{Not read at source (quoted premises only).} Penrose's tree-graph bound~\cite{Penrose67} (the 1967 text is unread; the setting is hard-core, see Fern\'andez--Procacci~\cite{FP07}, read), used only through Hypothesis~\ref{hyp:penrose-tree}; Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
 \cite[Theorem~2.19]{Wormald99}, applied to a pairing of an arbitrary point set by the ``proof applies verbatim'' argument);
 Hoeffding~\cite{Hoeffding63} (classical, cited only for the standard inequality). The statements that rest on them keep that dependence:
-the Penrose input~\cite{Penrose67} is a quoted standard input, and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
+the Penrose input is Hypothesis~\ref{hyp:penrose-tree} (not proved here), and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
 
 \subsection{Companion results}
 \label{sec:companion-results}
@@ -6507,6 +6507,21 @@ By Cauchy--Schwarz \(\EE P_{\rm exc}\le\sqrt{\EE[P_{\rm exc}^2]}=o(\EE P_L)\), s
 Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \end{proof}
 
+\begin{hypothesis}[Penrose tree bound for the edge monomer--dimer gas]
+\label{hyp:penrose-tree}
+Let \(H\) have \(m\) edges and maximum degree \(\Lambda\), let \(\Delta=2\Lambda-1\), and let
+polymers be the edges of \(H\), two polymers incompatible iff they share a vertex (hard-core;
+activities real, \(|z_e|\le\omega|t|\) with signed weights). For \(|t|\le\rho/(e\Delta\omega)\),
+the \(k\)-polymer part of the cluster expansion of \(\ln\Xi(tw)\), summed in absolute value
+(Ursell functions by Penrose's tree-graph bound), satisfies
+\(b_k(t)=(m/\Delta)\rho^k/k^2\). Used with \(\rho\le0.045\), \(\Lambda\le\sqrt n\), \(n\ge6\cdot10^4\omega^2\).
+\emph{Status:} not proved here. The system is hard-core, so the Penrose identity is the right tool and
+Fern\'andez--Procacci~\cite{FP07} (arXiv math-ph/0605041, read) states it for hard-core incompatibilities.
+The explicit bound \(b_k\) was not read at source (Penrose~\cite{Penrose67} unread; the general
+pair-interaction paper of Procacci is not read). The downstream constants below are checked exactly
+(\texttt{v2/scripts/r238b\_constants.py}); the hypothesis is the only missing input.
+\end{hypothesis}
+
 \begin{remark}[Gap-2 Chernoff and Gamma-cumulant step: status]
 \label{rem:rounds-r52-r60}
 These rounds advance the reduction from binomial second moment M2 to the pure-case
@@ -6516,7 +6531,7 @@ and Conjecture~residual-moment-BIM.
 \emph{Partial progress.}
  The \(k\ge3\) cluster remainder in the KP expansion for \(t\le2/n\)
 (where \(G\ge n/4\) and the Gamma MGF is entire) is bounded with explicit constants,
-\(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound~\cite{Penrose67} on
+\(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), conditional on Hypothesis~\ref{hyp:penrose-tree} (Penrose's tree bound) on
 \(\Phi'\) and \(\Phi''\). The \(t>2/n\) tail and Gamma-cumulant linearisation are open.
 
  The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
@@ -6535,14 +6550,14 @@ all higher cumulants remains open.
 
  The window MGF $I(s)=\EE[e^{st};t\le2/n]$ is analytic (no divergence),
 and the zero-free disc proves it has no zeros on $|s|\le R=0.01(n+1)^2$ via a Borel--Carathéodory
-contour bound. The chain combines all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the tail, (B) Taylor linearisation from the Penrose bounds~\cite{Penrose67} on $\Phi'',\Phi'''$, (C) cumulant
+contour bound. The chain combines all steps: (A) $0\le\ln Z-\ln Z_W\le 2e^{-0.02n}$ from the tail, (B) Taylor linearisation from the Penrose bounds (Hypothesis~\ref{hyp:penrose-tree}) on $\Phi'',\Phi'''$, (C) cumulant
 extraction from the zero-free disc with Cauchy, and (D) the pure-case cumulant bound.
-The chain rests on three inputs quoted and not reproved: Penrose's~\cite{Penrose67} $\Phi'$ and $\Phi''$
-bounds (c0, c1 absolute but unspecified), the zero-free disc, and the tail.
-Explicit c0, c1, and verification of Penrose's~\cite{Penrose67} constants against the requirements
+The chain rests on three inputs quoted and not reproved: Penrose's bounds (Hypothesis~\ref{hyp:penrose-tree}) on $\Phi'$ and $\Phi''$
+(c0, c1 absolute but unspecified), the zero-free disc, and the tail.
+Explicit c0, c1, and verification of the Penrose constants (Hypothesis~\ref{hyp:penrose-tree}) against the requirements
 (roughly $c_0, c_1<1/50$) are open.
 
-\emph{Conclusion:} gap~2 remains open, blocked by reproof of Penrose~\cite{Penrose67} and verification
+\emph{Conclusion:} gap~2 remains open, blocked by proof of Hypothesis~\ref{hyp:penrose-tree} and verification
 of the c0, c1 numerics. The core reduction (window-to-pure-case with error tracking)
 is now complete.
 \end{remark}
@@ -6576,8 +6591,8 @@ for \(1\le\Lambda\le\sqrt n\) and \(n\ge6\cdot10^4\omega^2\),
 \]
 hence a summed error \(O(L^4/n^2)=o(1)\) for \(L=o(\sqrt n)\).
 
-\emph{Status.} This is proved modulo one quoted standard input: Penrose's tree-graph inequality~\cite{Penrose67}
-and the Mayer-series identity for \(\ln\Xi\).
+\emph{Status.} This is conditional on Hypothesis~\ref{hyp:penrose-tree} (Penrose's tree bound, not re-derived here)
+and the Mayer-series identity for \(\ln\Xi\). The constant chain is checked exactly (\texttt{v2/scripts/r238b\_constants.py}); the \(71.4\) constant is a valid upper bound (the chain gives \(\approx37.4\)).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
 The argument was refereed internally (notes \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the fixes in Remark~\ref{rem:r2star-status}.
 It settles gap~2 only in the per-factor form. It does not check that the recursion consumes exactly
@@ -6723,7 +6738,7 @@ term remains. Correction: \(q_k=n^{-k}e^{\varphi(k)}\) with
 \(\varphi(k)=k^2/n+\psi(k)\), so the weight is \emph{not} product-form over edges
 (it carries a mean-field \(e^{k^2/n}\) factor) and plain Kotecky--Preiss does not
 apply to this sum as stated. This is a sketch.
-Numerics show the gap-3 backward map is contractive. An earlier total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; a recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. The \(k=3\) clusters are computed the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). An exact enumeration tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Sketch: the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). The constants are made explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), using Penrose's tree bound (quoted, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Lemma L1\('\) for arbitrary \(d\): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
+Numerics show the gap-3 backward map is contractive. An earlier total shift \(L^6/n^2\) (range \(L=o(n^{1/3})\)) double-counted the \(m\)-factor; a recount gives per-step slope error \(\approx0.37/n^2\) and total shift \(\approx0.083\,L^4/n^2=o(1)\) for \(L=o(\sqrt n)\). This covers only the \(k\le2\) clusters. The \(k=3\) clusters are computed the \(k=3\) clusters in the tree-like mean-overlap model (\(x=2\), numerics plus a brute-force check of the degree-3 formula): the slope contribution is \(\gamma_3=\Theta(L^2/n^3)\), giving a backward-map shift \(\approx-0.031\,L^5/n^3\), and the direct \(k=3\) term summed over the factors is \(\approx L^4/(12n^2)\). Both are \(o(1)\) for \(L=o(\sqrt n)\), so \(k=3\) does not cap the range near \(n^{2/5}\). Not covered: \(k\ge4\), fluctuations of the overlaps, short cycles, and a rigorous signed-cluster bound. This is a sketch (numerical). An exact enumeration tests the omissions by exact enumeration on random graphs ($n\le130$, one factor, not the full recursion): the degree-$k$ cumulants scale as $n^{-(k-1)}$ for $k=2,3,4$ (fitted exponents $-1.15,-2.03,-3.04$); overlap fluctuations act mainly on $k=2$; triangle-rich hosts change constants by a factor $2$--$4$ but not the order; for large $x$ the hierarchy degrades. The $L$-exponents of $k=3,4$ could not be extracted, and nothing is proved (numerical sketch). Sketch: the signed cluster weights \(q_k\) are exact moments of a Gamma mixture; for each fixed mixing value the gas has positive weights, which removes the signed-cancellation obstruction and gives \(O(L^3/n^2)\) per \(k\ge3\) cluster, i.e.\ \(o(1)\) for \(L=o(\sqrt n)\). The constants are made explicit for \(t\le2/n\): \(|R_3|\le71.4\,\omega^3L^3/(n^2(1-\rho_0))\), conditional on Hypothesis~\ref{hyp:penrose-tree} (Penrose's tree bound, not re-derived); exact numerics on disjoint \(K_{L+1}\) hosts sit about \(6\times\) below it. Still open: the \(t>2/n\) tail and the Gamma-cumulant step, so gap~2 is \emph{not} closed. Lemma L1\('\) for arbitrary \(d\): not proved; differentiable Isaev--McKay and Koteck'y--Preiss routes both reduce to a uniform fourth-cumulant bound with remainder \(O(D/n^2)\), which is equivalent to L1\('\). Exact DP to \(n=40\) shows an error decaying like \(n^{-2}\) and linear in \(D\), consistent with but not proving it. No new range is claimed.
 
 A zero-freeness test (numerics only, nothing proved): for hosts that are cycles or paths, the polynomial \(P_H(z)=\sum_G z^{|E(G)\cap H|}\) over simple \(D\)-regular graphs on \(n\) vertices has all roots with \(\operatorname{Re}z<0\) for \(n\in\{8,9,10\}\), \(D\in\{3,4,5\}\) (exact enumeration; nearest root to \(1\) at distance at least \(1.12\)). The statement fails for \(D=2\) and \(D=n-3\) (the Hamiltonian-cycle host has roots with \(\operatorname{Re}z>0\)). Whether half-plane zero-freeness holds uniformly in \(n\) for \(3\le D\le n-4\) is open and is not used anywhere in the proofs.
 
@@ -10936,6 +10951,11 @@ Electron.\ J.\ Combin.\ \textbf{11} (2004), R66.
 W.~Hoeffding,
 \emph{Probability inequalities for sums of bounded random variables},
 J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30.
+
+\bibitem{FP07}
+R.~Fern\'andez and A.~Procacci,
+\emph{Cluster expansion for abstract polymer models. New bounds from an old approach},
+arXiv:math-ph/0605041 (2006); read at source (ar5iv).
 
 \bibitem{Penrose67}
 O.~Penrose,
