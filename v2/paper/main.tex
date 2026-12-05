@@ -168,8 +168,9 @@ With Theorem~\ref{thm:long-step} this gives the long-step coupling
 \(\PP(G_d\subseteq G_{d+L})=1-o(1)\) for every \(L\ge1\) when \(d\) and
 \(n-d-L\) are linear (Corollary~\ref{cor:long-step-all}).
 A truncated cumulant expansion in coordinates rescaled by the factor density,
-with a signed annulus in place of \(|F|\) outer bounds, proves the factor
-second moment for every \(n^{1/2}=o(L)\)
+with a signed evaluation of the bulk around every set of bad vertices in place of
+\(|F|\) outer bounds, proves the factor
+second moment for every \(n^{1/2}=o(L)\), and for \(L\ge C_0\sqrt n\) with a fixed large \(C_0\)
 (Theorems~\ref{thm:factor-moment-sparse} and~\ref{thm:factor-moment}), and the
 factor rate \(o(L^3/n^3)\) whenever \(n^{3/4}=o(L)\)
 (Theorem~\ref{thm:factor-rate}, Corollary~\ref{cor:factor-rate-sparse}).
@@ -456,36 +457,31 @@ Corollary~\ref{cor:factor-rate-linear}; (a) is
 Corollary~\ref{cor:factor-rate-sparse}.
 \end{proof}
 
-\begin{proposition}[Mid-window variance: the residue \(287/216\) is wrong]
+\begin{theorem}[Weight \(-2\) cancellation: the \(287/216\) residue is replaced by \(0\)]
 \label{prop:mid-window-residue}
-\emph{Retraction (r185).} Earlier versions stated here that for
+\emph{(r185 retraction, r195 proof.)} Earlier versions stated that for
 \(n^{1/2}\ll L=O(n^{3/4})\) one has
-\(\Var Z/(\EE Z)^2\sim 287(1-\lambda)/(216\lambda L)\ne o(L^3/n^3)\).
-That statement is false as derived. Write \(a=L/(n-1)\), \(\lambda=D/(n-1)\) and assume the
-hypotheses of Theorem~\ref{thm:mllt-sparse} (so \(a\ge\omega(n)n^{-1/2}\),
-\(\lambda-a\ge c\), \(1-\lambda\ge c\)). By Lemma~\ref{lem:a-minus-two-class},
-\[
-\Delta\operatorname{Re}h=\frac{\Delta_2(a,\lambda)}n+O\bigl(n^{-1}+n^{-2}a^{-3}\bigr),
-\qquad
-\frac{\Var Z}{(\EE Z)^2}=e^{\Delta\operatorname{Re}h}-1,
-\]
-where \(\Delta_2\) is the sum over the five packages of
+\(\Var Z/(\EE Z)^2\sim 287(1-\lambda)/(216\lambda L)\ne o(L^3/n^3)\). That claim is false.
+Write \(a=L/(n-1)\), \(\lambda=D/(n-1)\), and let \(h_m\) be as in Lemma~\ref{lem:sparse-second-diff}.
+Let \(d_m(a,\lambda)\) be the sum, over the five weight \(-2\) packages
 \(\EE\Phi_6\), \(\tfrac12\operatorname{Var}W\), \(-\operatorname{Cov}(X,\Im\Phi_5)\),
-\(-\tfrac12\kappa_3(X,X,W)\) (all orderings), \(\tfrac1{24}\kappa_4(X)\) of the second difference
-\(m=3,1,2\). Computed with the complete Wick diagram set and exact rational arithmetic,
+\(-\tfrac12\kappa_3(X,X,W)\) (all orderings), \(\tfrac1{24}\kappa_4(X)\), of the coefficient of \(n^{-1}\)
+in their contribution to \(\log\EE e^{\Phi}\) under the pair law \(\pi_m\), computed with the complete
+Wick diagram set (pairs of edges that coincide, share a vertex, or are disjoint). Then, as rational
+functions of \((a,\lambda)\) (so for every \(0<a<\lambda<1\)),
 \[
-\Delta_2(a,\lambda)=0
+d_m(a,\lambda)=-\frac m4\quad(m=1,2,3),\qquad
+\Delta_2:=d_3+d_1-2d_2\equiv0 .
 \]
-at every point of the grid \(a\in\{\tfrac1{10},\tfrac1{20},\tfrac1{30}\}\),
-\(\lambda\in\{\tfrac12,\tfrac13,\tfrac23\}\), and as a polynomial identity in \(a\) at
-\(\lambda=\tfrac12\); in fact the \(n^{-1}\)-coefficient of \(\log N_m\) equals \(-m/4\) at all these
-points. This is \emph{not} proved for all \((a,\lambda)\).
-Hence the constant \(287(1-\lambda)/(216\lambda)\) is wrong, and the failure of the
-mid-window rate claimed here is withdrawn: it is neither proved nor refuted. If \(\Delta_2\equiv0\)
-holds throughout the window, then
-\(\Var Z/(\EE Z)^2=O(n^{-1}+n/L^3)\), which is \(o(L^3/n^3)\) only for \(L\gg n^{2/3}\); the proved
-range of Theorem~\ref{thm:factor-rate} is unchanged.
-\end{proposition}
+The four package families of Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} have second-difference
+residues \(\lim_{a\to0}a\,\Delta d\cdot\lambda/(1-\lambda)\) equal to \(\tfrac12,\tfrac{11}6,-\tfrac{13}3,2\), which sum to \(0\).
+
+\emph{Consequence (conditional on the error control of Lemma~\ref{lem:a-minus-two-class}).}
+Under the hypotheses of Theorem~\ref{thm:mllt-sparse}, \(\Delta\operatorname{Re}h=\Delta_2/n+O(n^{-1}+n^{-2}a^{-3})
+=O(n^{-1}+n^{-2}a^{-3})\), i.e. \(\Var Z/(\EE Z)^2=O(n^{-1}+n/L^3)\), which is \(o(L^3/n^3)\) only for \(L\gg n^{2/3}\).
+The proved range of Theorem~\ref{thm:factor-rate} is unchanged: the mid-window rate is neither refuted at order
+\(1/L\) nor proved.
+\end{theorem}
 
 \begin{proof}
 The old value came from a list of diagrams that kept only pairs of edges sharing a vertex
@@ -495,8 +491,14 @@ edge positions, a link between disjoint edges
 order as a link through a shared vertex (\(\sim 2n\) positions, covariance \(\gamma_{\mathrm{share}}\)),
 as already used in Step 5 of Theorem~\ref{thm:mllt} for \(\operatorname{Var}X\). The weights were also not
 the cumulant weights \(\tfrac1{r!}\prod_i\tfrac{i^{\ell_i}}{\ell_i!}\) times the number of orderings.
-We recomputed independently (\texttt{v2/scripts/r185\_wick\_independent.py}, notes
-\texttt{v2/notes/r185\_midfail.md}):
+
+The identity is a finite exact computation. For fixed \(m\le3\) the pair law \(\pi_m\) has entries
+rational in \((a,\lambda)\). Each package is a finite sum over connected Wick classes \(M\) of
+(number of pairings)\(\times\)(edge-position limit, a rational number from exact pattern enumeration)\(\times\)(a colour contraction of the
+cumulant tensors of \(\pi_m\) with \(\Sigma_m^{-1}\)), and the contraction is a rational function of \((a,\lambda)\).
+\texttt{v2/scripts/r195\_midfail\_symbolic.py} evaluates every contraction in the field \(\mathbb Q(a,\lambda)\)
+(no sampling) and asserts \(\sum_{\text{packages}}d_m+m/4=0\) for \(m=1,2,3\), hence \(\Delta_2=0\), and the four residues above.
+The inputs are as follows (notes \texttt{r185\_midfail.md}, \texttt{r195\_midfail\_constant.md}).
 \begin{enumerate}
 \item The covariances of \(u_P=\Theta_j+\Theta_k\) follow from
 \(Q_n=(n-2)I+J\), \(Q_n^{-1}=\frac1{n-2}\bigl(I-\frac J{2n-2}\bigr)\): \(\gamma_{\mathrm{eq}}=\frac2{n-1}\),
@@ -517,8 +519,9 @@ only the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) value of Lemma~\ref{lem:phi6-
 \end{enumerate}
 The inputs of Theorem~\ref{thm:mllt-sparse} from \cite[Theorem~2.6 and Lemma~2.7]{IM25} were checked
 against the source (notes \texttt{r185\_midfail.md}); they are not the problem.
-The remaining statement \(\Delta_2\equiv0\) for all \((a,\lambda)\) is a rational-function identity
-that we verified only at the points above.
+The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is proved;
+the order-\(1/n\) error control that turns it into a variance rate is that of Lemma~\ref{lem:a-minus-two-class}
+and has not been re-refereed.
 \end{proof}
 
 \begin{theorem}[One deletion of a long factor]
@@ -534,6 +537,8 @@ There is a coupling of a uniform \(d\)-regular graph and a uniform
 provided \(L^2=o(n)\) or \(n^{1/2}=o(L)\).
 In particular the coupling exists throughout
 \(n^{1/2}=o(L)=o(n)\).
+More precisely, if \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\) for a fixed \(c\in(0,1/4]\),
+then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Theorem~\ref{thm:mllt-sqrt} (r197).
 \end{theorem}
 
 \begin{proof}
@@ -550,9 +555,10 @@ uniform law with containment failing with probability \(o(1)\); composing
 a pair \(G\subset H\) with each marginal within total variation \(o(1)\) of
 uniform.
 
-\emph{\(n^{1/2}=o(L)=o(n)\).} Fix \(c>0\) with \(d\ge c(n-1)\) and
+\emph{\(n^{1/2}=o(L)=o(n)\), or \(L\ge C_0(c)\sqrt n\).} Fix \(c\in(0,1/4]\) with \(d\ge c(n-1)\) and
 \(n-1-d-L\ge c(n-1)\) for large \(n\).
-Theorem~\ref{thm:factor-moment-sparse} applies to the \(L\)-factor count at
+Theorem~\ref{thm:factor-moment-sparse} (or, when only \(L\ge C_0(c)\sqrt n\) is known,
+Corollary~\ref{cor:factor-moment-sqrt}) applies to the \(L\)-factor count at
 host degree \(d+L\), where \(D-L=d\) and \(n-1-D=n-1-d-L\), and at host degree
 \(n-1-d\), where \(D-L=n-1-d-L\) and \(n-1-D=d\). Both relative variances tend
 to \(0\), so by Chebyshev's inequality both normalised counts tend to \(1\) in
@@ -569,11 +575,14 @@ uniform law to the pair. The resulting uniform graphs satisfy
 An earlier version claimed every \(L=o(n)\), by a chain of \(L\) matching
 deletions and the matching variance \(O(1/n^2)\), which is now
 Conjecture~\ref{thm:matching-linear-rate}.
-Sequences with \(L/\sqrt n\) bounded away from \(0\) and \(\infty\) are not
-covered: Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
+Sequences with \(L/\sqrt n\) bounded away from \(0\) and below the constant \(C_0(c)\) of
+Theorem~\ref{thm:mllt-sqrt} are not
+covered (the range \(L\ge C_0\sqrt n\) is Corollary~\ref{cor:factor-moment-sqrt}, r197):
+Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
 \(O(n/L^2)\) of Theorem~\ref{thm:mllt-sparse} does not vanish there, and a
-chain cannot help because a length of order \(\sqrt n\) is not a bounded sum
-of lengths from the two covered ranges.
+bounded number of steps from the two covered ranges has total length
+\(o(\sqrt n)\) or \(\omega(\sqrt n)\), never \(\asymp\sqrt n\). An unbounded number of
+steps needs a rate for each step (Proposition~\ref{prop:chain-budget}).
 The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
@@ -584,7 +593,7 @@ conjecture, to the cumulant estimate of
 Hypothesis~\ref{hyp:matching-cumulant}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
-\emph{Upper part of the window (sketch, not a theorem).}
+\emph{Upper part of the window (sketch, now a theorem: see the end of this paragraph).}
 The proof of Theorem~\ref{thm:mllt-sparse} uses \(\omega\to\infty\) in three
 places: the tilt \(|\xi|_\infty\le K/\omega\) must lie in the polydisc of radius
 \(1/(8m)\); the far-vertex sum needs \(c_4an/2>C/a\); and the cumulants of
@@ -595,13 +604,130 @@ The first two hold for \(a\ge C_0n^{-1/2}\) with a large constant
 \(N_m\) has the stated form with \(e^{c_m+e_m+o(1)}\), and
 Lemma~\ref{lem:sparse-second-diff} gives \(e_3+e_1-2e_2=O(1/(na))\), so
 \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
-Two points are unchecked: that the tilted expansion on \(B_s^{n-1}\) keeps its
-\(e^{o(1)}\) when the tilt is of constant size, and that the \(O(1)\) parts of
-the contractions in Lemma~\ref{lem:sparse-second-diff} are uniform.
-Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
+Two points were unchecked (r196 now reports on them).
+(i)~The tilt estimate was the unproved annulus step of Theorem~\ref{thm:mllt-sparse}.
+r197 replaced it by Step~6 of that proof. Step~6 uses \(\omega\to\infty\) only through
+\(Y/\sqrt{na}\to0\) and \(a^{-1/2}\beta\to0\), and both are \(O(K/C_0)\) at \(a=C_0n^{-1/2}\). So
+it holds for \(a\ge C_0n^{-1/2}\) with \(C_0\) large in terms of \(c,m\), and point~(i) is settled.
+(ii)~The \(a^{-2}\) cancellation is now proved (r198). Lemma~\ref{lem:sparse-second-diff}
+rests on the exact identity \(d_m=-m/4\) of Theorem~\ref{prop:mid-window-residue}, with remainders
+bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
+With both points settled, the sketch is completed in Theorem~\ref{thm:mllt-sqrt} and
+Corollary~\ref{cor:factor-moment-sqrt} (r197), which give \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
+The range \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
 from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
 small constant.
+
+\emph{Round r194: what each route gives (notes \texttt{v2/notes/r194\_window.md}).}
+(a) Chaining sub-\(\sqrt n\) steps. Proposition~\ref{prop:chain-budget} is the exact
+budget: steps of length \(\ell\) close the window as soon as the relative variance
+\(v_\ell\) of the \(\ell\)-factor count is \(o(\ell^2/n)\) at the linear host degrees
+involved (Corollary~\ref{cor:window-criterion}); \(\ell=1\) is the matching condition
+above. Theorem~\ref{thm:linear-below-sqrt} gives only \(v_\ell=o(1)\). Its error terms
+include the determinant ratio \(O((k+\ell^2)/n)\), which is never expanded, and the
+box remainder, of order \(n^{-1/4}\), so the best rate its proof supports is
+\(v_\ell=O(\ell^2/n+n^{-1/4})\). That is exactly the borderline: \(\lceil L/\ell\rceil\)
+steps then cost \(\Theta(L/\sqrt n)\), which is bounded but not small. The identified
+logarithm \(\ell(a-1)(\ell(a-1)+a)/(2a^2n)\) is itself \(\Theta(\ell^2/n)\); if it were
+the true size of \(\log(1+v_\ell)\), no choice of \(\ell\) would work. Remarks~\ref{rem:no-l2n}
+and~\ref{rem:eight-factors} indicate that the term cancels, but that is not proved.
+(b) One step below \(\sqrt n\) plus one past \(C_0\sqrt n\) has length at least
+\(C_0\sqrt n\), so it adds nothing below \(C_0\sqrt n\).
+(c) Interpolating the two second-moment bounds. In Theorem~\ref{thm:mllt-sparse} the
+joint cumulants are \(O(n(na)^{r-(\ell_1+\cdots+\ell_r)/2})\), so the expansion runs in
+powers of \(1/(na)=1/L\) with terms \(n/L,\,n/L^2,\,n/L^3,\ldots\). The first is cancelled in
+the second difference (Lemma~\ref{lem:cumulant-constant}), and the \(a^{-2}\) part of the
+second also cancels (Lemma~\ref{lem:sparse-second-diff}, proved in r198 from the exact identity of r195). Formally, then, the relative
+variance is \(O(1/L+n/L^3)\) throughout \(n^{1/3}\ll L\), which contains the window. The
+obstruction is analytic, not algebraic. Any bound on \(\int|F|\) loses the factor
+\(e^{\Theta(1/a)}=e^{\Theta(n/L)}\) against \(\int F\), because
+\(\int|F|/|\int F|\approx e^{\frac12\operatorname{Var}X}\) with
+\(\operatorname{Var}X\asymp1/a\). Against that, a vertex with a factor angle of size
+\(\Theta(1)\) gains only \(e^{-\Theta(na)}=e^{-\Theta(L)}\). In the window both exponents
+are \(\asymp\sqrt n\), so the comparison depends on constants, which is where \(C_0\)
+comes from.
+Lemma~\ref{lem:factor-tilt} removes the size restriction on factor tilts: for any factor
+angle \(\xi_F\), the star of that vertex is \(\chi(\xi)^{n-1}\) (gain \(e^{-\Omega(L)}\)) times an
+\(O(a)\) analytic perturbation of the untilted star, whose total size on the box is
+\(O(a\,n\cdot n^{\varepsilon}(na)^{-1/2})=O(n^{\varepsilon}L^{1/2})=o(L)\).
+\emph{Round r197 (notes \texttt{v2/notes/r197\_tilted\_bulk.md}).} The signed bulk evaluation is now
+proved for bad vertices inside the analytic region: Step~6 of the proof of
+Theorem~\ref{thm:mllt-sparse}, with Lemma~\ref{lem:diagram-weights}. In the whitened coordinates
+\(\boldsymbol x=T^{-1}\tilde{\boldsymbol\Theta}\) every bad set \(S\) gives an exact product region. The
+bulk is an IM25 integral with \(S\) pinned, and the pinning and tilts change \(\operatorname{Re}h\) by
+\(o(1)(|S|+|x_S|^2)\). This closes the annulus gap found in r194 and r196, so
+Theorem~\ref{thm:mllt-sparse} and the range \(\sqrt n=o(L)\) of Theorem~\ref{thm:long-step} no
+longer rest on it.
+With Lemma~\ref{lem:sparse-second-diff} (r198) it also gives the range \(L\ge C_0\sqrt n\)
+(Theorem~\ref{thm:mllt-sqrt}, Corollary~\ref{cor:factor-moment-sqrt}).
+It does \emph{not} remove \(C_0\), and it does not close the window. Three things are still needed.
+(1)~Step~6 covers bad vertices with \(|x_j|\le Y\asymp a^{-1/2}\), that is,
+\(\|\tilde\Theta_j\|\lesssim(na)^{-1/2}\). This lies inside \(R\) only when \(na^2\) is large (\(Y^2/(na)\asymp K^2/(na^2)\)).
+Vertices outside \(R\) (far vertices) are still bounded in absolute value,
+which needs \(c_4an/2>C/a\). Extending Step~6 to them means adding the tilts of
+Lemma~\ref{lem:factor-tilt} (and \(G\) angles up to the polydisc) as further groups. Their linear
+coefficients are \(O(a^{1/2})\) in rescaled coordinates, so in Lemma~\ref{lem:diagram-weights} they
+give \(e^{O(y)}\), and the constant term must use \(|\chi(\xi)|^{n-y}\) exactly instead of a Taylor
+bound. That is plausible but not written.
+(2)~Below \(\sqrt n\) the weight \(-2\) cumulants are kept explicitly, as in
+Theorem~\ref{thm:mllt-sqrt}; their second difference cancels by Lemma~\ref{lem:sparse-second-diff} (r198), whose
+proof needs \(na^2\ge1\) only to absorb \(n^{-2}a^{-3}\). Below \(\sqrt n\) that term is the weight \(-3\)
+part, \(O(n/L^3)\), and its control is part of~(3).
+(3)~\(\varepsilon\) and \(s\) must be re-tuned near \(L=n^{1/3}\), where \(\alpha\asymp n^{3\varepsilon}L^{-1/2}\).
+Until (1)--(3) are done, \(\sqrt n/\omega\le L<C_0\sqrt n\) and \(n^{1/3}\ll L\ll\sqrt n\) stay open.
 \end{remark}
+
+\begin{proposition}[Chained deletions with an explicit budget (r194)]
+\label{prop:chain-budget}
+Let \(n\) be even, let \(d\ge0\) and \(L=\ell_1+\cdots+\ell_k\) with integers \(\ell_i\ge1\), and
+put \(D_0=d\), \(D_i=D_{i-1}+\ell_i\), with \(D_kn\) even and \(D_k\le n-1\). For each \(i\) let
+\(Z_i^+\) be the number of \(\ell_i\)-factors of a uniform \(D_i\)-regular graph and
+\(Z_i^-\) that of a uniform \((n-1-D_{i-1})\)-regular graph, assume
+\(\EE Z_i^\pm>0\), and let \(v_i^\pm=\Var Z_i^\pm/(\EE Z_i^\pm)^2\). Then there is a
+coupling of \(G_d\sim\mu_d\) and \(G_{d+L}\sim\mu_{d+L}\) with
+\[
+\PP(G_d\not\subseteq G_{d+L})
+\le\frac12\sum_{i=1}^k\Bigl(\sqrt{v_i^+}+\sqrt{v_i^-}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(i\) and let \((G,H)\) be uniform on the set of pairs with \(G\) \(D_{i-1}\)-regular,
+\(H\) \(D_i\)-regular and \(G\subset H\); it is nonempty because \(\EE Z_i^+>0\). By the proof of
+Theorem~\ref{thm:long-from-flat},
+\(\dTV(\mathcal L(H),\mu_{D_i})=\frac12\EE|Z_i^+/\EE Z_i^+-1|\le\frac12\sqrt{v_i^+}\)
+(Cauchy--Schwarz), and \(\mathcal L(G)\) is \(\mu_{D_{i-1}}\) reweighted by the number
+of \(D_i\)-regular supergraphs, which has the law of \(Z_i^-\), so
+\(\dTV(\mathcal L(G),\mu_{D_{i-1}})\le\frac12\sqrt{v_i^-}\). Take maximal couplings
+\((G,Y)\) and \((H,Y')\) with \(Y\sim\mu_{D_{i-1}}\), \(Y'\sim\mu_{D_i}\), and glue them to
+\((G,H)\), conditionally independently given \((G,H)\). Then \(Y\subseteq Y'\) unless \(Y\ne G\)
+or \(Y'\ne H\), so the pair \((Y,Y')\) has exact uniform marginals and
+\(\PP(Y\not\subseteq Y')\le\frac12(\sqrt{v_i^+}+\sqrt{v_i^-})\).
+All spaces are finite. Glue the \(k\) pair laws along their common uniform marginals
+(take \(Y_0\sim\mu_{D_0}\) and draw each \(Y_i\) from the conditional law of the \(i\)-th
+pair given \(Y_{i-1}\)). This gives \((Y_0,\ldots,Y_k)\) with \(Y_i\sim\mu_{D_i}\) and each
+consecutive pair distributed as above. Containment is transitive, so
+\(\PP(Y_0\not\subseteq Y_k)\le\sum_i\PP(Y_{i-1}\not\subseteq Y_i)\).
+\end{proof}
+
+\begin{corollary}[A per-step rate closes the window]
+\label{cor:window-criterion}
+Fix \(c\in(0,1/4]\). Suppose that \(\ell=\ell(n)\ge1\) satisfies
+\(\max v_{\ell'}(D)=o(\ell^2/n)\), the maximum taken over \(\ell'\in[\ell,2\ell)\) and over
+host degrees \(D\) with \(D-\ell'\ge c(n-1)\) and \(n-1-D\ge c(n-1)\), where \(v_{\ell'}(D)\)
+is the relative variance of the \(\ell'\)-factor count of a uniform \(D\)-regular graph.
+Then the conclusion of Theorem~\ref{thm:long-step} holds for every \(L\) with
+\(\ell\le L=O(\sqrt n)\) and \(\min(d,n-d,d+L,n-d-L)\ge2c n\), with no condition on
+\(L/\sqrt n\). The case \(\ell=1\) is the matching condition \(v_1=o(1/n)\).
+\end{corollary}
+
+\begin{proof}
+Write \(L=q\ell+r\) with \(q\ge1\) and \(0\le r<\ell\). Use \(q-1\) steps of length \(\ell\) and
+one of length \(\ell+r\in[\ell,2\ell)\); \(n\) is even, so all parities hold. Every host
+degree \(D_i\) and \(n-1-D_{i-1}\) in Proposition~\ref{prop:chain-budget} lies in the range of
+the hypothesis for large \(n\), because \(L=o(n)\) and the margins are \(2cn\). The budget is
+\(q\cdot o(\ell/\sqrt n)=o(L/\sqrt n)=o(1)\).
+\end{proof}
 
 \section{Closed cases of the factor conjectures}
 \label{sec:factor-complementary}
@@ -3820,6 +3946,112 @@ Expand \(\chi(y+z)=\sum_s\pi_m(s)e^{i\langle y+z,s\rangle}
 =\chi(z)\sum_s\pi_z(s)e^{i\langle y,s\rangle}=\chi(z)\,\chi_z(y)\).
 \end{proof}
 
+\begin{lemma}[A factor tilt of any size is an \(O(a)\) perturbation (r194)]
+\label{lem:factor-tilt}
+Let \(m\in\{2,3\}\), \(0<a<\lambda<1\) with \(\lambda-a\ge c\), \(1-\lambda\ge c\), and
+\(a\le1/60\). Write \(u=(u_G,u_F)\) in the coordinate order
+\((1_G,1_{F_1},\ldots,1_{F_{m-1}})\), let \(\rho=1/5\), and let
+\(\xi=(0,\xi_F)\) with \(\xi_F\in\mathbb R^{m-1}\) arbitrary. For complex
+\(y\in\mathbb C^m\) with \(|y|_\infty\le\rho\) there is an analytic \(\Psi_\xi\) with
+\[
+\chi(\xi+y)=\chi(\xi)\,\chi(y)\,e^{\Psi_\xi(y)},
+\qquad
+\Psi_\xi(0)=0,
+\qquad
+|\Psi_\xi(y)|\le\frac{33a\,|y|_\infty}{\rho},
+\]
+and for \(|y|_\infty\le\rho/2\) and every multi-index \(\alpha\),
+\(|\partial^\alpha\Psi_\xi(y)|\le33a\,\alpha!\,(2/\rho)^{|\alpha|}\). Moreover
+\(|\chi(\xi)|\le\exp\bigl(-\tfrac{2c^3}{\pi^2}\,a\sum_i\|\xi_{F_i}\|^2\bigr)\), with
+\(\|\cdot\|\) the distance to \(2\pi\mathbb Z\).
+No smallness of \(\xi_F\) is needed.
+\end{lemma}
+
+\begin{proof}
+Let \(\chi_0(z)=1-\lambda+\lambda e^{iz}\) be the characteristic function of \(1_G\).
+For \(s\in\{0,1\}^m\) and \(|\operatorname{Im}u|_\infty\le\rho\) one has
+\(|e^{i\langle u,s\rangle}|\le e^{m\rho}\). The factor indicators are \(0\) unless some
+factor holds, an event of probability at most \((m-1)a\), and on its complement
+\(e^{i\langle u,S\rangle}=e^{iu_GS_G}\). Hence
+\(|\chi(u)-\chi_0(u_G)|\le\delta:=2(m-1)e^{m\rho}a\le7.3a\le\frac18\).
+This applies to \(u=y\), to \(u=\xi+y\) (whose \(G\) coordinate is \(y_G\) and whose
+imaginary part is that of \(y\)), and to \(u=\xi\) (where \(\chi_0(0)=1\)).
+Also \(|\chi_0(y_G)-1|\le|y_G|e^{|y_G|}\le\frac14\), so \(|\chi_0(y_G)|\ge\frac34\).
+Write \(\chi(\xi+y)=\chi_0(y_G)(1+\eta_1)\), \(\chi(y)=\chi_0(y_G)(1+\eta_2)\),
+\(\chi(\xi)=1+\eta_3\); then \(|\eta_1|,|\eta_2|\le\frac43\delta\le\frac16\) and
+\(|\eta_3|\le\delta\). With the principal logarithm put
+\(\Psi_\xi(y)=\operatorname{Log}(1+\eta_1)-\operatorname{Log}(1+\eta_2)-\operatorname{Log}(1+\eta_3)\).
+It is analytic in \(y\), and exponentiating gives the factorisation.
+Since \(|\operatorname{Log}(1+\eta)|\le\frac65|\eta|\) for \(|\eta|\le\frac16\),
+\(|\Psi_\xi|\le\frac65(\frac83+1)\delta\le4.4\cdot7.3a<33a\).
+At \(y=0\), \(\eta_2=0\) and \(\eta_1=\eta_3\), so \(\Psi_\xi(0)=0\). For fixed \(y\ne0\) the
+function \(t\mapsto\Psi_\xi(t\rho y/|y|_\infty)\) is analytic on the unit disc, vanishes
+at \(0\) and is bounded by \(33a\); the Schwarz lemma at \(t=|y|_\infty/\rho\) gives the
+linear bound. The derivative bound is Cauchy's estimate on polydiscs of radius
+\(\rho/2\) centred in \(|y|_\infty\le\rho/2\).
+For the last claim,
+\(|\chi(\xi)|^2=1-\sum_{s,s'}\pi_m(s)\pi_m(s')(1-\cos\langle\xi,s-s'\rangle)\); keep the
+ordered pairs (``\(F_i\) only'', ``\(G\) only'') in both orders, whose probabilities are
+at least \(ac\) and \(c^2\) (for \(m=3\) they are \(a(\lambda-a)/\lambda\) and \((\lambda-a)^2/\lambda\)), and use
+\(1-\cos x\ge2\|x\|^2/\pi^2\). This gives
+\(|\chi(\xi)|^2\le1-\frac{4c^3a}{\pi^2}\sum_i\|\xi_{F_i}\|^2\le\exp\bigl(-\frac{4c^3a}{\pi^2}\sum_i\|\xi_{F_i}\|^2\bigr)\).
+(A floating-point spot check of the constants at random points:
+\texttt{v2/scripts/r194\_factor\_tilt\_check.py}; it is not part of the proof.)
+\end{proof}
+
+So at a vertex \(x\) whose factor angles are \(\xi_F\) and whose \(G\) angle lies with the
+other angles in a polydisc of radius \(\rho\), the star of \(x\) factorises as
+\(\chi(\xi)^{n-1}\) (decay \(e^{-\Omega(na\|\xi_F\|^2)}=e^{-\Omega(L\|\xi_F\|^2)}\)) times the
+star with factor angles set to \(0\), times \(\exp\sum_k\Psi_\xi(y_k)\), where
+\(|\sum_k\Psi_\xi(y_k)|\le165\,a\sum_k|y_k|_\infty\). How this would be used, and what is
+missing, is in Remark~\ref{rem:long-step-window}.
+
+\begin{lemma}[Wick diagrams with vertex weights (r197)]
+\label{lem:diagram-weights}
+Let \((G_v)_{v\in V}\) be a centred Gaussian family of vectors in \(\mathbb R^m\), indexed by a
+finite set \(V\), and let \(V_0\subseteq V\). Assume that every coordinate covariance satisfies
+\(|\operatorname{Cov}(G_{v,i},G_{w,i'})|\le C_0/n\) if \(v=w\in V_0\), and
+\(\le C_0/n^2\) otherwise. For a pair \(P=\{v,w\}\) put \(\Gamma_P=G_v+G_w\). For \(i\le r\) let
+\(\mathcal P_i\) be a set of pairs and \(f_i=\sum_{P\in\mathcal P_i}p_{i,P}(\Gamma_P)\), where
+\(p_{i,P}\) is a homogeneous polynomial of degree \(\ell_i\ge1\) on \(\mathbb R^m\) whose
+coefficients are at most \(B_{i,P}\) in absolute value. Put
+\[
+W_i=\sum_{P\in\mathcal P_i}B_{i,P},\qquad
+W_i'=\max_{v\in V_0}\sum_{P\in\mathcal P_i,\,P\ni v}B_{i,P}+\frac{W_i}{n},\qquad
+L=\tfrac12(\ell_1+\cdots+\ell_r).
+\]
+Then for every \(i_0\le r\),
+\[
+|\kappa(f_1,\ldots,f_r)|\le C\,n^{-L}\,W_{i_0}\prod_{i\ne i_0}W_i',
+\]
+with \(C\) depending only on \(r,\ell_1,\ldots,\ell_r,m,C_0\). If one link of every pairing
+below carries, instead, a covariance bounded by \(\eta\,C_0/n^2\), the bound gains a factor \(\eta\).
+\end{lemma}
+
+\begin{proof}
+Expanding the monomials of \(p_{i,P}\) and \(\Gamma_P=G_v+G_w\) writes \(f_i\) as a sum over
+\(P\in\mathcal P_i\) of at most \((2m)^{\ell_i}\) terms, each a coefficient of size at most
+\(B_{i,P}\) times a product of \(\ell_i\) coordinates of vertex variables at the ends of \(P\).
+The joint cumulant of products of centred jointly Gaussian variables is the sum, over pairings
+of all \(2L\) factors whose links connect the \(r\) groups, of the product of the \(L\) linked
+covariances (the formula used in Lemma~\ref{lem:edge-cumulants}). The numbers of pairings and of
+end and colour choices are bounded in terms of \(r,\ell_i,m\). Fix them, and fix a spanning
+tree of the connection graph on \([r]\), rooted at \(i_0\). Bound each of the \(L-r+1\) links
+outside the tree by \(C_0/n\). Sum over \(P_{i_0}\in\mathcal P_{i_0}\) first, with weight
+\(B_{i_0,P_{i_0}}\); this gives at most \(W_{i_0}\). Then go down the tree. If group \(i\) hangs
+from its parent by a link between the end \(v\) chosen in the parent's pair and the end \(w\)
+chosen in \(P_i\), the covariance is at most \(C_0/n\) when \(w=v\in V_0\) (so \(P_i\ni v\)) and
+at most \(C_0/n^2\) otherwise. So the sum over \(P_i\) is at most
+\(\frac{C_0}n\sum_{P\ni v}B_{i,P}\,1[v\in V_0]+\frac{C_0}{n^2}W_i\le\frac{C_0}nW_i'\).
+The product is at most \(C_0^Ln^{-L}W_{i_0}\prod_{i\ne i_0}W_i'\). For the last claim, a tree
+link with covariance at most \(\eta C_0/n^2\) gives at most \(\eta\frac{C_0}{n^2}W_i\le\eta\frac{C_0}nW_i'\),
+and a link outside the tree gives \(\eta C_0/n^2\le\eta C_0/n\).
+\end{proof}
+
+With \(V_0=V=[n]\), \(\mathcal P_i\) the set of all pairs and \(B_{i,P}=B_i\), one has
+\(W_{i_0}\le n^2B_{i_0}\) and \(W_i'\le2nB_i\), which recovers the bound
+\(Cn^{r+1-L}\prod_iB_i\) of Lemma~\ref{lem:edge-cumulants}.
+
 \begin{theorem}[Multi-colour local limit past the square-root density]
 \label{thm:mllt-sparse}
 Fix \(c\in(0,1/4]\). Let \(\omega(n)\to\infty\) be arbitrary.
@@ -3892,80 +4124,16 @@ On \(R\), the splitting of the quadratic form and the weighted local bound give
 Expanding \(e^\eta\le1+\eta e^\eta\) as in Step~2 of Theorem~\ref{thm:mllt}, with
 \(y=\sqrt{n-2}\,D_a^{1/2}x\) and \(\Sigma\le mD_a\), gives
 \(\int_{R_1}g\le(1+C/(na))G_1(n)\), where \(R_1\) is the one-vertex box.
-Let \(B_s\) be the set where \(|\tilde\theta^{(i)}_j|\le\rho_s=n^{-1/2+\varepsilon}/(2m)\) for all
-\(i,j\), with \(\tilde\Theta_j=D_a^{1/2}\Theta_j\), and put
-\(\beta=K\,n^{-1/2}a^{-1/2}\). Then \(\rho_s<\beta\) for large \(n\), since
-\(a^{-1/2}\le n^{1/4}\omega(n)^{-1/2}\) and \(n^{\varepsilon-1/4}\omega(n)^{1/2}\to0\).
-Choose \(K\) large enough that \(c_2K^2>2C\), where \(C\) is the quartic
-constant in \(e^{C/a}\) from \(\int g\) and \(c_2\) is the Gaussian constant in
-\(g(x)\le e^{-c_2(n-2)\|x\|_D^2}\).
-
-To bound \(\int_{R\setminus B_s}F\), split into the annulus
-\(\rho_s\le\|\tilde\Theta_j\|_D\le\beta\) for some \(j\), and the region where some
-\(\|\tilde\Theta_j\|_D>\beta\).
-On \(\|\tilde\Theta_j\|_D>\beta\), the product bound gives a factor
-\(e^{-c_2n\beta^2}=e^{-c_2K^2/a}\) from that vertex, so
-\[
-\int_{\|\tilde\Theta_j\|_D>\beta}|F|
-\le Cn\,e^{-c_2K^2/a}\,e^{C/a}\,G_1(n)^n
-\le e^{-(c_2K^2-C)/a}G.
-\]
-Since \(|c_m|\le C'/a\) and \(c_2K^2-C>C'\), this is
-\(e^{-\Omega(1/a)}Ge^{c_m}\).
-
-On the annulus, fix vertex \(x\) and \(\xi\) with
-\(\rho_s\le\|\xi\|_D\le\beta\), and write \(I(\xi)\) for the integral of \(F\) over
-\(\Theta_x=\xi\) and \(\tilde\Theta_k\in B_s\) for \(k\ne x\).
-Lemma~\ref{lem:mllt-tilt} with \(z_{xk}=\xi\) and \(y_{xk}=\Theta_k\) gives
-\[
-F=\Bigl(\prod_{k\ne x}\chi(\xi+\Theta_k)\,e^{-i\langle\boldsymbol d_x,\xi\rangle}\Bigr)
-\cdot F^\sharp(\boldsymbol\Theta_{-x}),
-\]
-where \(F^\sharp\) uses the complex tilt \(\pi_{\xi+\Theta_k}\) on edges from \(x\).
-Since \(\|\Theta_k\|_D\le\rho_s\le\|\xi\|_D/2\) for large \(n\),
-\[
-\prod_{k\ne x}|\chi(\xi+\Theta_k)|
-\le\exp\bigl(-c_1'(n-1)\|\xi\|_D^2/4\bigr),\qquad c_1'=\tfrac{2c^3}{\pi^2}.
-\]
-Expand
-\(\log\chi_\xi(y)=\log\chi(y)-y^{\mathsf T}\Sigma\xi+R(\xi,y)\) on the polydisc of
-radius \(1/(8m)\). Here
-\(|\xi|_\infty\le a^{-1/2}\beta=K/(n^{1/2}a)\le K/\omega(n)\to0\).
-Since \(R(\xi,0)=0\) and \(R(0,y)=0\), every monomial of \(R\) has degree at
-least \(1\) in each of \(\xi\) and \(y\) and total degree \(t\ge3\). By the
-derivative bounds of Step~5 its coefficient is at most \(Ca^{1-t/2}(8m)^t\) in
-the rescaled coordinates, and \(a^{-1/2}\|\xi\|_D\le K/\omega(n)\) and
-\(a^{-1/2}\rho_s\) both tend to \(0\), so the terms with \(t=3\) dominate:
-\[
-|R(\xi,y)|\le Ca^{-1/2}\bigl(\|\xi\|_D\|y\|_D^2+\|\xi\|_D^2\|y\|_D\bigr).
-\]
-On \(B_s\) we have \(\|y\|_D\le\sqrt m\,\rho_s\le\sqrt m\,\|\xi\|_D\), so
-\[
-\sum_{k\ne x}|R(\xi,\Theta_k)|
-\le Cna^{-1/2}\rho_s\|\xi\|_D^2
-=O\bigl(n^{-1/4+\varepsilon}\omega(n)^{-1/2}\bigr)\,n\|\xi\|_D^2
-=o(1)\cdot n\|\xi\|_D^2 .
-\]
-(The sum itself need not tend to \(0\): at \(\|\xi\|_D=\beta\) it is of order
-\(n^{1/4+\varepsilon}\omega(n)^{-3/2}\). An earlier version claimed it did. Only the
-comparison with \(n\|\xi\|_D^2\) is needed.)
-The cross term \(-\sum_ky_k^{\mathsf T}\Sigma\xi\) completes the square in the
-Gaussian on the remaining vertices, multiplying by
-\(\exp\bigl(\tfrac12\xi^{\mathsf T}\Sigma\xi\cdot\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\bigr)
-\le e^{m\|\xi\|_D^2}\), because \(\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\le1\).
-So the net factor in \(\|\xi\|_D^2\) is at most \(e^{-c_1'n\|\xi\|_D^2/8}\) for
-large \(n\).
-The untitled integral over \(B_s^{n-1}\) is
-\(G_{n-1}e^{c_m+O(n^{-1}a^{-2})}\) by the parallelepiped expansion of
-Step~5 below, applied to \(K_{n-1}\) (that expansion does not use the
-outer-region bound); the tilt changes each cumulant of order at most
-\(s=16\) by \(o(1)\). Hence
-\(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/8}\,e^{o(1)}Ge^{c_m}\), and
-\[
-\sum_x\int_{\rho_s\le\|\xi\|_D\le\beta}|I(\xi)|\,d\xi
-\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}.
-\]
-Thus \(\bigl|\int_{R\setminus B_s}F\bigr|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\).
+Write \(c_2\) for the Gaussian constant in \(g(x)\le e^{-c_2(n-2)\|x\|_D^2}\) and \(C_1\) for
+the constant just obtained, so that
+\(\int_R\prod_jg(\Theta_j)\le e^{C_1/a}G_1(n)^n\le2^me^{C_1/a}G\)
+(recall \(G_1(n)^n=G\,((2n-2)/(n-2))^{m/2}\)), and let \(C'\) be such that \(|c_m|\le C'/a\).
+The set \(R\setminus T(\boldsymbol S)\), with \(T(\boldsymbol S)\) the parallelepiped of Step~5,
+is treated in Step~6 below.
+(Earlier versions split \(R\setminus B_s\), for a ball \(B_s\) of radius \(n^{-1/2+\varepsilon}\)
+per vertex, into a one-vertex annulus and an outer region. r194 and r196 found that this omitted
+configurations with two or more vertices outside \(B_s\), and that the one-vertex tilt
+estimate was only asserted. Step~6 replaces that argument; it needs no case split in \(a\).)
 
 In Lemma~\ref{lem:mllt-far}(c) and Steps 3--4 of Theorem~\ref{thm:mllt}, replace
 \(\sum_i\) by \(\sum_iw_i\) in \(\Omega_K\), take \(K_\Omega=(m+2)\pi^2/(4c^3)\), call
@@ -3991,7 +4159,6 @@ form is \(\tilde A=\tilde\Sigma\otimes Q_n\), and let
 \(\|Q_n^{1/2}\|_\infty\le2n^{1/2}\). Also
 \(\|\tilde\Sigma^{-1/2}\|_\infty\le\sqrt m\,c^{-3/2}\) and \(\|\tilde\Sigma^{1/2}\|_\infty\le m\).
 Let \(\boldsymbol S=[-n^\varepsilon,n^\varepsilon]^{mn}\).
-Then \(B_s\subseteq T(\boldsymbol S)\), because \(\|T^{-1}\|_\infty\rho_s\le n^\varepsilon\).
 Every point of \(T(\boldsymbol S)\) has \(|\tilde\theta^{(i)}_j|\le\tau/2\), where
 \[
 \tau=2n^\varepsilon\max(\|T\|_\infty,\|T\|_1)\le Cn^{-1/2+\varepsilon}=Cn^{-11/24}.
@@ -4105,9 +4272,161 @@ with \(\vartheta\in\mathbb R\), and
 \(\bigl|\int_{T(\boldsymbol S)}F\bigr|=Ge^{c_m+O(n^{-1}a^{-2})}\).
 The same holds at each of the \(2^m\) shifted copies, with phases that sum to a
 positive real.
-Moreover \(T(\boldsymbol S)\supseteq B_s\), so
-\(|\int_{R\setminus T(\boldsymbol S)}F|\le|\int_{R\setminus B_s}F|
-\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\).
+Step~6 shows \(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\).
+
+\emph{Step 6: the rest of \(R\) (r197; replaces the former annulus step).}
+Let \(\boldsymbol x=T^{-1}\tilde{\boldsymbol\Theta}\), with blocks \(x_j\in\mathbb R^m\), so that
+\(T(\boldsymbol S)=\{|\boldsymbol x|_\infty\le n^\varepsilon\}\) and
+\(\tilde{\boldsymbol\Theta}^{\mathsf T}\tilde A\tilde{\boldsymbol\Theta}=|\boldsymbol x|^2\). By
+the form of \(Q_n^{\pm1/2}\),
+\[
+x_j=(n-2)^{1/2}\tilde\Sigma^{1/2}\bigl(\tilde\Theta_j+\beta_+\bar{\tilde\Theta}\bigr),
+\qquad
+\tilde\Theta_j=c_\ast\bigl(x_j+\beta_-\bar x\bigr),\quad c_\ast=(n-2)^{-1/2}\tilde\Sigma^{-1/2},
+\]
+where bars are averages over the \(n\) vertices and \(|\beta_\pm|\le1\)
+(\texttt{v2/scripts/r197\_tilted\_bulk\_checks.py} checks these identities exactly).
+Let \(K\ge1\) be a constant fixed in~(a), and put
+\[
+Y=K\bigl(a^{-1}+n^{2\varepsilon}\bigr)^{1/2},\qquad
+U_S=\bigl\{n^\varepsilon<|x_j|_\infty\le Y\ (j\in S),\ |x_k|_\infty\le n^\varepsilon\ (k\notin S)\bigr\}
+\]
+for \(S\subseteq[n]\). Then \(U_\emptyset=T(\boldsymbol S)\), and the sets \(U_S\) partition
+\(U=\{|\boldsymbol x|_\infty\le Y\}\). On \(U\), \(|\tilde\Theta_j|_\infty\le2\|c_\ast\|_\infty Y\le C_6n^{-1/2}Y=:\beta\),
+and
+\(a^{-1/2}\beta=C_6K\bigl((na^2)^{-1}+n^{2\varepsilon}(na)^{-1}\bigr)^{1/2}\le C_6K\bigl(\omega^{-2}+n^{2\varepsilon-1/2}\bigr)^{1/2}\to0\).
+So every angle on \(U\) is at most \(a^{-1/2}\beta\), and every \(G\) angle at most
+\(\beta\le ra^{1/2}\), for large \(n\): \(U\subseteq R\), every \(u_{jk}\) lies in the polydisc of
+radius \(1/(8m)\), and on \(U\), as in Step~5, \(F=\exp(-\frac12|\boldsymbol x|^2+\tilde\Phi(T\boldsymbol x))\).
+Thus \(R\setminus T(\boldsymbol S)=(R\setminus U)\sqcup\bigsqcup_{S\ne\emptyset}U_S\).
+
+(a) \emph{\(R\setminus U\).} There some \(|x_j|_\infty>Y\). Since \(\|\tilde\Sigma^{1/2}\|_\infty\le m\),
+either \(|\tilde\Theta_j|_\infty>Y/(2m\sqrt n)\) or \(|\bar{\tilde\Theta}|_\infty>Y/(2m\sqrt n)\).
+In the first case bound \(g(\Theta_j)\le e^{-c_2(n-2)Y^2/(4m^2n)}\) on a set of volume at most
+\((2\pi)^m\le Cn^{m/2}G_1(n)\), and the other vertices by \(\int_{R_1}g\); summing over \(j\) gives at most
+\(Cn^{m/2+1}e^{-c_3Y^2}e^{C_1/a}G_1(n)^n\) with \(c_3=c_2/(8m^2)\).
+In the second case \(\sum_j\|\Theta_j\|_D^2\ge n|\bar{\tilde\Theta}|_\infty^2\ge Y^2/(4m^2)\), so
+\(\prod_jg(\Theta_j)\le e^{-c_3(n-2)Y^2/2}\prod_je^{-\frac{c_2}2(n-2)\|\Theta_j\|_D^2}\),
+whose integral is at most \(e^{-c_3(n-2)K^2/2}(C_2G_1(n))^n\).
+Fix \(K\) with \(c_3K^2\ge C_1+C'+1\) and \(c_3K^2\ge 4\log C_2+4\). Since \(Y^2\ge K^2(a^{-1}+n^{2\varepsilon})\),
+\(\int_{R\setminus U}|F|\le e^{-n^{2\varepsilon}/2}Ge^{c_m}\) for large \(n\).
+
+(b) \emph{Many bad vertices.} Let
+\(y_{\max}=\lceil4(C_1+C'+1)/(c_3an^{2\varepsilon})\rceil+1\le n^{1/2}\).
+A point of \(U_S\) with \(|S|\ge y_{\max}\) has \(y_{\max}\) vertices \(j\) with \(|x_j|_\infty>n^\varepsilon\).
+As in~(a), either \(|\bar{\tilde\Theta}|_\infty>n^\varepsilon/(2m\sqrt n)\), which costs
+\(e^{-c_3(n-2)n^{2\varepsilon}/2}(C_2G_1(n))^n\), or each of these vertices has
+\(|\tilde\Theta_j|_\infty>n^\varepsilon/(2m\sqrt n)\), and the product bound gives, after summing over the
+\(\binom n{y_{\max}}\) choices,
+\((Cn^{m/2+1}e^{-c_3n^{2\varepsilon}})^{y_{\max}}e^{C_1/a}G_1(n)^n\le e^{-y_{\max}c_3n^{2\varepsilon}/2}e^{C_1/a}G_1(n)^n\).
+By the choice of \(y_{\max}\), \(y_{\max}c_3n^{2\varepsilon}/2\ge(C_1+C'+1)/a+c_3n^{2\varepsilon}/4\), so
+\(\sum_{|S|\ge y_{\max}}\int_{U_S}|F|\le e^{-c_3n^{2\varepsilon}/5}Ge^{c_m}\).
+
+(c) \emph{Few bad vertices: the signed tilted bulk.} Fix \(S\) with \(1\le y:=|S|<y_{\max}\), write
+\(V'=[n]\setminus S\), and fix \(x_S=(x_j)_{j\in S}\) with \(n^\varepsilon<|x_j|_\infty\le Y\). Put
+\(g_S(\boldsymbol x')=\tilde\Phi(T(x_S,\boldsymbol x'))\) for \(\boldsymbol x'\in(\mathbb R^m)^{V'}\). The
+change of variables of Step~5 (which gives the factor \(G\) there) gives
+\[
+\int_{U_S}F=G\,(2\pi)^{-my/2}\int e^{-\frac12|x_S|^2}\,\PP(\boldsymbol\Xi'\in\boldsymbol S')\,
+\EE e^{g_S(\boldsymbol X')}\,dx_S,
+\]
+the outer integral over the admissible \(x_S\), where \(\boldsymbol X'\), \(\boldsymbol\Xi'\) and
+\(\boldsymbol S'\) are the restrictions of \(\boldsymbol X\), \(\boldsymbol\Xi\) and \(\boldsymbol S\)
+to the coordinates in \(V'\). Two claims.
+
+(c1) \emph{IM25 applies to \(g_S\) with \(2\alpha\) in place of \(\alpha\).} For \(k\in V'\) and
+\(j\in[n]\), \(\partial\tilde\Theta_j/\partial x_k=c_\ast(\delta_{jk}+\beta_-/n)\). By the fundamental
+theorem of calculus (r185, remark~1) \(D_V(g_S)\le(2n^\varepsilon)^{|V|}\sup|\partial_Vg_S|\). By the
+chain rule, a \(t\)-th partial of \(\tilde\Phi\) is a sum over pairs \(P\) containing all the vertices
+differentiated. With \(M_{t,P}\) the largest \(t\)-th partial of \(\tilde\varphi\) at \(\tilde u_P\), the
+count checked exactly in the script gives, for \(v_1\) at vertex \(k_1\),
+\[
+\sum_{v_2,\ldots,v_t}\sup|\partial_{v_1}\cdots\partial_{v_t}g_S|
+\le(4m\|c_\ast\|_\infty)^t\Bigl(\sum_{P\ni k_1}M_{t,P}+\frac2n\sum_PM_{t,P}\Bigr)
+\le(Cn^{-1/2})^t\bigl(nM^{\mathrm{in}}_t+yM^{S}_t\bigr),
+\]
+where \(M^{\mathrm{in}}_t\) and \(M^S_t\) are the suprema over pairs inside \(V'\) and pairs meeting \(S\).
+For \(t\ge3\) both are at most \(Ca^{1-t/2}t!(8m)^t\), so \(\widehat\Delta_t(g_S)\) obeys the
+bound of Step~5 up to a constant factor. For \(t=1,2\), \(M^{\mathrm{in}}_t\) is as in Step~5 (the
+common shift of the bulk, \(c_\ast\beta_-n^{-1}\sum_{j\in S}x_j\), is at most \(Cn^{-3/2}yY=o(\tau)\)).
+On pairs meeting \(S\), \(|\tilde u_P|_\infty\le2\beta\), and \(\tilde\varphi\) vanishes to third order,
+so \(M^S_1\le Ca^{-1/2}\beta^2\) and \(M^S_2\le Ca^{-1/2}\beta\). The added parts of
+\(\widehat\Delta_1,\widehat\Delta_2\) are therefore at most
+\(Cn^{\varepsilon-1/2}ya^{-1/2}\beta^2+Cn^{2\varepsilon-1}ya^{-1/2}\beta\), and with \(y<y_{\max}\) and
+\(\beta^2=C_6^2Y^2/n\) this is \(o(\alpha)\) uniformly in \(a\ge\omega n^{-1/2}\) (script, item~3).
+Hence \(\EE e^{g_S(\boldsymbol X')}=(1+K_S)^{m(n-y)}e^{h_S}\) with
+\(h_S=\sum_{r\le s}\kappa_r(g_S(\boldsymbol X'))/r!\) and \(|1+K_S|^{m(n-y)}\le2\).
+
+(c2) \emph{Comparison of cumulants:} \(\operatorname{Re}h_S\le\operatorname{Re}h+\delta_n(y+|x_S|^2)+n^{-10}\),
+with \(\delta_n\to0\) uniformly in \(S\), \(x_S\) and \(a\ge\omega n^{-1/2}\).
+Under \(\boldsymbol\Xi'\), write \(\tilde\Theta_k=G_k+d\) for \(k\in V'\) and
+\(\tilde\Theta_j=\mu_j+d+G_j\) for \(j\in S\), where \(\mu_j=c_\ast x_j\),
+\(d=c_\ast\beta_-n^{-1}\sum_{j\in S}x_j\), \(G_k=c_\ast(\Xi_k+\beta_-\bar\Xi')\),
+\(G_j=c_\ast\beta_-\bar\Xi'\) and \(\bar\Xi'=n^{-1}\sum_{k\in V'}\Xi_k\). Put
+\(\sigma_1=\sum_{j\in S}|x_j|_\infty\) and \(\sigma_2=\sum_{j\in S}|x_j|_\infty^2\le|x_S|^2\), so
+\(\sigma_1\le y+\sigma_2\), \(|\mu_j|_\infty\le C_6n^{-1/2}|x_j|_\infty\) and
+\(|d|_\infty\le C_6n^{-3/2}\sigma_1\).
+The family \((G_v)\) satisfies the hypotheses of Lemma~\ref{lem:diagram-weights} with \(V_0=V'\):
+bulk variances are \(O(1/n)\), and all other covariances, including every one involving \(S\), are
+\(O(1/n^2)\) (script, item~1). For the full model of Step~5 they hold with \(V_0=[n]\).
+The truncations of Step~5 (Taylor remainder past degree \(\ell_0\), truncated versus Gaussian
+moments) apply verbatim. Expand each pair term at the centre \(0\) for pairs inside \(V'\), at
+\(\mu_j+2d\) for pairs \(\{j,k\}\) with \(j\in S\), \(k\in V'\), and at \(\mu_j+\mu_{j'}+2d\) for pairs inside
+\(S\); the fluctuation is then \(\Gamma_P\), resp.\ \(2d+\Gamma_P\) inside \(V'\), of size at most
+\(2\tau\). Up to \(n^{-10}\), \(h_S\) is the truncated cumulant sum, under \(\boldsymbol\Xi'\), of the sum of
+the following groups (all coefficients in rescaled coordinates):
+\begin{itemize}
+\item \(R_\ell\), \(3\le\ell\le\ell_0\): pairs inside \(V'\), \(\frac1{\ell!}\nabla^\ell\tilde\varphi(0)[\Gamma_P^{\otimes\ell}]\),
+coefficients at most \(Ca^{1-\ell/2}\);
+\item \(D_{\ell,i}\), \(i\ge1\), \(3\le\ell+i\le\ell_0\): pairs inside \(V'\), the terms of
+\(\frac1{(\ell+i)!}\nabla^{\ell+i}\tilde\varphi(0)[(2d+\Gamma_P)^{\otimes(\ell+i)}]\) with \(i\) factors \(2d\),
+coefficients at most \(Ca^{1-(\ell+i)/2}|d|_\infty^i\);
+\item \(E_\ell\): pairs \(\{j,k\}\), \(j\in S\), \(k\in V'\), \(\frac1{\ell!}\nabla^\ell\tilde\varphi(\mu_j+2d)[\Gamma_P^{\otimes\ell}]\),
+coefficients at most \(B_{j,\ell}\);
+\item \(F_\ell\): pairs inside \(S\), likewise.
+\end{itemize}
+Here, since \(\tilde\varphi\) vanishes to third order and its third derivatives are at most \(Ca^{-1/2}\),
+\(B_{j,\ell}\le Ca^{1-\ell/2}\) for \(\ell\ge3\), \(B_{j,2}\le Ca^{-1/2}|\mu_j+2d|_\infty\),
+\(B_{j,1}\le Ca^{-1/2}|\mu_j+2d|_\infty^2\) and \(|\tilde\varphi(\mu_j+2d)|\le Ca^{-1/2}|\mu_j+2d|_\infty^3\).
+Likewise \(h\) is, up to \(n^{-10}\), the truncated cumulant sum of the groups \(\tilde\Phi_\ell\) over all pairs of \([n]\).
+
+\emph{Degree \(0\).} These enter only \(\kappa_1\). The \(E_0\) group contributes at most
+\(Cna^{-1/2}\sum_j(|\mu_j|^3+|d|^3)\le C\,\frac{Y}{\sqrt{na}}\sigma_2+o(1)\sigma_1\), using
+\(|x_j|^3\le Y|x_j|^2\). The groups \(F_0\) and \(D_{0,i}\) contribute
+\(O(\frac{y}{n}\frac Y{\sqrt{na}}\sigma_2)+o(1)\sigma_1\). And \(Y/\sqrt{na}\to0\) (script).
+
+\emph{Groups of degree \(\ge1\).} Apply Lemma~\ref{lem:diagram-weights}, writing
+\(\nu=n^{-\ell/2}W\) for a root and \(\nu'=n^{-\ell/2}W'\) otherwise. Then:
+\(R_\ell\): \(\nu'\le C(na)^{1-\ell/2}\le C(na)^{-1/2}\).
+\(D_{\ell,i}\): \(\nu'\le C(na)^{-1/2}(n^{1/2}|d|)^i\le1\) and \(\nu\le n\nu'\le C(na)^{-1/2}\sigma_1\), since \(n^{1/2}|d|\le Cn^{-1}\sigma_1\le Cn^{-1}yY\to0\).
+\(E_\ell\): \(W\le n\sum_jB_{j,\ell}\) and \(W'\le2\sum_jB_{j,\ell}\), so for \(\ell\ge3\)
+\(\nu\le Cy(na)^{-1/2}\) and \(\nu'\le C\frac yn(na)^{-1/2}\); for \(\ell=2\), \(\nu\le C(na)^{-1/2}\sigma_1\);
+for \(\ell=1\), \(\nu\le C(na)^{-1/2}\sigma_2+o(1)\sigma_1\); in all cases \(\nu'\le\frac2n\nu\le1\) (script).
+\(F_\ell\): no vertex of \(V'\), so \(W'=W/n\), and \(\nu\) is at most \(\frac yn\) times the
+\(E_\ell\) value.
+Every cumulant term with at least one group other than the \(R_\ell\) is bounded, rooted at such a
+group, by \(C(na)^{-1/2}(y+\sigma_1+\sigma_2)+o(1)\sigma_1\le\delta_n(y+\sigma_2)\).
+For the terms built only from the \(R_\ell\), split each \(\tilde\Phi_\ell\) of \(h\) into its pairs inside
+\(V'\) and its pairs meeting \(S\). Terms of \(h\) with a group of pairs meeting \(S\) are, rooted there
+(\(W\le ynCa^{1-\ell/2}\)), at most \(Cy(na)^{-1/2}\). The remaining terms of \(h\) and of \(h_S\) are the
+same polynomials under two Gaussian laws of \((G_k)_{k\in V'}\). Their covariances differ by exactly
+\(-\beta_-^2y\,n^{-2}(n-2)^{-1}\) times \(\tilde\Sigma^{-1}\) in every entry (script, item~1), that is, by
+\(O(y/n^3)=O(\frac yn)\cdot n^{-2}\). Telescoping over the links and the last clause of
+Lemma~\ref{lem:diagram-weights} bound the difference by \(C\frac yn\cdot n(na)^{-1/2}=Cy(na)^{-1/2}\).
+The number of terms depends only on \(s\), \(\ell_0\) and \(m\), which proves~(c2).
+
+(d) \emph{Summation.} By Step~5,
+\(|\int_{U_\emptyset}F|=G\,\PP(\boldsymbol\Xi\in\boldsymbol S)|1+K|^{mn}e^{\operatorname{Re}h}\ge\frac12Ge^{\operatorname{Re}h}\).
+By (c1), (c2), \(\sigma_2\le|x_S|^2\), and \(\delta_n\le1/12\) for large \(n\),
+\[
+\Bigl|\int_{U_S}F\Bigr|
+\le5\Bigl|\int_{U_\emptyset}F\Bigr|\,(2\pi)^{-my/2}e^{y/12}
+\Bigl(\int_{|v|_\infty>n^\varepsilon}e^{-\frac5{12}|v|^2}dv\Bigr)^y
+\le5\bigl(C_8e^{-n^{2\varepsilon}/3}\bigr)^y\Bigl|\int_{U_\emptyset}F\Bigr|.
+\]
+Summing over the at most \(n^y\) sets of size \(y\), \(1\le y<y_{\max}\),
+\(\sum_S|\int_{U_S}F|\le e^{-n^{2\varepsilon}/4}|\int_{U_\emptyset}F|\le e^{-n^{2\varepsilon}/4}\,2Ge^{c_m}\).
+With (a) and (b), \(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}\).
 Adding the pieces gives \(\int F=2^mGe^{c_m+O(n^{-1}a^{-2})}\).
 \end{proof}
 
@@ -4158,14 +4477,49 @@ that theorem (with the same \(s=16\)).
 \end{lemma}
 
 \begin{proof}
-By the cumulant analysis in Theorem~\ref{thm:mllt-sparse},
-\(\operatorname{Re}h_m=c_m+e_m\) with \(e_m=O(n^{-1}a^{-2})\) coming from even
-total degree at least \(6\) in the edge variables (the mean of
-\(\Phi_6\), the variance of \(W\), \(\kappa_4(X)\), and the other joint
-cumulants of total degree \(2r+4\) with \(r\le s\)).
-Lemma~\ref{lem:cumulant-constant} gives \(c_3+c_1-2c_2=0\), so
-\(\Delta\operatorname{Re}h=\Delta e\).
+\emph{(r198: this replaces the structural argument flagged by r196, which is kept below for the record.)}
+Only the box expansion (Step~5) of Theorem~\ref{thm:mllt-sparse} is used, not its annulus step.
+Constants depend on \(c\) only. In Step~5, \(h_m\) differs by
+\(O(n^{-12}+e^{-n^{2\varepsilon}/5})\) from \(\sum_{r\le s}\kappa_r(\Phi')/r!\), where
+\(\Phi'=\sum_{3\le\ell\le\ell_0}\Phi_\ell\) and \(\boldsymbol\Theta\) is the exact Gaussian with covariance
+\(\Sigma_m^{-1}\otimes Q_n^{-1}\). By multilinearity this is a finite sum, over multisets
+\(\{\ell_1,\dots,\ell_r\}\), of
+\(\frac{\#\text{orderings}}{r!}\prod_i\frac{i^{\ell_i}}{\ell_i!}\,\kappa(\Phi_{\ell_1},\dots,\Phi_{\ell_r})\),
+with \(\ell_i\ge3\), so \(w:=r-\sum\ell_i/2\le-r/2<0\). Multisets with \(\sum\ell_i\) odd are purely imaginary.
+By Lemma~\ref{lem:edge-cumulants} in the rescaled coordinates (coefficients \(Ca^{1-\ell/2}\),
+\(\|\tilde\Sigma^{-1}\|\le c^{-3}\)), a multiset of weight \(w\) contributes \(O(n(na)^w)\). The terms with \(w\le-3\)
+total \(O(n^{-2}a^{-3})\). That leaves weight \(-1\): \(\{4\},\{3,3\}\); and weight \(-2\): the five packages
+of Lemma~\ref{lem:a-minus-two-class}.
 
+\emph{Exact form of a package.} By Isserlis, the joint cumulant is the sum over Wick pairings of the
+\(\sum\ell_i\) slots that connect the \(r\) groups. Since \(\operatorname{Cov}(u_P,u_{P'})=\gamma(|P\cap P'|)\Sigma_m^{-1}\)
+and the cumulant tensors \(\kappa^{(\ell)}\) of \(\pi_m\) are symmetric, a pairing contributes
+\(c_M(a,\lambda)\,W_M(n)\). It depends only on the multigraph \(M\) of pair counts between groups. Here
+\(c_M\) is the full colour contraction of the tensors \(\kappa^{(\ell_i)}\) against \(\Sigma_m^{-1}\): every colour index is
+summed, so all entries of \(\Sigma_m^{-1}\) enter (host--host and host--factor included), and so do all joint
+cumulants of \(\pi_m\) (the one-colour factor \(\kappa_6\) included). And \(W_M(n)=\sum_{(P_1,\dots,P_r)}\prod\gamma\) is a
+rational function of \(n\) alone, independent of \((a,\lambda)\).
+Rescaling gives \(|c_M|\le Ca^{w}\). By exact enumeration of edge patterns, \(n^{-w-1}W_M(n)\) has a finite limit
+\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}). Being a rational function,
+it then equals \(w_M+O(1/n)\). Hence a package of weight \(w\) equals
+\(n^{w+1}\sum_Mc_Mw_M+O(n^{w}a^{w})\).
+
+\emph{Weight \(-1\).} The limit part is the \(c_m\) of Lemma~\ref{lem:cumulant-constant} (equality in
+\(\mathbb Q(a,\lambda)\), asserted by the script), and \(c_3+c_1-2c_2=0\). The remainders are \(O(n^{-1}a^{-1})\).
+
+\emph{Weight \(-2\).} The limit part is \(n^{-1}d_m(a,\lambda)\), with \(d_m\) as in
+Theorem~\ref{prop:mid-window-residue}. That theorem (script \texttt{r195\_midfail\_symbolic.py}, rerun by the r198 script)
+gives \(d_m=-m/4\) identically in \(\mathbb Q(a,\lambda)\). It is computed with exactly the \(c_M\) above: full
+\(\Sigma_m^{-1}\) and full tensors. So \(\Delta d=0\). The r198 script also checks that zeroing the host row and column of
+\(\Sigma_2^{-1}\) changes \(d_2\), so the \(O(1)\) entries flagged by r196 really are part of the identity.
+The remainders are \(O(n^{-2}a^{-2})\).
+
+Collecting, \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1}+n^{-2}a^{-2}+n^{-2}a^{-3})=O(n^{-1}a^{-1})\), because
+\(na\ge na^2\ge\omega(n)^2\ge1\).
+(The weight \(-2\) part does not even need the second difference: each \(d_m\) is constant.)
+\end{proof}
+
+\begin{proof}[Superseded structural argument (r196 found a gap; kept for the record)]
 Each such contribution is \(n^{-1}\) times a fixed rational contraction of
 cumulant tensors of \(\pi_m\) against \(\Sigma_m^{-1}\) (Lemma~\ref{lem:edge-cumulants}).
 Write the contraction as \(\alpha_m(\lambda)a^{-2}+\beta_m(\lambda)a^{-1}+O(1)\)
@@ -4173,9 +4527,20 @@ as \(a\to0\). It is enough to show \(\alpha_3+\alpha_1-2\alpha_2=0\).
 
 By Lemma~\ref{lem:precision-lead}, \(\Sigma_m^{-1}=a^{-1}J_m+O(1)\) with
 \(J_m\) the orthogonal sum of \(m-1\) factor projectors, and
-\((\Sigma_3^{-1})_{F_1F_2}=0\). A monomial of weight \(a^{-2}\) uses
-\(J_m\) exactly twice. Partition those diagrams by the set \(S\) of factor
-colours met by the two \(J\)-edges.
+\((\Sigma_3^{-1})_{F_1F_2}=0\). A diagram has \(a\)-order
+\(\#\{\text{factor--factor edges}\}-\#\{\text{tensors with a factor leg}\}\)
+(each such tensor is \(O(a)\)); the \(a^{-2}\) diagrams are those where this equals \(2\).
+(An earlier version said such a diagram uses \(J_m\) exactly twice. That is false:
+\(\EE\Phi_6\) with a one-colour \(\kappa_6\) uses three factor edges and one tensor.)
+Partition those diagrams by the set \(S\) of factor colours met by the factor edges.
+\emph{Referee status (r196).} The case analysis below is a sketch: it does not
+account for the \(O(1)\) entries of \(\Sigma_m^{-1}\) (host--host and host--factor), which enter the
+\(a^{-2}\) diagrams and differ between \((\Sigma_3^{-1})_{GG}\) and \((\Sigma_2^{-1})_{GG}\).
+So \(\alpha_m=(m-1)\alpha_2\) is not proved by it. The conclusion
+\(\Delta e=O(n^{-1}a^{-1})\) is supported by the exact computation of
+\texttt{v2/scripts/r185\_wick\_independent.py} (second difference of the five weight\(-2\)
+packages has zero \(a^{-2}\) part, and in fact zero total, at nine rational points and by fits at
+five values of \(\lambda\)), which is a check at points, not a proof for all \((a,\lambda)\).
 \begin{itemize}
 \item If \(S=\{i\}\), the diagram factors through the
 \((1_G,1_{F_i})\) marginal, which is \(\pi_2\), and contributes
@@ -4194,10 +4559,8 @@ weight-\(a^{-2}\) part is the orthogonal sum over factor colours of the
 corresponding \(\pi_2\) contractions. (Explicitly:
 \(\EE\Phi_6\) has no mixed \(a^{-2}\) term, and the second difference of the
 \(a^{-2}\) coefficients in \(\EE\Phi_6\) and in \(\tfrac12\operatorname{Var}W\) both
-vanish; for the packages that can matter this is now a symbolic fact:
-by Lemmas~\ref{lem:phi6-varw-delta}--\ref{lem:k4-delta} the exact second differences of
-the four package families have only a simple pole at \(a=0\), computed in
-\(\mathbb Q(a,\lambda)\) by \texttt{v2/scripts/r170\_residues\_symbolic.py}.)
+vanish. The earlier appeal to \texttt{r170\_residues\_symbolic.py} is withdrawn: that script
+omits disjoint-edge links (r185). Its replacement is the check at points recorded above.)
 \end{itemize}
 Hence \(\alpha_m=(m-1)\alpha_2(\lambda)\) with \(\alpha_1=0\), so
 \(\Delta\alpha=0\) and \(\Delta e=O(n^{-1}a^{-1})\).
@@ -4364,7 +4727,7 @@ Lemmas~\ref{lem:phi6-varw-delta},~\ref{lem:c35-delta},~\ref{lem:k3xxw-delta},
 and~\ref{lem:k4-delta} have residues \(\tfrac12,\tfrac{11}6,-\tfrac{13}3,2\), times \((1-\lambda)/\lambda\),
 which sum to \(0\), not to \(287(1-\lambda)/(216\lambda)\) as printed in earlier versions
 (Proposition~\ref{prop:mid-window-residue}). By Lemma~\ref{lem:a-minus-two-class}
-the weight \(-2\) part of \(\Delta\operatorname{Re}h\) is therefore \(0\) at the points checked.
+the weight \(-2\) part of \(\Delta\operatorname{Re}h\) is therefore \(0\) (Theorem~\ref{prop:mid-window-residue}, an exact identity).
 \end{remark}
 
 \begin{remark}[Package residues at vanishing host density]
@@ -4414,7 +4777,7 @@ that paragraph then replaces every occurrence of the constant \(c^3\) by
 Earlier versions had a formal variance scale \(\Theta(n/(\delta m))\) obtained by letting the
 residue \(287(1-\lambda)/(216\lambda\,na)\) persist as \(\lambda\to0\), and a proposition showing
 that this persistence fails at matching length. Both rested on the wrong residue of
-Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums to \(0\) at the points checked) and are
+Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums to \(0\) identically) and are
 withdrawn. Nothing about the BIM scale follows from them.
 \end{remark}
 
@@ -4435,6 +4798,62 @@ Laplacian terms cancel exactly, and \(c_3+c_1-2c_2=0\) by
 Lemma~\ref{lem:cumulant-constant}. Hence
 \(\EE[Z_L^2]/(\EE Z_L)^2=e^{O(n^{-1}a^{-2})}=e^{O(\omega(n)^{-2})}\to1\).
 The hypothesis \(D-L\ge c(n-1)\) is exactly \(\lambda-a\ge c\).
+\end{proof}
+
+\begin{theorem}[Local limit at the square-root scale (r197)]
+\label{thm:mllt-sqrt}
+Fix \(c\in(0,1/4]\). There is \(C_0=C_0(c)\) such that, uniformly for \(n\) even,
+\(m\in\{1,2,3\}\), \(a\ge C_0n^{-1/2}\), \(\lambda-a\ge c\), \(1-\lambda\ge c\), with \(Dn\) and \(Ln\) even,
+\[
+N_m=\frac{2^m\exp\bigl(\binom n2H(\pi_m)\bigr)}
+{(2\pi)^{mn/2}\det(\Sigma_m)^{n/2}\det(Q_n)^{m/2}}
+\exp\bigl(\operatorname{Re}h_m+o(1)\bigr),
+\]
+where \(h_m\) is the truncated cumulant sum of Step~5 of the proof of
+Theorem~\ref{thm:mllt-sparse} (\(s=16\), \(\ell_0=220\)), and
+\(\operatorname{Re}h_m=c_m+O(n^{-1}a^{-2})\).
+\end{theorem}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:mllt-sparse} with \(\omega(n)\) replaced by the constant
+\(C_0\), and do not expand \(\operatorname{Re}h_m\). The places where \(\omega\to\infty\) was used are:
+(i) Step~5. There \(a^{-1/2}\tau\), \(q\) and \(\alpha\) are at most \(Cn^{-1/4+3\varepsilon}C_0^{-1/2}\to0\), so
+\(T(\boldsymbol S)\subseteq R\) and \(n\alpha^{17}=O(n^{-9/8})\) still hold. The cumulant bound
+\(\operatorname{Re}h_m-c_m=O(n^{-1}a^{-2})=O(C_0^{-2})\) holds for every \(a\), but it is no longer
+\(o(1)\); this is why \(\operatorname{Re}h_m\) is kept.
+(ii) Step~6. \(a^{-1/2}\beta\) and \(Y/\sqrt{na}\) are at most \(CK(C_0^{-2}+n^{2\varepsilon-1/2})^{1/2}\). These are
+the only monomials of the bookkeeping that do not tend to \(0\) by a power of \(n\) (script
+\texttt{r197\_tilted\_bulk\_checks.py}, item~4). So \(U\subseteq R\), the polydisc condition and \(\delta_n\le1/12\)
+hold once \(C_0\ge C(c)K\). Here \(K=K(c)\) is fixed in Step~6(a) independently of \(C_0\). The
+other estimates of Step~6 tend to \(0\) by powers of \(n\).
+(iii) The far region and the far vertices. \(|c_m|\le C'\sqrt n/C_0\), so the far region is still
+\(e^{-n}I_m\). The far-vertex sum is at most
+\(\sum_{y\ge1}(Cn^{m/2+1}e^{-c_4C_0\sqrt n/2})^ye^{C\sqrt n/C_0}G_1(n)^n\), which is
+\(o(Ge^{c_m})\) once \(c_4C_0^2>2(C+C')\).
+Steps~5 and~6 then give \(|\int_{T(\boldsymbol S)}F|=Ge^{\operatorname{Re}h_m}(1+o(1))\) and
+\(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}=o(Ge^{\operatorname{Re}h_m})\), since
+\(\operatorname{Re}h_m-c_m=O(1)\). The \(2^m\) shifted copies of \(T(\boldsymbol S)\) carry the same integral, by
+invariance, and the remaining regions are \(o(Ge^{\operatorname{Re}h_m})\). Since \(N_m\) is a positive integer,
+the triangle inequality gives \(\int F=2^mGe^{\operatorname{Re}h_m}(1+o(1))\) for the (real, positive)
+Fourier integral. With the normalisation that turns \(\int F=2^mGe^{c_m+O(n^{-1}a^{-2})}\) into the formula of
+Theorem~\ref{thm:mllt-sparse}, this is the claim.
+\end{proof}
+
+\begin{corollary}[Factor second moment for \(L\ge C_0\sqrt n\) (r197)]
+\label{cor:factor-moment-sqrt}
+Fix \(c\in(0,1/4]\) and let \(C_0=C_0(c)\) be as in Theorem~\ref{thm:mllt-sqrt}. Let \(n\) be even and let
+\(D\), \(L\) satisfy \(L\ge C_0\sqrt n\), \(D-L\ge c(n-1)\) and \(n-1-D\ge c(n-1)\), with \(Dn\) and \(Ln\) even.
+Then \(\Var Z_L/(\EE Z_L)^2\to0\), uniformly.
+\end{corollary}
+
+\begin{proof}
+If \(L\ge c(n-1)/2\), apply Theorem~\ref{thm:factor-moment-conditional}. Otherwise
+\(a=L/(n-1)\ge C_0n^{-1/2}\). As in Theorem~\ref{thm:factor-moment-sparse}, the parity, entropy, covariance
+and Laplacian terms cancel exactly. So Theorem~\ref{thm:mllt-sqrt} gives
+\(\EE[Z_L^2]/(\EE Z_L)^2=\exp(\Delta\operatorname{Re}h+o(1))\), with
+\(\Delta\operatorname{Re}h=\operatorname{Re}h_3+\operatorname{Re}h_1-2\operatorname{Re}h_2\).
+The proof of Lemma~\ref{lem:sparse-second-diff} uses only Step~5 and \(na\ge na^2\ge1\). Here
+\(na^2\ge C_0^2\ge1\), so it gives \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1})=O(n^{-1/2})\).
 \end{proof}
 
 \begin{corollary}[Factor rate at linear length]
@@ -4480,14 +4899,14 @@ Theorem~\ref{thm:factor-moment} settles the former Conjecture~factor-moment, and
 Theorem~\ref{thm:factor-rate} settles the rate whenever \(n^{3/4}=o(L)\) (and on
 the complementary, dense-host, and linear sides).
 The threshold \(3/4\) was sharp for crude bounds on \(|F|\). The signed
-annulus (Lemma~\ref{lem:mllt-tilt}, width \(K(na)^{-1/2}\) for large \(K\))
-removes that barrier. Odd cumulants contribute only to the phase; the
+bad-set step (Step~6 of the proof of Theorem~\ref{thm:mllt-sparse}, with
+Lemma~\ref{lem:diagram-weights}) removes that barrier. Odd cumulants contribute only to the phase; the
 \(a^{-2}\) second difference vanishes by Lemma~\ref{lem:sparse-second-diff},
 leaving \(O(n^{-1}a^{-1})\) in the ratio, which is \(o(a^3)\) precisely when
 \(a=\omega(n^{-1/4})\).
 An earlier version claimed the residue \(\frac{287(1-\lambda)}{216\lambda\,na}\) here, so that the
 mid-window \(o(a^3)\) rate fails; that claim is withdrawn (Proposition~\ref{prop:mid-window-residue}).
-The rate is simply not proved for \(n^{1/2}\ll L=O(n^{3/4})\).
+The rate is simply not proved for \(n^{1/2}\ll L=O(n^{3/4})\); the exact cancellation \(\Delta_2\equiv0\) leaves only \(O(n^{-1}+n^{-2}a^{-3})\), conditionally.
 \end{remark}
 The ordered peel \(P_L\) past \(n^{1/3}\) stays open.
 For \(L=o(n^{1/3})\) the factor count \(Z_L\) is already controlled by
@@ -10428,7 +10847,7 @@ complementary lengths are Theorems~\ref{thm:factor-complementary},
 The rate \(o(L^3/n^3)\) on every range listed in that theorem: complementary
 and dense-host sides, linear length, and \(n^{3/4}=o(L)\).
 Proposition~\ref{prop:mid-window-residue} retracts an earlier claim that the rate fails in the mid window
-(relative variance \(\sim 287(1-\lambda)/(216\lambda L)\)); the weight \(-2\) residue is \(0\) at the points checked.
+(relative variance \(\sim 287(1-\lambda)/(216\lambda L)\)); the weight \(-2\) residue is \(0\) identically (r195).
 The formal cubic \(L^3/(4n)\) is not the relative variance.
 
 \paragraph{Theorem~\ref{thm:long-step}.}

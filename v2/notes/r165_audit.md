@@ -1,3 +1,5 @@
+> **SUPERSEDED (r185/r195):** every quote of the residue 287/216 (and 5/3, -131/108, 3/8) in this file is wrong; it came from a diagram list without disjoint-edge links. The exact value is 0 (Delta_2 == 0 identically, see r195_midfail_constant.md, main.tex prop:mid-window-residue).
+
 # r165: end-to-end audit of v2/paper/main.tex (2026-12-04)
 
 Method: seven reviewers each read one slice (lines 1-1500, 1500-3100, 3100-4800, 4800-6100, 6100-7700, 7700-9000, 9000-end) and tabulated every theorem/proposition/lemma/corollary/conjecture/hypothesis: statement, hypotheses, PROVED/CITED/OPEN per hypothesis, verdict. Full tables with line numbers are in the "Part" sections below (verbatim reviewer output, one pass, not independently re-verified by a second reader). Cited sources were not re-read; "CITED" means what the paper itself says the source gives.

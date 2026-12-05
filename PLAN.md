@@ -7,6 +7,11 @@ User goal (2026-12-04): actually prove these if possible; if not, derive a new s
 ## Step 3 (r195): mid-window factor-rate constant. Recompute the r170 constant with disjoint edge pairs included (start from scripts/r185_wick_independent.py), determine its sign, and replace the retraction of thm:factor-rate-mid-fail with a correct, fully proved statement (or a proved weaker one). Purge or mark superseded every 287/216 quote in v2/notes (r165_audit.md, wolfram-checks.md). Output `v2/notes/r195_midfail_constant.md`.
 ## Step 4 (r196): referee thm:mllt-sparse (r184 of the integration plan): the n^{-3/8} remainder, lem:sparse-second-diff, lem:avoid-overlap, the omega cap, and the two unchecked points of the W2 sketch in rem:long-step-window. Fix main.tex for those statements only. Output `v2/notes/r196_mllt_sparse.md`.
 
+## Step 5 (r197): signed tilted-bulk lemma (A). r194 and r196 both found thm:mllt-sparse's annulus step does not handle >=2 bad vertices, and crude absolute values lose e^{C/a}. Prove IM25 Thm 2.6 with tilted stars and complex linear terms for a bad set S (tilted joint cumulants of Phi_ell and R terms, union over S), using lem:factor-tilt (r194). This repairs thm:mllt-sparse and, per r194, would remove C0 and close the window down to L >> n^{1/3}. Output `v2/notes/r197_tilted_bulk.md`.
+## Step 6 (r198): a^{-2} cancellation (B). Decide whether r195's exact identity (weight -2 second difference of the five packages vanishes in Q(a,lambda)) proves lem:sparse-second-diff, including the O(1) entries of Sigma^{-1} r196 flagged and the three-factor-edge kappa_6 diagrams; if so rewrite the lemma's proof on it, else state exactly what is missing. Output `v2/notes/r198_second_diff.md`.
+
+## Step 7 (r199): independent check of r195/r198. Re-derive from main.tex alone (not reading r195_midfail_symbolic.py) the n^{-1} coefficient d_m = -m/4 of the weight -2 packages and the vanishing second difference, with a separate exact implementation; compare. Output `v2/notes/r199_second_diff_check.md`.
+
 # Plan: integrate into one cohesive proof (r180-r192)
 
 ## Where things stand (2026-12-04, after r179)

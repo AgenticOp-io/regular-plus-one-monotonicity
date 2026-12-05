@@ -1,3 +1,5 @@
+> **SUPERSEDED (r185/r195):** every quote of the residue 287/216 (and 5/3, -131/108, 3/8) in this file is wrong; it came from a diagram list without disjoint-edge links. The exact value is 0 (Delta_2 == 0 identically, see r195_midfail_constant.md, main.tex prop:mid-window-residue).
+
 # Wolfram checks (v2.0)
 
 One identity per query. App id never written here.
