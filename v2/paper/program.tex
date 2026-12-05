@@ -342,7 +342,7 @@ Settled for matchings \emph{at exact degree} on the McKay scale
 \(\delta(d+\delta)^2/n=o(1)\), by the constrained expansion
 (Proposition~\ref{M-thm:residual-matching-constrained}).
 The window-mixture lift (formerly Lemma~\ref{M-lem:residual-window-means}) does \emph{not}
-hold: the matching means move by \((n/\delta)^{\Theta(n)}\) across the window
+hold: the matching means move by \(\exp(\Theta(n/\delta))\) across the window (formal leading order; conditional on \texttt{hyp:residual-prefactor})
 (now Lemma~\ref{M-lem:residual-window-means} records this failure), so the window-conditioned
 relative variance diverges (Corollary~\ref{M-cor:residual-matching-window}).
 Proposition~\ref{M-prop:overlap-mass} bounds the overlap leftover
@@ -476,10 +476,10 @@ evidence shows no decay in \(n\), but those sizes do not test \(d\to\infty\).
 \item TV upgrade of Proposition~\ref{M-thm:long-sparse-near-complete}. The statement gives contiguity of the
   two marginals, not total variation; the TV version is open.
 \item Residual-window downgrade. The \(O(\varepsilon_n)\) error of Proposition~\ref{M-prop:residual-nearly-regular-matching}
-  is unsupported, since the window lemma shows the mean moves by \(\exp(\Theta(n\log(n/\delta)))\). The statement is
+  is unsupported, since the window lemma shows the mean moves by \(\exp(\Theta(n/\delta))\) (the earlier \(\exp(\Theta(n\log(n/\delta)))\) exponent was wrong). The statement is
   conditional; the constant \(g\) case is proved.
 \item Per-step expansion of the edge probabilities (now \texttt{lem:contain-step}, proved from \texttt{hyp:gao6} with the step sum in \texttt{lem:contain-short}). The \(1/n\) coefficient is the principal term and the remainder is \(O(Q(A)/n+L^4/n^2)\); the earlier numerical check is not used.
-\item Matching-sum prefactor in the residual window \texttt{hyp:residual-prefactor}. The sum over matchings is assumed to be a common factor bounded away from \(0\) and \(\infty\); the Stirling step for the prefactor is proved.
+\item Matching-mean ratio in the residual window \texttt{hyp:residual-prefactor}. The earlier form (sum over matchings bounded away from \(0\) and \(\infty\)) is retracted: it contradicts the window growth. The corrected form, \(\log(\EE_{(\delta+2)\mathbf 1}Y/\EE_{\delta\mathbf 1}Y)=(1+o(1))n/\delta\), is assumed, not derived; the Stirling step is formal only.
 \item First-order cycle coefficient \texttt{hyp:cycle-first-order}. The \(1/n\) coefficient \(f_1(k)\) of \(\EE C_k\) is displayed but not derived; the constants were cross-checked by exact enumeration at \(D=3,4,5\). Proposition~
 \ref{M-prop:cycle-first-order} is conditional on it.
 \end{itemize}

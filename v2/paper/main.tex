@@ -6206,68 +6206,50 @@ of~\cite{PlusOneV1} returns
 \]
 The \(\varepsilon_n\) error term is \emph{not} established. The earlier remark that it
 ``tracks the relative shift of the principal term'' is unsupported: that shift is
-exp(\(\Theta(n\log(n/\delta))\)) in the mean (Lemma~\ref{lem:residual-window-means}),
+exp(\(\Theta(n/\delta)\)) in the mean (Lemma~\ref{lem:residual-window-means}; formal leading order, not McKay-derived),
 and a first-order sensitivity estimate of the second-moment ratio suggests an
 exponent movement of order \(n\varepsilon_n/\delta\), not \(\varepsilon_n\) (estimate
 only, not verified). So the displayed bound is conditional on an unproved uniform
 error bound (hypothesis (H\(_\varepsilon\))); it is proved only for constant \(g\).
 \end{proof}
 
-\begin{hypothesis}[Matching-sum prefactor in the residual window]
+\begin{hypothesis}[Matching-mean ratio across the residual window; corrected, not derived]
 \label{hyp:residual-prefactor}
-For the two constant sequences \(\delta\mathbf 1\) and \((\delta+2)\mathbf 1\) in the window, the normalised sum
-\(\sum_{M\subseteq C}N(C,g;M)/N(C,g)\) is bounded away from \(0\) and \(\infty\), uniformly in the \(d\)-regular host \(G\).
-This is not derived in this paper.
+\emph{Retracted form.} The earlier version asserted that \(\sum_{M\subseteq C}N(C,g;M)/N(C,g)\) is bounded away from \(0\) and \(\infty\) uniformly in \(G\) for \(g=\delta\mathbf 1\) and \((\delta+2)\mathbf 1\). That statement is incompatible with the growth below, and is withdrawn.
+
+\emph{Corrected form.} For \(g=\delta\mathbf 1\) and \((\delta+2)\mathbf 1\) in the window, with \(\delta\to\infty\), \(\delta=o(n^{1/2})\), uniformly in the \(d\)-regular host \(G\),
+\[
+\log\frac{\EE_{(\delta+2)\mathbf 1}Y}{\EE_{\delta\mathbf 1}Y}=(1+o(1))\frac n\delta .
+\]
+This is not derived in this paper. Its only support is the formal Stirling expansion in Lemma~\ref{lem:residual-window-means} below, which is not a proof and is not checked numerically.
 \end{hypothesis}
 
 \begin{proposition}[Constrained matching means are \emph{not} flat across the window (conditional on hyp:residual-prefactor)]
 \label{lem:residual-window-means}
-Assume~\cite[Theorem~4.6]{McK85} and Hypothesis~\ref{hyp:residual-prefactor}. Under the hypotheses of
-Proposition~\ref{thm:residual-matching-constrained}, the matching mean \(\EE_g Y\) is not
-constant across the residual-sharp window. For the two constant sequences \(\delta\mathbf 1\)
-and \((\delta+2)\mathbf 1\) (both in the window whenever \(\varepsilon_n\delta\ge2\)),
+Assume~\cite[Theorem~4.6]{McK85} and Hypothesis~\ref{hyp:residual-prefactor}. For the two constant sequences \(\delta\mathbf 1\) and \((\delta+2)\mathbf 1\) in the window with \(\delta\to\infty\), \(\delta=o(n^{1/2})\),
 \[
 \frac{\EE_{(\delta+2)\mathbf 1}Y}{\EE_{\delta\mathbf 1}Y}
 =
-\exp\Bigl((1+o(1))\,n\log\frac n\delta\Bigr)
+\exp\Bigl((1+o(1))\,\frac n\delta\Bigr)
 \to
-\infty
-\qquad(\delta=o(n^{1/2})),
+\infty,
 \]
-uniformly in the \(d\)-regular host \(G\). The dominant factor is the
-configuration prefactor \((\bar g n-1)!!/\prod_v\bar g!\): with \(\bar g=\delta\) and
-\(\delta+2\) it is
-\[
-\log\frac{((\delta+2)n-1)!!}{(\delta n-1)!!}-n\log\frac{(\delta+2)!}{\delta!}
-=
-n\log\frac n\delta+O\Bigl(n\frac{\delta+1}{\delta}\Bigr)
-=
-(1+o(1))\,n\log\frac n\delta .
-\]
-Hence the means are \emph{not} flat, and the previously asserted uniform flatness
-\(\EE_gY=(1+o(1))\nu_n(G)\) fails.
+uniformly in the \(d\)-regular host \(G\). Hence the means are \emph{not} flat, and the previously asserted uniform flatness \(\EE_gY=(1+o(1))\nu_n(G)\) fails. The exponent \(n\log(n/\delta)\) in the earlier version was wrong: the \(\log n\) terms cancel. The conclusion is conditional on Hypothesis~\ref{hyp:residual-prefactor}, which is itself not derived.
 \end{proposition}
 
 \begin{proof}
-For each perfect matching \(M\subseteq C\), \(\EE_gY=\sum_{M\subseteq C}N(C,g;M)/N(C,g)\).
-The count \(N(C,g)\) is \(N_g\)-regular subgraphs of \(C\) with forbidden host \(G\);
-its prefactor in~\cite[Theorem~4.6]{McK85} is \((g n-1)!!/g!^n\) for constant \(g\).
-For \(g=\delta\) versus \(\delta+2\),
+Write \(N_g(\cdot)\) for the number of \(g\)-regular spanning subgraphs of a graph. For each perfect matching \(M\subseteq C\), the deletion of \(M\) gives \(N(C,g;M)=N_{g-1}(C\setminus M)\) exactly. Summing over the \((n-1)!!\) perfect matchings of \(K_n\) gives, in the case \(G=\emptyset\),
 \[
-\log\frac{N(C,(\delta+2)\mathbf 1)}{N(C,\delta\mathbf 1)}
-=
-\log\frac{((\delta+2)n-1)!!}{(\delta n-1)!!}
--n\log\frac{(\delta+2)!}{\delta!}
-+O(1),
+\EE_gY=(n-1)!!\,\frac{N_{g-1}(K_n\setminus M)}{N_g(K_n)}
 \]
-the \(O(1)\) collecting the loop and forbidden \(G\) terms, which are subexponential
-in \(n\log(n/\delta)\). The double-factorial ratio has \(n\) factors each
-\(\delta n+O(n)\), contributing \(n\log(\delta n)+O(1)\); the factorial ratio
-contributes \(2\,n\log\delta+O(n/\delta)\). Their difference is
-\(n\log(n/\delta)+O(n\log(1+1/\delta))= (1+o(1))\,n\log(n/\delta)\). The matching
-count ratio \(\EE_g Y\) carries the same prefactor to leading order only under
-Hypothesis~\ref{hyp:residual-prefactor}, which asserts that the sum over \(M\subseteq C\) is a common factor times a ratio bounded away from \(0\) and \(\infty\). The Stirling step above is an exact expansion of the prefactor and is not checked numerically; the
-script \texttt{v2/scripts/residual/residual\_window\_means.py} is an illustration only and is not used.
+for any fixed \(M\), by symmetry. The configuration prefactor of \(N_g\) is \(P(g)=(gn-1)!!/(g!)^n\). Replacing \(N_g\) by \(P(g)\) (formal leading order, with the McKay correction factors \(\exp(O(\delta^2))\) absorbed) gives
+\[
+\log\frac{\EE_{(\delta+2)\mathbf 1}Y}{\EE_{\delta\mathbf 1}Y}
+\approx
+\log\frac{P(\delta+1)\,P(\delta)}{P(\delta+2)\,P(\delta-1)}
+\]
+up to lower-order terms. Stirling's formula (formal) gives
+\(\log\bigl((n-1)!!\,P(g-1)/P(g)\bigr)=\tfrac n2\bigl[(g-1)\log(g-1)-(g-2)\log g\bigr]+o(n)\), with no \(\log n\) term, and its difference at \(g=\delta\) and \(g=\delta+2\) is \((1+o(1))n/\delta\). This is a formal expansion; it is not proved here and is not checked numerically. The numerical sanity check in \texttt{v2/scripts/residual/residual\_window\_means.py} is illustrative only and is not used.
 \end{proof}
 
 \begin{theorem}[Bernoulli residual matching mean]
@@ -6848,7 +6830,7 @@ With \(S\), \(\Sigma_m\), \(K_4\), \(T_3\), \(T_1\) and \(c_m\) as in Definition
 \begin{proposition}[Degree-window mixture \emph{fails}; (conditional)]
 \label{cor:residual-matching-window}
 Lemma~\ref{lem:residual-window-means} shows the matching means are not flat across
-the residual-sharp window: they move by \((n/\delta)^{\Theta(n)}\to\infty\). Hence the
+the residual-sharp window: they move by \(\exp(\Theta(n/\delta))\to\infty\). Hence the
 degree-window mixture of \(\mathrm{Unif}(\Omega(C,g))\) over \(g\) in the window does
 \emph{not} have relative variance \(o(1)\): the law of total variance receives a
 variance-of-means term of order at least \((n/\delta)^{\Theta(n)}\). Consequently the
@@ -6861,7 +6843,7 @@ window is not claimed.
 
 \begin{proof}
 By Lemma~\ref{lem:residual-window-means} the two constant sequences \(\delta\mathbf 1\) and
-\((\delta+2)\mathbf 1\) have means differing by \(e^{(1+o(1))n\log(n/\delta)}\), so the
+\((\delta+2)\mathbf 1\) have means differing by \(e^{(1+o(1))n/\delta}\), so the
 variance of the conditional mean over the window is at least a positive fraction of the
 square of that factor, which diverges. The law of total variance then diverges.
 \end{proof}
@@ -10334,7 +10316,7 @@ constrained uniformity; Proposition~\ref{thm:residual-matching-constrained} clos
 that moment at exact degree \(\delta\) throughout
 \(\delta(d+\delta)^2/n=o(1)\). Lemma~\ref{lem:residual-window-means} and
 Proposition~\ref{cor:residual-matching-window} show this does \emph{not} lift to
-the residual-sharp window: the matching means move by \((n/\delta)^{\Theta(n)}\).
+the residual-sharp window: the matching means move by \(\exp(\Theta(n/\delta))\) (conditional on Hypothesis~\ref{hyp:residual-prefactor}).
 Remark~\ref{rem:residual-not-unrestricted} records that
 unrestricted \(\mu_\delta\) is the wrong comparison.
 When \(d=o\bigl(n^{9/26}(\log n)^{-1/26}\bigr)\) and
