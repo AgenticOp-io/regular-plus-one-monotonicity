@@ -2710,8 +2710,8 @@ Chebyshev and Theorem~\ref{thm:peel-second-moment} give the weaker
 \(P_L=(1+o(1))\EE P_L\) in probability for \(L\le n^{\varepsilon_2}\) directly.
 The exponent \(\varepsilon_2\) comes from McKay's \(\varepsilon(a,b)\), which is not
 explicit; the error \(L^3/n\) would allow every \(L=o(n^{1/3})\).
-The lengths in Theorem~\ref{conj:factor-moment} exceed \(n^{1/2}\), so
-the conjecture remains open.
+The lengths in Theorem~\ref{thm:factor-moment} exceed \(n^{1/2}\), so
+Theorem~\ref{thm:peel-second-moment} does not reach them.
 
 Two separate obstacles stop Theorem~\ref{thm:peel-second-moment} near
 \(n^{1/3}\).
@@ -2785,7 +2785,8 @@ order \(L^3/n\) and \(L^4/n^2\) cancel after averaging over \(F_1,F_2\).
 These terms do not vanish individually, by
 Proposition~factor-cubic and Proposition~cubic-not-identified
 of~\cite{PlusOneV1}.
-No such expansion is carried out here.
+No such expansion of the full count is carried out here; the cubic order is
+handled conditionally in Proposition~\ref{prop:peel-cubic-cancels}.
 The displayed terms of~\eqref{eq:mckay-hit} cannot replace it.
 For an \(L\)-regular \(X\), a term such as \(|X|X_2/n^3=L^3/(2n)\) is of cubic
 order. In McKay's range \(|X|=O(n^{1+2\varepsilon})\), the same term is
@@ -2847,7 +2848,8 @@ This remark is not a proof.
 Write \(\EE[Z_L^2]\) as a count of 5-colourings of \(E(K_n)\) with prescribed
 colour degrees at each vertex: \(L\) for each factor and \(D\) for \(G\).
 Use a local limit theorem in the \(\beta\)-model form of~\cite{IM25}, which
-is not proved here for several colours.
+is proved for several colours at linear densities in
+Theorem~\ref{thm:mllt}; this remark records how the cancellation was first predicted.
 The count is then the per-pair entropy times a Gaussian factor whose
 covariance is \(\Sigma_m\otimes Q(K_n)\), with \(m=3\) constraints per vertex.
 The first moment has \(m=2\) and \(|\mathcal T_D|\) has \(m=1\).
@@ -2865,8 +2867,9 @@ the heuristic predicts that the \(+L^2/(2n)\) from the single determinant
 cancels against \(L^2/n\) terms from the overlap average.
 What remains at linear \(L\) is a constant \(C(\alpha,\lambda)\) from
 Gaussian fluctuations. Under this heuristic,
-Theorem~\ref{conj:factor-moment} is the statement
-\(C(\alpha,\lambda)\to1\) as \(\alpha\to0\).
+Theorem~\ref{thm:factor-moment} at linear length is the statement
+\(C(\alpha,\lambda)\to1\) as \(\alpha\to0\); it is proved as
+Theorem~\ref{thm:factor-moment-conditional}.
 The entropy is strictly concave under the linear constraints, so no other
 overlap level competes at exponential order.
 The naive cubic coefficient recorded in the notes, which is negative, is
@@ -3115,7 +3118,9 @@ Chebyshev and Theorem~\ref{thm:peel-second-moment-third} give
 \(P_L=(1+o(1))\EE P_L\) in probability for every \(L=o(n^{1/3})\).
 Beyond \(n^{1/3}\) the bound \(e^{CL^3/n}\) is no longer useful. Closing
 that gap is the cancellation discussed after
-Proposition~\ref{prop:im-containment}, or a uniform bound
+Proposition~\ref{prop:im-containment} (conditionally,
+Proposition~\ref{prop:peel-cubic-cancels} and
+Outline~\ref{thm:peel-second-moment-sqrt}), or a uniform bound
 \(D(F)=(1+o(1))D_0\) strong enough for Lemma~\ref{lem:peel-from-factor}.
 
 \begin{proposition}[Peel gap is an averaged cubic]
@@ -3145,8 +3150,7 @@ Lemma~\ref{lem:containment-ratio}(a)--(b) and Lemma~\ref{lem:decomp-overlap},
 every quadratic contribution cancels up to \(O(L/n)\), leaving an
 upper error \(O((L^3+1)/n)\) in the exponent. The ratio tends to \(1\) as soon as
 that exponent is \(o(1)\); the converse now has its overlap input (the two-sided
-Lemma~
-ef{lem:decomp-overlap}) but would also need a lower bound on the
+Lemma~\ref{lem:decomp-overlap}) but would also need a lower bound on the
 \(C_1LT/n\) term in the McKay exponent at \(U\), not proved.
 \end{proof}
 
@@ -3659,7 +3663,8 @@ Fix \(c\in(0,1/4]\), let \(n\) be even, and let \(d\ge cn\), \(L\ge1\) and
 There is a coupling of a uniform \(d\)-regular graph and a uniform
 \((d+L)\)-regular graph with \(\PP(G_d\subseteq G_{d+L})=1-o(1)\), uniformly
 in \(L\) outside \([\sqrt n/\omega,\omega\sqrt n]\), for any fixed
-\(\omega=\omega(n)\to\infty\) (Remark~\ref{rem:long-step-window}).
+\(\omega=\omega(n)\to\infty\) (Remark~\ref{rem:long-step-window}; the exclusion is removed,
+conditionally on~\cite{IM25}, by Corollary~\ref{cor:long-step-all-L}).
 \end{corollary}
 
 \begin{proof}
@@ -4167,10 +4172,7 @@ the constant just obtained, so that
 (recall \(G_1(n)^n=G\,((2n-2)/(n-2))^{m/2}\)), and let \(C'\) be such that \(|c_m|\le C'/a\).
 The set \(R\setminus T(\boldsymbol S)\), with \(T(\boldsymbol S)\) the parallelepiped of Step~5,
 is treated in Step~6 below.
-(Earlier versions split \(R\setminus B_s\), for a ball \(B_s\) of radius \(n^{-1/2+\varepsilon}\)
-per vertex, into a one-vertex annulus and an outer region. r194 and r196 found that this omitted
-configurations with two or more vertices outside \(B_s\), and that the one-vertex tilt
-estimate was only asserted. Step~6 replaces that argument; it needs no case split in \(a\).)
+Step~6 needs no case split in \(a\).
 
 In Lemma~\ref{lem:mllt-far}(c) and Steps 3--4 of Theorem~\ref{thm:mllt}, replace
 \(\sum_i\) by \(\sum_iw_i\) in \(\Omega_K\), take \(K_\Omega=(m+2)\pi^2/(4c^3)\), call
@@ -4261,7 +4263,7 @@ where \(\tilde\Phi_\ell=\sum_{j<k}\frac{i^\ell}{\ell!}\tilde\kappa^{(\ell)}(\til
 By the derivative bounds,
 \(|\tilde\Phi_{>\ell_0}|\le Cn^2a\,q^{\ell_0+1}\le n^{-2s-10}\) on \(T(\boldsymbol S)\)
 (indeed \(q\le Cn^{-5/24}\), and \(5(\ell_0+1)/24\ge2s+12\) since
-\(5(10s+61)/24\ge2s+12\); the former choice \(8s+48\) did not satisfy this), and
+\(5(10s+61)/24\ge2s+12\)), and
 \(|g|\le Cn^2\) there. Each cumulant \(\kappa_r\), \(r\le s\), is a polynomial in
 moments of order at most \(r\), so dropping \(\tilde\Phi_{>\ell_0}\) changes it by at
 most \(n^{-12}\) (it is \(O(n^{2(s-1)}n^{-2s-10})\)). Replacing \(\boldsymbol X\) by \(\boldsymbol\Xi\) in moments of order at
@@ -4294,8 +4296,7 @@ and \(\EE X^2=\frac1{36}\bigl(6S_3T_3+18\frac n{n-1}T_1\bigr)\) with
 contributions are \(c_m+O(1/(na))\).
 \item Every cumulant of total degree at least \(6\) in the \(u_P\) other than
 \(\kappa_2(\Phi_3,\Phi_3)\), including \(\EE\Phi_6\) and the mixed ones, has weight
-\(r-\sum\ell_i/2\le-2\) and is \(O(n(na)^{-2})=O(n^{-1}a^{-2})\) (r201: the printed ``at least \(8\)''
-omitted \(\EE\Phi_6\), which has the same order).
+\(r-\sum\ell_i/2\le-2\) and is \(O(n(na)^{-2})=O(n^{-1}a^{-2})\).
 \item Odd cumulants contribute only to \(\operatorname{Im}h\), hence only to the
 phase of \(e^h\). Since \(N_m\) is a positive integer, the \(2^m\) boxes sum to a
 positive real, and the phase error is absorbed in the \(O(n^{-1}a^{-2})\) after
@@ -4517,7 +4518,6 @@ that theorem (with the same \(s=16\)).
 \end{lemma}
 
 \begin{proof}
-\emph{(r198: this replaces the structural argument flagged by r196, which is kept below for the record.)}
 Only the box expansion (Step~5) of Theorem~\ref{thm:mllt-sparse} is used, not its annulus step.
 Constants depend on \(c\) only. In Step~5, \(h_m\) differs by
 \(O(n^{-12}+e^{-n^{2\varepsilon}/5})\) from \(\sum_{r\le s}\kappa_r(\Phi')/r!\), where
@@ -4559,52 +4559,6 @@ Collecting, \(\Delta\operatorname{Re}h=O(n^{-1}a^{-1}+n^{-2}a^{-2}+n^{-2}a^{-3})
 (The weight \(-2\) part does not even need the second difference: each \(d_m\) is constant.)
 \end{proof}
 
-\begin{proof}[Superseded structural argument (r196 found a gap; kept for the record)]
-Each such contribution is \(n^{-1}\) times a fixed rational contraction of
-cumulant tensors of \(\pi_m\) against \(\Sigma_m^{-1}\) (Lemma~\ref{lem:edge-cumulants}).
-Write the contraction as \(\alpha_m(\lambda)a^{-2}+\beta_m(\lambda)a^{-1}+O(1)\)
-as \(a\to0\). It is enough to show \(\alpha_3+\alpha_1-2\alpha_2=0\).
-
-By Lemma~\ref{lem:precision-lead}, \(\Sigma_m^{-1}=a^{-1}J_m+O(1)\) with
-\(J_m\) the orthogonal sum of \(m-1\) factor projectors, and
-\((\Sigma_3^{-1})_{F_1F_2}=0\). A diagram has \(a\)-order
-\(\#\{\text{factor--factor edges}\}-\#\{\text{tensors with a factor leg}\}\)
-(each such tensor is \(O(a)\)); the \(a^{-2}\) diagrams are those where this equals \(2\).
-(An earlier version said such a diagram uses \(J_m\) exactly twice. That is false:
-\(\EE\Phi_6\) with a one-colour \(\kappa_6\) uses three factor edges and one tensor.)
-Partition those diagrams by the set \(S\) of factor colours met by the factor edges.
-\emph{Referee status (r196).} The case analysis below is a sketch: it does not
-account for the \(O(1)\) entries of \(\Sigma_m^{-1}\) (host--host and host--factor), which enter the
-\(a^{-2}\) diagrams and differ between \((\Sigma_3^{-1})_{GG}\) and \((\Sigma_2^{-1})_{GG}\).
-So \(\alpha_m=(m-1)\alpha_2\) is not proved by it. The conclusion
-\(\Delta e=O(n^{-1}a^{-1})\) is supported by the exact computation of
-\texttt{v2/scripts/r185\_wick\_independent.py} (second difference of the five weight\(-2\)
-packages has zero \(a^{-2}\) part, and in fact zero total, at nine rational points and by fits at
-five values of \(\lambda\)), which is a check at points, not a proof for all \((a,\lambda)\).
-\begin{itemize}
-\item If \(S=\{i\}\), the diagram factors through the
-\((1_G,1_{F_i})\) marginal, which is \(\pi_2\), and contributes
-\(\alpha_2(\lambda)\).
-\item If \(S=\{1,2\}\) and the diagram is multilinear in both factor
-colours inside a single cumulant tensor, that tensor is \(O(a^2)\)
-(each factor indicator contributes a factor \(a\), using
-\(F_1\perp F_2\mid 1_G\)), whereas a same-colour cumulant of the same
-degree is \(O(a)\). Against the same power of \(J_m\) the contribution is
-\(O(a^{-1})\) and does not enter \(\alpha_m\).
-\item If \(S=\{1,2\}\) and the diagram is a product of two single-colour
-cumulants (as occurs before the disconnected subtraction in
-\(\operatorname{Var}W\)), that product is removed when the cumulant is formed:
-\(\kappa_2(W)=\EE[W^2]-(\EE W)^2\). After the subtraction, the
-weight-\(a^{-2}\) part is the orthogonal sum over factor colours of the
-corresponding \(\pi_2\) contractions. (Explicitly:
-\(\EE\Phi_6\) has no mixed \(a^{-2}\) term, and the second difference of the
-\(a^{-2}\) coefficients in \(\EE\Phi_6\) and in \(\tfrac12\operatorname{Var}W\) both
-vanish. The earlier appeal to \texttt{r170\_residues\_symbolic.py} is withdrawn: that script
-omits disjoint-edge links (r185). Its replacement is the check at points recorded above.)
-\end{itemize}
-Hence \(\alpha_m=(m-1)\alpha_2(\lambda)\) with \(\alpha_1=0\), so
-\(\Delta\alpha=0\) and \(\Delta e=O(n^{-1}a^{-1})\).
-\end{proof}
 
 \begin{lemma}[Sextic--quartic package at order \(a^{-1}\)]
 \label{lem:phi6-varw-delta}
@@ -4948,7 +4902,8 @@ An earlier version claimed the residue \(\frac{287(1-\lambda)}{216\lambda\,na}\)
 mid-window \(o(a^3)\) rate fails; that claim is withdrawn (Proposition~\ref{prop:mid-window-residue}).
 The rate is simply not proved for \(n^{1/2}\ll L=O(n^{3/4})\); the exact cancellation \(\Delta_2\equiv0\) leaves only \(O(n^{-1}+n^{-2}a^{-3})\), conditionally.
 \end{remark}
-The ordered peel \(P_L\) past \(n^{1/3}\) stays open.
+The ordered peel \(P_L\) past \(n^{1/3}\) is not proved unconditionally;
+the conditional range \(L\le c'\sqrt n\) is Outline~\ref{thm:peel-second-moment-sqrt}.
 For \(L=o(n^{1/3})\) the factor count \(Z_L\) is already controlled by
 Theorem~factor-third of~\cite{PlusOneV1}, so the new content is the ordered
 peel, which weights each \(L\)-factor by its number of ordered decompositions
@@ -5111,8 +5066,7 @@ with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
 
 \begin{proof}
 Corollary~\ref{cor:matching-rate-reduction}(i) with Lemma~\ref{lem:matching-cumulant}
-(Section~\ref{sec:matching-rate-r193}). This was a conjecture from r181 to r193;
-the only unrefereed input is the quoted pair of theorems of~\cite{IM25}.
+(Section~\ref{sec:matching-rate-r193}). The only unrefereed input is the quoted pair of theorems of~\cite{IM25}.
 \end{proof}
 
 \begin{remark}[Heuristic derivation of Theorem~\ref{thm:matching-linear-rate}; not a proof (r181)]
@@ -5547,7 +5501,6 @@ Let \(K(X)=\sum_{r=1}^{4}\frac1{r!}\kappa_r(R_6(\boldsymbol Y))\), computed at
 host \(G_X\) with \(\boldsymbol\beta^X\) of Lemma~\ref{lem:r193-hosts}. This is
 the cumulant term of Theorem~1.2 of~\cite{IM25} with \(p=2\). Then
 \(|\Delta^2K|\le C(1+T)/n^2\) uniformly over the pair \((F_1,F_2)\).
-(This was stated as a hypothesis, with \((1+T)^k\), in r193.)
 \end{lemma}
 
 \begin{proof}
