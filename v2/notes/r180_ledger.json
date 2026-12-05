@@ -1704,8 +1704,8 @@
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
-   "downgraded_by": "thm:residual-factor-fixed",
+   "effective_status": "proved",
+   "downgraded_by": null,
    "flags": [],
    "deps": [
     "lem:residual-window-means",
@@ -1788,7 +1788,6 @@
    "title": "Unconstrained matching moment at sublinear degree; (conditional on PlusOneV1, conj:residua",
    "has_proof": true,
    "refs_in_proof": [
-    "conj:residual-factor-sharp",
     "prop:overlap-mass"
    ],
    "cites": [
@@ -1796,11 +1795,10 @@
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
-   "downgraded_by": "conj:residual-factor-sharp",
+   "effective_status": "proved",
+   "downgraded_by": null,
    "flags": [],
    "deps": [
-    "conj:residual-factor-sharp",
     "prop:overlap-mass"
    ]
   },
@@ -1819,8 +1817,8 @@
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
-   "downgraded_by": "prop:residual-nearly-regular-matching",
+   "effective_status": "proved",
+   "downgraded_by": null,
    "flags": [],
    "deps": [
     "cor:residual-first-moment",
@@ -3098,19 +3096,15 @@
    "env": "proposition",
    "title": "Residual moment lives on a nearly regular degree sequence",
    "has_proof": true,
-   "refs_in_proof": [
-    "conj:residual-moment-bim"
-   ],
+   "refs_in_proof": [],
    "cites": [
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
-   "downgraded_by": "conj:residual-moment-bim",
+   "effective_status": "proved",
+   "downgraded_by": null,
    "flags": [],
-   "deps": [
-    "conj:residual-moment-bim"
-   ]
+   "deps": []
   },
   {
    "label": "thm:residual-unconstrained",
@@ -3256,7 +3250,7 @@
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
+   "effective_status": "cited-published",
    "downgraded_by": "thm:residual-moment",
    "flags": [],
    "deps": [
@@ -3294,7 +3288,6 @@
    "title": "General \\(m\\): two remaining estimates",
    "has_proof": true,
    "refs_in_proof": [
-    "conj:residual-factor-sharp",
     "prop:residual-sublinear",
     "rem:growing-degree-scope",
     "thm:growing-degree-factor",
@@ -3305,11 +3298,10 @@
     "PlusOneV1"
    ],
    "own_status": "proved",
-   "effective_status": "conjecture",
-   "downgraded_by": "conj:residual-factor-sharp",
+   "effective_status": "recorded-v1",
+   "downgraded_by": "thm:residual-unconstrained",
    "flags": [],
    "deps": [
-    "conj:residual-factor-sharp",
     "prop:residual-sublinear",
     "thm:growing-degree-factor",
     "thm:residual-factor-fixed",
@@ -3345,36 +3337,8 @@
    "deps": []
   },
   {
-   "label": "conj:Q",
-   "line": 10282,
-   "env": "conjecture",
-   "title": "Quantitative sandwich",
-   "has_proof": false,
-   "refs_in_proof": [],
-   "cites": [],
-   "own_status": "conjecture",
-   "effective_status": "conjecture",
-   "downgraded_by": null,
-   "flags": [],
-   "deps": []
-  },
-  {
-   "label": "conj:config-split",
-   "line": 10290,
-   "env": "conjecture",
-   "title": "Host-restricted splitting, canonical peel",
-   "has_proof": false,
-   "refs_in_proof": [],
-   "cites": [],
-   "own_status": "conjecture",
-   "effective_status": "conjecture",
-   "downgraded_by": null,
-   "flags": [],
-   "deps": []
-  },
-  {
    "label": "thm:residual-moment",
-   "line": 10343,
+   "line": 10280,
    "env": "proposition",
    "title": "Residual matching moment at exact degree, McKay scale; (conditional on PlusOneV1, conj:res",
    "has_proof": false,
@@ -3384,11 +3348,10 @@
     "PlusOneV1"
    ],
    "own_status": "cited-published",
-   "effective_status": "conjecture",
-   "downgraded_by": "conj:residual-factor-sharp",
+   "effective_status": "cited-published",
+   "downgraded_by": null,
    "flags": [],
    "deps": [
-    "conj:residual-factor-sharp",
     "cor:residual-matching-window",
     "lem:residual-window-means",
     "prop:overlap-mass",
@@ -3396,24 +3359,8 @@
    ]
   },
   {
-   "label": "conj:residual-moment-bim",
-   "line": 10372,
-   "env": "conjecture",
-   "title": "Residual moment at BIM length",
-   "has_proof": false,
-   "refs_in_proof": [],
-   "cites": [
-    "PlusOneV1"
-   ],
-   "own_status": "conjecture",
-   "effective_status": "conjecture",
-   "downgraded_by": null,
-   "flags": [],
-   "deps": []
-  },
-  {
    "label": "thm:factor-moment",
-   "line": 10396,
+   "line": 10309,
    "env": "proposition",
    "title": "Factor second moment past \\(\\sqrt{n}\\); (conditional on IM25, PlusOneV1, thm:linear-below-",
    "has_proof": true,
@@ -3441,7 +3388,7 @@
   },
   {
    "label": "thm:factor-rate",
-   "line": 10418,
+   "line": 10331,
    "env": "proposition",
    "title": "Factor rate; (conditional on IM25, PlusOneV1)",
    "has_proof": true,
@@ -3465,7 +3412,7 @@
   },
   {
    "label": "prop:mid-window-residue",
-   "line": 10443,
+   "line": 10356,
    "env": "proposition",
    "title": "Weight \\(-2\\) cancellation: the \\(287/216\\) residue is replaced by \\(0\\); (conditional on ",
    "has_proof": true,
@@ -3494,7 +3441,7 @@
   },
   {
    "label": "thm:long-step",
-   "line": 10510,
+   "line": 10423,
    "env": "proposition",
    "title": "One deletion of a long factor; conditional on Proposition~\\ref{thm:plus-one-recorded}",
    "has_proof": true,
@@ -3525,7 +3472,7 @@
   },
   {
    "label": "prop:chain-budget",
-   "line": 10673,
+   "line": 10586,
    "env": "proposition",
    "title": "Chained deletions with an explicit budget (r194)",
    "has_proof": true,
@@ -3543,7 +3490,7 @@
   },
   {
    "label": "cor:window-criterion",
-   "line": 10706,
+   "line": 10619,
    "env": "proposition",
    "title": "A per-step rate closes the window; (conditional)",
    "has_proof": true,
@@ -3561,7 +3508,7 @@
   },
   {
    "label": "cor:long-step-all-L",
-   "line": 10725,
+   "line": 10638,
    "env": "proposition",
    "title": "Every \\(L=o(n)\\) by matching steps; assumes Theorems~1.2 and~1.3 of~\\cite{IM25} (r200)",
    "has_proof": true,
@@ -3580,23 +3527,6 @@
     "prop:chain-budget",
     "thm:matching-linear-rate"
    ]
-  },
-  {
-   "label": "conj:residual-factor-sharp",
-   "line": 10746,
-   "env": "conjecture",
-   "title": "Sharp unconstrained \\(m\\)-factor rate",
-   "has_proof": false,
-   "refs_in_proof": [],
-   "cites": [
-    "Gao20",
-    "Gao21"
-   ],
-   "own_status": "conjecture",
-   "effective_status": "conjecture",
-   "downgraded_by": null,
-   "flags": [],
-   "deps": []
   }
  ],
  "unresolved_refs": [],
@@ -3805,7 +3735,6 @@
    ],
    "missing_seeds": [],
    "nodes": [
-    "conj:residual-factor-sharp",
     "cor:fixed-peel-flat",
     "cor:matching-rate-reduction",
     "cor:peel-flat-sqrt",
@@ -3864,7 +3793,6 @@
    ],
    "missing_seeds": [],
    "nodes": [
-    "conj:residual-factor-sharp",
     "cor:residual-matching-window",
     "lem:factor-one-dim",
     "lem:factor-rate",
