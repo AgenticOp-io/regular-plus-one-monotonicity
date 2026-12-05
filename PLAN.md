@@ -1,3 +1,12 @@
+# Plan: close the r202 caveats and update the spine (r203-r206)
+
+Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". main.tex must build with 0 errors, 0 undefined refs. Never call proved anything resting on MC or "checked numerically".
+
+## Step 1 (r203): re-derive prop:r193-explicit, the 1/n coefficient of the explicit IM25 part for perfect matchings, from main.tex and IM25 alone, with an exact-Fraction script and a brute-force check at small n. Output `v2/notes/r203_r193_explicit.md`, `v2/scripts/r203_r193_explicit.py`.
+## Step 2 (r204): extend r202's numerical check to the r=3 and r=4 cumulant terms (T=0, n up to 40, exact arithmetic). Report any mismatch with lem:matching-cumulant. Output `v2/notes/r204_r34_terms.md`, `v2/scripts/r204_r34_terms.py`.
+## Step 3 (r205): read IM25 Thm 1.2/1.3 at source (page images): is the error term uniform over the four hosts used in lem:matching-cumulant, and are the constants explicit? State exactly what main.tex needs and fix any misquote in main.tex. Output `v2/notes/r205_im25_uniform.md`.
+## Step 4 (r206): update main.tex and v2/paper status text: list thm:matching-linear-rate, cor:long-step-all-L and S1 as proved conditional on IM25 Thm 1.2/1.3 only; remove stale "open window" remarks; rebuild with pdflatex, 0 errors. Output `v2/notes/r206_status_edit.md`.
+
 # Plan: prove the two r181/r185 casualties, or replace them with new proved statements (r193-r196)
 
 User goal (2026-12-04): actually prove these if possible; if not, derive a new similar addition to the theorem with new math. Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". main.tex must build with 0 errors, 0 undefined refs. Never state as proved anything resting on a formal expansion, MC or "checked numerically".
