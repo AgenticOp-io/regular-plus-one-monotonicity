@@ -1,3 +1,81 @@
+# Plan: integrate into one cohesive proof (r180-r192)
+
+## Where things stand (2026-12-04, after r179)
+`v2/paper/main.tex` is ~10.2k lines and 123 pages. It is a record of every round, not one argument. It mixes proved theorems, results recorded from v1, conditional reductions, outlines, about 60 obstruction propositions and "merged from round rN" sections. No cohesive proof of Conjecture Q exists, and none is near: (U_k) has no counting tool (r176), (L_d) is stuck at F2/M3 (r175) and G1/G2 (r173, r174), and config-split is retired as a route to Q (r154). So the integration target is **a paper whose every theorem is proved or rests only on published results read at source**. The open program goes into a separate document.
+
+### The proved spine (what the cohesive paper proves)
+- **S1 Long step.** For linear d and n-d-L, and any L=o(n), the coupling G_d ⊂ G_{d+L} exists (thm:long-step). Chain: thm:matching-linear-rate (relative variance O(1/n^2)) -> lem:matching-step-l1 -> a union bound over L steps. **This is the new headline.** Its weakest link is thm:matching-linear-rate: the proof says "that reduction was checked", and the step has never been refereed.
+- **S2 Factor second moment at linear hosts, every L.** Below sqrt n: thm:linear-below-sqrt (Gao20). Past sqrt n: thm:mllt and thm:mllt-sparse (IM25). Short and near-complete ends: complementation and the dense-host theorems. Rate: thm:factor-rate. Mid-window failure: thm:factor-rate-mid-fail, which still needs r170's two checks (IM25 specialised form, independent Wick weights).
+- **S3 Growing degree.** L-factor concentration for D^3=o(n) (thm:growing-degree-factor), and for D=o(n^{2/5}) via thm:growing-degree-gao, unconditional since r178.
+- **S4 Exact-marginal nestings.** thm:unconditional-matching-gap-all, plus the Dirac, Hamilton and matching couplings (r179 citations checked).
+- **S5 Ordered peel.** Theorem up to n^{1/3} (thm:peel-second-moment-third). The outline up to sqrt n can now be finished from r116 (IM25 uniformity), r125 (n0), r139 (A0), r177 (two-sided overlap) and r88 (R2*, hand steps unrefereed).
+- **S6 Side results.** Residual matching moment at exact degree (thm:residual-moment), kappa_3/kappa_4 (r129), and the k=3 cycle variance (r167b).
+- **S7 Obstructions.** The negative propositions (blocked second-moment routes, r176's proof that (U_k) is false for k=o(log n), etc.). They become one appendix.
+- **Recorded from v1:** the +1 theorem, the o(n^{1/3}) deletion and free-splitting Chernoff. Either import and referee them (the +1 theorem rests on Gao20 Thm 6, which r178 read at source) or cite them and keep them out of the spine.
+
+### Out of the paper (moves to `v2/paper/program.tex`)
+This covers Conjecture Q and the reduction Q <= (U_k)+(L_d) (r154), the (L_d) program (r161 -> r163 -> r167/r167b/r172 -> r168 -> r173/r174/r175), config-split, the residual conjectures, peel-budget, and the retired routes ((Z_R)/gap 4, KP, Rouche, (Lam), Ursell).
+
+Same rules for every step: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Up to 8 workers at a time, each with one short task.
+
+## Phase 0: ledger (one worker, mechanical, everything else reads it)
+### Step 1 (r180): dependency ledger.
+Write `v2/scripts/r180_ledger.py`. It parses main.tex and lists every theorem, proposition, lemma, corollary, outline, hypothesis and conjecture with:
+- its label and line;
+- its environment;
+- the labels \ref'd inside its proof;
+- the \cite keys;
+- whether a proof exists.
+
+It builds the graph, assigns a status (proved / cited-published / recorded-v1 / conditional / outline / conjecture / obstruction) and propagates it: a "proved" node is downgraded if anything under it is weaker. It also flags proofs that defer to a note or use "checked numerically". Output: `v2/notes/r180_ledger.md` (table plus the S1-S6 subgraphs) and `v2/notes/r180_ledger.json`. Asserts: no cycles, and every \ref resolves.
+
+## Phase 1: referee the spine (parallel, one theorem per worker, adversarial, fresh context)
+Each worker re-derives one proof from main.tex alone, re-runs the scripts that proof cites, and reports sound / sound with fixes / gap. Fixes go into main.tex only for that statement.
+### Step 2 (r181): thm:matching-linear-rate + lem:matching-step-l1 + prop:origin-linear + lem:mismatch-shift (S1 linchpin).
+Prove the "reduction was checked" step by hand or by exact symbolic computation. Compare the O(1/n^2) claim with the literature on dense random-regular perfect-matching counts (Isaev-McKay); if published, cite it.
+### Step 3 (r182): thm:long-step chain assembly.
+Check the kernel composition, the empty-step bound and the uniformity of the constants across the L steps.
+### Step 4 (r183): S2 below sqrt n.
+thm:linear-below-sqrt, thm:half-below-sqrt and thm:deletion-below-sqrt, against Gao20 Thm 6 as read in r178.
+### Step 5 (r184): S2 past sqrt n.
+thm:mllt-sparse: the n^{-3/8} remainder, lem:sparse-second-diff, and the r165 leftovers lem:avoid-overlap and the omega cap.
+### Step 6 (r185): r170's two open inputs for thm:factor-rate-mid-fail.
+Read the IM25 Thm 2.6/Lem 2.7 specialised form from page images. Re-derive gamma_eq, gamma_share and gamma_dis independently of the existing scripts. If this fails, demote the theorem to a conditional proposition.
+### Step 7 (r186): S3.
+Referee thm:growing-degree-factor and the r178 sequence-form Lemma (the diagonal argument for uniformity over H1).
+### Step 8 (r187): S5.
+Finish the peel-sqrt outline into a proof, or state the exact gap. Referee the r88 hand steps for (R2*) (open since r157 item 3) and r177's overlap lemma.
+### Step 9 (r188): v1 recorded theorems.
+Open `v1/paper/main.tex` and decide whether each of the three recorded theorems is sound against Gao20 Thm 6 as read in r178. Sound ones are imported with their proof; the rest stay cited-only and out of the spine. McK85 Thm 4.6 is read at source here too (r147: so far it was only reached via Gao21).
+
+## Phase 2: restructure (sequential, after Phase 1 verdicts)
+### Step 10 (r189): new skeleton.
+`v2/paper/main.tex` becomes the following, built from r180's ledger:
+1. Introduction, with the main theorems S1-S4 stated once.
+2. Prior art and the status table (generated from the ledger).
+3. Tools (cited published theorems with exact quotations: Gao20 Thm 6, IM25, McKay, Hamiltonicity).
+4. Matching variance and the long step (S1).
+5. Factor second moments at linear hosts (S2).
+6. Growing degree (S3).
+7. Exact-marginal nestings (S4).
+8. The ordered peel (S5).
+9. Side results (S6).
+10. Appendix A: obstructions (S7).
+11. Appendix B: computer checks (script -> statement map).
+
+Delete the round-history narration ("Results merged from rounds ...", "Gap found and closed", superseded constants). Anything conditional that survives is labelled Proposition (conditional) with its hypothesis named. This finishes the r157 items that are still open.
+### Step 11 (r190): program document.
+`v2/paper/program.tex` holds Conjecture Q, the reductions (thm:process-to-Q, the r154 Q <= (U_k)+(L_d) reduction), the (L_d) program with each open input named (F2/M3, G1, G2, (CV) window, M1), config-split and what is known about it, the residual conjectures, and the retired routes with their refutations. main.tex keeps a one-page "Open problems" section that points to it.
+
+## Phase 3: close out
+### Step 12 (r191): mechanical rerun.
+Run `scripts/check_all.py` and every script named in Appendix B with `python -I`. Build with pdflatex: 0 errors, 0 undefined references. Re-run the r180 ledger: every node in S1-S6 must be "proved" or "cited-published", with no "checked numerically" inside a proof.
+### Step 13 (r192): whole-paper referee.
+One fresh worker reads only the new main.tex, end to end, and lists every gap. Gaps go back into Phase 1, one task each.
+
+### Ordering
+r180 first. Then r181-r188 in parallel (8 workers). Then r189 -> r190 -> r191 -> r192. If r181 finds a real gap in thm:matching-linear-rate, the headline drops to S2+S3 (factor concentration) and thm:long-step becomes conditional. Settle that before r189.
+
 # Plan: attack every remaining open item (r172-r179) -- DONE (r177 overlap, r178 gao6 proved; rest partial, r176 k=o(log n) refuted; see STATUS.md)
 
 Same rules: `python -I`, asserts pass, one line in `v2/notes/STATUS.md`, outcome "proved", "partial (what is missing)" or "refuted". Retired routes stay retired (KP on slot graph r134, Rouche r103, S-gas/(Lam) r102/r106, config-split as a route to Q r154). (Z_R)/gap 4 feed no theorem (r143) and are not scheduled.
