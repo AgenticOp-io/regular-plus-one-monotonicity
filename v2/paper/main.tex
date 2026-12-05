@@ -128,11 +128,14 @@ linear host for \(L^2=o(n)\), and
 Theorem~\ref{thm:deletion-below-sqrt} turns that moment into one deletion of
 the same length between linear degrees.
 Theorem~\ref{thm:long-step} is the four-linear-margin deletion for every
-\(L=o(n)\). The matching count has relative variance \(O(1/n^2)\) at every
-linear degree (Theorem~\ref{thm:matching-linear-rate}), and one deletion of a
-perfect matching then has total variation \(O(1/n)\)
-(Lemma~\ref{lem:matching-step-l1}). A union bound of \(L\) such steps tends to
-\(0\). Peeling \(L\) successive uniform perfect matchings from a uniform graph
+\(L=o(n)\) outside the window \(L\asymp\sqrt n\): below it by
+Theorem~\ref{thm:deletion-below-sqrt}, above it by the factor moment of
+Theorem~\ref{thm:factor-moment-sparse}
+(Remark~\ref{rem:long-step-window}). That the matching count has relative
+variance \(O(1/n^2)\) at every linear degree is
+Conjecture~\ref{thm:matching-linear-rate}; one deletion of a perfect matching
+would then have total variation \(O(1/n)\)
+(Lemma~\ref{lem:matching-step-l1}), and the window would close. Peeling \(L\) successive uniform perfect matchings from a uniform graph
 above half degree keeps containment sure and the lower law within \(O(L/n)\)
 of uniform (Theorem~\ref{thm:successive-peel}), and bounded second moments of
 shorter peel counts give \(L^1\) flatness of the ordered peel count
@@ -526,36 +529,75 @@ Let \(n\) be even and let \(d\) and \(L\) satisfy \(L=o(n)\),
 There is a coupling of a uniform \(d\)-regular graph and a uniform
 \((d+L)\)-regular graph with
 \[
-\PP\bigl(G_d\subseteq G_{d+L}\bigr)=1-o(1).
+\PP\bigl(G_d\subseteq G_{d+L}\bigr)=1-o(1),
 \]
+provided \(L^2=o(n)\) or \(n^{1/2}=o(L)\).
 In particular the coupling exists throughout
 \(n^{1/2}=o(L)=o(n)\).
 \end{theorem}
 
 \begin{proof}
-The length \(L^2=o(n)\) is already Theorem~\ref{thm:deletion-below-sqrt}.
-For the longer range, Theorem~\ref{thm:matching-linear-rate} supplies relative
-variance \(O(1/n^2)\) for the perfect-matching count at every degree whose
-margins are a fixed positive fraction of \(n\).
-Lemma~\ref{lem:matching-step-l1} turns that variance into total variation
-\(O(1/n)\) for one matching deletion.
-The hypothesis on the four margins keeps every intermediate degree in that
-band once \(L=o(n)\).
-Each consecutive pair therefore admits a coupling of the two uniform laws in
-which the containment fails with probability \(O(1/n)\).
-The containment coupling of the lemma has one marginal exactly uniform and the
-other within total variation \(O(1/n)\) of uniform.
-Couple the displaced graph to an exact uniform graph so that they disagree
-with probability equal to that total variation, and keep the exact marginal.
-Containment survives on the agreement event.
-The resulting kernel sends an exact uniform graph to an exact uniform graph.
-Sampling the bottom graph from its uniform law and applying the kernels upward
-keeps every marginal uniform.
-A graph with no perfect matching in the complement has probability
-\(O(1/n^2)\) by Chebyshev's inequality and the same variance bound, so these
-empty steps contribute \(O(L/n^2)\) across the chain.
-The union bound on the \(L\) containments is \(O(L/n)\) and tends to \(0\).
+It is enough to treat three kinds of sequence, since every sequence with
+\(L^2=o(n)\) has a subsequence on which \(L\) is constant or \(L\to\infty\).
+
+\emph{\(L\) constant.} Apply Theorem~\ref{thm:plus-one-recorded} at the degrees
+\(d,d+1,\ldots,d+L-1\), all of which are linear, so the assumption
+on~\cite{Gao20} is not used. Each step is a kernel from the uniform law to the
+uniform law with containment failing with probability \(o(1)\); composing
+\(L\) of them fails with probability \(o(1)\).
+
+\emph{\(L\to\infty\), \(L^2=o(n)\).} Theorem~\ref{thm:deletion-below-sqrt} gives
+a pair \(G\subset H\) with each marginal within total variation \(o(1)\) of
+uniform.
+
+\emph{\(n^{1/2}=o(L)=o(n)\).} Fix \(c>0\) with \(d\ge c(n-1)\) and
+\(n-1-d-L\ge c(n-1)\) for large \(n\).
+Theorem~\ref{thm:factor-moment-sparse} applies to the \(L\)-factor count at
+host degree \(d+L\), where \(D-L=d\) and \(n-1-D=n-1-d-L\), and at host degree
+\(n-1-d\), where \(D-L=n-1-d-L\) and \(n-1-D=d\). Both relative variances tend
+to \(0\), so by Chebyshev's inequality both normalised counts tend to \(1\) in
+probability, and Theorem~\ref{thm:long-from-flat} gives a pair \(G\subset H\)
+with each marginal within total variation \(o(1)\) of uniform.
+
+In the last two cases, glue a maximal coupling of each marginal with its
+uniform law to the pair. The resulting uniform graphs satisfy
+\(G_d\subseteq G_{d+L}\) with probability \(1-o(1)\).
 \end{proof}
+
+\begin{remark}[The window \(L\asymp\sqrt n\) (r181)]
+\label{rem:long-step-window}
+An earlier version claimed every \(L=o(n)\), by a chain of \(L\) matching
+deletions and the matching variance \(O(1/n^2)\), which is now
+Conjecture~\ref{thm:matching-linear-rate}.
+Sequences with \(L/\sqrt n\) bounded away from \(0\) and \(\infty\) are not
+covered: Theorem~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
+\(O(n/L^2)\) of Theorem~\ref{thm:mllt-sparse} does not vanish there, and a
+chain cannot help because a length of order \(\sqrt n\) is not a bounded sum
+of lengths from the two covered ranges.
+The window would follow from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
+count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
+over \(L=O(\sqrt n)\) steps; this is weaker than
+Conjecture~\ref{thm:matching-linear-rate}.
+It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
+
+\emph{Upper part of the window (sketch, not a theorem).}
+The proof of Theorem~\ref{thm:mllt-sparse} uses \(\omega\to\infty\) in three
+places: the tilt \(|\xi|_\infty\le K/\omega\) must lie in the polydisc of radius
+\(1/(8m)\); the far-vertex sum needs \(c_4an/2>C/a\); and the cumulants of
+total degree \(2r+4\) are discarded as \(O(n^{-1}a^{-2})\).
+The first two hold for \(a\ge C_0n^{-1/2}\) with a large constant
+\(C_0=C_0(c)\). For the third, keep those cumulants as an explicit term
+\(e_m=O(n^{-1}a^{-2})\); the next order is \(n(na)^{-3}=O(n^{-1/2})\). Then
+\(N_m\) has the stated form with \(e^{c_m+e_m+o(1)}\), and
+Lemma~\ref{lem:sparse-second-diff} gives \(e_3+e_1-2e_2=O(1/(na))\), so
+\(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
+Two points are unchecked: that the tilted expansion on \(B_s^{n-1}\) keeps its
+\(e^{o(1)}\) when the tilt is of constant size, and that the \(O(1)\) parts of
+the contractions in Lemma~\ref{lem:sparse-second-diff} are uniform.
+Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
+from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
+small constant.
+\end{remark}
 
 \section{Closed cases of the factor conjectures}
 \label{sec:factor-complementary}
@@ -1144,9 +1186,10 @@ that route is Theorem~\ref{thm:long-from-moment}.
 The converse fails: a single graph with an exponentially large factor count
 can dominate \(\EE[Z^2]\) while carrying an arbitrarily small fraction of
 \(\EE Z\), which is all the total-variation estimate sees.
-Flatness of the factor count on \(L=\omega(\sqrt{n})\) is still open.
-The deletion itself is Theorem~\ref{thm:long-step}, by the matching chain
-rather than by that factor count.
+Flatness of the factor count on \(L=\omega(\sqrt{n})\) is
+Theorem~\ref{thm:factor-moment-sparse}, and the deletion is
+Theorem~\ref{thm:long-step}; the window \(L\asymp\sqrt n\) is open
+(Remark~\ref{rem:long-step-window}).
 Theorem~\ref{thm:deletion-below-sqrt} gives the deletion for
 \(L^2=o(n)\), and Theorem~\ref{thm:third-step-recorded} already
 occupies \(L=o(n^{1/3})\).
@@ -1483,7 +1526,7 @@ bound does not imply the increment bound; the recurrence is unproved.
 The sum of \(L\) such increments is \(O(L/n)\), which tends to \(0\) throughout
 the range of Theorem~\ref{conj:long-step}.
 
-\begin{lemma}[Size-biased deletion density]
+\begin{lemma}[Size-biased deletion density; the \(O(1/n^2)\) bounds are conditional on Conjecture~\ref{thm:matching-linear-rate}]
 \label{lem:deletion-density}
 Let \(n\) be even and let \(D\) satisfy \(\min(D,n-D)=\Theta(n)\).
 Let \((H,M)\) be a uniform random pair consisting of a \(D\)-regular graph and a
@@ -1509,7 +1552,7 @@ the number of such pairs is \(W(g)\).
 The complement of a \((D-1)\)-regular graph has degree \(n-D\).
 Thus \(W\) has the law of the perfect-matching count in the uniform
 \((n-D)\)-regular graph.
-Theorem~\ref{thm:matching-linear-rate} supplies the second-moment bound, and
+Conjecture~\ref{thm:matching-linear-rate} supplies the second-moment bound, and
 Lemma~band-fourth of~\cite{PlusOneV1} supplies the fourth-moment bound.
 Both apply because \(\min(D,n-D)=\Theta(n)\) keeps the degree \(n-D\) inside
 the linear band.
@@ -1747,7 +1790,7 @@ Sum over the \(W(H_{j-1})\) choices of \(M_j\): the identity
 \]
 
 Write \(m=\EE W\) under \(\mu_{D-j+1}\) and \(\omega=W/m-1\).
-Theorem~\ref{thm:matching-linear-rate} applies at degree \(D-j+1\in[n/2,(1-c)n]\)
+Conjecture~\ref{thm:matching-linear-rate} applies at degree \(D-j+1\in[n/2,(1-c)n]\)
 and gives \(\EE[\omega^2]\le C_c/n^2\).
 Write \(q=Q/\EE Q\), so \(\EE[q^2]\le 1+B\), by the hypothesis at
 \(j-1\) when \(j\ge 2\) and trivially when \(j=1\).
@@ -1783,7 +1826,7 @@ The sum of the absolute differences of the projections is
 \end{proof}
 
 For \(L=2\) the hypothesis is the matching variance at degree \(e_1=n-D\),
-which Theorem~\ref{thm:matching-linear-rate} supplies.
+which Conjecture~\ref{thm:matching-linear-rate} supplies.
 Thus \(\EE|P_2/\EE P_2-1|=O_c(1/n)\) unconditionally above half degree.
 For \(L\ge 3\) the hypothesis asks for bounded, not vanishing, relative
 second moments of shorter peel counts on the complementary degrees.
@@ -1886,7 +1929,7 @@ Under the hypotheses of Theorem~\ref{thm:successive-peel} with \(L=3\),
 Theorem~\ref{thm:peel-bounded-to-flat} with \(L=3\) needs the bound at
 \(j=1\) and \(j=2\).
 At \(j=1\) the count is the perfect-matching count at degree \(e_1=n-D\), and
-Theorem~\ref{thm:matching-linear-rate} gives relative second moment
+Conjecture~\ref{thm:matching-linear-rate} gives relative second moment
 \(1+O_c(1/n^2)\).
 At \(j=2\) the degree is \(e_2=n-D+1\).
 The hypotheses \(D\le(1-c)n\) and \(D-2\ge n/2\) give
@@ -1992,7 +2035,7 @@ The third is bounded by the induction hypothesis for \(j-1\), order \(4q\),
 and degree \(e-1\), whose condition
 \(\min\bigl((e-1)-(j-1)+1,\,n-(e-1)\bigr)\ge cn\) holds.
 For the denominator, \(\EE[Ap]=1+\EE[(A-1)(p-1)]\), and Cauchy--Schwarz with
-Theorem~\ref{thm:matching-linear-rate} at degree \(n-e\) gives
+Conjecture~\ref{thm:matching-linear-rate} at degree \(n-e\) gives
 \(|\EE[(A-1)(p-1)]|\le O_c(1/n)\,\EE[p^2]^{1/2}\), which is at most \(1/2\)
 for large \(n\) by the induction hypothesis.
 For the finitely many smaller \(n\) the ratio is finite.
@@ -3448,7 +3491,8 @@ Fix \(c\in(0,1/4]\), let \(n\) be even, and let \(d\ge cn\), \(L\ge1\) and
 \(n-1-d-L\ge cn\).
 There is a coupling of a uniform \(d\)-regular graph and a uniform
 \((d+L)\)-regular graph with \(\PP(G_d\subseteq G_{d+L})=1-o(1)\), uniformly
-in \(L\).
+in \(L\) outside \([\sqrt n/\omega,\omega\sqrt n]\), for any fixed
+\(\omega=\omega(n)\to\infty\) (Remark~\ref{rem:long-step-window}).
 \end{corollary}
 
 \begin{proof}
@@ -3458,8 +3502,9 @@ Then there are \(\epsilon>0\) and a subsequence with admissible \((d_n,L_n)\)
 and \(\eta_n(d_n,L_n)\ge\epsilon\). Pass to a further subsequence with
 \(L_n/n\to\alpha\in[0,1]\).
 If \(\alpha=0\), then \(L_n=o(n)\) and
-\(\min(d,n-d,d+L,n-d-L)\ge cn-1\), so Theorem~\ref{thm:long-step} gives a
-contradiction.
+\(\min(d,n-d,d+L,n-d-L)\ge cn-1\); since \(L_n\) is outside the window, a
+further subsequence has \(L_n^2=o(n)\) or \(n^{1/2}=o(L_n)\), so
+Theorem~\ref{thm:long-step} gives a contradiction.
 If \(\alpha>0\), then \(L_n\ge\frac\alpha2n\) eventually, and
 Corollary~\ref{cor:long-step-linear} with \(\min(c,\alpha/2)\) gives a
 contradiction.
@@ -3879,23 +3924,39 @@ Since \(\|\Theta_k\|_D\le\rho_s\le\|\xi\|_D/2\) for large \(n\),
 \le\exp\bigl(-c_1'(n-1)\|\xi\|_D^2/4\bigr),\qquad c_1'=\tfrac{2c^3}{\pi^2}.
 \]
 Expand
-\(\log\chi_\xi(y)=\log\chi(y)-y^{\mathsf T}\Sigma\xi+R(\xi,y)\) with
-\(|R|\le C(|\xi|\,|y|^2+|\xi|^2|y|+|\xi|^3)\) on the polydisc of radius
-\(1/(8m)\). Here
+\(\log\chi_\xi(y)=\log\chi(y)-y^{\mathsf T}\Sigma\xi+R(\xi,y)\) on the polydisc of
+radius \(1/(8m)\). Here
 \(|\xi|_\infty\le a^{-1/2}\beta=K/(n^{1/2}a)\le K/\omega(n)\to0\).
-Summing \(R\) over \(k\ne x\) on \(B_s\) costs
-\(Cn(\beta\rho_s^2+\beta^2\rho_s+\beta^3)=O(n^{-1/8}\omega(n)^{-1/2})\to0\).
-The cross term \(-\sum_ky^{\mathsf T}\Sigma\xi\) completes the square in the
-Gaussian on the remaining vertices, multiplying by at most
-\(e^{Cn\|\xi\|_D^2}\). Shrinking \(r\) if needed so that
-\(c_1'(n-1)/4\) beats this constant, the net factor in \(\|\xi\|_D^2\) is at most
-\(e^{-c_1'n\|\xi\|_D^2/2}\).
+Since \(R(\xi,0)=0\) and \(R(0,y)=0\), every monomial of \(R\) has degree at
+least \(1\) in each of \(\xi\) and \(y\) and total degree \(t\ge3\). By the
+derivative bounds of Step~5 its coefficient is at most \(Ca^{1-t/2}(8m)^t\) in
+the rescaled coordinates, and \(a^{-1/2}\|\xi\|_D\le K/\omega(n)\) and
+\(a^{-1/2}\rho_s\) both tend to \(0\), so the terms with \(t=3\) dominate:
+\[
+|R(\xi,y)|\le Ca^{-1/2}\bigl(\|\xi\|_D\|y\|_D^2+\|\xi\|_D^2\|y\|_D\bigr).
+\]
+On \(B_s\) we have \(\|y\|_D\le\sqrt m\,\rho_s\le\sqrt m\,\|\xi\|_D\), so
+\[
+\sum_{k\ne x}|R(\xi,\Theta_k)|
+\le Cna^{-1/2}\rho_s\|\xi\|_D^2
+=O\bigl(n^{-1/4+\varepsilon}\omega(n)^{-1/2}\bigr)\,n\|\xi\|_D^2
+=o(1)\cdot n\|\xi\|_D^2 .
+\]
+(The sum itself need not tend to \(0\): at \(\|\xi\|_D=\beta\) it is of order
+\(n^{1/4+\varepsilon}\omega(n)^{-3/2}\). An earlier version claimed it did. Only the
+comparison with \(n\|\xi\|_D^2\) is needed.)
+The cross term \(-\sum_ky_k^{\mathsf T}\Sigma\xi\) completes the square in the
+Gaussian on the remaining vertices, multiplying by
+\(\exp\bigl(\tfrac12\xi^{\mathsf T}\Sigma\xi\cdot\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\bigr)
+\le e^{m\|\xi\|_D^2}\), because \(\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\le1\).
+So the net factor in \(\|\xi\|_D^2\) is at most \(e^{-c_1'n\|\xi\|_D^2/8}\) for
+large \(n\).
 The untitled integral over \(B_s^{n-1}\) is
 \(G_{n-1}e^{c_m+O(n^{-1}a^{-2})}\) by the parallelepiped expansion of
 Step~5 below, applied to \(K_{n-1}\) (that expansion does not use the
 outer-region bound); the tilt changes each cumulant of order at most
 \(s=16\) by \(o(1)\). Hence
-\(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/2}\,e^{o(1)}Ge^{c_m}\), and
+\(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/8}\,e^{o(1)}Ge^{c_m}\), and
 \[
 \sum_x\int_{\rho_s\le\|\xi\|_D\le\beta}|I(\xi)|\,d\xi
 \le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}.
@@ -4505,7 +4566,7 @@ Gaussian factor is not an additional term in the ratio.
 Those two packages leave a nonzero multiple of \(1/n\). The width by itself
 is the incompatible package. The adjustment of the vertex radii contributes
 the further term \(-\gamma k/n\), and with that term the width cancels, which
-is Theorem~\ref{thm:matching-linear-rate}.
+is Conjecture~\ref{thm:matching-linear-rate}.
 \end{remark}
 
 \begin{lemma}[Shifted radii for a matching union]
@@ -4574,7 +4635,7 @@ the \(2k\)-set, so \(\|\Delta\|_F=O(\sqrt{k})\), and
 \(\|H^{-1}\|=O(1/n)\). The product is \(O(k/n^2)\).
 \end{proof}
 
-\begin{theorem}[Matching variance throughout the linear band]
+\begin{conjecture}[Matching variance throughout the linear band]
 \label{thm:matching-linear-rate}
 Let \(n\) be even and let \(\min(D,n-D)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
@@ -4582,9 +4643,29 @@ with \(Dn\) even. Let \(Y\) be the number of perfect matchings in the uniform
 \[
 \frac{\Var Y}{(\EE Y)^2}=O_c\Bigl(\frac1{n^2}\Bigr).
 \]
-\end{theorem}
+\end{conjecture}
 
-\begin{proof}
+\begin{remark}[Heuristic derivation of Conjecture~\ref{thm:matching-linear-rate}; not a proof (r181)]
+\label{rem:matching-linear-rate-heuristic}
+The computation below was formerly presented as a proof. It is a formal
+expansion and has a gap. The extension counts \(N(H)\) are evaluated by the
+saddle-point argument of~\cite{PlusOneV1}, whose error on the box
+\(\max_j|\theta_j|\le n^{-1/2+1/20}\) is \(O(n^{-1/4})\) relative, and whose
+cubic and quartic terms inside the box (the analogue of the constant \(c_m\)
+of Hypothesis~\ref{hyp:mllt}) are not expanded in the host. A statement at
+relative order \(1/n^2\) needs the ratio \(N(H)N(\emptyset)/N(M)^2\) to that
+order, uniformly over the overlap, and no estimate here or
+in~\cite{PlusOneV1} controls it beyond \(o(1)\). The same applies to the rate
+\(O(1/n)\) and the half-degree rate \(O(1/n^2)\) of~\cite{PlusOneV1}.
+At that precision the argument can give at most \(\Var Y/(\EE Y)^2=o(1)\),
+which is Theorem~band of~\cite{PlusOneV1} (not refereed here).
+Every statement whose proof cites this conjecture is conditional on it:
+Lemmas~\ref{lem:matching-step-l1} and~\ref{lem:deletion-density}, and the
+peel statements that use them.
+Theorem~\ref{thm:long-step} no longer depends on it.
+Monte Carlo values for \(n\le20\) (\texttt{v2/scripts/r181\_matching\_relvar\_mc.py})
+are consistent with \(O(1/n^2)\) and do not test it sharply.
+
 Write \(a=D/n\), \(\gamma=(1-a)/a\), and \(\lambda=(D-1)/(n-2)\).
 The ratio \(\EE[Y^2]/(\EE Y)^2\) is the average, over the intersection \(K\) of
 two uniform perfect matchings, of the extension ratio
@@ -4595,7 +4676,7 @@ only at order \(1/n^2\). The fourth derivative of \(\eta\) is bounded on
 \([c/2,1-c/2]\), so the Lagrange remainder in
 Proposition~\ref{prop:origin-linear} is \(O_c((k^4+1)/n^2)\) on this longer
 range, not only for a bounded overlap. The coefficient of \(1/n\) at \(L=1\)
-reduces to \(\gamma(k-1)\), and that reduction was checked. Thus
+reduces to \(\gamma(k-1)\): at \(L=1\) the two displayed terms of Proposition~ef{prop:origin-linear} are \(-\gamma/n\) and \(+\gamma k/n\). Thus
 \[
 \log R_{\mathrm{ent}}(k)
 =
@@ -4613,8 +4694,8 @@ the three host densities and multiplied by \(n\), has constant term
 \[
 W(k)=\frac{4a^2 k-2a^2-2ak+1}{2a^2}.
 \]
-The series agrees with \(W(k)\), and the algebraic reduction of \(W\) was
-checked. The angular traces of Remark~\ref{rem:matching-trace-coefficient}
+The series agrees with \(W(k)\); this is an exact rational-function expansion
+in \(\mathbb{Q}(a)[k]\) (script 	exttt{r181\_reduction.py}). The angular traces of Remark~\ref{rem:matching-trace-coefficient}
 contribute \((1/2-k)/n\).
 The logarithm of the ratio is therefore the main term plus \(c(k)/n\), where
 \[
@@ -4630,15 +4711,20 @@ e^{-(\lambda^{-1}-1)/2}\EE[\lambda^{-K}]
 \]
 and \((\lambda^{-1}-1)/2=(1-a)/(2a)+O(1/n)\).
 The same tilt has mean \(1/(2a)+O(1/n)\).
-Substituting that mean into \(c\) and adding \((1-a)/(2a)\) produces \(0\).
-The identity was checked.
+Substituting that mean into \(c\) and adding \((1-a)/(2a)\) produces \(0\):
+indeed \(c(k)=(a-1)(2ak+a-1)/(2a^2)\), which at \(k=1/(2a)\) equals
+\(-(1-a)/(2a)\) (exact check in 	exttt{r181\_reduction.py}).
+This proof takes from~\cite{PlusOneV1} that the Gaussian integrals of the three hosts
+differ in the ratio only through the determinant, trace and radius terms listed above,
+so that no further host-dependent \(1/n\) term arises from the cubic and quartic
+cumulants; that input is not re-derived here.
 The average of the ratio over \(k\le\log n\) is therefore \(1+O_c(1/n^2)\).
 The tail \(k>\log n\) is negligible, as in the linear-band argument
 of~\cite{PlusOneV1}, because it is bounded by a constant multiple of
 \(\EE[\lambda^{-K}1_{K>\log n}]\).
-\end{proof}
+\end{remark}
 
-\begin{lemma}[One matching deletion has total variation \(O(1/n)\)]
+\begin{lemma}[One matching deletion has total variation \(O(1/n)\); conditional on Conjecture~\ref{thm:matching-linear-rate}]
 \label{lem:matching-step-l1}
 Let \(n\) be even and let \(\min(d,n-d)\ge cn\) for a fixed \(c\in(0,1/2]\),
 with \(dn\) even and \(d\le n/2-1\).
@@ -4656,7 +4742,7 @@ At degrees \(d\ge n/2\) the same bound holds after complementation.
 \begin{proof}
 Let \(Z\) be the number of perfect matchings in the complement of a uniform
 \(d\)-regular graph, and let \(Y\) be the number in a uniform \((d+1)\)-regular
-graph. Theorem~\ref{thm:matching-linear-rate} gives relative variance
+graph. Conjecture~\ref{thm:matching-linear-rate} gives relative variance
 \(O_c(1/n^2)\) for both, since the complement has degree \(n-1-d\).
 Write \(\mathcal T_d\) and \(\mathcal T_{d+1}\) for the two sets of graphs, and
 write \(B\) for the bipartite graph of containments that differ by a perfect
@@ -9939,13 +10025,12 @@ Proposition~\ref{prop:mid-window-residue} retracts an earlier claim that the rat
 The formal cubic \(L^3/(4n)\) is not the relative variance.
 
 \paragraph{Theorem~\ref{thm:long-step}.}
-The deletion is the matching chain in that theorem.
-Theorem~\ref{thm:matching-linear-rate} is the \(O(1/n^2)\) matching variance,
-and Lemma~\ref{lem:matching-step-l1} is the resulting \(O(1/n)\) total variation
-of one step.
-Flatness of both factor counts is a separate sufficient condition, by
-Theorem~\ref{thm:long-from-flat}, and is Theorem~\ref{thm:factor-moment} on
-\(L=\omega(\sqrt{n})\).
+The deletion follows from flatness of both factor counts, by
+Theorem~\ref{thm:long-from-flat}; that flatness is
+Theorem~\ref{thm:factor-moment-sparse} on \(L=\omega(\sqrt{n})\).
+The matching chain (Conjecture~\ref{thm:matching-linear-rate} and
+Lemma~\ref{lem:matching-step-l1}) is not proved, and the window
+\(L\asymp\sqrt n\) is open (Remark~\ref{rem:long-step-window}).
 On the range \(L^2=o(n)\) the factor variance is
 Theorem~\ref{thm:linear-below-sqrt}, and the resulting deletion is
 Theorem~\ref{thm:deletion-below-sqrt}.
