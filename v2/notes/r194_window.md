@@ -78,7 +78,7 @@ square) before the cumulant expansion. With the lemma, each far vertex costs e^{
 gain of e^{−Ω(L)}, C0 disappears, and the window closes down to L ≫ n^{1/3} (with s, ε re-tuned
 near n^{1/3}). Without it, nothing new is proved. Estimated size: a full round on its own.
 
-## 4. Gap in the written proof of thm:mllt-sparse (for r196)
+## 4. Gap in the written proof of thm:mllt-sparse (found independently by r196)
 
 The annulus step bounds I(ξ), the integral with **exactly one** vertex x outside B_s and all
 others in B_s. Configurations with **two or more** vertices outside B_s are not covered:
@@ -90,9 +90,9 @@ others in B_s. Configurations with **two or more** vertices outside B_s are not 
 
 At linear a (`thm:mllt`) the loss is O(1) and there is no gap. For a → 0 there is one. The
 repair is the multi-vertex version of the tilt with small tilts, i.e. the same signed lemma as
-§3 restricted to |ξ|∞ → 0. Until r196 settles it, `thm:mllt-sparse` → `thm:factor-moment-sparse`
+§3 restricted to |ξ|∞ → 0. r196 (merged during this round) reports the same gap, item (A) in r196_mllt_sparse.md, and tags the theorem. Until it is repaired, `thm:mllt-sparse` → `thm:factor-moment-sparse`
 → `thm:long-step` (√n = o(L)) rests on that step. This is recorded in `rem:long-step-window`.
-I did not change the theorem's status, to avoid colliding with r196, which owns that proof.
+r196 also flags the structural proof of `lem:sparse-second-diff`; r195's exact Δ₂ ≡ 0 bears on it. So the formal 1/L in §3 rests on r195/r196.
 
 ## 5. Changes
 
@@ -104,7 +104,7 @@ I did not change the theorem's status, to avoid colliding with r196, which owns 
 
 ## 6. Next
 
-1. r196: settle §4. If it is a real gap, the range √n = o(L) needs the multi-vertex tilt.
+1. §4 is confirmed by r196. The range √n = o(L) needs the multi-vertex tilt.
 2. A dedicated round: the signed tilted-bulk lemma (§3). It would fix §4 and close the window
    in one go.
 3. Alternatively, (W1) or any v_ℓ = o(ℓ²/n) (r193 line) closes the window through

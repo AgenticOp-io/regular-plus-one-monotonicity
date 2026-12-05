@@ -184,7 +184,7 @@ Still missing (no fake closes):
 | residual-moment-bim | Open (BIM length \(m\gg\sqrt\delta\); formal scale \(\Theta(n/(\delta m))\)) |
 | factor-moment | **Closed** (Theorem factor-moment): complementary + linear-below-sqrt + mllt-sparse for every \(n^{1/2}=o(L)\) |
 | factor-rate | **Closed** as Theorem factor-rate (complementary / dense / linear / \(n^{3/4}=o(L)\)) |
-| factor-rate-mid | **Closed** as Theorem factor-rate-mid-fail: residue \(287(1-\lambda)/(216\lambda\,na)\) |
+| factor-rate-mid | **Closed** as Theorem factor-rate-mid-fail: residue \(287(1-\lambda)/(216\lambda\,na)\) | **[SUPERSEDED r195: residue is 0, see r195_midfail_constant.md]**
 | long-step | **Closed** outside the window \(L\asymp\sqrt n\) (r181): below by deletion-below-sqrt, above by factor-moment-sparse + long-from-flat. matching-linear-rate is now a conjecture (its "proof" was a formal expansion); the window needs matching relvar \(o(1/n)\) or factor relvar \(\to0\) at \(L\asymp\sqrt n\) |
 
 ## Next
