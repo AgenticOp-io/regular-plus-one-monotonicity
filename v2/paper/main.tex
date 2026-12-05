@@ -5832,7 +5832,7 @@ including overlaps up to \(T=1810\)
 (\texttt{v2/scripts/residual/r2\_worker2\_peel.py}).
 \end{proof}
 
-\begin{remark}[Status of (R\(2^*\)) (rounds r95, r100, r101)]
+\begin{remark}[Status of (R\(2^*\))]
 \label{rem:r2star-status}
 (R\(2^*\)) is proved modulo the r88 hand steps, which no one has refereed (the interval arithmetic of r110 and r139 checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
 and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
@@ -6312,7 +6312,7 @@ By Cauchy--Schwarz \(\EE P_{\rm exc}\le\sqrt{\EE[P_{\rm exc}^2]}=o(\EE P_L)\), s
 Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \end{proof}
 
-\begin{remark}[Rounds r52--r60 on the gap-2 Chernoff and the Gamma-cumulant step]
+\begin{remark}[Gap-2 Chernoff and Gamma-cumulant step: status]
 \label{rem:rounds-r52-r60}
 These rounds advance the reduction from binomial second moment M2 to the pure-case
 Gamma-cumulant bound. Gap~2 (which three items remain open) is part of Lemma~\ref{lem:avoid-overlap}
@@ -6353,7 +6353,7 @@ of the c0, c1 numerics. The core reduction (window-to-pure-case with error track
 is now complete.
 \end{remark}
 
-\begin{remark}[Rounds r61 and r63: the pure-case Gamma step and gap~2 in per-factor form]
+\begin{remark}[Pure-case Gamma step and gap~2 in per-factor form]
 \label{rem:rounds-r61-r63}
 Notation as in Remark~\ref{rem:rounds-r52-r60}: \(t=1/\chi^2_{n+1}\),
 \(Z=\EE_t[\Xi(tw)]\), \(\Phi=\ln\Xi(tw)\), \(a=\Phi'(q_1)\), and \(F_2=\Phi_1q_1+\Phi_2q_2+\kappa_2\Phi_1^2/2\)
@@ -6390,7 +6390,7 @@ It settles gap~2 only in the per-factor form of r52. It does not check that the 
 this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100, modulo the unrefereed r88 hand steps (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
 
-\begin{remark}[Rounds r62--r68: lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
+\begin{remark}[Lemma (M) on regular bases and the \(k\)-cycle statement without (M)]
 \label{rem:rounds-r62-r68}
 \emph{Summary.} Lemma (M) in its original form (a 4th-cumulant bound for the degree-sequence ratio) is \textbf{not proved}.
 It is \textbf{bypassed}: the \(k\)-cycle first-order statement below no longer uses it.
@@ -6483,7 +6483,7 @@ values \(\PP(uv\in G)=D/(n-1)\) and
 \texttt{v2/notes/r27\_growing\_D.md}).
 \end{remark}
 
-\begin{remark}[Rounds r32--r38 on growing degree and the peel: what is and is not proved]
+\begin{remark}[Growing degree and the peel: what is and is not proved]
 \label{rem:rounds-r32-r38}
 \emph{Proved.}
 (r32) The collision/Bonferroni bound S1 is proved, elementary and uniform in
@@ -6547,7 +6547,7 @@ Kotecky--Preiss cluster expansion on \(D\le cn^{1/4}\) (with weaker error
 \(O(D^2/n^2)\)) are the routes named, neither carried out.
 \end{remark}
 
-\begin{remark}[{Rounds r40--r41: growing-\(D\) E3 and the overlap tail (sketches)}]
+\begin{remark}[{Growing-\(D\) E3 and the overlap tail (sketches)}]
 \label{rem:rounds-r40-r41}
 Both items are \emph{sketch level}; nothing here is upgraded to a theorem.
 
@@ -6690,7 +6690,7 @@ The case \(D=3,4\) needs no separate proposition, since the chain can be oriente
 
 \emph{Status; what is not rigorous.}
 \begin{itemize}
-\item \emph{Proof status after r74--r86.} Round r86 (\texttt{scripts/r86\_assembly.py}, exact fractions, asserts pass; \texttt{v2/notes/r86\_assembly.md}) chains every input through the \S4(e),(g) bookkeeping and the \S5 product: Lemma~A$'$, the law $Q$ and the conditioned moment bounds (r76, r80, r82), the two-switch identity for all $n$ (r84), the first-run marginals (r77, r85), $T,Z_s$ (r74, r79) and the \S4(c),(d) constants (r77, r81). The bookkeeping identity $k-S_u/D-X=B/D$ and the brackets $b_j$ are verified exactly for every chain step, $k\le40$. The audit found and fixed three points. (i) The cross term of $(1+l_1)/(1+l_2)$ was bounded with $|l_2|\le2.01/n$, which omits the error $e_3$ in $l_2$; with $|l_2|\le72/n$ it adds about $12k+140D$ to $\theta$. (ii) The tail of $a_vR_2$ carried a stray factor $18$, since $(K)_2/(d_v(d_v-1)(d_v-K))\le1$ for $K<d_v$; removing it lowers $c_D$ from $12162.5$ to $2780.8$, so $\theta=(5.763k^2+302.3k+2780.8D)/n^2$. (iii) The bound $|\Theta|\le1.01k\theta_{\max}$ in \S5 is false at the corner $k=3$, $D=n/30$ with the old $c_D$; it is replaced by $|\Theta|\le y/(1-y)$, $y=k\theta_{\max}\le0.0715$. The result is $n^2|\varepsilon|\le0.351k^4+7.51k^3+327.9k^2+3005kD$, where $3005\approx\Phi c_D=1.0806\cdot2780.8=3004.9$ (recomputed in r171 by running \texttt{scripts/r86\_assembly.py}; the product factor is $\Phi=1.0806$, not $1.1$; $1.1\cdot2780.8=3058.9$ would be the pre-r86 factor), so the coefficients of the theorem hold coefficientwise (a grid of $324$ corners with the exact products agrees). The $\theta$-constants rest on hand proofs in r77, r82, r84, r85 (the $n=8$ brute forces check identities only), the probability estimates were not re-derived line by line in r86, and there is no external referee: the theorem is proved modulo those hand proofs, unrefereed.
+\item \emph{Proof status.} Round r86 (\texttt{scripts/r86\_assembly.py}, exact fractions, asserts pass; \texttt{v2/notes/r86\_assembly.md}) chains every input through the \S4(e),(g) bookkeeping and the \S5 product: Lemma~A$'$, the law $Q$ and the conditioned moment bounds (r76, r80, r82), the two-switch identity for all $n$ (r84), the first-run marginals (r77, r85), $T,Z_s$ (r74, r79) and the \S4(c),(d) constants (r77, r81). The bookkeeping identity $k-S_u/D-X=B/D$ and the brackets $b_j$ are verified exactly for every chain step, $k\le40$. The audit found and fixed three points. (i) The cross term of $(1+l_1)/(1+l_2)$ was bounded with $|l_2|\le2.01/n$, which omits the error $e_3$ in $l_2$; with $|l_2|\le72/n$ it adds about $12k+140D$ to $\theta$. (ii) The tail of $a_vR_2$ carried a stray factor $18$, since $(K)_2/(d_v(d_v-1)(d_v-K))\le1$ for $K<d_v$; removing it lowers $c_D$ from $12162.5$ to $2780.8$, so $\theta=(5.763k^2+302.3k+2780.8D)/n^2$. (iii) The bound $|\Theta|\le1.01k\theta_{\max}$ in \S5 is false at the corner $k=3$, $D=n/30$ with the old $c_D$; it is replaced by $|\Theta|\le y/(1-y)$, $y=k\theta_{\max}\le0.0715$. The result is $n^2|\varepsilon|\le0.351k^4+7.51k^3+327.9k^2+3005kD$, where $3005\approx\Phi c_D=1.0806\cdot2780.8=3004.9$ (recomputed in r171 by running \texttt{scripts/r86\_assembly.py}; the product factor is $\Phi=1.0806$, not $1.1$; $1.1\cdot2780.8=3058.9$ would be the pre-r86 factor), so the coefficients of the theorem hold coefficientwise (a grid of $324$ corners with the exact products agrees). The $\theta$-constants rest on hand proofs in r77, r82, r84, r85 (the $n=8$ brute forces check identities only), the probability estimates were not re-derived line by line in r86, and there is no external referee: the theorem is proved modulo those hand proofs, unrefereed.
 \item The tail constants \(T=129.6\) and \(Z_s=66.3552\) are \emph{proved analytically} for all \(n\) in the regime (round r74, exact-rational check in \texttt{v2/scripts/r74\_tail\_constants.py}; first sketched in r69). Round r79 re-derives both values by a second, independent route, so they no longer rest on r74 (\texttt{v2/scripts/r79\_T\_Zs.py}, exact fractions; \texttt{v2/notes/r79\_T\_Zs.md}). The \(j=2\) terms give the suprema as below; the terms \(3\le j\le7\) are enumerated exactly at \(x=1/30\) (maximum \(39.83\)); and for \(j\ge8\), \(D\le3j\) and \(j^j/j!\le e^j<3^j\) give \(F(j)<2700j(0.432)^j\le g(8)<26.3\). The only inputs are \(x\le1/30\), \(d_v\in[\max(2,D-2),D]\) (r68 \S2, \S6) and \(e<3\). \(T\) enters the probability bounds through the moment bound \(P(K\ge m)\le2\lambda^m/m!\), which r79 does not cover. (Superseded by the r86 item below: the \(kD\) coefficient there is \(\Phi c_D=1.0806\cdot2780.8=3004.9\), not \(1.1c_D\); the old figures \(1.1c_D=13999.76\) (exact \(Z_s\)) and \(14000.18\) (\(Z_s\) rounded to \(66.4\)) belong to the pre-r86 constant \(c_D\approx12\,000\) and are history. The stated \(1.41\cdot10^4\) is kept as a loose bound.) The argument: with \(x=D/n\le1/30\), the terms with \(m=2\) (resp.\ \(d_v=2\)) equal \(1.0368\,D^3\) with \(D\le5\) (resp.\ \(D\le4\)); every term with \(m\ge3\) is increasing in \(x\) and at most \(h(m)=900(2m+1)(0.048(2m+1))^m/m!\), and \(h\) is decreasing with \(h(3)<40\). The sups are attained, so these values are exact. See \texttt{v2/notes/r74\_tail\_constants.md}.
 \item Round r75 re-derived most remaining constants in exact rationals (\texttt{v2/scripts/r75\_constants\_exact.py}) and found no error beyond the omitted cross term; the r68 \S4(e),(g) constants were then handled in r76 (next item).
 \item Round r76 (\texttt{v2/scripts/r76\_sec4eg\_exact.py}, exact fractions, asserts pass) re-derived the r68 \S4(e),(g) constants. The derived upper bounds are no larger than the stated ones, but three stated values do not hold as summed: \(153k\) (the rounded pieces give \(135+13.8+4.42=153.22\)), \(1260D\) (the stated pieces plus the wasteful \(100/n\) step give \(1305.1D\)), and \(1270D\) (since \(1260/0.99>1270\)). True bounds hold with corrected pieces: \(147.87k\); \(1195.5D\), using the sharper \(|\delta-a_v/d_v|\le8/n\); and \(1207.6D\le1270D\) for \(\theta\). The derived constants were then \(c_D=12120.5\), \(1.1c_D=13332.5\) (history; superseded by \(c_D=2780.8\) in r86 below). Still taken as given, not re-derived: \(|Q(ws\mid uw\text{ out})-Q(ws)|\le2.1b^2\); \(\mathbb E[1_{ws}K]\le2.1b(\lambda+b)\); \(|R_\sigma|\le k(3.7k+150)/n^2\); the expansion of \(q\); the \S4(c) constants \(3.74\) and \(4.7\); and the unwritten step constants \(100/n\), \(150\). So \S4(e),(g) are checked for arithmetic consistency, not fully derived from the text. Notes: \texttt{v2/notes/r76\_sec4eg.md}.
@@ -6698,7 +6698,7 @@ The case \(D=3,4\) needs no separate proposition, since the chain can be oriente
 \item Round r80 (\texttt{scripts/r80\_moment\_bound.py}, exact, asserts pass; \texttt{v2/notes/r80\_moment\_bound.md}). Proved: the counting step of Lemma~A' for all $n$ (switching $G\mapsto G-xy-ab+xa+yb$ with forward count $\ge M-2D^2-6D-2h$ and backward count $\le d_xd_y$; the $n\le9$ brute force was only a check), and the moment bound $\mathbb E(K)_m\le\lambda^m(1+m/(1.2D))\le 2\lambda^m$, hence $\mathbb P(K\ge m)\le 2\lambda^m/m!$, for every $m\ge0$ and every $n$ in the regime, for the unconditioned base law ($m>D$ is trivial since $K\le d_v\le D$). Not covered: the conditioned versions $\mathbb P(K\ge m\mid A)$ (rely on r76/r77's $1/(1-b)$ factor and law $Q$), and the carried-over base hypotheses $M\ge nD-2k$, $d_s\ge D-2$, $|F_s|\le2$. The \S4(d) constants and $T,Z_s$ are not touched.
 \item Round r82 (\texttt{v2/scripts/r82\_conditioned.py}, exact, asserts pass; \texttt{v2/notes/r82\_conditioned.md}) closes the conditioned bounds and the base hypotheses.
 \emph{Base hypotheses, derived.} Conditioning on a path \(H\subset G\) is exactly the uniform law on degrees \(D-\deg_H\) avoiding \(F=H\) (bijection \(G\mapsto G-H\)). So every chain base and every chain law \(Q_j\) has deficit \(\le2k\), \(d_s\ge D-2\) and \(|F_s|\le2\). This is brute-force checked at \(n=8\).
-\emph{Gap found and closed.} In the first run \S4(f), the law \(Q\) of an auxiliary marginal \(p_{us}\) with \(s\) an interior path vertex has \(|F_s|=3\) and \(d_s=D-3\), outside Lemma~L's hypotheses. Lemma~A' is re-proved with only max degree \(\le D\), deficit \(\le4k\) and \(|F_x|,|F_y|\le3\) (exclusion \(2D(D+1)+D(|F_x|+|F_y|)+2h\), denominator \(\ge0.9nD\)), so \(P(H\mid H_0)\le b^{|H|}\) holds on every law used.
+\emph{Repaired step.} In the first run \S4(f), the law \(Q\) of an auxiliary marginal \(p_{us}\) with \(s\) an interior path vertex has \(|F_s|=3\) and \(d_s=D-3\), outside Lemma~L's hypotheses. Lemma~A' is re-proved with only max degree \(\le D\), deficit \(\le4k\) and \(|F_x|,|F_y|\le3\) (exclusion \(2D(D+1)+D(|F_x|+|F_y|)+2h\), denominator \(\ge0.9nD\)), so \(P(H\mid H_0)\le b^{|H|}\) holds on every law used.
 \emph{Law \(Q\).} \(G\mapsto G-uv\) maps \(\mathrm{law}(G\mid A)\) onto \(Q(\cdot\mid uw\notin G')\), and \(K\) is unchanged on \(A\). Hence \(\mathbb E[g(K)\mid A]\le\tfrac{25}{24}\mathbb E_Qg(K)\) for every \(g\ge0\), \(\mathbb E[(K)_m\mid A]\le\tfrac{25}{24}(1+\tfrac{m}{1.2D})\lambda^m\) and \(\mathbb P(K\ge m\mid A)\le\tfrac{275}{144}\lambda^m/m!\) for all \(m\). The \(z\)-term satisfies \(z\le\tfrac{11}{6}b\lambda^{d_v}/d_v!\). The largest conditioning set used is \(2D\).
 \emph{Correction to r78.} \(\mathbb E_Q(K)_2\le\lambda^2\) drops the \(1\{vw\}\) term; the correct bound is \(\lambda^2(1+5/(3D))\). The constants \(466\) and \(932\) still hold (\(362.88\) and \(725.76\) with the crude ratio; true suprema \(97.92\) and \(195.84\)).
 Not re-audited in r82: the two-switch identity, r77's other \S4(f) steps, and the \S4(e),(g) bookkeeping.
@@ -6712,7 +6712,7 @@ Not re-audited in r82: the two-switch identity, r77's other \S4(f) steps, and th
 \end{itemize}
 \end{remark}
 
-\subsection{Results merged from rounds r129 and r140}
+\subsection{Further cumulant and size-bias lemmas}
 \label{sec:r129-r140}
 
 \subsection{The third and fourth cumulants of the overlap}
@@ -7251,7 +7251,7 @@ d_3^{(3,5)}+d_1^{(3,5)}-2d_2^{(3,5)}
 \]
 and the residue \(\lim_{a\to0}a\,\Delta d^{(3,5)}\) equals \(\tfrac{11}6\cdot\tfrac{1-\lambda}\lambda\) at
 \(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
-\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+\emph{Correction.} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
 edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
@@ -7275,7 +7275,7 @@ d_3^{(3,3,4)}+d_1^{(3,3,4)}-2d_2^{(3,3,4)}
 \]
 and the residue equals \(-\tfrac{13}3\cdot\tfrac{1-\lambda}\lambda\) at
 \(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
-\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+\emph{Correction.} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
 edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
@@ -7293,7 +7293,7 @@ d_3^{(4)}+d_1^{(4)}-2d_2^{(4)}
 \]
 and the residue equals \(2\cdot\tfrac{1-\lambda}\lambda\) at
 \(\lambda\in\{\tfrac15,\tfrac14,\tfrac13,\tfrac12,\tfrac23\}\). Here \(d_1\) is the true host-only value (it vanishes at \(\lambda=\tfrac12\)).
-\emph{Correction (r185).} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
+\emph{Correction.} The values printed in earlier versions came from an incomplete diagram list (no pairs of disjoint
 edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
@@ -10434,7 +10434,7 @@ Proposition~\ref{cor:factor-rate-sparse}.
 
 \begin{proposition}[Weight \(-2\) cancellation: the \(287/216\) residue is replaced by \(0\); (conditional on IM25)]
 \label{prop:mid-window-residue}
-\emph{(r185 retraction, r195 proof.)} Earlier versions stated that for
+\emph{(Retraction and proof.)} Earlier versions stated that for
 \(n^{1/2}\ll L=O(n^{3/4})\) one has
 \(\Var Z/(\EE Z)^2\sim 287(1-\lambda)/(216\lambda L)\ne o(L^3/n^3)\). That claim is false.
 Write \(a=L/(n-1)\), \(\lambda=D/(n-1)\), and let \(h_m\) be as in Lemma~\ref{lem:sparse-second-diff}.
