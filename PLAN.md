@@ -1,4 +1,4 @@
-# Plan: close r192's gaps (r221-r228) -- PROPOSED by the manager chat 2026-12-05, not started; awaiting user approval
+# Plan: close r192 gaps (r221-r228) -- APPROVED by user 2026-12-05 ("continue"), started
 
 User rule (2026-12-04, same as below): `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial" or "refuted"/"downgraded". Build main.tex and program.tex in a clean temp copy of v2/paper (an old untracked main.aux shadows in-place builds): 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". Gap ids G1-G31 are from `v2/notes/r192_referee.md`.
 
