@@ -72,8 +72,8 @@ Proposition~\ref{thm:factor-rate}); the matching variance \(O(1/n^2)\) at every 
 \item \textbf{Open.} Conjecture~Q (Chernoff-scale sandwich) and
 Conjecture~config-split. They are stated in \texttt{program.tex}.
 \end{enumerate}
-The labels in the status table of Section~\ref{sec:status} give the status of every
-named statement. The input table is generated from the dependency ledger.
+The labels in the status table of Section~\ref{sec:status} give the status of the
+main statements it lists. The input table is generated from the dependency ledger.
 
 \section{Prior art and status}
 \label{sec:status}
@@ -86,8 +86,7 @@ a corollary gives nesting \(G_{d_1}\subset G_{d_2}\) with \(d_2-d_1=\Omega(d_1)\
 Other nesting results: \cite{Gao21} (\(d\to d+1\) for \(\omega(1)=d\le n^{1/3}\)) and the dense
 results of Gao--Isaev--McKay. The full nesting conjecture is open. These statements are taken from
 the introductions of those papers; their proofs were not re-read for this paper.
-\item The long step at linear length is implied by the \(\Omega(d)\) nesting of~\cite{BIM25}
-(Corollary~\ref{cor:long-step-linear}). The contribution here is \(L=o(n)\) at linear degrees,
+\item The long step at linear length (Corollary~\ref{cor:long-step-linear}) is proved here from the factor moment. For \(L=\Omega(d)\) it is also a consequence of the \(\Omega(d)\) nesting of~\cite{BIM25}, which we do not use. The contribution here is \(L=o(n)\) at linear degrees,
 which is conditional (Proposition~\ref{thm:long-step}).
 \item The ordered-peel theorem through \(\sqrt n\) (Outline~\ref{thm:peel-second-moment-sqrt},
 Corollary~\ref{cor:peel-flat-sqrt}) holds at linear degree only, rests on the
@@ -181,6 +180,60 @@ and \(\lVert\boldsymbol\delta\rVert_1=O(\varLambda^{-1}n^{-1})\lVert\boldsymbol 
 
 
 
+
+\subsection{Further cited inputs: source-check status (r224)}
+\label{sec:tools-status}
+
+``Read'' means the statement was compared with a rendered page of the source in this audit
+(r179 or r224). Nothing marked ``not read'' is used as more than a quoted premise, and every
+statement that depends on it carries that dependence.
+
+\emph{McKay~\cite{McK11}, arXiv:1002.3018v2 (read, r224).}
+Theorem~3: constants \(a,b>0\), \(a+b<\tfrac12\); there is \(\varepsilon=\varepsilon(a,b)>0\) such that, if
+\(d_j-d\) and \(x_j=O(n^{1/2+\varepsilon})\) uniformly in \(j\), \(|X|=O(n^{1+2\varepsilon})\), and
+\(\min\{d,n-d-1\}\ge n/(3a\log n)\) for large \(n\), then, as \(n\to\infty\),
+\(G(\boldsymbol d,X)=\sqrt2\,\widehat G(\boldsymbol d,X)\exp\bigl(\tfrac14-\tfrac{R^2}{16A^2n^4}+\tfrac{\lambda|X|^2}{(1-\lambda)n^2}-\tfrac{D}{2An^2}+O(n^{-b})\bigr)\),
+where \(G(\boldsymbol d,X)\) counts graphs with degrees \(\boldsymbol d\) and no edge in common with \(X\),
+\(\lambda=d/(n-1)\) (average degree over \(n-1\)), \(A=\tfrac12\lambda(1-\lambda)\). Corollary~5 (regular \(\boldsymbol d\)) gives
+\(\mathrm{hit}(\boldsymbol d,X)\) with exactly the exponent of~\eqref{eq:mckay-hit}, and Corollary~6 at \(x_j\equiv1\) gives
+exponent \((1-\lambda)/(4\lambda)+O(n^{-b})\) for a perfect matching; both agree with the text of~\eqref{eq:mckay-hit} and Theorem~ef{thm:uniform-moments}. The \(O(n^{-b})\) is stated for a sequence \((\boldsymbol d,X)\) as \(n\to\infty\), not with a displayed uniform
+constant; uniformity over all admissible \((d,X)\) with fixed \(a,b\) is the usual reading and follows from the sequence form by the
+same diagonal argument as in Lemma~\ref{hyp:gao6}. \(\varepsilon(a,b)\) is existential and not computed in the paper.
+So thm:uniform-moments uses exactly a stated corollary; the remaining risk is only this uniformity reading.
+
+\emph{Gao~\cite{Gao20}, arXiv:2012.01492v3, Theorem~6 (read, r224).} Hypotheses: \(M(\boldsymbol d)\) even,
+\(\Delta^2=o(M)\), \(H_1,H_2\) edge-disjoint with \(\boldsymbol d^{H_1}\preceq\boldsymbol d\), \(\Delta(H_2)=O(\Delta)\),
+\(\widetilde M=\Omega(M)\), \(uv\notin H_1\cup H_2\). Conclusion as in Lemma~\ref{hyp:gao6} (with \(H_2=\emptyset\)), with relative error
+\(1+O(\Delta^5n/M^3)\) (untilded \(M\)); the \(O\)-constant is not made explicit in the source. Lemma~\ref{hyp:gao6} and
+Proposition~\ref{prop:seq-gao} therefore rest on this published theorem and on nothing else; the one reading used is the
+sequence form of the constant (Lemma~\ref{hyp:gao6}, proof).
+
+\emph{Isaev--McKay~\cite{IM25}.} Assumptions~1.1, Theorems~1.2--1.3 are quoted above (r205). Read at source in r179: Theorem~2.4,
+Theorem~2.5 (the \(S_n\)-average of covariance differences is at most \(\mu\) for pairs sharing an index and \(\mu/n\) otherwise,
+coefficient \(\ell_1\)-differences at most \(\mu_\ell n^2C_\ell\); conclusion
+\(|\kappa_r(Y)-\kappa_r(\tilde Y)|=O(n^{r+1})\max C_{\ell_1}\cdots C_{\ell_r}(\mu+\sum\mu_j)\), \(r,\hat\ell=O(1)\)),
+Theorem~2.6 (quoted there from Isaev's earlier paper: \(\alpha\le1/100\), \(\sum_{t\ge u}\binom{t-1}{u-1}e^{3\alpha t/2}2^u\widehat\Delta_t(g)\le\alpha\)
+for all \(u\le s\) gives \(\mathbb Ee^{g}=(1+K)^n\exp(\sum_{r\le s}\kappa_r/r!)\), \(|K|\le e^{(100\alpha)^{s+1}}-1\)), and Lemma~2.7.
+Theorem~A.1 (r224): for a positive-definite symmetric \(M\) with least eigenvalue \(\mu_{\min}\) and a diagonal \(D_{\max}\) with entries in
+\([d_{\min},d_{\max}]\) and \(\|M-D_{\max}\|\le rd_{\min}/n\), part~(a) gives
+\(\|M^{-1}\|_\infty\le(rd_{\max}+\mu_{\min})/(\mu_{\min}d_{\min})\); the paper proves it by citing Isaev--McKay's earlier lemma
+(their Lemma~4.9), and uses it in the proof of Theorem~1.3 exactly as the body does, to get
+\(\|Q^{-1}\|_\infty=O(1/n)\) under Assumption~1.1(d). The matrix norm in the source's display is the \(\infty\)-norm; the
+reduction of main.tex's ``\(\|Q^{-1}\|_\infty=O(1/n)\)'' to it needs the diagonal-dominance parameters \(r,d_{\min},d_{\max},\mu_{\min}\) of \(Q(G)\),
+which are supplied by Assumption~1.1(d) as in the source's proof of Theorem~1.3.
+
+\emph{Ferber--Jain--Sudakov~\cite{FJS19}, Theorem~1.2 (read, r224).} A universal \(C>0\) such that for all large even \(n\) and
+\(d\ge(\tfrac12+n^{-1/C})n\), every \(d\)-regular graph on \(n\) vertices has at least \((1-n^{-1/C})\,(d/e^2)^{dn/2}\) distinct
+1-factorizations (the displayed lower bound is the source's; see Remark~\ref{rem:fjs-not-flat}).
+
+\emph{Hamiltonicity inputs (r179).} CFR02 Theorem~1(b) (\(3\le r\le c_0n\)) and KSVW01 Theorem~2.4 (\(\sqrt n\log n<d\le n-4\))
+were read; RW94 was \emph{not} read and is only a remark for constant \(D\) (redundant given CFR02).
+
+\emph{Not read at source (quoted premises only).} Penrose's tree-graph inequality (Section on the colouring count,
+r55--r63); Janson~\cite{Janson95} and Wormald~\cite{Wormald99} (small subgraph conditioning, \cite[Theorem~4.1]{Wormald99};
+\cite[Theorem~2.19]{Wormald99}, applied to a pairing of an arbitrary point set by the ``proof applies verbatim'' argument);
+Hoeffding~\cite{Hoeffding63} (classical, cited only for the standard inequality). The statements that rest on them keep that dependence:
+the Penrose input is a quoted standard input, and the Wormald~2.19 use is an extension by inspection of its proof, not a citation of its statement.
 
 \subsection{Companion results}
 \label{sec:companion-results}
@@ -472,7 +525,7 @@ At \(D=4,5,6\) the formula gives about \(0.0083\), \(0.0032\), and
 The counts are of the predicted order, nearly the same for the two lengths
 at \(D=4\), and far below \(L(L-1)/(2n)\).
 At fixed \(D\) the prediction is a theorem
-(Theorem~\ref{thm:fixed-degree-factor} below).
+(Outline~\ref{thm:fixed-degree-factor} below).
 The method rests on a configuration-model second moment, and at linear degree
 that model has a loop with probability \(1-o(1)\), so the second-moment input
 is the open statement itself.
@@ -2877,7 +2930,7 @@ With (a) and (b), \(|\int_{R\setminus T(\boldsymbol S)}F|\le e^{-\Omega(n^{2\var
 Adding the pieces gives \(\int F=2^mGe^{c_m+O(n^{-1}a^{-2})}\).
 \end{proof}
 
-\begin{lemma}[Second difference kills \(a^{-2}\)]
+\begin{lemma}[Second difference kills \(a^{-2}\); conditional on IM25 through Proposition~\ref{thm:mllt-sparse}]
 \label{lem:sparse-second-diff}
 Under the hypotheses of Proposition~\ref{thm:mllt-sparse},
 \[
@@ -2914,7 +2967,7 @@ summed, so all entries of \(\Sigma_m^{-1}\) enter (host--host and host--factor i
 cumulants of \(\pi_m\) (the one-colour factor \(\kappa_6\) included). And \(W_M(n)=\sum_{(P_1,\dots,P_r)}\prod\gamma\) is a
 rational function of \(n\) alone, independent of \((a,\lambda)\).
 Rescaling gives \(|c_M|\le Ca^{w}\). By exact enumeration of edge patterns, \(n^{-w-1}W_M(n)\) has a finite limit
-\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}). Being a rational function,
+\(w_M\) as \(n\to\infty\) (asserted for all \(50\) classes in \texttt{v2/scripts/r198\_second\_diff.py}; the classes, pairing counts and limits \(w_M\) are tabulated in \texttt{v2/notes/r222\_classes.txt}, produced by \texttt{v2/scripts/r222\_package\_identities.py}). Being a rational function,
 it then equals \(w_M+O(1/n)\). Hence a package of weight \(w\) equals
 \(n^{w+1}\sum_Mc_Mw_M+O(n^{w}a^{w})\).
 
@@ -3062,7 +3115,7 @@ the quotients \(1/2\) and \(1/3\).
 The count is not an asymptotic statement.
 \end{remark}
 
-\begin{remark}[Matching traces leave a density coefficient]
+\begin{remark}[Heuristic: matching traces leave a density coefficient; not used]
 \label{rem:matching-trace-coefficient}
 Let \(c\in(0,1/2]\) and let \(a=D/n\) satisfy \(c\le a\le 1-c\).
 For each fixed overlap \(k\), Proposition~\ref{prop:origin-linear} at \(L=1\)
@@ -3108,8 +3161,7 @@ At \(z=1/a\) the excess is \((1-a)/(2an)\).
 
 Averaging \(\frac{1-a}{a}(k-1)-k+\frac12\) against the \(z^k\)-tilt of a
 Poisson random variable of mean \(1/2\), whose mean is \(1/(2a)\), and adding
-that excess, produces the coefficient \((a-1)(2a-1)/(2a^2)\). The identity
-was checked. It vanishes at \(a=1/2\) and not at a general density in
+that excess, produces the coefficient \((a-1)(2a-1)/(2a^2)\). This coefficient, for the origin and trace package without the Gaussian factor, vanishes at \(a=1/2\) and not at a general density in
 \((0,1)\).
 
 The Gaussian factor \(-\frac{n-1}{2}\log(\lambda(1-\lambda))\), evaluated at
@@ -3117,11 +3169,11 @@ the three host densities, has \(1/n\) coefficient
 \((4a^2 k-2a^2-2ak+1)/(2a^2)\).
 Added to the origin and the first trace, the coefficient of \(k\) cancels.
 The averaged coefficient becomes \((1-a)/(2a^2)\), which equals \(1\) at
-\(a=1/2\). Both identities were checked. That value is incompatible with the
+\(a=1/2\). This is a different package from the one above, so the two values at \(a=1/2\) do not conflict. This remark is a heuristic computation and no statement depends on it. That value is incompatible with the
 \(O(1/n^2)\) rate in Proposition~half-rate of~\cite{PlusOneV1}, so this
 Gaussian factor is not an additional term in the ratio.
 
-Those two packages leave a nonzero multiple of \(1/n\). The width by itself
+With the Gaussian factor included the packages leave a nonzero multiple of \(1/n\); the width by itself
 is the incompatible package. The adjustment of the vertex radii contributes
 the further term \(-\gamma k/n\), and with that term the width cancels, which
 is the content of Proposition~\ref{thm:matching-linear-rate} (proved by a different
@@ -3231,8 +3283,8 @@ That is Proposition~\ref{thm:linear-below-sqrt}.
 The half-degree cancellation is the case \(a=1/2\) of a density-dependent
 identity. The stub \(k(k-1)/(Ln)\) does not see the host, but the tilt that
 extracts the linear overlap does, and the Bernoulli mean of the stub moves
-with that tilt. The screen still blocks the claim that the signed product
-tends to \(1\). The argument below keeps the stub as a main term.
+with that tilt. The claim that the signed product
+tends to \(1\) is not established at this point. The argument below keeps the stub as a main term.
 
 
 \section{Growing degree (S3)}
@@ -3674,7 +3726,7 @@ In the BIM range, \(D=\Theta(d^{8/9}(\log n)^{1/9})\) and
 \label{rem:growing-degree-scope}
 Proposition~\ref{thm:growing-degree-factor} (conditional on Hypothesis~\ref{hyp:d2phi}) gives the conclusion of
 Conjecture~residual-factor-sharp in the stated range, with the
-\(L\)-free shape of Theorem~\ref{thm:fixed-degree-factor} in place of
+\(L\)-free shape of Outline~\ref{thm:fixed-degree-factor} in place of
 \(m^2/\delta^3\); the rate \(1/(6\delta^3)\) itself is not tracked, since the
 window and concentration errors are only shown to be \(o(1)\).
 It settles item~(i) of Proposition~\ref{prop:residual-two-gaps} for exactly
@@ -3715,7 +3767,7 @@ with \(A=\widetilde M_2^2/\widetilde M^3+\widetilde M_2/\widetilde M^2
 +\sum_{(x,y)\in\mathcal W}\tilde d_x\tilde d_y/\widetilde M^2\) and \(B=\bar\phi/\widetilde M\).
 \end{lemma}
 \begin{proof}
-This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\); the hypothesis list below is taken from the statement as recorded in this paper (not re-read at source in the referee round r186). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/\widetilde M^3)=1+O(c^{-3}D^2/n^2)\).
+This is~\cite[Theorem~6]{Gao20} (arXiv:2012.01492v3) with \(d=D\mathbf 1\), \(H_2=\emptyset\), \(M=Dn\); the statement was read at source in r224 (arXiv:2012.01492v3, page image of Theorem~6; see Section~\ref{sec:tools}). Its hypotheses are: \(M\) even, \(\Delta^2=o(M)\) (here \(D^2=o(Dn)\), i.e.\ \(D=o(n)\)), \(\Delta(H_1)\le\Delta\), \(|H_2|=O(\Delta)\), \(\widetilde M=\Theta(M)\) (here \(\widetilde M=Dn-2|H_1|\ge cDn\)), and \(uv\notin H_1\cup H_2\). The displayed formula, with \(A\), \(\bar\phi\) and \(\mathcal W\), is the theorem's, and its error is \(1+O(\Delta^5n/M^3)\) with \(M=Dn\) the \emph{untilded} sum (r224 correction: the source has \(M\), not \(\widetilde M\)), which is \(1+O(D^2/n^2)\); the theorem states no dependence of the \(O\)-constant on \(c\), so \(C_G\) is read as depending on the fixed \(c\) through the hypothesis \(\widetilde M=\Omega(M)\).
 The theorem is a statement about sequences, so the constant is uniform in \(H_1,uv\) (this uses only that the \(O\)-constant of~\cite[Theorem~6]{Gao20} depends on \(c\) alone under \(\widetilde M\ge cM\)): if for some \(c\) and \((D_n)\) no \(C_G\) worked for any \(n_0\), choose for infinitely many \(n\) a pair \((H_1,uv)\) with \(|\eta|>m(n)D^2/n^2\), \(m(n)\to\infty\) slowly enough; this sequence satisfies all hypotheses and contradicts the theorem.
 The earlier quantitative form with \(D\le\varepsilon_0n\) is not claimed; only \(D=o(n)\) is used, and every consumer is an asymptotic statement.
 \end{proof}
@@ -4111,7 +4163,7 @@ If \(\sqrt{n}\log n<D\), then \(D-2>\sqrt{n}\log n-2\), and the identity
 \(n^{1/2}=o(D-2)\).
 \end{proof}
 
-\begin{proposition}[Matching inside every degree at least \(3\); (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Matching inside every degree at least \(3\); proved from cited Hamiltonicity theorems, no IM25 or PlusOneV1]
 \label{thm:long-matching-at-least-three}
 Let \(n\) be even, let \(Dn\) be even, and let \(3\le D\le n-1\). There is a
 coupling of a perfect matching \(M\) and a \(D\)-regular graph \(H\) with both
@@ -4153,9 +4205,9 @@ It does not identify selection item (iii) across isomorphism types.
 The next four statements are the process-to-Q, window, long-from-moment, and
 selection reductions of~\cite{PlusOneV1}.
 The proofs are repeated where they are short; some steps still cite the companion (not re-checked here), and
-Proposition~\ref{thm:window} is conditional with a hypothesis that restates its conclusion (Remark after it).
+Proposition~\ref{thm:window} is not one of them: it restates its conclusion and sits in Subsection ``Restatements that reduce nothing''.
 
-\begin{proposition}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\); (conditional on IM25, PlusOneV1)]
+\begin{proposition}[Nesting into \(\mu_{n-2}\) for every degree \(d\le n-4\); proved from cited Hamiltonicity theorems, no IM25 or PlusOneV1]
 \label{thm:unconditional-matching-gap-all}
 Let \(n\) be even. For each \(d\) with \(1\le d\le n-4\) and \(dn\) even there is a
 coupling of \(G\sim\mu_d\) and \(H\sim\mu_{n-2}\), both exactly uniform, with
@@ -4477,7 +4529,7 @@ The total variation is at most half of this quantity.
 Sending \(n\to\infty\) and then \(\alpha\to 0\) makes it \(o(1)\).
 \end{proof}
 
-\begin{proposition}[Matching peels add through every \(o(n)\) length]
+\begin{proposition}[Matching peels add through every \(o(n)\) length; (conditional on the recurrence below, unproved)]
 \label{prop:peel-budget}
 Let \(n\) be even and let \(d,L\) satisfy the hypotheses of
 Theorem~\ref{conj:long-step}.
@@ -4564,8 +4616,6 @@ Cauchy--Schwarz and the second-moment bound of the lemma bound that
 covariance by \(\sqrt{\varepsilon\cdot O(1/n^2)}\).
 The same alignment, fed with the older second-moment bound \(O(1/n)\), is
 Proposition~\ref{prop:aligned-peel} and stops at \(\sqrt{n}\).
-With the bound now in the lemma, the same formal recurrence solves through
-every length \(o(n)\).
 
 \begin{proposition}[Formal peel bound with the linear matching variance]
 \label{prop:aligned-peel-square}
@@ -4890,7 +4940,7 @@ Proposition~\ref{thm:peel-bounded-to-flat} needs only a bounded second moment,
 not a small one, so the step can be iterated once every fixed moment of the
 matching count is bounded.
 
-\begin{lemma}[Fixed moments of the matching count]
+\begin{lemma}[Fixed moments of the matching count; (conditional on PlusOneV1 and IM25)]
 \label{lem:fixed-moments}
 Fix \(c\in(0,1/2]\) and an integer \(r\ge 1\).
 Let \(n\) be even, let \(\min(D,n-D)\ge cn\), and let \(Y\) be the number of
@@ -4930,7 +4980,7 @@ For real \(q\), Lyapunov's inequality gives
 \(\EE[Y^q]\le\EE[Y^{\lceil q\rceil}]^{q/\lceil q\rceil}\).
 \end{proof}
 
-\begin{proposition}[Bounded peel moments at fixed length; assumes Theorems~1.2 and~1.3 of~\cite{IM25}]
+\begin{proposition}[Bounded peel moments at fixed length; conditional on Theorems~1.2 and~1.3 of~\cite{IM25} and on the lemmas of~\cite{PlusOneV1} used in Lemma~\ref{lem:fixed-moments}]
 \label{thm:peel-moments}
 Fix \(c\in(0,1/2]\), an integer \(j\ge1\), and a real \(q\ge1\).
 Let \(n\) be even and let \(e\) satisfy \(\min(e-j+1,n-e)\ge cn\).
@@ -5395,17 +5445,21 @@ For \(s_i>Ln/4\) use \(a_i\ge\PP(\text{avoid})\ge\exp(-\tfrac{i-1}2-CL^2/n)\ge q
 \(\PP(K_i\ge m)\le(eN'/(m(n-1)))^m\le(4e/n)^m\) for \(m\ge Ln/8\) and \(K_i\le n/2\),
 \(\EE[Z_i'\mid\text{past}]\ge a_i(1-e^{-n/2})\) when \(s_i\le Ln/4\) (for \(n\) large, using
 \(a_i\ge e^{-n}\), as \(L\le n^{1/2}\)), and the \(Z_i'\) vanish once \(s\) exceeds \(Ln/4\).
-Hence \(a_i'\ge \tfrac12 q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
-\((1-e^{-n/2})^L\) overall.
+Hence \(a_i'\ge (1-e^{-n/2})\,q_ie^{-2cs_i}\) on \(\{s_i\le Ln/4\}\), losing a factor
+\((1-e^{-n/2})^L=1-o(1)\) overall. (An earlier draft wrote \(\tfrac12\) here, which
+would lose \(2^{-L}\); the factor \(1-e^{-n/2}\) is what the estimate gives.)
 
 \emph{Tilt.} Let \(dQ=\prod Z_i'/\prod a_i'\,dP\), a probability measure.
 Then \(\EE\prod Z_i'=\EE_Q\prod a_i'\ge\prod q_i\cdot e^{-O(L^2/n)}\cdot\EE_Qe^{-2c\sum_is_i}
 \ge\prod q_i\,e^{-O(L^2/n)}\exp(-2c\,\EE_Q\sum_is_i)\) by Jensen.
 Under \(Q\), \(\EE_Q[K_i\mid\text{past}]=\EE[K_iZ_i'|\cdot]/a_i'\) with
 \(\EE[K_iZ_i]\le\sum_{e\in U_2'}\PP(e\in M_i')\,x\,\EE[x^{K'}1_{\text{avoid}}]\)
-on the remaining \(n-2\) vertices, bounded above by the first part of the lemma
-by \(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)Ln/(2(n-1))+CL^2/n}\), whereas, by the one-step lower bound,
-\(a_i'\ge\frac12e^{-|U_1^{(i)}|/n+(x-1)(Ln/2-s_i)/(n-1)-CL^2/n}\); dividing gives
+on the remaining \(n-2\) vertices. Since \(K_i=|M_i'\cap U_2'|\) on the avoidance event,
+the upper bound of Lemma~\ref{lem:avoid-overlap} is applied with \(U_2'\) (not \(F_1\)), giving
+\(x_0\tfrac{N'}{n-1}\,e^{-|U_1^{(i)}|/n+(x-1)N'/(n-1)+CL^2/n}\), whereas, by the one-step lower bound,
+\(a_i'\ge c_1e^{-|U_1^{(i)}|/n+(x-1)N'/(n-1)-CL^2/n}\) (using \(N'=Ln/2-s_i\)); the factors
+\(e^{(x-1)N'/(n-1)}\) cancel (with \(F_1\) in the numerator one would
+lose \(e^{(x-1)s_i/(n-1)}\), up to \(e^{cL}\)). Dividing gives
 \(\EE_Q[K_i\mid\text{past}]\le C(x_0)L\) on \(\{s_i\le Ln/4\}\).
 So \(\EE_Q\sum_{i\le L}s_i\le CL^3\) and \(2c\,\EE_Q\sum s_i=O(L^3/n)\).
 Finally \(\prod_iq_i=\exp(-\tfrac12\binom L2+L^2(x-1)n/(2(n-1))-O(L^3/n))\).
@@ -5413,11 +5467,14 @@ Averaging over \(F_1\) with weight \(\PP(\mathcal D_1)\) and dividing by
 \(\PP(\mathcal D)^2\), the terms \(\pm\tfrac12\binom L2\) cancel as in the upper bound.
 This proves the lower bound.
 (Exact enumeration at \(n=6,8\), \(L\le2\), script
-\texttt{v2/scripts/r177\_overlap\_exact.py}, shows the error is two-sided and below
-\(L^3/n\) in size; this proof was not independently reviewed.)
+\texttt{v2/scripts/r177\_overlap\_exact.py}, is a consistency check only.
+The lower bound was re-read in round r221, which corrected the two slips above; the
+re-read is a single-author check, not an outside referee.
+Theorem~\ref{thm:peel-second-moment} uses only the first claim and the upper bound,
+not this lower bound, because the variance ratio is at least \(0\) trivially.)
 \end{proof}
 
-\begin{theorem}[Second moment of the peel count at polynomial length]
+\begin{theorem}[Second moment of the peel count at polynomial length; (depends on quoted McKay formulas, not yet read at source)]
 \label{thm:peel-second-moment}
 Fix \(c\in(0,1/2]\), and let \(b\) and \(\varepsilon\) be as in the proof of
 Theorem~\ref{thm:uniform-moments}.
@@ -5464,6 +5521,8 @@ With \(x=\lambda^{-1}e^{C_1L/n}\le4/c\),
 Lemma~\ref{lem:decomp-overlap} gives
 \(\EE[x^{T}]\le\exp(L^2(x-1)n/(2(n-1))+O(L^3/n))\), and
 \((x-1)n/(2(n-1))-(\lambda^{-1}-1)/2=O(L/n)\).
+Only the first claim and the upper bound of Lemma~\ref{lem:decomp-overlap} are used here;
+the lower bound of that lemma is not needed, since the ratio is at least~\(1\) by Cauchy--Schwarz.
 The quadratic terms cancel up to \(O(L^3/n)\), and the ratio is
 at most \(\exp(O(L^3/n+n^{-b}))=1+O(L^3/n+n^{-b})\), because \(L^3/n\le n^{-1/2}\).
 \end{proof}
@@ -5522,7 +5581,7 @@ to the \(\boldsymbol d^X\)-factors of \(K_n-X\), which gives the identity.
 We check Assumptions~1.1(a,c,d) of~\cite{IM25} for \(G=K_n-X\), with
 \(g_j=n-1-x_j\) and \(\boldsymbol d=\boldsymbol d^X\).
 Then we check the hypotheses of~\cite[Theorem~1.3]{IM25}, which supply
-(b) and (e). Take \(\sigma=1/2\) and \(\tau_Q=1/2\).
+(e), and, with the \(Q^{-1}\) bound of~\cite[Theorem~A.1(a)]{IM25}, (b). Take \(\sigma=1/2\) and \(\tau_Q=1/2\).
 \begin{itemize}
 \item[(a)] \(d^X_j=D-x_j\le n-1-x_j=g_j\).
 \item[(c)] The ratio \(\lambda=\sum_jd^X_j/\sum_jg_j\) differs from
@@ -5564,8 +5623,7 @@ order \(L^3/n\) and \(L^4/n^2\) cancel after averaging over \(F_1,F_2\).
 These terms do not vanish individually, by
 Proposition~factor-cubic and Proposition~cubic-not-identified
 of~\cite{PlusOneV1}.
-No such expansion of the full count is carried out here; the cubic order is
-handled conditionally in Proposition~\ref{prop:peel-cubic-cancels}.
+Lemma~\ref{lem:containment-ratio} carries the expansion of the count out to cubic order; the cancellation of the cubic terms after averaging is conditional (Proposition~\ref{prop:peel-cubic-cancels}), and no expansion beyond cubic order is carried out here.
 The displayed terms of~\eqref{eq:mckay-hit} cannot replace it.
 For an \(L\)-regular \(X\), a term such as \(|X|X_2/n^3=L^3/(2n)\) is of cubic
 order. In McKay's range \(|X|=O(n^{1+2\varepsilon})\), the same term is
@@ -5859,9 +5917,9 @@ Lemma~\ref{lem:decomp-overlap}) but would also need a lower bound on the
 Under \(\nu_L\otimes\nu_L\), for \(L\)-regular \(F_1,F_2\) with \(L\le n^{1/2}/2\), the second factorial cumulant of \(T=|F_1\cap F_2|\) equals \(-L^3/n+L^2/n+O(L^4/n^2)\). This is the closed form asserted in the proof of Proposition~\ref{prop:peel-cubic-cancels} (adjacent pairs of edges contribute \(-2\), disjoint pairs \(+1\)). It is not derived in this paper. Exact enumeration of \(\nu_L\) at \((n,L)\in\{(6,2),(6,3),(8,2),(8,3)\}\) is consistent with it but is not a proof.
 \end{hypothesis}
 
-\begin{proposition}[The cubic order cancels (conditional on hyp:peel-kappa2)]
+\begin{proposition}[The cubic order cancels (conditional on hyp:peel-kappa2 and (R\(2^*\)))]
 \label{prop:peel-cubic-cancels}
-Assume Hypothesis~\ref{hyp:peel-kappa2}. In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
+Assume Hypothesis~\ref{hyp:peel-kappa2} and (R\(2^*\)) (status: Remark~\ref{rem:r2star-status}). In the setting of Proposition~\ref{thm:peel-second-moment-third}, write
 \(\psi(e)=(N_0-e)H(\lambda(e))\) with \(H\) the binary entropy, \(N_0=\binom n2\),
 \(\lambda(e)\) as in the proof of Lemma~\ref{lem:containment-ratio}, and
 \(s=Ln/2\). The second difference of \(\psi\) in
@@ -5936,6 +5994,7 @@ A floating-point run at \(n=400\), including overlaps up to \(T=1810\)
 
 \begin{remark}[Status of (R\(2^*\))]
 \label{rem:r2star-status}
+Proposition~\ref{prop:peel-cubic-cancels} needs (R\(2^*\)) as well as Hypothesis~\ref{hyp:peel-kappa2}; so it is conditional on both, and (R\(2^*\)) is not an unconditional input (status below).
 (R\(2^*\)) is proved modulo the r88 hand steps, which no one has refereed (the interval arithmetic of r110 and r139 checks the bound only given those steps), with the inputs listed below, without any bound on \(\kappa_k\) for \(k\ge3\)
 and without zero-freeness; it uses the exact one-factor exposure identity of r89 at the single real \(y\), the
 per-factor bound of r63, and the comparison lemmas of r88, r94 and r95
@@ -6081,12 +6140,15 @@ The sprinkle posterior is a different coupling, already blocked as a transfer
 to \(G(n,p)\).
 \end{proof}
 
-\begin{proposition}[Nearly regular unconstrained matching moment --- conditional, r217]
+\begin{proposition}[Nearly regular unconstrained matching moment --- conditional on (H\(_\varepsilon\)) and the extension of Gao20, Theorem~6, r217]
 \label{prop:residual-nearly-regular-matching}
 % r217: downgraded. Only constant g is proved (Theorem thm:residual-matching-constrained);
 % the uniform O(eps_n) error for non-constant g in the window is not derived.
 Assume~\cite[Theorem~6]{Gao20} for graphical degree sequences \(g\) with
-maximum degree \(\Delta(g)=o(n^{1/2})\). Let \(\delta\to\infty\) satisfy
+maximum degree \(\Delta(g)=o(n^{1/2})\), and assume \textbf{(H\(_\varepsilon\))}: the
+displayed bound \(1+O(1/\delta+\delta^2/n+\varepsilon_n)\) on \(\EE[Y^2]/(\EE Y)^2\) in the proof
+below holds uniformly over \(g\) in the \(\varepsilon_n\)-window (the uniform \(O(\varepsilon_n)\)
+error is not derived in this paper). Let \(\delta\to\infty\) satisfy
 \(\delta=o(n^{1/2})\), and let \(g=(g_v)\) be a degree sequence with
 \(\sum_v g_v\) even and \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) for every
 \(v\), where \(\varepsilon_n\to0\). Write \(Y\) for the number of perfect matchings
@@ -6300,7 +6362,7 @@ Then
 \]
 in probability, uniformly in \(G\): the second peel-weight flatness of
 Proposition~peel-weights of~\cite{PlusOneV1} holds asymptotically.
-At \(m=1\), Proposition~\ref{thm:residual-moment} supplies only the \emph{exact-degree}
+The case \(m=1\) is not covered by this proposition: its premise fails there. At \(m=1\), Proposition~\ref{thm:residual-moment} supplies only the \emph{exact-degree}
 variance; the deterministic-normaliser premise above (with a deterministic \(\nu_n\))
 \emph{fails} because the first moment is not flat
 (Lemma~\ref{lem:residual-window-means}, Proposition~\ref{cor:residual-matching-window}).
@@ -6421,7 +6483,7 @@ Hence \(\EE[P_L^2]/(\EE P_L)^2\le1+o(1)\), i.e.\ \(\Var P_L/(\EE P_L)^2\to0\).
 \begin{remark}[Gap-2 Chernoff and Gamma-cumulant step: status]
 \label{rem:rounds-r52-r60}
 These rounds advance the reduction from binomial second moment M2 to the pure-case
-Gamma-cumulant bound. Gap~2 (which three items remain open) is part of Lemma~\ref{lem:avoid-overlap}
+Gamma-cumulant bound. Gap~2 (which three items remain open) is part of the \(D\)-uniform L1\('\) estimate described below (a different statement from Lemma~\ref{lem:avoid-overlap})
 and Conjecture~residual-moment-BIM.
 
 \emph{Partial progress.}
@@ -6430,7 +6492,7 @@ and Conjecture~residual-moment-BIM.
 \(|R_3|\le71.4\omega^3L^3/(n^2(1-\rho_0))\), from Penrose's tree bound on
 \(\Phi'\) and \(\Phi''\). The \(t>2/n\) tail and Gamma-cumulant linearisation are open.
 
-(r53, r56) Lemma~\ref{lem:avoid-overlap} (the \(D\)-uniform L1$'$ bound on degree-sequence
+(r53, r56) The \(D\)-uniform L1$'$ bound (not Lemma~\ref{lem:avoid-overlap}, which is proved) on degree-sequence
 enumeration) is not proved. Both attack routes---differentiable Isaev--McKay and cluster
 expansion at short scale---reduce to the same 4th-cumulant gap: an error of order
 \(O(D^2/n^2)\) versus the needed \(O(D^3/n^2)\). Exact DP to \(n=40\) is consistent with
@@ -6698,7 +6760,7 @@ uniform on the perfect matchings of \(K_n-U_i\)) and said the avoid-factors canc
 Notes: \texttt{v2/notes/r41\_overlap\_tail.md}.
 \end{remark}
 
-\begin{remark}[{The weak law \(Z/\EE[Z\mid G,\deg R=g]\to1\) is false (sketch)}]
+\begin{remark}[{Heuristic: the weak law \(Z/\EE[Z\mid G,\deg R=g]\to1\) fails at the pairing level (sketch)}]
 \label{rem:weak-law-false}
 Residual step~2 (the avoidance lemma on host degrees \(g\)) cannot be proved in
 the stated form. Its variance hypothesis is false in regime~(B) at the pairing
@@ -6812,6 +6874,42 @@ Not re-audited in r82: the two-switch identity, r77's other \S4(f) steps, and th
 \item The regime is \(D\le n/(10k)\); nothing is claimed beyond it.
 \item Lemma (M) as originally phrased (4th cumulant) is neither proved nor needed here; (M) on general non-regular bases, (R\(2^*\)) and the other open items are untouched. The result has not been refereed outside these notes.
 \end{itemize}
+\end{remark}
+
+\subsection{Restatements that reduce nothing}
+
+\begin{proposition}[Final-window restatement (conditional; the hypothesis restates the conclusion, so it reduces nothing)]
+\label{thm:window}
+Suppose that whenever \(d\ge C_3\log n\) and
+\[
+C\sqrt{\frac{\log n}{d}}
+\le\varepsilon
+\le C_3\Bigl(\frac{\log n}{d}\Bigr)^{1/9},
+\]
+the following holds: if \((G,G^*_0)\) is a coupling at rate
+\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (an unverified conjecture),
+then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
+\(\PP(G\subset H)=1-o(1)\).
+Assume the symmetric lower-window statement: in the same range of \(\varepsilon\), and from the same
+rate-\(\varepsilon_0\) coupling, there is a coupling of a graph \(H'\sim G(n,(1-\varepsilon)d/n)\) with
+\(\PP(H'\subset G)=1-o(1)\).
+Then Conjecture~Q holds for all \(d\ge C_3\log n\).
+\end{proposition}
+
+\begin{proof}
+Apply the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (unverified conjecture, assumed here) to obtain \(G\subset G^*_0\).
+The final-window hypothesis at the target Chernoff rate
+\(\varepsilon=C\sqrt{(\log n)/d}\le\varepsilon_0\) produces the upper graph.
+The symmetric argument produces the lower graph.
+\end{proof}
+
+\begin{remark}[Status of Proposition~\ref{thm:window} (r145, r157)]
+This reduces nothing. The hypothesis is a binomial upper graph at
+\(\varepsilon=C\sqrt{\log n/d}\), which is the upper half of
+Conjecture~Q; the coupling \((G,G^*_0)\) is never used in the proof.
+The lower-window statement is the lower half of Conjecture~Q, assumed here exactly as the upper one;
+the ``symmetric argument'' has no route written out. The result is labelled
+conditional and should be read as a restatement, not a reduction.
 \end{remark}
 
 \subsection{Further cumulant and size-bias lemmas}
@@ -6986,7 +7084,7 @@ The complementary factor count does not reach that band:
 Remark~\ref{rem:long-complement-empty} records the obstruction.
 \end{remark}
 
-\begin{proposition}[Long deletion leaving a matching gap; (conditional on IM25)]
+\begin{proposition}[Long deletion leaving a matching gap; first part from Dirac's theorem only, the rate statement conditional on IM25]
 \label{thm:long-matching-gap}
 Let \(n\) be even and let \(d\) satisfy \(dn\) even and \(1\le d\le n/2-1\).
 Set \(L:=n-2-d\). Then \(L\ge n/2-1\), so \(n^{1/2}=o(L)=o(n)\), and there is a
@@ -7067,38 +7165,6 @@ The process graphs \(G_{i_\pm}\) couple with the binomial graphs of matching
 density, losing \(o(1)\) probability.
 \end{proof}
 
-\begin{proposition}[Final-window reduction (conditional; the hypothesis restates the conclusion)]
-\label{thm:window}
-Suppose that whenever \(d\ge C_3\log n\) and
-\[
-C\sqrt{\frac{\log n}{d}}
-\le\varepsilon
-\le C_3\Bigl(\frac{\log n}{d}\Bigr)^{1/9},
-\]
-the following holds: if \((G,G^*_0)\) is a coupling at rate
-\(\varepsilon_0:=C_3(\log n/d)^{1/9}\) from the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (an unverified conjecture),
-then there exists a coupling of a graph \(H\sim G(n,(1+\varepsilon)d/n)\) with
-\(\PP(G\subset H)=1-o(1)\).
-Assume the symmetric lower-window statement.
-Then Conjecture~Q holds for all \(d\ge C_3\log n\).
-\end{proposition}
-
-\begin{proof}
-Apply the rate-\(1/9\) sandwich of~\cite{PlusOneV1} (unverified conjecture, assumed here) to obtain \(G\subset G^*_0\).
-The final-window hypothesis at the target Chernoff rate
-\(\varepsilon=C\sqrt{(\log n)/d}\le\varepsilon_0\) produces the upper graph.
-The symmetric argument produces the lower graph.
-\end{proof}
-
-\begin{remark}[Status of Proposition~\ref{thm:window} (r145, r157)]
-This reduces nothing. The hypothesis is a binomial upper graph at
-\(\varepsilon=C\sqrt{\log n/d}\), which is the upper half of
-Conjecture~Q; the coupling \((G,G^*_0)\) is never used in the proof.
-The ``symmetric lower-window statement'' is stated nowhere in this paper and the
-``symmetric argument'' has no route written out. The result is labelled
-conditional and should be read as a restatement, not a reduction.
-\end{remark}
-
 \begin{proposition}[Long step from the factor moment (conditional form)]
 \label{thm:long-from-moment}
 Assume Theorem~\ref{conj:factor-moment} at every degree \(D\) with
@@ -7113,7 +7179,7 @@ graph \(H\) with \(G\subset H\) such that each marginal is within total variatio
 \begin{remark}
 The label \texttt{conj:factor-moment} is an alias of the proved
 Proposition~\ref{thm:factor-moment}, and
-Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:factor-moment-sparse} give the moment unconditionally at
+Theorems~\ref{thm:factor-moment-conditional} and~\ref{thm:factor-moment-sparse} give the moment, conditionally on~\cite{IM25} (and~\cite{PlusOneV1} where those theorems say so), at
 linear length and for \(n^{1/2}=o(L)\), so the hypothesis of Proposition~\ref{thm:long-from-moment} is not
 open in those ranges. Elsewhere it remains an assumption. Read the theorem as a
 conditional reduction.
@@ -7239,7 +7305,7 @@ contradiction.
 \end{proof}
 
 \begin{remark}[Prior art for the long step]
-For \(L=\Omega(d)\) (in particular linear \(L\)), Corollaries~\ref{cor:long-step-linear} and~\ref{cor:long-step-all} follow from the nesting corollary of~\cite{BIM25}
+For \(L=\Omega(d)\) (in particular linear \(L\)), Corollaries~\ref{cor:long-step-linear} and~\ref{cor:long-step-all} are also consequences of the nesting corollary of~\cite{BIM25} (the proofs here use the factor-moment route and do not cite it)
 (\(G_{d_1}\subset G_{d_2}\) whenever \(d_2-d_1=\Omega(d_1)\) and \(d_1=\omega(\log n)\)), and dense nesting is also in Gao--Isaev--McKay. The new range is \(L=o(n)\) at linear degrees (Proposition~\ref{thm:long-step}). See Section~\ref{sec:status}.
 \end{remark}
 
@@ -7401,11 +7467,18 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-Exact rational arithmetic, \texttt{v2/scripts/r185\_wick\_independent.py}: at \(\lambda=\tfrac12\) the
-quantity \(6a(1-2a)\Delta d\) is checked at eight values of \(a\) against the displayed quadratic.
-The residue values at the other \(\lambda\) are read from the fitted degree-two numerator of
-\(a(\lambda-a)\Delta d\), checked at a sixth point. These are verified, not proved, for general
-\((a,\lambda)\).
+The package is the finite sum over Wick classes \(M\) of the \(\{5,3\}\) multiset (see the class table in
+\texttt{v2/notes/r222\_classes.txt}) of (number of pairings)\(\times w_M\times\)(colour contraction of the
+cumulant tensors of \(\pi_m\) with \(\Sigma_m^{-1}\)), as in the proof of Lemma~\ref{lem:sparse-second-diff}.
+\texttt{v2/scripts/r222\_package\_identities.py} evaluates it in the exact field \(\mathbb Q(a,\lambda)\) (no sampling) and asserts
+\[
+\Delta d^{(3,5)}=\frac{90a^2\lambda^2-61a^2\lambda-20a^2-90a\lambda^3+61a\lambda^2+20a\lambda+11\lambda^3-11\lambda^2}
+{6a\lambda^2(a-\lambda)}
+\]
+as an identity of rational functions. Setting \(\lambda=\tfrac12\) gives the displayed quadratic over \(6a(1-2a)\); the
+residue \(\lim_{a\to0}a\,\Delta d\) is \(\tfrac{11}6\cdot\tfrac{1-\lambda}\lambda\) identically in \(\lambda\), and \(d_1^{(3,5)}\)
+vanishes at \(\lambda=\tfrac12\). This is an exact computer-algebra identity (a finite rational computation), not a
+hand derivation.
 \end{proof}
 
 \begin{lemma}[Triple package at order \(a^{-1}\)]
@@ -7425,7 +7498,13 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-As for Lemma~\ref{lem:c35-delta}.
+As for Lemma~\ref{lem:c35-delta}, with the multiset \(\{4,3,3\}\). The script asserts, in \(\mathbb Q(a,\lambda)\),
+\[
+\Delta d^{(3,3,4)}=-\frac{327a^2\lambda^2-230a^2\lambda-67a^2-327a\lambda^3+230a\lambda^2+67a\lambda+52\lambda^3-52\lambda^2}
+{12a\lambda^2(a-\lambda)},
+\]
+whose value at \(\lambda=\tfrac12\) is the displayed quotient and whose residue is \(-\tfrac{13}3\cdot\tfrac{1-\lambda}\lambda\)
+for all \(\lambda\).
 \end{proof}
 
 \begin{lemma}[Quartic package at order \(a^{-1}\)]
@@ -7443,7 +7522,12 @@ edges) and are wrong; see Proposition~\ref{prop:mid-window-residue}.
 \end{lemma}
 
 \begin{proof}
-As for Lemma~\ref{lem:c35-delta}.
+As for Lemma~\ref{lem:c35-delta}, with the multiset \(\{3,3,3,3\}\). The script asserts, in \(\mathbb Q(a,\lambda)\),
+\[
+\Delta d^{(4)}=\frac{85a^2\lambda^2-58a^2\lambda-19a^2-85a\lambda^3+58a\lambda^2+19a\lambda+16\lambda^3-16\lambda^2}
+{8a\lambda^2(a-\lambda)},
+\]
+whose value at \(\lambda=\tfrac12\) is the displayed quotient and whose residue is \(2\cdot\tfrac{1-\lambda}\lambda\) for all \(\lambda\).
 \end{proof}
 
 \begin{remark}[Mid-window residue]
@@ -7507,7 +7591,7 @@ Proposition~\ref{prop:mid-window-residue} (the true weight \(-2\) residue sums t
 withdrawn. Nothing about the BIM scale follows from them.
 \end{remark}
 
-\begin{proposition}[Selection reduction for the container (conditional on item (iii))]
+\begin{proposition}[Selection reduction for the container (conditional on item (iii), which is expected to fail as stated)]
 \label{thm:selection-reduces}
 Let \(d\), \(m\), and \(G^*_0\sim G\bigl(n,(1+\varepsilon_0)d/n\bigr)\) be as in the
 matching-peel construction of~\cite{PlusOneV1}, and write
@@ -7843,7 +7927,7 @@ The displayed series follows, and the checked expansion isolates the
 \(-1/n\) empty-host term from the stub-total shift \(2t/(Ln)\).
 \end{proof}
 
-\begin{proposition}[Signed Gao term after a matching host; computer-assisted]
+\begin{proposition}[Signed Gao term after a matching host; conditional on the numerical expansion]
 \label{prop:signed-matching-host}
 Assume~\cite[Theorem~6]{Gao20}. Let \(n>8\), let \(L\ge 2\) satisfy
 \(Ln\) even and \(L\le n/10\), and let \(H\) be a matching of \(t\) edges
@@ -7874,9 +7958,10 @@ p=\frac{L}{n-1}.
 At \(t=0\) this is the empty-host series \((-L^2+L-1)/n^2\) of~\cite{PlusOneV1}.
 The phase removes the unsigned \(-1/n\).
 It leaves the stub-total shift \(2t/(Ln)\).
+\emph{Not proved:} the displayed \(O((L^2+t)/n^2)\) bound is a hypothesis.
 No closed-form series for the full \(q/p\) was obtained; exact rational arithmetic
-at \(L\in\{4,10\}\) and the listed \((n,t)\) in the ledger confirms the
-residual after subtracting \(2t/(Ln)\) is \(O((L^2+t)/n^2)\).
+at \(L\in\{4,10\}\) and the listed \((n,t)\) in the ledger is numerical evidence for it, not a proof,
+and everything below that uses it is conditional on it.
 \end{proposition}
 
 \begin{proof}
@@ -7918,7 +8003,7 @@ The factor moment past \(\sqrt{n}\) is Proposition~\ref{thm:factor-moment}
 The long deletion is Proposition~\ref{thm:long-step}.
 \end{remark}
 
-\begin{proposition}[Principal three-matching mass; computer-assisted]
+\begin{proposition}[Principal three-matching mass; conditional on numerical identification]
 \label{prop:triple-mass-order}
 Let \(n>8\) and let \(L\ge 2\) satisfy \(Ln\) even and \(L\le n/10\).
 Write \(p=L/(n-1)\) and
@@ -7927,7 +8012,7 @@ After a host of two disjoint edges, with
 \(\widetilde M=Ln-4\) and \(\widetilde M_2=(L-1)(Ln-8)\), the phase and the
 \(\mathcal W\)-contribution of Proposition~\ref{prop:signed-matching-host}
 give the principal conditional probability \(q_3\).
-The limit \(n^2(q_3-p)\to 4\) was checked.
+The limit \(n^2(q_3-p)\to 4\) is a hypothesis supported by exact rational evaluation at sampled \((L,n)\); it is not proved, and neither is the \(L^3\) coefficient identified from \((L,n)=(5,400),(5,1600)\).
 The piece of the third cumulant that uses only this constant,
 \[
 p\,q_{\mathrm{disj}}\cdot\frac4{n^2}-2p^2(q_{\mathrm{disj}}-p),
@@ -8051,7 +8136,7 @@ The exact sum at \(n=4000\) agrees with the limit to within \(1.2/n\) for
 \(D\in\{3,4,6,10\}\) and every \(L\).
 \end{proof}
 
-\begin{theorem}[Fixed-degree \(L\)-factors have the matching excess]
+\begin{outline}[Fixed-degree \(L\)-factors have the matching excess; conditional on joint factorial-moment factorization and the simple-graph planting step]
 \label{thm:fixed-degree-factor}
 Fix \(D\ge3\) and \(1\le L\le D-1\), and let \(n\to\infty\) along \(Dn,Ln\) even.
 Let \(Z\) be the number of \(L\)-factors of a uniform \(D\)-regular graph on
@@ -8067,9 +8152,9 @@ and \(Z/\EE Z\to\prod_{k\ge3}(1+\delta_k)^{X_k}e^{-\lambda_k\delta_k}\) in
 distribution, with \(X_k\) independent \(\mathrm{Po}(\lambda_k)\),
 \(\lambda_k=(D-1)^k/(2k)\) and \(\delta_k=(-x)^k\). The limit does not depend
 on \(L\) and equals the perfect-matching limit \(L=1\).
-\end{theorem}
+\end{outline}
 
-\begin{proof}
+\begin{proof}[Sketch]
 Let \(X_k\) count \(k\)-cycles of the pairing (\(k=1\) loops, \(k=2\) double
 pairs); jointly \(X_k\to\mathrm{Po}(\lambda_k)\) independently
 \cite[§2]{Wormald99}. For a fixed \(k\)-cycle, sum over which of its pairs lie
@@ -8083,8 +8168,7 @@ Q=\begin{pmatrix}L-1&\sqrt{L(D-L)}\\ \sqrt{L(D-L)}&D-L-1\end{pmatrix},
 \]
 whose eigenvalues are \(D-1\) and \(-1\). Hence
 \(\EE[Z X_k]/\EE Z\to\lambda_k(1+\delta_k)\). Tuples of cycles sharing a cell
-lose a factor \(n\), so the joint factorial moments factor, which was also
-checked numerically for \(k=3,4,5\). Since
+lose a factor \(n\), so the joint factorial moments factor; this is asserted here, not proved (a numerical check for \(k=3,4,5\) is supplementary only). Since
 \(\sum_{k\ge1}\lambda_k\delta_k^2=-\tfrac12\log(1-x)\) and
 \(e^{-\frac12\log(1-x)}=\sqrt{(D-1)/(D-2)}\), Lemma~\ref{lem:factor-config} is
 the second-moment hypothesis of small subgraph conditioning
@@ -8094,7 +8178,7 @@ simple graph.
 
 For the variance on the simple graph, plant a pair \((F_1,F_2)\) at the
 Laplace mode of Lemma~\ref{lem:factor-config}. The four classes then have the
-product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\), so
+product law of two independent uniform \(L\)-subsets, up to \(O(n^{-1/2})\) (asserted, not proved), so
 the cycle transfer matrix is \(Q\otimes Q/(D-1)\), with eigenvalues
 \(D-1,-1,-1,x\). Hence \(\EE[Z^2X_k]/\EE[Z^2]\to\lambda_k(1+\delta_k)^2\), with
 factorial moments factoring as before, and
@@ -8111,7 +8195,7 @@ The series is \(x^3/6+x^4/8+O(x^5)\).
 
 \begin{remark}[What the fixed-degree theorem says about the sharp rate]
 \label{rem:fixed-degree-sharp}
-Theorem~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
+Outline~\ref{thm:fixed-degree-factor} is symmetric under \(L\mapsto D-L\),
 as it must be: complements of \(L\)-factors are \((D-L)\)-factors, and
 \(L=D-1\) counts perfect matchings. The rate
 \(m^2/\delta^3\) of Conjecture~residual-factor-sharp is therefore not
@@ -8187,7 +8271,7 @@ The two summands are the loop and double-edge contributions:
 \]
 \end{proof}
 
-\begin{proposition}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error budget]
+\begin{proposition}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error budget and sizes (H1)--(H4)]
 \label{thm:sharp-rate-short}
 Assume~\cite[Theorem~14]{Gao21} (as quoted there from~\cite{McK85}; \cite[Theorem~4.6]{McK85} itself has not been re-read). Let \(\delta\to\infty\), \(\delta n\) even,
 \(1\le m\le\delta\) with \(\min(m,\delta-m)\le(\tfrac12-c)\delta\) for a fixed \(c>0\) (the band \(m\approx\delta/2\) is excluded, as in Remark~\ref{rem:growing-degree-gao-scope}), \(mn\) even, and suppose \(\delta^6=o(n)\). Write \(Z\) for
@@ -8199,7 +8283,7 @@ the number of \(m\)-factors of a uniform \(\delta\)-regular graph. Then
 +
 O\Bigl(\frac{\delta^2 m}{n}\Bigr),
 \]
-provided the error budget
+provided the four error sizes hold, namely \textbf{(H1)} the McKay enumeration error is \(O(\delta^3/n)\), \textbf{(H2)} the class-sum fluctuation is \(O(m^4/n)\), \textbf{(H3)} the pairing-sum fluctuation is \(O(m^5/(\delta^2 n))\), \textbf{(H4)} the \(K\)-dependence is \(O(m^2\delta/n)\) (with its odd-term cancellation); these are hypotheses, not proved; and provided the error budget
 \[
 \frac{\delta^6}{n},\quad \frac{m^4\delta^3}{n},\quad \frac{m^5\delta}{n},\quad \frac{m^2\delta^4}{n}
 \]
@@ -9035,12 +9119,14 @@ A proof of item (iii) must control \(\EE[1/N]\) at that bulk scale, not at
 the intersection-biased mean.
 \end{remark}
 
-\begin{proposition}[Near-disjoint factors miss the bulk scale]
+\begin{proposition}[Near-disjoint factors miss the bulk scale; heuristic, conditional on edge independence]
 \label{prop:near-disjoint-miss}
 Assume the contain-first hypotheses of~\cite{PlusOneV1}: \(D=o(n^{1/3})\),
 \(p=(1+\varepsilon)D/n\) with \(0<\varepsilon=o(1)\), and write
 \(\pi=D/(n-1)\) and \(s=Dn/2\).
-Under the same edge-independence approximation used for the contain-first mean,
+\emph{Hypothesis (edge independence):} the intersection \(K=\lvert E(H)\cap E(G_0)\rvert\) of a uniform \(D\)-factor with a fixed \(D\)-regular \(G_0\) is \(\mathrm{Bin}(s,\pi)\).
+This is a heuristic, not proved; the result below is heuristic and conditional on it.
+Under this hypothesis,
 \[
 \EE\bigl[p^{-K}1_{K=0}\bigr]
 =
@@ -9486,7 +9572,10 @@ In every vanishing or fixed-\(\varepsilon\) regime the single-vertex degree laws
 at total variation bounded away from \(0\), so
 \(\dTV(\mathrm{law}(H),G(n,p))\not\to 0\).
 The exact uniformity of the sprinkle posterior therefore does not transfer
-to a \(G(n,p)\) host.
+to a \(G(n,p)\) host. The total-variation lower bound is proved only
+when the two degree variances have fixed positive limits; for diverging
+variances (\(D\to\infty\)) the claim that variance ratio \(\ne1\) forces TV bounded
+away from \(0\) rests on a local-CLT comparison of the two binomial laws that is not written out, so that part is conditional on it.
 (The fixed-graph sprinkle of~\cite{PlusOneV1} is the same variance
 obstruction for Conjecture~Q.)
 \end{proposition}
@@ -9497,8 +9586,8 @@ The marginal computation is
 Given \(H\), every \(D\)-factor is equally likely because each was produced
 with probability \(q^{e(H)-Dn/2}\) times the uniform draw of \(G\).
 The series of the variance ratio was checked.
-Two laws on \(\mathbb Z\) whose variances tend to different positive limits
-(or to \(0\) and a positive limit) stay at positive total variation; the
+Two laws on \(\mathbb Z\) whose variances tend to different positive \emph{finite} limits
+stay at positive total variation (the diverging-variance case needs the local CLT noted in the statement); the
 product structure over vertices upgrades that to the graph laws.
 \end{proof}
 
@@ -9656,7 +9745,7 @@ exactly over all hosts at \(n\in\{6,7\}\)
 (true total variation \(0.003\)--\(0.016\), bound \(0.66\)--\(0.77\), mostly from (B)).
 \end{proof}
 
-\begin{theorem}[Regular hosts satisfy (iii\('\))]
+\begin{proposition}[Regular hosts satisfy (iii\('\)); conditional on Hypothesis~\ref{hyp:d2phi} and McK85 Theorem~4.6\cite{McK85}]
 \label{thm:tv-regular-host}
 Assume~\cite[Theorem~4.6]{McK85} (as quoted in~\cite{Gao21}; not re-read in~\cite{McK85}). Replace the host by a uniform \(h\)-regular graph,
 and let \(\nu^{\mathrm{reg}}\) be the law of a uniform \(D\)-factor of it. Under
@@ -9666,7 +9755,7 @@ factor degree \(D\), so \(h\to\infty\), \(h^3=o(n)\), \(\min(D,h-D)\le(\tfrac12-
 \dTV(\nu^{\mathrm{reg}},\mu_D)\le\Bigl(\exp\Bigl(\sum_{k\ge3}\frac{x^k}{2k}\Bigr)(1+o(1))-1\Bigr)^{1/2}
 +O\Bigl(\frac{h^3}n\Bigr)\to0,\qquad x=\frac1{h-1}.
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 The kernel bound in the proof of Theorem~\ref{thm:tv-planting}, with \(P\) the
@@ -9734,7 +9823,7 @@ conditional expectation of \(a\) given containment of a class-sensitive \(F\)
 differs from \(\bar a\).
 \end{proof}
 
-\begin{proposition}[Triangle first moments do not identify \(\nu_D\)]
+\begin{proposition}[Triangle first moments do not identify \(\nu_D\); conditional on the triangle-density hypothesis]
 \label{prop:triangle-proxy}
 Let \(D\ge 2\) with \(Dn\) even, let \(p\in(0,1)\), and fix a labelled triangle
 \(T\).
@@ -9805,9 +9894,9 @@ is \(\lvert\Omega_T\rvert/\lvert\Omega_D\rvert\), the first display.
 Given \(T\subset G^*_0\), the three edges of \(T\) are present, so an \(H\) with
 intersection size \(k\) contributes \(p^{Dn/2-k}\); dividing numerator and
 denominator by \(p^{Dn/2-3}\) yields the conditional ratio.
-The order comparison \(\lvert\Omega_T\rvert\sim\lvert\Omega_D\rvert\pi^3\) is the
-definition of the edge density \(\pi\) under the usual configuration-model
-asymptotics for a fixed triangle; the ratio to \(\lvert\Omega_D\rvert p^3\) is
+The order comparison \(\lvert\Omega_T\rvert\sim\lvert\Omega_D\rvert\pi^3\) is \emph{not proved here}: it is the hypothesis
+\(\mu_D(T\subset H)=(1+o(1))\pi^3\) (a triangle-density input, with \(\pi=D/(n-1)\)), assumed throughout the asymptotic statements of this proposition;
+the exact identities above do not use it; the ratio to \(\lvert\Omega_D\rvert p^3\) is
 then \((\pi/p)^3\).
 The generating function
 \(\sum_k\binom{3}{k}\pi^k((1-\pi)p)^{3-k}=(\pi+(1-\pi)p)^3\) is the
@@ -10261,7 +10350,7 @@ The scale claim is
 to \(0\) under the stated bound on \(d\).
 \end{proof}
 
-\begin{proposition}[Residual matching moment: exact degree only; (conditional on PlusOneV1, conj:residual-factor-sharp)]
+\begin{proposition}[Residual matching moment: exact degree only; (conditional on PlusOneV1, conj:residual-factor-sharp; for nonconstant \(g\) also on (H\(_\varepsilon\)))]
 \label{thm:residual-moment-m1}
 At \(m=1\), the exact-degree form of Proposition~\ref{thm:residual-moment} survives:
 writing \(Y\) for the number of perfect matchings of the residual and conditioning on
@@ -10271,7 +10360,7 @@ the exact residual degree sequence \(\deg R=g\) (not merely the window \(\mathca
 {\bigl(\EE[Y(R)\mid G,\,\deg R=g\bigr]\bigr)^2}
 \to0
 \]
-uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) (uniformity over the window is conditional, r217) and in the peeled
+uniformly in \(g\) with \(\lvert g_v-\delta\rvert\le\varepsilon_n\delta\) \emph{assuming (H\(_\varepsilon\))} of Proposition~\ref{prop:residual-nearly-regular-matching} (without it, only constant \(g\) is proved) and in the peeled
 \(d\)-factor \(G\): proved for constant \(g\) by Proposition~\ref{thm:residual-matching-constrained}; for nonconstant \(g\) in the window it is conditional on Proposition~\ref{prop:residual-nearly-regular-matching}, which is downgraded and not proved here.
 The window-conditioned form, i.e.\ the same ratio conditioned only on \(\mathcal E_\delta\),
 \emph{fails}: it diverges by Proposition~\ref{cor:residual-matching-window}.
@@ -10558,7 +10647,8 @@ only the \(\EE\Phi_6+\tfrac12\operatorname{Var}W\) value of Lemma~\ref{lem:phi6-
 \end{enumerate}
 The inputs of Proposition~\ref{thm:mllt-sparse} from \cite[Theorem~2.6 and Lemma~2.7]{IM25} were checked
 against the source (notes \texttt{r185\_midfail.md}); they are not the problem.
-The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is proved;
+The grid evaluation of r185 and the field computation of r195 agree. The identity for all \((a,\lambda)\) is an exact computer-algebra identity in \(\mathbb Q(a,\lambda)\) (finite rational computation,
+per-package formulas asserted by \texttt{r222\_package\_identities.py}); it is not a hand derivation, and it is only as sound as the Wick-class enumeration and edge-limit inputs listed above;
 the order-\(1/n\) error control that turns it into a variance rate is that of Lemma~\ref{lem:a-minus-two-class}
 and has not been re-refereed.
 \end{proof}
