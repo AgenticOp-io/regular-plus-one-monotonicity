@@ -1,3 +1,15 @@
+# Plan: referee the PlusOneV1 inputs and close hyp:penrose-tree (r239-r245)
+
+The headline of v2/paper/main.tex is conditional on the companion paper PlusOneV1 (= v1/paper/main.tex, 4746 lines, never refereed as a whole) and on hyp:penrose-tree. Referee every v1 result main.tex uses; fix v1 in place where a gap closes; prove the result in main.tex where v1's proof fails; list what cannot be closed. Same rules as below (python -I, asserts, one STATUS.md line each, clean temp build of v1 and v2 papers with 0 errors and 0 undefined refs, no "proved" from MC, formal expansions or grids).
+
+## Step 1 (r239): ledger. Every \cite{PlusOneV1} in v2 main.tex (86): the v1 statement it means (label + line), the exact form main.tex needs (range, uniformity, constants), and any earlier referee note (r188 and others). Output `v2/notes/r239.md`.
+## Step 2 (r240): referee the determinant input (|log det ratio| <= C0(k+L^2)/n for all k <= Ln/2) and the coercive/saddle lemmas (v1 Laplace window ~l.1182, lem deletion-coercive ~l.1967, bounded-degree coercive ~l.1983, saddle prefactor ~l.2000). Output `v2/notes/r240.md`.
+## Step 3 (r241): referee v1 Theorem 1 / exact +1 chain: patched subgraph lemmas (v1 l.1138-1325), error schedule and coupling (l.1328-1620). Output `v2/notes/r241.md`.
+## Step 4 (r242): referee v1 linear band: dense range, middle band, half-degree coupling, every linear degree, band/distance/half rates, origin leftover, quad host (v1 l.1637-2230, l.2437-2524). Output `v2/notes/r242.md`.
+## Step 5 (r243): referee v1 factor moments and deletion: factor second moment (l.2385), long step / one deletion / chain schedule (l.2697-2850), factor-to-TV and one-step TV (l.2864-3086), free-splitting increment, sublinear nesting. Output `v2/notes/r243.md`.
+## Step 6 (r244): hyp:penrose-tree: prove the tree-graph bound for the exact polymer system main.tex uses (self-contained, or from Fernandez-Procacci FP07 read at source), or state exactly what fails. Output `v2/notes/r244.md`.
+## Step 7 (r245) [after 1-6]: integrate: update main.tex status text, intro and conditional labels from r239-r244 verdicts; rebuild both papers. Output `v2/notes/r245.md`.
+
 # Plan: prove the hypotheses main.tex still assumes (r231-r238) -- DONE 2026-12-05 (all proved in the ranges used, see STATUS.md r231-r238 incl. b/c/d waves; left: hyp:penrose-tree, residual-prefactor for delta(delta+d)>=cn (unused), PlusOneV1 input)
 
 Same rules: `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial (what is missing)" or "refuted". Build main.tex and program.tex in a clean temp copy of v2/paper: 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". If proved, turn the hypothesis into a lemma with its proof in main.tex and drop "conditional on" from every statement that used only it. Retired routes stay retired (see STATUS.md).
