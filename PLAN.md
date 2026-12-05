@@ -1,4 +1,4 @@
-# Plan: prove the hypotheses main.tex still assumes (r231-r238) -- asked by user 2026-12-05 ("keep ... creating new math to achieve the goal")
+# Plan: prove the hypotheses main.tex still assumes (r231-r238) -- DONE 2026-12-05 (all proved in the ranges used, see STATUS.md r231-r238 incl. b/c/d waves; left: hyp:penrose-tree, residual-prefactor for delta(delta+d)>=cn (unused), PlusOneV1 input)
 
 Same rules: `python -I`, asserts pass, one STATUS.md line each, outcome "proved", "partial (what is missing)" or "refuted". Build main.tex and program.tex in a clean temp copy of v2/paper: 0 errors, 0 undefined refs. Never call proved anything resting on MC, a formal expansion, a sampled grid or "checked numerically". If proved, turn the hypothesis into a lemma with its proof in main.tex and drop "conditional on" from every statement that used only it. Retired routes stay retired (see STATUS.md).
 
