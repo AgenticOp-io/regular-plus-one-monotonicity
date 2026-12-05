@@ -1814,7 +1814,7 @@ Under (ii), the same computation has error \(O(\epsilon_n/n+n^{-2})\).
 \begin{remark}[Checks of the cumulant estimate]
 \label{rem:r193-status}
 The direct comparison of whole hosts fails for the reason given below; Lemma~\ref{lem:matching-cumulant} avoids it.
-The r200 proof avoids the structured Neumann expansion entirely: it bounds mixed
+The matching-cumulant proof avoids the structured Neumann expansion entirely: it bounds mixed
 edge derivatives, where the crude entry bounds suffice.
 The script \texttt{v2/scripts/r200\_matching\_cumulant.py} (illustration only)
 checks the constants of Claims~A--B and that the mixed second difference of
@@ -2322,7 +2322,7 @@ every \(D\)-regular host. The hypotheses \(\min(D,n-D)=\Theta(n)\),
 \(\Var Z_{D-L}/(\EE Z_{D-L})^2=o(1)\), hence the claim for \(Z\).
 If in addition \(\min(D,n-D)=\Theta(n)\) and \(D-L=o(n^{1/3})\), then
 \(L=D-o(n^{1/3})=\Theta(n)\), so \(n^{1/2}=o(L)=o(n)\). The identity
-\(\lim_{n\to\infty}(n/2-n^{1/3})/n^{1/2}=\infty\) was checked.
+\((n/2-n^{1/3})/n^{1/2}=\sqrt n/2-n^{-1/6}\to\infty\).
 \end{proof}
 
 \begin{proposition}[Factor rate for near-complete factors; (conditional on IM25, PlusOneV1)]
@@ -2389,7 +2389,7 @@ through its degree and its number of edges. Hence
 \(\mu_D\). Relative variance \(o(1)\) follows.
 The hypothesis with \(\ell\ge 1\) forces \((s+\ell)^2/n=o(1)\), so
 \(s+\ell=o(n^{1/2})\); the identity
-\(\lim_{n\to\infty}(s+\ell)/\sqrt{n}=0\) under that assumption was checked.
+\((s+\ell)/\sqrt{n}\to0\) under that assumption, by the definition of \(o(\cdot)\).
 Thus \(L=(n-1-s)-\ell=n-o(n^{1/2})\) and \(n^{1/2}=o(L)=o(n)\).
 \end{proof}
 
@@ -3174,7 +3174,7 @@ With the Gaussian factor included the packages leave a nonzero multiple of \(1/n
 is the incompatible package. The adjustment of the vertex radii contributes
 the further term \(-\gamma k/n\), and with that term the width cancels, which
 is the content of Proposition~\ref{thm:matching-linear-rate} (proved by a different
-route, from~\cite{IM25}, in r200).
+route, from~\cite{IM25}).
 \end{remark}
 
 \begin{proposition}[Half-degree factor moment below the square root; (conditional on PlusOneV1 and Hypothesis~\ref{hyp:linear-tail})]
@@ -4101,7 +4101,7 @@ and \(\{Y\ge 1\}\) is \(S_n\)-invariant, so the conditional law of \(M\) on
 \(H\) is exactly \(\mu_D\). On \(\{Y\ge 1\}\) one has \(M\subset H\), and the failure
 probability is \(o(1)\).
 Throughout \(\omega(n^{1/2})=D=o(n)\) one has \(L=D-1\), and the identity
-\(\lim_{n\to\infty}(n^{2/3}-1)/n^{1/2}=\infty\) was checked, so
+\((n^{2/3}-1)/n^{1/2}=n^{1/6}-n^{-1/2}\to\infty\), so
 \(n^{1/2}=o(L)=o(n)\).
 Throughout \(\min(D,n-D)=\Theta(n)\) one has \(L=\Theta(n)\).
 \end{proof}
@@ -4898,7 +4898,7 @@ and \(\EE_\pi|\omega|^3=\EE[A|\omega|^3]\le\EE[A^4]^{1/4}\EE[\omega^4]^{3/4}
 =O(n^{-3/2}),
 \]
 and the identity
-\((n^{-3/2})^{1/3}(n^{-3/2})^{2/3}=n^{-3/2}\) was checked.
+\((n^{-3/2})^{1/3}(n^{-3/2})^{2/3}=n^{-3/2}\), since the exponents add to \(-\tfrac12-1=-\tfrac32\).
 \end{itemize}
 Therefore \(\EE_\pi[yw^2]=1+O_c(1/n)\), and
 \[
@@ -6009,7 +6009,7 @@ It uses \(|B|\le\beta L^2/2\), which needs \(L\ge2\); this is why the range abov
 (ii) The constant \(A_0=270\) of r88 is proved by interval arithmetic (r110, \texttt{v2/notes/r110\_a0.md}; the sharp value of the bound is \(266.11\)).
 That check verifies the arithmetic of the bound given r88's steps (identity and the \(S\), \(\bar x\), \(\delta\) estimates), which r88 checked
 by brute force and r110 did not re-derive. For all \(Y\ge3\) the \(Y\)-dependent constant of r100 is interval-certified with \(1/Y\) as a
-third variable (r139, \texttt{v2/notes/r139\_a0.md}): \(A_0(Y)\le\frac{101}{100}\bigl((Y-1)(Y^4+6Y^2-4)+(Y-1)^2\bigr)\le1.2Y^5\), with the same caveat on r88's steps. (iii) r63 was refereed (r108, \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
+third variable (r139, \texttt{v2/notes/r139\_a0.md}): \(A_0(Y)\le\frac{101}{100}\bigl((Y-1)(Y^4+6Y^2-4)+(Y-1)^2\bigr)\le1.2Y^5\), with the same caveat on r88's steps. (iii) r63 was refereed internally (\texttt{v2/notes/r108\_referee\_r63.md}): sound, with the Chernoff
 exponent in the tail step read as \(0.027\) (as in Remark~\ref{rem:rounds-r61-r63}); r94 uses \(F_0\cap U=\emptyset\) and \(F\cap U^\sharp=\emptyset\), which hold for
 r88-admissible \(F_0\) and by construction of \(U^\sharp\). (iv) The link from \(\nu_L\) to a sequential model needs a correction term, which r95 supplies;
 see Remark~\ref{rem:rounds-r40-r41}. Nothing on this page, and no statement of this paper, depends on bounds for \(\kappa_k\) with \(k\ge5\)
@@ -6550,7 +6550,7 @@ hence a summed error \(O(L^4/n^2)=o(1)\) for \(L=o(\sqrt n)\).
 \emph{Status.} This is proved modulo one quoted standard input: Penrose's tree-graph inequality
 and the Mayer-series identity for \(\ln\Xi\).
 The constants in the assembly were derived by hand and rounded up; only the lemma constants and the Chernoff masses are machine-evaluated.
-The argument was refereed in r108 (sound, with the fixes in Remark~\ref{rem:r2star-status}).
+The argument was refereed internally (notes \texttt{v2/notes/r108\_referee\_r63.md}): sound, with the fixes in Remark~\ref{rem:r2star-status}.
 It settles gap~2 only in the per-factor form of r52. It does not check that the r36 recursion consumes exactly
 this statement uniformly over its factors. (R\(2^*\)) is proved separately by r95 and r100, modulo the unrefereed r88 hand steps (Remark~\ref{rem:r2star-status}), which does not use gaps 1, 3, 4 of r36 or this lemma. L1\('\) and lemma (M) are not addressed here.
 \end{remark}
@@ -7023,7 +7023,7 @@ The free-extension flatness lemma of~\cite{PlusOneV1} at length \(d\) against an
 \[
 \frac{d(d+\ell)^2}{n}=o(1)
 \]
-throughout \(d+\ell=o(n^{1/3})\): the identity \((n^{1/3})^3/n=1\) was checked, so
+throughout \(d+\ell=o(n^{1/3})\): since \((n^{1/3})^3/n=1\), so
 any little-o forces the display to \(0\).
 Hence \(\PP(G'\cap F'=\emptyset\mid F')\) is \(1+o(1)\) times a constant independent
 of the \(\ell\)-regular host \(F'\), and the \(F'\)-marginal of \(\mu_d\oplus\mu_\ell\) is
@@ -7039,7 +7039,7 @@ claim here).
 The degree identity \(d+L=n-1-\ell\) was checked.
 On the event that \(G\) and \(F\) are edge-disjoint one has \(G\subset H\), and that
 event holds with probability \(1\) in the free-split coupling.
-The identity \(\lim_{n\to\infty}(n-1-n^{1/3})/n^{1/2}=\infty\) was checked, so
+Since \((n-1-n^{1/3})/n^{1/2}=\sqrt n-n^{-1/2}-n^{-1/6}\to\infty\), so
 \(L=\Theta(n)\) throughout \(d+\ell=o(n^{1/3})\) forces \(n^{1/2}=o(L)=o(n)\).
 The \(G\)-marginal is contiguous to \(\mu_d\) by the same
 flatness-plus-contiguity argument with the roles of \(d\) and \(\ell\) exchanged.
@@ -7082,7 +7082,7 @@ perfect matchings and \((n-2)\)-regular graphs, so \(H\sim\mu_{n-2}\) exactly.
 Since \(M\subset C\) one has \(G\cap M=\emptyset\), hence \(G\subset H\) almost surely.
 The degree identities \(L=(n-2)-d\) and \(n-d-L=2\) were checked. The identity
 \((n-2)-(n/2-1)=n/2-1\) was checked, so \(L\ge n/2-1\). The identity
-\(\lim_{n\to\infty}(n/2-1)/n^{1/2}=\infty\) was checked, so
+\((n/2-1)/n^{1/2}=\sqrt n/2-n^{-1/2}\to\infty\), so
 \(n^{1/2}=o(L)=o(n)\).
 
 Now assume instead \(\min(d,n-d)=\Theta(n)\) and \(d\le n-3\), allowing
@@ -10620,7 +10620,7 @@ provided \(L^2=o(n)\) or \(n^{1/2}=o(L)\).
 In particular the coupling exists throughout
 \(n^{1/2}=o(L)=o(n)\).
 Assuming Theorems~1.2 and~1.3 of~\cite{IM25}, it exists for every \(L=o(n)\),
-with \(\PP(G_d\not\subseteq G_{d+L})=O(L/n)\) (Proposition~\ref{cor:long-step-all-L}, r200).
+with \(\PP(G_d\not\subseteq G_{d+L})=O(L/n)\) (Proposition~\ref{cor:long-step-all-L}).
 More precisely, if \(d\ge c(n-1)\) and \(n-1-d-L\ge c(n-1)\) for a fixed \(c\in(0,1/4]\),
 then \(L\ge C_0(c)\sqrt n\) suffices, with \(C_0\) from Proposition~\ref{thm:mllt-sqrt} (r197).
 \end{proposition}
@@ -10663,7 +10663,7 @@ chains \(L\) matching steps under Theorems~1.2 and~1.3 of~\cite{IM25}.
 
 \begin{remark}[The window \(L\asymp\sqrt n\) (conditional on~\cite{IM25})]
 \label{rem:long-step-window}
-\emph{r200.} Lemma~\ref{lem:matching-cumulant} proves the cumulant estimate, so
+Lemma~\ref{lem:matching-cumulant} proves the cumulant estimate, so
 Proposition~\ref{thm:matching-linear-rate} holds assuming Theorems~1.2 and~1.3
 of~\cite{IM25}, and Proposition~\ref{cor:long-step-all-L} closes the window under
 that assumption. What follows describes the window without that assumption.
@@ -10672,7 +10672,7 @@ deletions and the matching variance \(O(1/n^2)\), which is now
 Proposition~\ref{thm:matching-linear-rate}.
 Sequences with \(L/\sqrt n\) bounded away from \(0\) and below the constant \(C_0(c)\) of
 Proposition~\ref{thm:mllt-sqrt} are not
-covered (the range \(L\ge C_0\sqrt n\) is Proposition~\ref{cor:factor-moment-sqrt}, r197):
+covered (the range \(L\ge C_0\sqrt n\) is Proposition~\ref{cor:factor-moment-sqrt}):
 Proposition~\ref{thm:linear-below-sqrt} needs \(L^2=o(n)\), the error
 \(O(n/L^2)\) of Proposition~\ref{thm:mllt-sparse} does not vanish there, and a
 bounded number of steps from the two covered ranges has total length
@@ -10681,7 +10681,7 @@ steps needs a rate for each step (Proposition~\ref{prop:chain-budget}).
 The window follows from \(\Var Y/(\EE Y)^2=o(1/n)\) for the matching
 count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
-Proposition~\ref{thm:matching-linear-rate}, which is proved (r200) assuming
+Proposition~\ref{thm:matching-linear-rate}, which is proved assuming
 Theorems~1.2 and~1.3 of~\cite{IM25}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
 
@@ -10696,21 +10696,21 @@ The first two hold for \(a\ge C_0n^{-1/2}\) with a large constant
 \(N_m\) has the stated form with \(e^{c_m+e_m+o(1)}\), and
 Lemma~\ref{lem:sparse-second-diff} gives \(e_3+e_1-2e_2=O(1/(na))\), so
 \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
-Two points were unchecked (r196 now reports on them).
+Two points were open at an earlier stage; both are settled below.
 (i)~The tilt estimate was the unproved annulus step of Proposition~\ref{thm:mllt-sparse}.
-r197 replaced it by Step~6 of that proof. Step~6 uses \(\omega\to\infty\) only through
+A later revision replaces it by Step~6 of that proof. Step~6 uses \(\omega\to\infty\) only through
 \(Y/\sqrt{na}\to0\) and \(a^{-1/2}\beta\to0\), and both are \(O(K/C_0)\) at \(a=C_0n^{-1/2}\). So
 it holds for \(a\ge C_0n^{-1/2}\) with \(C_0\) large in terms of \(c,m\), and point~(i) is settled.
-(ii)~The \(a^{-2}\) cancellation is now proved (r198). Lemma~\ref{lem:sparse-second-diff}
+(ii)~The \(a^{-2}\) cancellation is now proved. Lemma~\ref{lem:sparse-second-diff}
 rests on the exact identity \(d_m=-m/4\) of Proposition~\ref{prop:mid-window-residue}, with remainders
 bounded uniformly for \(\lambda-a\ge c\), \(1-\lambda\ge c\).
 With both points settled, the sketch is completed in Proposition~\ref{thm:mllt-sqrt} and
-Proposition~\ref{cor:factor-moment-sqrt} (r197), which give \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
+Proposition~\ref{cor:factor-moment-sqrt}, which give \(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
 The range \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
 from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
 small constant.
 
-\emph{Round r194: what each route gives (notes \texttt{v2/notes/r194\_window.md}).}
+\emph{What each route gives (notes \texttt{v2/notes/r194\_window.md}).}
 (a) Chaining sub-\(\sqrt n\) steps. Proposition~\ref{prop:chain-budget} is the exact
 budget: steps of length \(\ell\) close the window as soon as the relative variance
 \(v_\ell\) of the \(\ell\)-factor count is \(o(\ell^2/n)\) at the linear host degrees

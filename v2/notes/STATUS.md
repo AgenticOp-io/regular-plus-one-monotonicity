@@ -291,3 +291,8 @@ r196 (2026-12-04): PARTIAL. thm:mllt-sparse refereed: s=16 remainder, cumulant o
 - r229 G43 (2026-12-05): PROVED (no conflict left). main.tex displays one constant set, the one r86_assembly.py asserts; the other set is only in notes/r165_audit.md. v2/notes/r229.md
 - r229 G44 (2026-12-05): PROVED (rounding checked). Exact rerun of r171_small_n_inv.py gives a6/cn [1.0098,1.0191], a33/cn [0.8853,0.9415]; paper intervals are outward roundings; 0.257 and 0.296 are at p=1/2 with c_n ~ 0.290, stated in the remark. v2/notes/r229.md
 - r229 G45 (2026-12-05): PROVED (fixed). Proof of thm:residual-moment moved after its statement. v2/notes/r229.md
+- r230 G32 (2026-12-05): PARTIAL. Round tags removed from rem:long-step-window, the r63 referee sentence, the (iii) r63 line, the matching-cumulant sentence and the proof-route citation; script and notes citations kept. About 190 "rNN" tokens remain in main.tex (mostly script and notes names, and round tags in other remarks). v2/notes/r229.md
+- r230 G37 (2026-12-05): PARTIAL. Seven limit and exponent identities now show their algebra (scripts/r230_g32_g37_edits.py). 41 "was checked" phrases remain; most are series or exact-arithmetic claims with no script cited yet. v2/notes/r229.md
+- r230 G43 (2026-12-05): PROVED (rechecked). Outline kcycle-r68 displays only the constants 0.53k^4+10.5k^3+365k^2+1.41e4 kD; no other set in main.tex. v2/notes/r229.md
+- r230 G44 (2026-12-05): PROVED (rechecked). Exact rerun of r171_small_n_inv.py: a(C6)/c_n in [1.0098,1.0191], a(C3uC3)/c_n in [0.8853,0.9415]; paper intervals [1.009,1.020], [0.885,0.942] are outward roundings. v2/notes/r229.md
+- r230 G45 (2026-12-05): PROVED (rechecked). Proof of prop:residual-moment (line ~10486) follows its statement (~10458). v2/notes/r229.md
