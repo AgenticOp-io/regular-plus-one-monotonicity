@@ -559,6 +559,24 @@ count at linear degree, by Lemma~\ref{lem:matching-step-l1} and a union bound
 over \(L=O(\sqrt n)\) steps; this is weaker than
 Conjecture~\ref{thm:matching-linear-rate}.
 It would also follow from \(\Var Z_L/(\EE Z_L)^2\to0\) at \(L\asymp\sqrt n\).
+
+\emph{Upper part of the window (sketch, not a theorem).}
+The proof of Theorem~\ref{thm:mllt-sparse} uses \(\omega\to\infty\) in three
+places: the tilt \(|\xi|_\infty\le K/\omega\) must lie in the polydisc of radius
+\(1/(8m)\); the far-vertex sum needs \(c_4an/2>C/a\); and the cumulants of
+total degree \(2r+4\) are discarded as \(O(n^{-1}a^{-2})\).
+The first two hold for \(a\ge C_0n^{-1/2}\) with a large constant
+\(C_0=C_0(c)\). For the third, keep those cumulants as an explicit term
+\(e_m=O(n^{-1}a^{-2})\); the next order is \(n(na)^{-3}=O(n^{-1/2})\). Then
+\(N_m\) has the stated form with \(e^{c_m+e_m+o(1)}\), and
+Lemma~\ref{lem:sparse-second-diff} gives \(e_3+e_1-2e_2=O(1/(na))\), so
+\(\Var Z_L/(\EE Z_L)^2\to0\) for \(L\ge C_0\sqrt n\).
+Two points are unchecked: that the tilted expansion on \(B_s^{n-1}\) keeps its
+\(e^{o(1)}\) when the tilt is of constant size, and that the \(O(1)\) parts of
+the contractions in Lemma~\ref{lem:sparse-second-diff} are uniform.
+Even if both hold, \(\sqrt n/\omega\le L<C_0\sqrt n\) stays open: \(C_0\) comes
+from the quartic loss \(e^{C/a}\) in the product bound, and the method gives no
+small constant.
 \end{remark}
 
 \section{Closed cases of the factor conjectures}
@@ -3885,23 +3903,39 @@ Since \(\|\Theta_k\|_D\le\rho_s\le\|\xi\|_D/2\) for large \(n\),
 \le\exp\bigl(-c_1'(n-1)\|\xi\|_D^2/4\bigr),\qquad c_1'=\tfrac{2c^3}{\pi^2}.
 \]
 Expand
-\(\log\chi_\xi(y)=\log\chi(y)-y^{\mathsf T}\Sigma\xi+R(\xi,y)\) with
-\(|R|\le C(|\xi|\,|y|^2+|\xi|^2|y|+|\xi|^3)\) on the polydisc of radius
-\(1/(8m)\). Here
+\(\log\chi_\xi(y)=\log\chi(y)-y^{\mathsf T}\Sigma\xi+R(\xi,y)\) on the polydisc of
+radius \(1/(8m)\). Here
 \(|\xi|_\infty\le a^{-1/2}\beta=K/(n^{1/2}a)\le K/\omega(n)\to0\).
-Summing \(R\) over \(k\ne x\) on \(B_s\) costs
-\(Cn(\beta\rho_s^2+\beta^2\rho_s+\beta^3)=O(n^{-1/8}\omega(n)^{-1/2})\to0\).
-The cross term \(-\sum_ky^{\mathsf T}\Sigma\xi\) completes the square in the
-Gaussian on the remaining vertices, multiplying by at most
-\(e^{Cn\|\xi\|_D^2}\). Shrinking \(r\) if needed so that
-\(c_1'(n-1)/4\) beats this constant, the net factor in \(\|\xi\|_D^2\) is at most
-\(e^{-c_1'n\|\xi\|_D^2/2}\).
+Since \(R(\xi,0)=0\) and \(R(0,y)=0\), every monomial of \(R\) has degree at
+least \(1\) in each of \(\xi\) and \(y\) and total degree \(t\ge3\). By the
+derivative bounds of Step~5 its coefficient is at most \(Ca^{1-t/2}(8m)^t\) in
+the rescaled coordinates, and \(a^{-1/2}\|\xi\|_D\le K/\omega(n)\) and
+\(a^{-1/2}\rho_s\) both tend to \(0\), so the terms with \(t=3\) dominate:
+\[
+|R(\xi,y)|\le Ca^{-1/2}\bigl(\|\xi\|_D\|y\|_D^2+\|\xi\|_D^2\|y\|_D\bigr).
+\]
+On \(B_s\) we have \(\|y\|_D\le\sqrt m\,\rho_s\le\sqrt m\,\|\xi\|_D\), so
+\[
+\sum_{k\ne x}|R(\xi,\Theta_k)|
+\le Cna^{-1/2}\rho_s\|\xi\|_D^2
+=O\bigl(n^{-1/4+\varepsilon}\omega(n)^{-1/2}\bigr)\,n\|\xi\|_D^2
+=o(1)\cdot n\|\xi\|_D^2 .
+\]
+(The sum itself need not tend to \(0\): at \(\|\xi\|_D=\beta\) it is of order
+\(n^{1/4+\varepsilon}\omega(n)^{-3/2}\). An earlier version claimed it did. Only the
+comparison with \(n\|\xi\|_D^2\) is needed.)
+The cross term \(-\sum_ky_k^{\mathsf T}\Sigma\xi\) completes the square in the
+Gaussian on the remaining vertices, multiplying by
+\(\exp\bigl(\tfrac12\xi^{\mathsf T}\Sigma\xi\cdot\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\bigr)
+\le e^{m\|\xi\|_D^2}\), because \(\mathbf 1^{\mathsf T}Q^{-1}\mathbf 1\le1\).
+So the net factor in \(\|\xi\|_D^2\) is at most \(e^{-c_1'n\|\xi\|_D^2/8}\) for
+large \(n\).
 The untitled integral over \(B_s^{n-1}\) is
 \(G_{n-1}e^{c_m+O(n^{-1}a^{-2})}\) by the parallelepiped expansion of
 Step~5 below, applied to \(K_{n-1}\) (that expansion does not use the
 outer-region bound); the tilt changes each cumulant of order at most
 \(s=16\) by \(o(1)\). Hence
-\(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/2}\,e^{o(1)}Ge^{c_m}\), and
+\(|I(\xi)|\le e^{-c_1'n\|\xi\|_D^2/8}\,e^{o(1)}Ge^{c_m}\), and
 \[
 \sum_x\int_{\rho_s\le\|\xi\|_D\le\beta}|I(\xi)|\,d\xi
 \le e^{-\Omega(n^{2\varepsilon})}Ge^{c_m}.

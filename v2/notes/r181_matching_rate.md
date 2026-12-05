@@ -80,6 +80,23 @@ either of:
 
 (W2) is the cheaper next step.
 
+**(W2) attempted (same round).** Reading the proof of `thm:mllt-sparse`:
+
+- Slip found and fixed in the annulus step. The tilt remainder was bounded by
+  Cn(βρ_s² + β²ρ_s + β³) = "O(n^{-1/8}ω^{-1/2}) → 0". That is false: the β³ term does not
+  exist (R(ξ,0)=0), and with the a-weights the β²ρ_s term is n^{1/4+ε}ω^{-3/2}, which
+  diverges for ω ≤ n^{7/36}. As written the proof covered only L ≫ n^{25/36}. Fix: the
+  sum is ≤ C n a^{-1/2} ρ_s ‖ξ‖² = o(1)·n‖ξ‖², absorbed by the Gaussian decay in ξ; this
+  holds for every ω. The cross term costs e^{O(‖ξ‖²)}, not e^{Cn‖ξ‖²}. Conclusion of the
+  theorem unchanged.
+- At a ≥ C0·n^{-1/2}, C0 large: the proof goes through with the degree-(2r+4) cumulants
+  kept as e_m, and `lem:sparse-second-diff` gives Var Z_L/(EZ_L)² → 0. Recorded as a
+  sketch in `rem:long-step-window`; unchecked: constant-size tilt in the B_s^{n-1}
+  expansion, uniformity of the O(1) parts in the second-difference lemma.
+- This does not close the window: √n/ω ≤ L < C0√n remains. C0 comes from the quartic loss
+  e^{C/a} in the product bound; no small constant from this method. Closing it needs (W1)
+  or a new idea.
+
 ## 4. Changes
 
 - main.tex: `thm:matching-linear-rate` is a `conjecture` (label kept); its proof is
