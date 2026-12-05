@@ -6618,12 +6618,129 @@ The near-regular case proves (M)/L1\('\) on near-regular bases (\(D/2+1\le d_i\l
 
 \section{Side results (S6)}
 
-\begin{hypothesis}[First-order cycle coefficient]
-\label{hyp:cycle-first-order}
-For fixed \(D\ge3\) and \(k\ge3\), the expansion of \(\EE C_k\) in Proposition~\ref{prop:cycle-first-order} holds with the displayed coefficient \(f_1(k)\). This is not derived in this paper: the proof sketch below supports it, and the constants were cross-checked by exact enumeration at \(D=3,4,5\).
-\end{hypothesis}
+\begin{lemma}[Simplicity probability to first order]
+\label{lem:simple-first-order}
+Fix \(\Delta\). Let \(d\) be a degree sequence on \([n]\) with \(\max_v d_v\le\Delta\) and \(N=\sum_v d_v\) even,
+let \(\PP_d\) be the uniform pairing of \(N\) points, \(d_v\) of them at vertex \(v\), and put
+\(s_r=n^{-1}\sum_v(d_v)_r\) and \(\lambda=s_2/(2s_1)\). If \(s_1,s_2\ge1\), then
+\[
+\PP_d(\text{simple})=e^{G_0(s)}\Bigl(1+\frac{h(s)}n\Bigr)+O(n^{-2}),\qquad G_0=-\lambda-\lambda^2,
+\]
+\[
+h(s)=-\frac{3s_1^3s_2-6s_1^3s_3-3s_1^3s_4+15s_1^2s_2^2+12s_1^2s_2s_3-2s_1^2s_3^2-3s_1s_2^3+6s_1s_2^2s_3-3s_2^4}{12\,s_1^5},
+\]
+where the constant in \(O(n^{-2})\) depends only on \(\Delta\). Consequently, if \(d'\) is another such sequence with
+\(\sum_v|d_v-d'_v|\le B\), then
+\(\log\PP_{d'}(\text{simple})-\log\PP_d(\text{simple})=G_0(s')-G_0(s)+O_{\Delta,B}(n^{-2})\).
+\end{lemma}
 
-\begin{proposition}[First-order cycle counts, fixed degree (conditional on hyp:cycle-first-order)]
+For a \(D\)-regular sequence \(h=-(D-1)(D+2)(D^2-D+1)/(12D)\). The terms of \(h\) of top total degree,
+\(s_3^2/(6s_1^3)-s_2^2s_3/(2s_1^4)+s_2^4/(4s_1^5)\), are the \(1/n\) part of the McKay--Wormald exponent
+(the function \texttt{G1} in \texttt{v2/scripts/r56\_dp.py}); this is a consistency check, not used below.
+
+\begin{proof}
+\emph{Sites.} A loop site is one pair of points inside a vertex; a double site is a set of two point-disjoint pairs
+joining the same two distinct vertices. The pairing is simple iff no site is present. For a finite set \(A\) of sites
+let \(U(A)\) be the union of its pairs, \(m(A)=|U(A)|\), \(V(A)\) the set of vertices met, and \(t(A)=m(A)-|V(A)|\)
+its defect. Then \(\PP(A):=\PP_d(\text{all of }A\text{ present})=1/F_{m(A)}(N)\), \(F_m(N)=\prod_{i<m}(N-2i-1)\),
+if \(U(A)\) is a partial matching, and \(0\) otherwise; below \(A\) always has \(U(A)\) a partial matching. Let
+\(L=\lceil\log n\rceil\) and \(n\ge n_0(\Delta)\).
+
+\emph{Step 1 (Bonferroni).} For an integer \(W\ge0\),
+\(|\mathbf 1\{W=0\}-\sum_{l\le L}(-1)^l\binom Wl|\le\binom W{L+1}\). With \(W\) the number of present sites,
+\(|\PP_d(\text{simple})-\sum_{|A|\le L}(-1)^{|A|}\PP(A)|\le\sum_{|A|=L+1}\PP(A)\).
+
+\emph{Step 2 (shapes).} View \(U(A)\) as a multigraph on \(V(A)\). A pair joining distinct vertices lies in a double
+site of \(A\), so every adjacency has multiplicity \(\ge2\). A component with \(c\ge2\) vertices has \(\ge2(c-1)\ge c\)
+pairs, and a component with one vertex has \(\ge1\) pair, so every component has excess (pairs minus vertices)
+\(\ge0\) and \(t(A)\ge0\). Excess \(0\) forces one loop pair at one vertex, or exactly two parallel pairs on two
+vertices; either way the component is a single site of \(A\). Excess \(1\) forces \(2(c-1)\le c+1\), so \(c\le3\), and
+the component is one of:
+(a) two point-disjoint loop pairs at one vertex (covered by its two loop sites);
+(b) three parallel pairs between \(u\) and \(w\) (covered by two or by all three of its three double sites);
+(c) two parallel pairs \(u\)--\(w\) and a loop pair at \(u\);
+(d) two parallel pairs \(u\)--\(w\) and two parallel pairs \(w\)--\(x\), \(u\ne x\).
+So \(t(A)=0\) iff the sites of \(A\) are vertex-disjoint, and \(t(A)=1\) iff \(A=C\cup F\) with \(C\) of type (a)--(d)
+and \(F\) a set of vertex-disjoint sites avoiding \(V(C)\).
+
+\emph{Step 3 (counting bound).} Let \(T_l=\sum_{|A|=l}\PP(A)\) and let \(T^{\ge2}_l\) be the same sum over \(t(A)\ge2\).
+We show that for \(l\le L+1\),
+\(T_l\le 4(2\Delta^4)^l/l!\) and \(T^{\ge2}_l\le C(2\Delta^4)^l l^{c}/(l!\,n^2)\), with \(C,c\) depending only on \(\Delta\).
+Now \(l!\,T_l\) is a sum over ordered \(l\)-tuples of distinct sites, and \(1/F_m(N)\le2N^{-m}\) because \(m\le2l\).
+Read a tuple from left to right; site \(i\) adds \(p_i\) new pairs and \(q_i\) new vertices. Call it \emph{fresh} if all
+its vertices are new (\(p_i=q_i\)), \emph{free} if it is a double site whose two pairs are already present
+(\(p_i=q_i=0\)), and a \emph{defect site} otherwise. A defect site has \(p_i-q_i\ge1\): a loop site at an old vertex has
+\((p,q)=(1,0)\); a double site with one old vertex has \(q=1\), \(p=2\); a non-free double site on two old vertices has
+\(p\ge1\), \(q=0\). So \(m-|V|=\sum_i(p_i-q_i)\) is at least the number \(t\) of defect sites, and total defect \(\ge2\)
+needs \(t\ge2\) or one defect site with \(p-q=2\). The two pairs of a free site come from two different earlier double
+sites on the same two vertices, so that bundle has \(\ge3\) pairs; the first site on a bundle adds two pairs, so a later
+site adds a pair on it with both vertices old, which is a defect site. A bundle carries at most \(\binom\Delta2\) sites,
+so there are \(f\le\Delta^2t\) free sites. Weight each site by its vertex choices (\(n\) per new vertex, \(\le2l\) per old
+vertex), its point choices (\(\le\Delta^4\)), a factor \(N^{-1}\le n^{-1}\) per new pair, and a factor \(2\) for its type.
+A fresh site weighs \(\le2\Delta^4\), a defect site with \(p-q=\delta\) weighs \(\le8l^2\Delta^4n^{-\delta}\), and a free
+site weighs \(\le8l^2\Delta^2\) (two old vertices, two of at most \(\Delta\) present pairs). Choosing the positions of the
+defect and free sites in at most \(l^{t+f}\) ways,
+\[
+l!\,T_l\le2(2\Delta^4)^l\sum_{t\ge0}\Bigl(\frac{4l^3}n\Bigr)^t\sum_{f\le\Delta^2t}(4l^3)^f
+\le2(2\Delta^4)^l\Bigl(1+\frac{C\,l^{c}}n\Bigr),\qquad c=3+3\Delta^2,
+\]
+since \(l\le L+1\) makes the ratio of the series in \(t\) at most \(1/2\) for \(n\ge n_0\). Restricting to total defect
+\(\ge2\) leaves only terms with an extra factor \(Cl^{c}/n\). Consequently
+\(\sum_{|A|=L+1}\PP(A)\le4(2e\Delta^4/(L+1))^{L+1}=O(n^{-3})\) and \(\sum_{l\le L}T_l^{\ge2}=O(n^{-2})\). With Steps 1--2,
+\[
+\PP_d(\text{simple})=\Sigma^0+\Sigma^1+O(n^{-2}),\qquad
+\Sigma^\tau=\sum_{|A|\le L,\ t(A)=\tau}(-1)^{|A|}\PP(A).
+\]
+
+\emph{Step 4 (\(\Sigma^0\)).} Put \(a_v=(d_v)_2\), \(p_1=\sum_va_v=ns_2\) and
+\(p_2=\sum_va_v^2=n(s_4+4s_3+2s_2)\), since \((d)_2^2=(d)_4+4(d)_3+2(d)_2\). A vertex carries \(a_v/2\) loop sites and
+an ordered pair \((u,w)\) carries \(a_ua_w/4\) double sites, so the number of vertex-disjoint sets with \(j\) loop and
+\(k\) double sites is \(E_q/(2^j4^kj!k!)\), \(q=j+2k\), where \(E_q=\sum_\phi\prod_{i\le q}a_{\phi(i)}\) over injective
+\(\phi:[q]\to[n]\); each such set has \(\PP(A)=1/F_q(N)\). By M\"obius inversion over set partitions \(\pi\) of \([q]\),
+\(E_q=\sum_\pi\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!\,p_{|B|}\). The partitions with \(q-1\) blocks give
+\(-\binom q2p_2p_1^{q-2}\). Since \(p_r\le n\Delta^{2r}\) and the weights \(\prod_B(|B|-1)!\) over partitions with \(b\) blocks
+sum to the Stirling number \(c(q,b)\), with \(\sum_bc(q,b)n^b=n(n+1)\cdots(n+q-1)\), the remaining partitions contribute
+at most \(\Delta^{2q}n^q\bigl(\prod_{i<q}(1+i/n)-1-\binom q2/n\bigr)\le\Delta^{2q}n^{q}q^4/n^2\) for \(q\le2L\). Also
+\(1/F_q(N)=N^{-q}(1+q^2/N+O(q^4/n^2))\), as \(\sum_{i<q}(2i+1)=q^2\). Since \(p_1/N=s_2/s_1=2\lambda\),
+\[
+\frac{E_q}{2^j4^kF_q(N)}=\lambda^{j}(\lambda^2)^{k}\Bigl(1+\frac{q^2}{ns_1}-\binom q2\frac{s_4+4s_3+2s_2}{ns_2^2}\Bigr)
++O\Bigl(\bigl(\tfrac{\Delta^2}2\bigr)^j\bigl(\tfrac{\Delta^4}4\bigr)^kq^8n^{-2}\Bigr).
+\]
+Multiply by \((-1)^{j+k}/(j!k!)\) and sum over \(j+k\le L\). The error terms sum to \(O(n^{-2})\); extending the main
+terms to all \(j,k\) costs \(O(n^{-3})\). From \(\sum_j(-x)^j(j)_r/j!=(-x)^re^{-x}\) one gets, for \(q=j+2k\) and
+\(\langle g\rangle=\sum_{j,k}(-\lambda)^j(-\lambda^2)^kg(q)/(j!k!)\):
+\(\langle1\rangle=e^{G_0}\), \(\langle q^2\rangle=e^{G_0}((\lambda+2\lambda^2)^2-\lambda-4\lambda^2)\) and
+\(\langle\binom q2\rangle=e^{G_0}((\lambda+2\lambda^2)^2-2\lambda^2)/2\). Hence
+\(\Sigma^0=e^{G_0}(1+h_0/n)+O(n^{-2})\) with
+\(h_0=((\lambda+2\lambda^2)^2-\lambda-4\lambda^2)/s_1-((\lambda+2\lambda^2)^2-2\lambda^2)(s_4+4s_3+2s_2)/(2s_2^2)\).
+
+\emph{Step 5 (\(\Sigma^1\)).} By Step 2,
+\(\Sigma^1=\sum_C(-1)^{|C|}\sum_F(-1)^{|F|}/F_{m(C)+m(F)}(N)\), with \(C\) of type (a)--(d) and \(F\) vertex-disjoint
+sites avoiding \(V(C)\), \(|F|\le L-|C|\). The signed number \(\sum(-1)^{|C|}\) of site sets \(C\) of each type is:
+(a) \((d_v)_4/8\) at each vertex \(v\) (two sites);
+(b) \(2\cdot(d_u)_3(d_w)_3/6\) for each pair \(\{u,w\}\) (\((d_u)_3(d_w)_3/6\) bundles, each covered by three
+two-site sets and one three-site set, \(3-1=2\));
+(c) \((d_u)_4(d_w)_2/4\) for each ordered pair \((u,w)\);
+(d) \((d_w)_4(d_u)_2(d_x)_2/4\) for each \(w\) and each pair \(\{u,x\}\).
+Summing over distinct vertices (coincidences cost a factor \(O(1/n)\)) gives
+\(\sum_C(-1)^{|C|}N^{-m(C)}=\kappa(s)/n+O(n^{-2})\) with
+\(\kappa=s_4/(8s_1^2)+s_3^2/(6s_1^3)+s_2s_4/(4s_1^3)+s_2^2s_4/(8s_1^4)\), and \(\sum_CN^{-m(C)}=O(1/n)\). For each
+\(C\) the inner sum is \(N^{-m(C)}(e^{G_0}+O(1/n))\): replacing \(1/F_{m(C)+m(F)}(N)\) by \(N^{-m(C)}/F_{m(F)}(N)\) costs a
+relative \(O(q/n)\); dropping the condition that \(F\) avoids \(V(C)\) changes \(E_q\) by at most \(3q\Delta^{2q}n^{q-1}\);
+the bound \(|F|\le L-|C|\) instead of \(L\) costs \(\sum_{L-3<l\le L}T_l=O(n^{-3})\); and the unrestricted sum is
+\(e^{G_0}+O(1/n)\) by Step 4. Hence \(\Sigma^1=e^{G_0}\kappa/n+O(n^{-2})\).
+
+\emph{Step 6.} So \(\PP_d(\text{simple})=e^{G_0}(1+(h_0+\kappa)/n)+O(n^{-2})\), and \(h_0+\kappa\) simplifies to the
+displayed \(h\). For the last claim: \(h\) is a polynomial in \(s\) divided by \(s_1^5\), hence Lipschitz on
+\(\{s_1\ge1,\ s_r\le\Delta^r\}\); \(|s'-s|=O(B\Delta^4/n)\); and \(e^{G_0}\ge e^{-\Delta^2}\). Taking logarithms gives the
+claim.
+\end{proof}
+
+The shape counts of Step 5 and the absence of other excess-\(\le1\) connected unions are checked by brute force over all
+partial matchings on one to four vertices of small degree, and the identities of Steps 4 and 6 are checked in
+\texttt{sympy}, in \texttt{v2/scripts/r237c\_E3.py}; the proof above does not rely on these checks.
+
+\begin{proposition}[First-order cycle counts, fixed degree]
 \label{prop:cycle-first-order}
 Fix \(D\ge3\) and \(k\ge3\), and let \(C_k\) be the number of \(k\)-cycles in a
 uniform simple \(D\)-regular graph on \([n]\). Then
@@ -6637,28 +6754,47 @@ Ursell function \(u_{C_4}\) of the edge indicators is \((f_1(4)-2)/n+O(n^{-2})\)
 \(k=4\) part of (R\(2^*\)) at fixed degree.
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-Let \(d\) be a degree sequence with \(\max d\le\Delta\), and let
-\(s_r=n^{-1}\sum_v(d_v)_r\). The pairing model gives
-\(P_d(\text{simple})=e^{-\lambda_1-\lambda_2}+H_1(s)/n+O(n^{-2})\) uniformly in
-\(d\), with \(H_1\in C^1\). This follows from Bonferroni in the loop and
-double-edge counts, truncated at \(\lceil\log n\rceil\) terms, together with a
-site-by-site count in which every non-fresh site costs a factor \(O(\log^2n/n)\),
-and the free sites, those whose two pairs are both already present, number at
-most \(\Delta^2\) per defect site. So a change of \(O(1)\) degrees changes
-\(\log P_d(\text{simple})\) by the first-order change of
-\(-\lambda_1-\lambda_2\), up to \(O(n^{-2})\). Condition on a fixed \(k\)-cycle.
-The rest is a pairing with \(k\) vertices of degree \(D-2\) and \(k(D-2)^2\)
-forbidden parallel sites, which gives
-\(P(\mathrm{simple}\mid C)/P(\mathrm{simple})=1+2k(D-2)/(Dn)+O(n^{-2})\). The
-prefactor \(n^{(k)}(D(D-1))^k/(2k\prod_{i<k}(nD-2i-1))\) contributes
-\(-k(k-1)/2+k^2/D\). The identity for \(u_{C_4}\) is the exact reduction of
-every \(\le4\)-edge host probability to \((n,D,\EE C_3,\EE C_4)\). The full
-argument is in \texttt{v2/notes/r25\_lemma\_L1.md} and
-\texttt{v2/notes/r23a\_exact\_hosts.md}. The constants are not derived in full here; they were cross-checked against exact enumeration at \(D=3,4,5\), script
-\texttt{v2/scripts/r25\_cycle\_f1.py}. The leading term and an \(O(1/n)\) error
-are in~\cite{MWW04}, eq.~(2.2). We did not find the coefficient \(f_1(k)\)
-stated anywhere.
+\begin{proof}
+Let \(N=nD\), \(d=D\mathbf 1\), and fix a \(k\)-cycle \(\mathrm{Cyc}\) in \(K_n\). The uniform simple \(D\)-regular graph
+is the pairing \(\PP_d\) conditioned on simplicity, so \(\PP(\mathrm{Cyc}\subseteq G)=\PP_d(\mathrm{Cyc},\text{simple})/\PP_d(\text{simple})\).
+On the simple event each cycle edge is carried by exactly one pair. Choosing at each cycle vertex an ordered pair of
+points for its two cycle edges (\((D)_2\) ways) and fixing those \(k\) pairs,
+\[
+\PP(\mathrm{Cyc}\subseteq G)=\frac{(D(D-1))^k}{F_k(N)}\cdot\frac{\PP_{d'}(A,\ Z=0)}{\PP_d(\text{simple})},
+\]
+where \(d'\) is \(D\) off the cycle and \(D-2\) on it, \(A\) is the event that the pairing of the remaining
+\(N-2k\) points is simple, and \(Z\) counts its pairs parallel to a cycle edge (there are \(k(D-2)^2\) candidate pairs).
+By Bonferroni, \(\PP_{d'}(A)-\EE[Z\mathbf 1_A]\le\PP_{d'}(A,Z=0)\le\PP_{d'}(A)-\EE[Z\mathbf 1_A]+\EE\binom Z2\), and
+\(\EE\binom Z2\le\binom{k(D-2)^2}2/F_2(N-2k)=O(n^{-2})\). Given a candidate pair \(e=uw\), the rest is a uniform
+pairing on \(d''=d'-e_u-e_w\), and \(A\) means that it is simple with no pair \(uw\); so
+\(\PP(A\mid e)=\PP_{d''}(\text{simple})+O(1/n)=\PP_d(\text{simple})(1+O(1/n))\) by
+Lemma~\ref{lem:simple-first-order} (zeroth order, \(\Delta=D\)). Hence
+\(\EE[Z\mathbf 1_A]=\PP_d(\text{simple})\,k(D-2)^2/(Dn)\,(1+O(1/n))\). By the same lemma,
+\(\PP_{d'}(A)/\PP_d(\text{simple})=\exp(G_0(s')-G_0(s))(1+O(n^{-2}))\). Here
+\(n(s'_1-s_1)=-2k\), \(n(s'_2-s_2)=k[(D-2)(D-3)-D(D-1)]=k(6-4D)\), and at the regular point
+\(\partial G_0/\partial s_1=s_2/(2s_1^2)+s_2^2/(2s_1^3)=(D-1)/2\) and
+\(\partial G_0/\partial s_2=-1/(2s_1)-s_2/(2s_1^2)=-1/2\); so \(n(G_0(s')-G_0(s))=k(D-2)+O(1/n)\). Together,
+\[
+\frac{\PP_{d'}(A,Z=0)}{\PP_d(\text{simple})}=1+\frac{k(D-2)}n-\frac{k(D-2)^2}{Dn}+O(n^{-2})=1+\frac{2k(D-2)}{Dn}+O(n^{-2}).
+\]
+There are \(n^{(k)}/(2k)\) cycles, and
+\(n^{(k)}(D(D-1))^k/F_k(N)=(D-1)^k\prod_{i<k}(1-i/n)/(1-(2i+1)/(nD))=(D-1)^k(1+(-k(k-1)/2+k^2/D)/n+O(n^{-2}))\).
+Adding the two first-order terms gives \(f_1(k)=-k(k-1)/2+k^2/D+2k(D-2)/D=k(D(5-k)+2k-8)/(2D)\).
+
+For the Ursell functions, \(S_n\) acts transitively on copies of a host \(U\) in \(K_n\), so
+\(\PP(U\subseteq G)=\EE c(U)/c_{K_n}(U)\), with \(c(U)\) the number of copies in \(G\). With \(m=nD/2\), \(t=C_3\), \(q=C_4\):
+\(c(K_2)=m\), \(c(P_3)=n\binom D2\), \(c(K_3)=t\), \(c(K_{1,3})=n\binom D3\),
+\(c(2K_2)=\binom m2-n\binom D2\), \(c(P_4)=m(D-1)^2-3t\) (middle edge, then one more edge at each end, minus the
+\(3t\) closed ones), \(c(P_3\cup K_2)=n\binom D2(m-3D+2)+3t\) (a cherry and an edge avoiding its three vertices;
+\(3D-2\) edges meet them, one fewer if the cherry is closed), \(c(\text{paw})=3(D-2)t\),
+\(c(\text{chair})=nD(D-1)\binom{D-1}2-6(D-2)t\), \(c(P_5)=n\binom D2(D-1)^2-4q-3(2D-3)t\) (inclusion--exclusion over the
+coincidences of the end vertices). By the first part, \(\EE t=\frac{(D-1)^3}6(1+O(1/n))\) and
+\(\EE q=\frac{(D-1)^4}8(1+f_1(4)/n+O(n^{-2}))\). Substituting into
+\(u_T=\sum_{U\subseteq T}(-1)^{4-|U|}\log\PP(U\subseteq G)\) and expanding in \(1/n\), with the \(O(\cdot)\) remainders as
+bounded parameters, gives \(u_{C_4}=(f_1(4)-2)/n+O(n^{-2})\) and \(u_T=O(n^{-2})\) for \(T\in\{P_5,\text{paw},\text{chair}\}\),
+for every \(D\) (exact series, \texttt{v2/scripts/r237c\_ursell.py}). As \(f_1(4)=2\), all four are \(O(n^{-2})\).
+The leading term of \(\EE C_k\) with an \(O(1/n)\) error is in~\cite{MWW04}, eq.~(2.2); we did not find \(f_1(k)\)
+stated elsewhere.
 \end{proof}
 
 \begin{remark}[Growing degree]

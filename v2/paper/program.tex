@@ -480,8 +480,9 @@ evidence shows no decay in \(n\), but those sizes do not test \(d\to\infty\).
   conditional; the constant \(g\) case is proved.
 \item Per-step expansion of the edge probabilities (now \texttt{lem:contain-step}, proved from \texttt{hyp:gao6} with the step sum in \texttt{lem:contain-short}). The \(1/n\) coefficient is the principal term and the remainder is \(O(Q(A)/n+L^4/n^2)\); the earlier numerical check is not used.
 \item Matching-mean ratio in the residual window \texttt{hyp:residual-prefactor}. The earlier form (sum over matchings bounded away from \(0\) and \(\infty\)) is retracted: it contradicts the window growth. The corrected form, \(\log(\EE_{(\delta+2)\mathbf 1}Y/\EE_{\delta\mathbf 1}Y)=(1+o(1))n/\delta\), is assumed, not derived; the Stirling step is formal only.
-\item First-order cycle coefficient \texttt{hyp:cycle-first-order}. The \(1/n\) coefficient \(f_1(k)\) of \(\EE C_k\) is displayed but not derived; the constants were cross-checked by exact enumeration at \(D=3,4,5\). Proposition~
-\ref{M-prop:cycle-first-order} is conditional on it.
+\item First-order cycle coefficient (formerly \texttt{hyp:cycle-first-order}, now proved, r237c). The uniform \(1/n\) expansion of the
+  simplicity probability is Lemma~\ref{M-lem:simple-first-order}, with the defect-one shapes written out; Proposition~
+\ref{M-prop:cycle-first-order} is unconditional for fixed \(D\). Growing \(D\) is not covered.
 \end{itemize}
 
 \subsection{Retired routes and their refutations}
