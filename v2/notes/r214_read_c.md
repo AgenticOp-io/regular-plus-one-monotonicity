@@ -38,3 +38,10 @@ LOW
 ## Rates
 No occurrence of the sandwich rate 1/3 or 1/9 in this range; rate 1/6 (n^{1/6}) and 2/5 refer to factor-moment ranges, consistent with the rest. No dangling refs.
 Counts: HIGH 3, MEDIUM 9, LOW 8 (20 items); 7 in-place fixes.
+
+## Closed afterwards (r214d)
+- #1/#2: thm:sharp-rate-short -> Proposition, explicitly conditional on error budget; m-band restriction added; vacuous m=o(delta^{3/2}) removed; switch point corrected to delta^{3/4}. (Real error analysis still not done.)
+- #4: prop:signed-matching-host, prop:triple-mass-order labelled computer-assisted.
+- #7: lem:wedge-tail now cites Harris/FKG.
+- #10: NOT stale: 9/26 follows from sandwich rate 1/9 (see Correction r164); left.
+- Still open: #3 (tail beyond kappa L^2), #5, #6, #8, #9, #11-#20 (proof work / restructuring).

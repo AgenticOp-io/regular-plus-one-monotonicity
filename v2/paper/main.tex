@@ -6111,7 +6111,7 @@ The displayed series follows, and the checked expansion isolates the
 \(-1/n\) empty-host term from the stub-total shift \(2t/(Ln)\).
 \end{proof}
 
-\begin{proposition}[Signed Gao term after a matching host]
+\begin{proposition}[Signed Gao term after a matching host; computer-assisted]
 \label{prop:signed-matching-host}
 Assume~\cite[Theorem~6]{Gao20}. Let \(n>8\), let \(L\ge 2\) satisfy
 \(Ln\) even and \(L\le n/10\), and let \(H\) be a matching of \(t\) edges
@@ -6186,7 +6186,7 @@ The factor moment past \(\sqrt{n}\) is Theorem~\ref{thm:factor-moment}
 The long deletion is Theorem~\ref{thm:long-step}.
 \end{remark}
 
-\begin{proposition}[Principal three-matching mass]
+\begin{proposition}[Principal three-matching mass; computer-assisted]
 \label{prop:triple-mass-order}
 Let \(n>8\) and let \(L\ge 2\) satisfy \(Ln\) even and \(L\le n/10\).
 Write \(p=L/(n-1)\) and
@@ -6315,11 +6315,10 @@ disjoint from \(w_i\), so \(\PP(A_i\mid R)=\PP(A_i)\) and
 \[
 \PP(A_i\cap D\mid R)=\PP(A_i)-\PP(A_i\cap D^c\mid R).
 \]
-Given \(A_i\), every remaining edge is still an independent Bernoulli trial of
-the same probability. An extra absence either is disjoint from the edges of
-\(A_j\setminus A_i\), in which case it does not change \(\PP(A_j\mid A_i)\),
-or it forbids an edge of \(A_j\), in which case that probability drops to \(0\).
-Hence \(\PP(A_j\mid A_i\cap R)\le\PP(A_j\mid A_i)\) and
+Given \(A_i\), the remaining edges are independent Bernoulli trials; \(R\) is a
+decreasing event and \(A_j\) an increasing one, so Harris' (FKG) inequality for the
+product measure gives
+\(\PP(A_j\mid A_i\cap R)\le\PP(A_j\mid A_i)\), and
 \[
 \PP(A_i\cap D^c\mid R)
 \le\sum_{j<i,\,j\sim i}\PP(A_i\cap A_j).
@@ -7943,10 +7942,10 @@ intrinsic to that hypothesis but not, as far as is known, to the second moment, 
 them.
 \end{remark}
 
-\begin{theorem}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\)]
+\begin{proposition}[Sharp unconstrained \(m\)-factor rate on \(\delta=o(n^{1/6})\), conditional on the error budget]
 \label{thm:sharp-rate-short}
 Assume~\cite[Theorem~14]{Gao21} (as quoted there from~\cite{McK85}; \cite[Theorem~4.6]{McK85} itself has not been re-read). Let \(\delta\to\infty\), \(\delta n\) even,
-\(1\le m\le\delta\), \(mn\) even, and suppose \(\delta^6=o(n)\). Write \(Z\) for
+\(1\le m\le\delta\) with \(\min(m,\delta-m)\le(\tfrac12-c)\delta\) for a fixed \(c>0\) (the band \(m\approx\delta/2\) is excluded, as in Remark~\ref{rem:growing-degree-gao-scope}), \(mn\) even, and suppose \(\delta^6=o(n)\). Write \(Z\) for
 the number of \(m\)-factors of a uniform \(\delta\)-regular graph. Then
 \[
 \frac{\Var Z}{(\EE Z)^2}
@@ -7960,10 +7959,14 @@ provided the error budget
 \frac{\delta^6}{n},\quad \frac{m^4\delta^3}{n},\quad \frac{m^5\delta}{n},\quad \frac{m^2\delta^4}{n}
 \]
 all tend to \(0\). In particular the leading term \(1/(6\delta^3)\) is the
-matching excess, independent of \(m\), throughout
-\(m=o(\delta^{3/2})\), \(\delta=o(n^{1/6})\), together with the class-sum
-condition \(m^4\delta^3=o(n)\).
-\end{theorem}
+matching excess, independent of \(m\), throughout the displayed budget
+(\(\delta=o(n^{1/6})\), \(m^4\delta^3=o(n)\)).
+This is conditional: the proof of Theorem~\ref{thm:growing-degree-factor}
+tracks the errors only as \(1+o(1)\), and that each of (i)--(iv) below is
+\(o(\delta^{-3})\) is \emph{assumed} to be the size of the corresponding error,
+not proved; in particular the \(K\)-linear term is \(O(\sqrt{D/n}/L)\) and its
+odd-term cancellation is not argued.
+\end{proposition}
 
 \begin{proof}
 The exact identity of Lemma~\ref{lem:mckay-exponent} already gives, at the
@@ -7985,9 +7988,8 @@ fluctuation \(O(m^5/(\delta^2 n))\); and (iv) the \(K\)-dependence
 \(O(m^2\delta/n)\). Each is \(o(\delta^{-3})\) exactly under the displayed four
 budgets: multiplying by \(\delta^3\) gives \(\delta^6/n\), \(m^4\delta^3/n\),
 \(m^5\delta/n\), \(m^2\delta^4/n\). The arithmetic is
-\texttt{v2/scripts/residual/sharp\_rate.py}. At \(m=o(\delta^{3/2})\) the binding
-term is (ii) at the top of the range and (i) below \(m=o(\sqrt\delta)\), hence the
-stated \(m=o(\delta^{3/2})\), \(\delta=o(n^{1/6})\), \(m^4\delta^3=o(n)\).
+\texttt{v2/scripts/residual/sharp\_rate.py}. Since \(m\le\delta\), the binding
+term is (ii) above \(m=\delta^{3/4}\) (where \(m^4\delta^3\ge\delta^6\)) and (i) below it.
 \end{proof}
 
 \begin{remark}[The \(n^{1/6}\) barrier is the McKay error]
