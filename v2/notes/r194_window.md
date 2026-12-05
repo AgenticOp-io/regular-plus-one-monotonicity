@@ -4,7 +4,7 @@
 of `thm:long-step` is unchanged (L² = o(n), or √n = o(L) = o(n)). New and proved:
 an exact chaining budget (`prop:chain-budget`, `cor:window-criterion`) and a tilt lemma
 (`lem:factor-tilt`). The round also found a **gap in the written proof of
-`thm:mllt-sparse`** (§4), which the range √n = o(L) depends on. It is flagged for r196.
+`thm:mllt-sparse`** (§4), which the range √n = o(L) depends on. r196 found the same gap independently.
 
 ## 1. Route (a): chain sub-√n steps
 
